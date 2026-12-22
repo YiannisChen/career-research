@@ -1,5 +1,7 @@
 # F-1、CPT、OPT 与 Sponsorship
 
+> **Preliminary Findings**：本页来自第一批研究，样本只有 22 份 JD。其中的优先级、匹配度、个人建议和项目内容暂不作为决策依据。最新市场研究见 [Phase 1B 跨公司总结](../market-trends/phase-1b-cross-company-summary.md)。
+
 核对日期 2026-12-22。规则变化快，本页不是法律意见。签 I-20、接受 offer 和毕业前，应向 Northeastern OGS 确认，必要时咨询移民律师。
 
 ## 对求职计划的影响

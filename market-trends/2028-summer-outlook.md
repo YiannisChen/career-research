@@ -1,5 +1,7 @@
 # 2028 Summer Internship 市场初步判断
 
+> **Preliminary Findings**：本页来自第一批研究，样本只有 22 份 JD。其中的优先级、匹配度、个人建议和项目内容暂不作为决策依据。最新市场研究见 [Phase 1B 跨公司总结](../market-trends/phase-1b-cross-company-summary.md)。
+
 调研日期 2026-12-22。下列 2028 日期均为 **[预测]**，由 2027 周期平移得到。
 
 ## 2027 周期的真实开放时间

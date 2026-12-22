@@ -1,5 +1,7 @@
 # 最值得投入的 3 个技术方向
 
+> **Preliminary Findings**：本页来自第一批研究，样本只有 22 份 JD。其中的优先级、匹配度、个人建议和项目内容暂不作为决策依据。最新市场研究见 [Phase 1B 跨公司总结](../market-trends/phase-1b-cross-company-summary.md)。
+
 调研日期 2026-12-22
 
 | 方向 | 市场证据 | 覆盖岗位 | 你的起点 | 上半年投入 |

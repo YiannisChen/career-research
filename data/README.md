@@ -21,3 +21,9 @@
 - 未披露的信息一律写 `Unknown`。
 
 JD 全文只保存在本机 `data/raw/`，不提交。重新生成：依次运行 `tools/build_jobs.py`、`tools/finalize.py`、`tools/stats.py`。
+
+## 人工记录与导出
+
+- `tools/manual.tsv`：在公开职位页人工阅读后录入的岗位，目前只有 1 条（Meta，LinkedIn 公开页面）。
+- `tools/skill_report.py` 生成技能统计页，`tools/build_sheet_import.py` 生成导入 Google Sheets 的工作簿。
+- 岗位原文存档在私人 Google Drive 的 Career Research 文件夹，不提交到本仓库。

@@ -16,6 +16,11 @@
 6. [研究进度](RESEARCH-PROGRESS.md)
 7. [岗位数据说明](data/README.md)
 
+## 表格与原始资料
+
+- [Career Research Dashboard](https://docs.google.com/spreadsheets/d/1LJGx9emPAtYezhaR4-QNCswRadgdZl7m9ecPgdiQYHs)：公司、岗位、产品团队映射、技能统计、来源覆盖
+- [Drive 文件夹](https://drive.google.com/drive/folders/1rqs1VzVt-OaXFLYaej-rQNJP76iGr27k)：岗位原文存档和论文 PDF（私人）
+
 ## Phase 1B 公司报告
 
 | 类型 | 公司 |
