@@ -24,6 +24,9 @@ def pick(listing):
         cyc = next((t for t in CYCLES if t in terms), None)
         if c not in names or not cyc or u in urls or not p.us(x) or not p.REL.search(x["title"]) or p.BAD.search(x["title"]):
             continue
+        # the Archive refuses or cannot render these hosts, so they are not requested
+        if any(k in u for k in ("myworkdayjobs", "metacareers", "careers.microsoft")):
+            continue
         if not any(k in u for k in ("greenhouse", "ashbyhq", "lever.co", "amazon.jobs", "google.com", "smartrecruiters", "careers.", "jobs.", "myworkdayjobs")):
             continue
         cap = 10 if c in FOCUS else 4
