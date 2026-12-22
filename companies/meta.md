@@ -28,8 +28,10 @@
 
 ## 4. 招聘与团队问题
 
-- 本次取得的 5 份全部是 PhD 研究实习，**Team-Specific**，涉及广告排序、AI agent、机器人和核心 ML。
-- 通用 SWE 实习确实存在，但官网返回 404，第三方页面拒绝访问。**不能用这 5 份推断本科 SWE 要求。** 批次一记录的公开摘要见 [待办表](backlog-12-companies.md)。
+- 通用 Software Engineering Intern 面向本科与硕士，属于 **General Hiring**。官网页面返回 404，正文来自 LinkedIn 公开页面的人工查看。最低要求是一门主流语言和在读学位；过往实习、竞赛或发表属于优先条件；工作许可须在入职时取得，未说明是否担保。[事实]
+- 职责写得很直接：快速熟悉指定代码库、交付生产代码、说明取舍与边界情况，没有要求 AI 或分布式经验。[事实]
+- 另外 5 份是 PhD 研究实习，**Team-Specific**，涉及广告排序、AI agent、机器人和核心 ML。
+- LinkedIn 列表还显示 ML 与系统基础设施方向的 PhD SWE 实习，以及多个安全方向实习，本轮只记录标题，未计入样本。
 
 ## 5. 能力的持久性 [推断]
 
@@ -38,12 +40,12 @@
 
 ## 6. 未核实
 
-本科 SWE 岗位正文和团队匹配方式；MTIA 实际部署规模。
+团队匹配方式、毕业窗口、岗位对应的年份；MTIA 实际部署规模。
 
 ## 7. 岗位样本
 
 <!-- jobs:Meta -->
-实习样本 5 份（具体团队或产品 5）；New Grad 0 份；有经验岗位对照样本 0 份。
+实习样本 6 份（具体团队或产品 5，集中招聘后匹配团队 1）；New Grad 0 份；有经验岗位对照样本 0 份。
 
 | Job ID | 岗位 | 对应团队或产品 | 实际工作 | 学历 | 周期 | 状态 |
 |---|---|---|---|---|---|---|
@@ -52,4 +54,5 @@
 | JOB-META-003 | [Research Scientist Intern, Machine Learning for Robotics (PhD)](https://www.metacareers.com/jobs/1766347491109788) | Meta 机器人 ML | 机器人学习，PhD | PhD | Unknown | Open |
 | JOB-META-004 | [Research Scientist Intern, AI Agents and Machine Learning (PhD)](https://www.metacareers.com/jobs/1826604892017856) | Meta 广告排序：AI Agent | 推理、规划与经验学习的 Agent，PhD | PhD | Unknown | Open |
 | JOB-META-005 | [Research Scientist Intern, Monetization Ranking & AI Foundations (PhD)](https://www.metacareers.com/jobs/1920724172670221) | Meta 广告排序与 AI 基础 | 广告排序与基础模型，PhD | PhD | Unknown | Open |
+| JOB-META-006 | [Software Engineering Intern](https://www.linkedin.com/jobs/view/software-engineering-intern-at-meta-4476591211) | Meta 工程池 | 快速熟悉指定代码库并交付生产代码，说明取舍与边界情况 | BS/MS | Unknown | Open |
 <!-- /jobs -->

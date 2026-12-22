@@ -2,17 +2,34 @@
 
 美国科技行业求职研究资料库。主要目标为 2028 Summer Internship，次要目标为 2028–2029 Co-op 与毕业后的 New Grad。方向为 SWE、AI Engineer、MLE、AI Infrastructure 和 Backend。
 
-最近更新：2026-12-22，第一批完成，等待 Review。
+最近更新：2026-12-22，Phase 1B 市场与公司产品研究已提交阶段 Review。
 
-## 从这里开始
+> 第一批（PR #1）的公司优先级、岗位匹配、能力差距、项目建议和时间安排都属于 **Preliminary Findings**，现阶段不作为决策依据。Phase 1B 只研究市场、公司、产品和工程问题。
 
-1. [三家公司横向对比](companies/comparison-batch-1.md)
-2. [6 个目标岗位](roles/target-roles.md)
-3. [个人能力差距](skills/capability-gap.md)
-4. [Project 建议与 Catalyst 评估](projects/project-opportunities.md)
-5. [2027 年 1–6 月优先级](career-strategy/2027-h1-priorities.md)
+## 从这里开始（Phase 1B）
 
-## 全部报告
+1. [跨公司总结](market-trends/phase-1b-cross-company-summary.md)
+2. [产品、团队与工程问题对照](products/phase-1b-product-team-engineering-map.md)
+3. [竞争关系分析](companies/phase-1b-competition-map.md)
+4. [技能需求统计](skills/phase-1b-skill-demand.md)
+5. [来源覆盖与限制](sources/phase-1b-source-coverage.md)
+6. [研究进度](RESEARCH-PROGRESS.md)
+7. [岗位数据说明](data/README.md)
+
+## Phase 1B 公司报告
+
+| 类型 | 公司 |
+|---|---|
+| 云与平台 | [Amazon](companies/amazon.md)、[Google](companies/google.md)、[Microsoft](companies/microsoft.md)、[NVIDIA](companies/nvidia.md)、[Apple](companies/apple.md)、[Meta](companies/meta.md) |
+| 数据与基础设施 | [Databricks](companies/databricks.md)、[Snowflake](companies/snowflake.md)、[MongoDB](companies/mongodb.md)、[Datadog](companies/datadog.md)、[Cloudflare](companies/cloudflare.md)、[Together AI](companies/together-ai.md) |
+| 企业软件 | [ServiceNow](companies/servicenow.md)、[Salesforce](companies/salesforce.md)、[Adobe](companies/adobe.md)、[Palantir](companies/palantir.md)、[Notion](companies/notion.md)、[Figma](companies/figma.md) |
+| 安全 | [Rubrik](companies/rubrik.md)、[Palo Alto Networks](companies/palo-alto-networks.md)、[Verkada](companies/verkada.md) |
+| AI 应用与数据 | [Glean](companies/glean.md)、[Sierra](companies/sierra.md)、[Harvey](companies/harvey.md)、[Replit](companies/replit.md)、[Scale AI](companies/scale-ai.md) |
+| FinTech | [Stripe](companies/stripe.md)、[Ramp](companies/ramp.md)、[Coinbase](companies/coinbase.md)、[Robinhood](companies/robinhood.md) |
+| 消费与市场平台 | [Netflix](companies/netflix.md)、[LinkedIn](companies/linkedin.md)、[TikTok 与 ByteDance](companies/tiktok-bytedance.md)、[Pinterest](companies/pinterest.md)、[Snap](companies/snap.md)、[Roblox](companies/roblox.md)、[DoorDash](companies/doordash.md)、[Uber](companies/uber.md) |
+| 自动驾驶与硬件 | [Waymo](companies/waymo.md)、[Zoox](companies/zoox.md)、[Anduril](companies/anduril.md)、[Neuralink](companies/neuralink.md) |
+
+## 第一批报告（Preliminary Findings）
 
 | 主题 | 文件 |
 |---|---|

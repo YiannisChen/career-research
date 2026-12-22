@@ -13,6 +13,11 @@ def b1rows(seen):
         if k in seen: continue
         lvl = {"Early Career": "Experienced"}.get(r["level"], r["level"]); aud = r["audience"]
         yield dict(job_id=k, company=r["company"], level=lvl, title=r["title"], ext_id=r["ext_id"], loc=r["loc"], posted=r["posted"], posted_src="batch 1", cycle=r["cycle"], hiring=HIRE[r["hiring"]], team=r["team"], theme=THEME[r["theme"]], duty=r["duty"], role=r["role"], audience=aud, grad=r["grad"], sponsorship=r["sponsorship"], pay=r["pay"], skills=[x for x in (B1MAP.get(s.strip(), s.strip()) for s in r["skills"].split(";")) if x], skills_req=None, skills_pref=None, status=r["status"], src="batch 1 (official or mirror)", url=r["url"])
+def manual():
+    """tools/manual.tsv: postings a person-style reading found on pages that must not be collected by script."""
+    L = lambda s: [x.strip() for x in s.split(";") if x.strip()]
+    for r in csv.DictReader(open(T / "manual.tsv"), delimiter="\t"):
+        yield dict(r, posted_src="page", hiring=HIRE[r["hiring"]], theme=THEME[r["theme"]], skills=L(r["skills"]), skills_req=L(r["skills_req"]), skills_pref=L(r["skills_pref"]))
 def main():
     J = json.loads((RAW / "jobs_full.json").read_text()); A = {(a["company"], a["ext_id"], a["title"]): a for a in csv.DictReader(open(T / "annotations.tsv"), delimiter="\t")}
     out, seen, miss, n = [], set(), [], collections.Counter()
@@ -33,7 +38,7 @@ def main():
         if r["company"] == "Ramp" and "week" in o["pay"] or o["pay"].endswith("- $45."): o["pay"] = "Unknown"
         o["pay"] = o["pay"].rstrip(".,")
         out.append(dict(job_id=jid, **o, hiring=HIRE[a["hiring"]] if a else "未标注", team=a["team"] if a else (r["team"] or "Unknown"), theme=THEME[a["theme"]] if a else "未标注", duty=a["duty"] if a else "未标注"))
-    out += list(b1rows(seen)); assert len({o["job_id"] for o in out}) == len(out), "duplicate ids"; print("not annotated:", miss)
+    out += list(b1rows(seen)) + list(manual()); assert len({o["job_id"] for o in out}) == len(out), "duplicate ids"; print("not annotated:", miss)
     out.sort(key=lambda o: ({"Intern": 0, "New Grad": 1, "Experienced": 2}[o["level"]], o["company"].lower(), o["job_id"]))
     (RAW / "final.json").write_text(json.dumps(out, ensure_ascii=False))
     H = ["job_id", "company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "hiring", "team", "theme", "duty", "role", "audience", "grad", "sponsorship", "pay", "skills_req", "skills_pref", "skills", "status", "src", "url", "accessed"]
