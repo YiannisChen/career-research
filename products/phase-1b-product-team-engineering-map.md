@@ -72,8 +72,8 @@
 
 | 类型 | 数量 | 典型公司 | 怎样解读 |
 |---|---|---|---|
-| 集中招聘后匹配 | 80 | Google、Databricks、Meta SWE、Netflix、Two Sigma、Cohesity | JD 表示公司通用门槛，团队问题需从产品和有经验岗位推断 |
-| 具体团队或产品 | 149 | Waymo、TikTok、ByteDance、Palantir、NVIDIA、Neuralink | JD 可以直接反映团队需求 |
-| 按技术方向 | 30 | Amazon 部分岗位、Verkada、Ramp、Microsoft 在校生岗位 | 方向已定，具体团队后定 |
+| 集中招聘后匹配 | 82 | Google、Databricks、Meta SWE、Netflix、Two Sigma、Cohesity | JD 表示公司通用门槛，团队问题需从产品和有经验岗位推断 |
+| 具体团队或产品 | 153 | Waymo、TikTok、ByteDance、Palantir、NVIDIA、Neuralink | JD 可以直接反映团队需求 |
+| 按技术方向 | 32 | Amazon 部分岗位、Verkada、Ramp、Microsoft 在校生岗位 | 方向已定，具体团队后定 |
 
 Google 通过面试后仍需团队匹配；Two Sigma、Cohesity、Netflix 的 JD 说明会在之后分配团队。Amazon 同时使用三种方式。

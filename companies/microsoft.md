@@ -55,7 +55,7 @@ FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B
 ## 7. 岗位样本
 
 <!-- jobs:Microsoft -->
-实习样本 8 份（具体团队或产品 6，按技术方向招聘 2）；New Grad 0 份；有经验岗位对照样本 0 份。
+实习样本 10 份（具体团队或产品 8，按技术方向招聘 2）；New Grad 0 份；有经验岗位对照样本 0 份。
 
 | Job ID | 岗位 | 对应团队或产品 | 实际工作 | 学历 | 周期 | 状态 |
 |---|---|---|---|---|---|---|
@@ -67,4 +67,6 @@ FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B
 | JOB-MSFT-006 | [Research Intern - Deep Learning Group](https://apply.careers.microsoft.com/careers/job/1970393557076095) | MSR Deep Learning Group | 深度学习研究，PhD | PhD | Summer 2027 | Open |
 | JOB-MSFT-007 | [Software Engineer: AI/ML & LLM Intern Opportunities for University Students, Red](https://jobs.anitab.org/companies/microsoft-2/jobs/88576189-software-engineer-ai-ml-llm-intern-opportunities-for-university-students-redmond) | Microsoft AI/ML 与 LLM 方向 | 模型集成、检索、推理服务、评测框架与 AI 基础设施 | BS/MS | Unknown | Closed |
 | JOB-MSFT-008 | [Software Engineer: Systems Intern Opportunities for University Students, Redmond](https://jobs.anitab.org/companies/microsoft/jobs/56462852-software-engineer-systems-intern-opportunities-for-university-students-redmond) | Microsoft 系统方向（Azure Boost、Windows、Azure Linux） | 操作系统、底层系统与固件 | BS/MS | Unknown | Closed |
+| JOB-MSFT-009 | [Software Engineer: Intern Opportunities for University Students, CoreAI](https://www.linkedin.com/jobs/view/4499277279/) | CoreAI | 用 AI 技术开发开发者工具与 agent 平台功能，关注可靠性与可观测性 | BS/MS | Summer 2027 | Open |
+| JOB-MSFT-010 | [UX Engineer: Intern Opportunities for University Students](https://www.linkedin.com/jobs/view/4496761586/) | Apps & Agents（Copilot Studio、Power Platform 等） | 开发前端界面系统与原型，衔接设计与工程 | BS/MS | Summer 2027 | Open |
 <!-- /jobs -->

@@ -11,8 +11,8 @@
 | Web Archive 存档的官方页面 | 23 | 用于已关闭岗位 |
 | 第三方完整转载 | 23 | 官方不可读时使用，已标注 |
 | 第一批记录 | 11 | 保留原 Job ID |
-| LinkedIn 公开页面人工查看 | 1 | Meta 通用 SWE 实习 |
-| **合计** | **259** | 75 家公司 |
+| LinkedIn 人工查看 | 9 | 公开页面 1 份，登录后 8 份（Meta、Microsoft、Cisco、Robinhood） |
+| **合计** | **267** | 76 家公司 |
 
 原始结果共 21,159 条。筛选时合并重复实习 77 条，排除非美国岗位 52 条、无关实习 347 条，并排除没有正文的转载页。
 
@@ -27,15 +27,15 @@
 | 论文与会议 | 已使用 | Lakebase、LinkedIn、Pinterest、τ-bench、EnterpriseOps-Gym 等 |
 | GitHub 开源资料 | 少量使用 | 只看文档，没有审查源代码 |
 | YouTube 与技术演讲 | 少量使用 | 核对 DSQL 演讲列表，阅读一篇评测演讲的整理稿。没有完整观看视频 |
-| LinkedIn | 公开页面，小规模 | 人工查看 5 次职位搜索和 1 个职位页，未登录，未打开个人主页。中途出现一次访问频率限制，随后停止 |
+| LinkedIn | 公开页面与登录页面，小规模 | 先未登录查看 5 次搜索和 1 个职位页；补查时用登录状态人工查看约 20 次搜索和 10 个职位页。未打开个人主页，未投递 |
 | Glassdoor | 未深入 | 只见到搜索摘要，未引用具体结论 |
 | Levels.fyi | 已使用 | 实习薪资总览一页，自报数据 |
 | Reddit | 不可用 | 浏览器工具不允许访问该网站 |
-| 一亩三分地 | 不可用 | 出现人机验证，未绕过 |
+| 一亩三分地 | 暂未取得内容 | 第一轮出现人机验证，未绕过。补查时用户的 Chrome 能正常打开首页和站内搜索，但扩展随即断开，还没有读到帖子 |
 | Blind | 按要求暂不使用 | |
 | Simplify | 仅用于发现 | 最终证据来自岗位原文 |
 
-用户的 Chrome 扩展在本阶段三次检查时都没有连接，因此没有使用其中的登录状态。LinkedIn、Glassdoor 和一亩三分地的登录后内容仍待核对。
+第一轮时 Chrome 扩展没有连接。随后的补查用登录状态看了 LinkedIn：找到 Microsoft CoreAI 本科 SWE 和 UX Engineer、Meta 安全、数据与 PhD 岗位、Cisco SRE、Robinhood 安全实习；Snowflake、CrowdStrike、Visa、Capital One 没有看到相符的软件实习；搜索 “Summer 2028” 没有发现 2028 岗位。补查途中扩展断开。
 
 ## 3. 未取得的公司与原因
 
@@ -50,11 +50,11 @@
 
 ## 4. 主要偏差
 
-1. **以当前周期为主。** 约 31 份明确属于 2026 或更早周期，另有 59 份未写年份。不能据此判断多年趋势。
+1. **以当前周期为主。** 约 31 份明确属于 2026 或更早周期，另有 60 份未写年份。不能据此判断多年趋势。
 2. **公司集中。** Waymo 21 份、Amazon 19 份、Palantir 11 份。技能统计同时给出公司等权结果。
-3. **PhD 岗位较多。** 60 份只招 PhD，因此技能主表使用 189 份核心样本。
-4. **工作许可大多未披露。** 206 份为 Unknown。未写不等于支持或不支持。
-5. **毕业窗口缺失。** 133 份有明确信息，其他不推断。
+3. **PhD 岗位较多。** 62 份只招 PhD，因此技能主表使用 195 份核心样本。
+4. **工作许可大多未披露。** 210 份为 Unknown。未写不等于支持或不支持。
+5. **毕业窗口缺失。** 137 份有明确信息，其他不推断。
 6. **2028 岗位尚未大规模发布。** 现有证据主要来自 2027 周期，只能作参考。
 7. **技能识别是规则匹配。** 对否定句、少见写法和公司介绍可能误判。
 8. **公司报告深浅不同。** Databricks、ServiceNow、Adobe、Amazon、Google、Microsoft 最完整；Snap、Palo Alto Networks、Apple、Uber 的岗位或架构证据较少。
@@ -66,9 +66,7 @@
 
 | 目的 | 搜索条件 | 链接 |
 |---|---|---|
-| Microsoft 本科 SWE | Company: Microsoft；Level: Internship；United States；Past month | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=Microsoft%20software%20engineer%20intern&location=United%20States&f_E=1&f_TPR=r2592000) |
 | Snowflake 夏季 SWE | Company: Snowflake；Level: Internship | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=Snowflake%20software%20engineer%20intern&location=United%20States&f_E=1) |
-| Meta 基础设施与安全 | Company: Meta；关键词 software engineer intern infrastructure、security intern | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=Meta%20software%20engineer%20intern%20infrastructure&location=United%20States&f_E=1) |
 | Coinbase、Robinhood 后端 | 关键词加 software engineer intern backend | [Coinbase](https://www.linkedin.com/jobs/search/?keywords=Coinbase%20software%20engineer%20intern&location=United%20States&f_E=1)、[Robinhood](https://www.linkedin.com/jobs/search/?keywords=Robinhood%20software%20engineer%20intern&location=United%20States&f_E=1) |
 | CrowdStrike、Cisco、Visa、Capital One | 分别搜索公司名加 software engineer intern 2027 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=CrowdStrike%20software%20engineer%20intern%202027&location=United%20States&f_E=1) |
 | 2028 岗位早期信号 | software engineer intern "Summer 2028"；按最新排序 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=%22Summer%202028%22%20software%20engineer%20intern&location=United%20States&sortBy=DD) |

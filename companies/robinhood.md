@@ -41,9 +41,10 @@
 ## 7. 岗位样本
 
 <!-- jobs:Robinhood -->
-实习样本 1 份（具体团队或产品 1）；New Grad 0 份；有经验岗位对照样本 12 份。
+实习样本 2 份（具体团队或产品 2）；New Grad 0 份；有经验岗位对照样本 12 份。
 
 | Job ID | 岗位 | 对应团队或产品 | 实际工作 | 学历 | 周期 | 状态 |
 |---|---|---|---|---|---|---|
 | JOB-ROBIN-001 | [Software Engineering Intern, iOS (Summer 2027)](https://boards.greenhouse.io/robinhood/jobs/8417735?t=gh_src=&gh_jid=8417735) | Robinhood iOS | 从设计到上线的移动端功能 | 在读，学位未限定 | Summer 2027 | Open |
+| JOB-ROBIN-002 | [Enterprise Security Intern (Summer 2027)](https://www.linkedin.com/jobs/view/4494822747/) | Enterprise Security | 身份与终端安全、安全 agent 与审计证据自动化 | MS | Summer 2027 | Open |
 <!-- /jobs -->

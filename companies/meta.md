@@ -45,7 +45,7 @@
 ## 7. 岗位样本
 
 <!-- jobs:Meta -->
-实习样本 6 份（具体团队或产品 5，集中招聘后匹配团队 1）；New Grad 0 份；有经验岗位对照样本 0 份。
+实习样本 10 份（具体团队或产品 6，集中招聘后匹配团队 3，按技术方向招聘 1）；New Grad 0 份；有经验岗位对照样本 0 份。
 
 | Job ID | 岗位 | 对应团队或产品 | 实际工作 | 学历 | 周期 | 状态 |
 |---|---|---|---|---|---|---|
@@ -55,4 +55,8 @@
 | JOB-META-004 | [Research Scientist Intern, AI Agents and Machine Learning (PhD)](https://www.metacareers.com/jobs/1826604892017856) | Meta 广告排序：AI Agent | 推理、规划与经验学习的 Agent，PhD | PhD | Unknown | Open |
 | JOB-META-005 | [Research Scientist Intern, Monetization Ranking & AI Foundations (PhD)](https://www.metacareers.com/jobs/1920724172670221) | Meta 广告排序与 AI 基础 | 广告排序与基础模型，PhD | PhD | Unknown | Open |
 | JOB-META-006 | [Software Engineering Intern](https://www.linkedin.com/jobs/view/software-engineering-intern-at-meta-4476591211) | Meta 工程池 | 快速熟悉指定代码库并交付生产代码，说明取舍与边界情况 | BS/MS | Unknown | Open |
+| JOB-META-007 | [Enterprise Security Engineer, Intern (Summer 2027)](https://www.linkedin.com/jobs/view/4479426397/) | Enterprise Security | 设备可信、证书与终端安全策略，保护第三方 AI 应用的接入 | BS/MS | Summer 2027 | Open |
+| JOB-META-008 | [Software Engineer Intern, Machine Learning (PhD)](https://www.linkedin.com/jobs/view/4498727453/) | Meta ML 工程池 | 构建机器学习系统与模型，适配分布式与 GPU 环境 | PhD | 2027 | Open |
+| JOB-META-009 | [Software Engineer Intern, Systems and Infrastructure (PhD)](https://www.linkedin.com/jobs/view/4476582684/) | Meta 系统与基础设施工程池 | 构建大规模软件系统与内部 API | PhD | 2027 | Open |
+| JOB-META-010 | [Data Engineer Intern, Product Analytics (Summer 2027)](https://www.linkedin.com/jobs/view/4471745424/) | Product Analytics | 设计数据模型与数据仓库流程，保证数据质量 | BS/MS | Summer 2027 | Open |
 <!-- /jobs -->
