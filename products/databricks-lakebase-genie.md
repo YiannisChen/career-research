@@ -1,5 +1,7 @@
 # Databricks 产品与架构：Lakebase、Genie、Agent 评测
 
+> **Preliminary Findings**：本页来自第一批研究，样本只有 22 份 JD。其中的优先级、匹配度、个人建议和项目内容暂不作为决策依据。最新市场研究见 [Phase 1B 跨公司总结](../market-trends/phase-1b-cross-company-summary.md)。
+
 调研日期 2026-12-22。性能数字均为厂商自报。
 
 ## Lakebase：把 Postgres 的计算与存储拆开

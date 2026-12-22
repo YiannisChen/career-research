@@ -1,0 +1,251 @@
+company	ext_id	title	hiring	team	theme	duty	merge_into
+Affirm	8011590003	Software Engineer Intern (Summer 2027), Early Career	G	Affirm 早期职业，团队分配	G	参与团队项目，在速度、质量和防止停机之间取舍	
+Amazon	10622146	Software Engineering Intern	T	Twitch	B	直播平台的项目制实习，规模大、实时性强	
+Amazon	10565667	Software Development Engineer Intern, AWS Database - 2027 (US)	S	AWS Database（Aurora、DynamoDB 等数据库服务）	D	数据库服务的开发、测试与运行，含 on-call 与 AI 代码核验	
+Amazon	10552937	Software Development Engineer Intern - Summer 2027 (USA)	G	Amazon 全公司 SDE 池	G	设计、开发并运行服务；明确要求核验 AI 生成的代码	
+Amazon	10517567	Software Development Engineer Intern, Annapurna Labs - 2027	T	AWS Annapurna Labs（Trainium、Inferentia、Graviton、Nitro）	I	编译器（MLIR、LLVM）、ML runtime、驱动与固件、性能优化、分布式训练与推理	
+Amazon	10631376	NLP Engineer Intern - Summer 2027, Artificial General Intelligence	T	Amazon AGI	E	设计语言数据采集与标注任务，做 NLP 指标与数据工具	
+Amazon	10529525	Software Development Engineer Intern/Co-Op, ROBOTICS - 2027	T	Amazon Robotics	V	仓储机器人相关软件的设计、开发与运行	
+Amazon	10593521	Software Development Engineer Intern, Machine Learning/Automated Reasoning- Summer 2027	S	ML 与 Automated Reasoning 方向的 SDE	M	服务开发，方向偏机器学习与自动推理	
+Amazon	10567914	Software Development Engineer Intern (Embedded Systems) - Summer 2027 (USA)	S	嵌入式方向 SDE	V	设备与系统软件	
+Amazon	10587999	Software Development Engineer Intern, Amazon Leo - Summer 2027 (USA)	T	Amazon Leo（低轨卫星网络）	C	卫星互联网的软件系统	
+Amazon	10559746	Software Development Engineer Intern - Summer 2027 (USA) , Amazon Dedicated Cloud (ADC)	T	Amazon Dedicated Cloud（政府专用区域）	C	区域可靠性运营的工具与自动化，需公民身份与 TS/SCI	
+Amazon	10571374	Software Development Engineer (Embedded Systems) Intern, Amazon Leo - Summer 2027 (USA)	T	Amazon Leo 嵌入式	V	卫星与终端的嵌入式软件	
+Amazon	10604778	2027 Applied Science Internship - Robotics - United States	T	Amazon Robotics 应用科学	V	机器人研究，PhD	
+Amazon	10633694	Jr. Software Development Engineer - San Diego, CA, Jr. Developer Program	G	Jr. Developer Program（全年兼读式实习）	G	随团队交付生产代码，学期内兼职、暑期全职	
+Amazon	10609992	Front-End Engineer Internship – 2027 (US)	S	前端方向	F	Web 界面开发	
+Amazon	10557133	Security Engineer Internship – 2027 (US)	S	安全方向	S	风险评估、威胁建模与防护工具	
+Amazon	10553907	Data Engineer Internship - 2027 (US)	S	数据工程方向	D	日志采集与处理系统、数据仓库、指标与报表	
+Amazon	10564599	2027 Frontier AI & Robotics Internship (Undergraduate) - United States, Frontier AI & Robotics, Frontier AI & Robotics	T	Frontier AI & Robotics	V	LLM 与生成式 AI 用于机器人感知、操作与控制	
+Amazon	aeab764d-5a2a-4abf-8dc2-c9aef5a4ec51	Software Engineer Intern	G	Amazon 全公司 SDE 池（归档页）	G	同通用 SDE 实习	
+Amazon	08f5ae2c-794c-4da3-94f0-d72a0a5e2b56	Robotics Applied Scientist 2 Intern	T	Amazon Robotics 应用科学（旧编号）	V	同 2027 机器人应用科学实习	10604778
+Amazon	c44d58c3-05e3-470a-9f21-4722f9d8522d	Software Development Engineer Internship - Fall 2026 - US	G	Amazon SDE 池，可声明专长方向	G	列出 ML、分布式、数据库、查询优化、自动推理、嵌入式等专长供匹配	
+Anduril	5274037007	2027 Machine Learning Engineer Intern	T	Maritime Digital Production（舰艇制造）	A	用 ML 处理 CAD 模型、工程图与质检记录，独立做原型	
+Anduril	5148079007	2027 Software Engineer Intern	G	Anduril 软件团队池	V	部署到客户的软件：写代码、调试、监控、排查故障	
+Anduril	5236563007	Winter 2027 Software Engineer Co-op	G	Anduril 软件团队池（Winter co-op）	V	同上，冬季	
+Appian	8088496	Information Security Engineer Intern	T	信息安全团队	S	安全运营、云防护、合规自动化与威胁分析	
+Appian	8041237	Software Engineering Intern	G	流程自动化平台	B	小团队内开发企业流程自动化平台，使用 AI 工具	
+Benchling	96370d1b-d35e-446b-8e26-dce088860099	Software Engineer, Intern (Summer 2027)	G	平台与基础设施，或产品与应用	B	生命科学研发平台的扩展性、可靠性或产品功能	
+Block	5108007008	Applied Research Intern, Proactive Intelligence & Customer World Models (PhD / Graduate Co-op)	T	主动智能与客户世界模型	M	表征学习、强化学习与因果推断用于产品决策，PhD	
+C3 AI	8739037002	Software Engineer - Intern (Summer 2027)	G	C3 AI 平台与应用	B	可扩展应用与大规模数据分析工具	
+Cloudflare	8245197	Software Engineer Intern (2027)	G	Cloudflare 工程团队	C	全球网络上的软件，代码会直接影响大量网站	
+Coinbase	8175441	Machine Learning Engineer Intern	T	机器学习团队	K	区块链业务的 ML 模型与流水线，PhD	
+Coinbase	8415869	Security Engineer Intern	T	安全团队	S	用前沿模型找漏洞，对内部 AI 系统做红队与漏洞分诊自动化	
+Crusoe	8d1d162e-7bed-44fb-aff8-6af75b62937b	AI Applied Research PhD Intern, Summer 2027	T	Managed AI（训练后与托管推理）	I	SFT、RL 训练后平台与 LoRA 推理，PhD	
+Databricks	7011263002	PhD GenAI Research Scientist Intern	T	Databricks AI Research	M	企业领域的 LLM 适配、训练后方法与评测，PhD	
+Databricks	6865687002	Software Engineering Intern (2027)	G	Databricks 全工程团队	D	full stack、后端、基础设施、数据库与客户产品，按匹配分配	
+Databricks	7182749	Software Engineering Intern (2026)	G	Databricks 全工程团队（上一周期）	D	同 2027 版	
+Datadog	8288916	Research Science Intern (PhD)	T	Datadog 研究	M	自选与可观测性相关的研究问题，PhD	
+Datadog	7070252	Software Engineering Intern (Summer)	G	Datadog 工程团队	C	高吞吐指标、日志与应用数据的采集、聚合与分析；也列出 Bits AI、App Builder	
+DoorDash	8204111	Machine Learning Intern (Masters) - Summer 2027	T	DoorDash ML	R	三边市场的 ML 模型与研究	
+DoorDash	8263774	Software Engineer, Intern - Labs (Summer 2027)	T	DoorDash Labs：Perception、Autonomy Platform、Air Cloud	V	配送机器人感知、自动驾驶平台与无人机云	
+DoorDash	8171041	Software Engineer, Intern (Summer 2027) - US	G	DoorDash 产品工程	B	面向商家、骑手和消费者的产品与后端	
+Duolingo	8928712002	AI Research Intern (PhD)	T	Duolingo AI 研究	M	真实学习数据上的模型原型与上线，PhD	
+Epic Games	6251540004	AI Programmer Intern	T	Unreal Engine AI 团队	M	角色动画、神经渲染与 ML 工具原型	
+Figma	6207801004	PhD Intern, AI Applied Scientist (2027)	T	Figma AI	M	生成式模型用于设计产品，PhD	
+Figma	6238015004	PhD Intern, Security Engineer (2027)	T	Figma 安全	S	产品、平台或基础设施安全项目，PhD	
+Figma	6143238004	Software Engineer Intern (Summer 2027)	G	Figma 工程团队	F	功能、测试或基础设施；过往项目含 FigJam 图表与智能选择	
+Figma	6917769	Software Engineer Intern (2026)	G	Figma 工程团队（上一周期）	F	同 2027 版	
+Figure	4736955006	Developer Productivity Intern [Summer 2027]	T	开发者效率	P	大规模构建与部署基础设施，服务固件与 AI 团队	
+Figure	4736969006	Embedded Software Engineering Intern [Summer 2027]	T	机器人平台软件	V	OTA 与固件升级，车队级可靠与安全	
+Hudson River Trading	8052083	Software Engineering Internship (C++ or Python) – Summer 2027	G	HRT 软件工程	C	算法交易的工具与基础设施，C++ 或 Python	
+Instacart	8487902	Machine Learning Engineer, PhD Intern	S	搜索与推荐 ML	R	查询理解、混合检索与排序、生成式推荐，PhD	
+LinkedIn	REF26589H	Information Security Engineering Intern (Detection & Response), Summer 2027	T	检测与响应	S	检测规则、响应自动化与事件调查	
+LinkedIn	REF26510Z	AI/ML Engineer Intern, Master's - Summer 2027 (Mountain View, CA)	T	LinkedIn AI/ML	R	社交图、全文搜索与推荐平台，硕士	
+LinkedIn	REF26511S	AI/ML Engineer Intern – Generative AI, PhD – Summer 2027 (Mountain View, CA)	T	LinkedIn 生成式 AI	M	文本与多模态生成、评测框架与 RL，PhD	
+LinkedIn	REF26512K	AI/ML Engineer Intern – Search and Recommender Systems, PhD – Summer 2027 (Mountain View, CA)	T	LinkedIn 搜索与推荐	R	信息流、职位与学习推荐，PhD	
+LinkedIn	1aad775b-e368-402d-afc4-1c375d8015fe	Systems & Infrastructure Engineer Intern, Masters - Summer 2027 (Mountain View, CA)	T	LinkedIn 数据基础设施	D	存储、流处理、媒体与分析平台，硕士	
+LinkedIn	87a05892-5f38-4b25-9d6d-a2c15165936d	Software Engineer Intern (First Play) - Summer 2027 (Mountain View, CA)	G	LinkedIn First Play（低年级）	G	范围明确的工程项目，AI 原生开发环境	
+LinkedIn	5635b14b-45dd-4bb0-925f-0231622eb338	Software Engineer Intern, Undergraduate - Summer 2027 (Mountain View, CA)	G	LinkedIn 本科 SWE	G	信息检索算法、存储与大规模基础设施	
+Lyft	8843341002	Applied Scientist Intern, PhD (Summer 2027)	T	Lyft 乘客模拟	M	用 LLM Agent 模拟乘客行为并验证保真度，PhD	
+Lyft	8817974002	PhD Machine Learning Software Engineer Intern (Summer 2027)	T	Lyft ML	M	RL、序列决策与个性化，PhD	
+Modal	38888294-6bc7-4dab-b072-6d0f0c2ed79a	ML Research Intern	T	Modal 研究	I	大模型训练、长上下文与推理效率，PhD	
+Neuralink	6283663003	Embedded Software Engineer Intern, Implant Embedded Systems	T	植入体固件	V	低功耗、低延迟的植入设备固件	
+Neuralink	6594261003	Machine Learning Engineer Intern	T	神经解码 ML	M	神经信号解码模型，提高控制速度与准确性	
+Neuralink	6594422003	Software Engineer Intern, BCI Applications	T	脑机接口应用	B	与试验参与者一起开发脑机接口软件	
+Neuralink	6569018003	Software Engineer Intern, Implant	T	植入体软件	V	SDK、固件工具、产线验收与监控软件	
+Neuralink	5469298003	Software Engineer Intern, Infrastructure	T	内部基础设施	P	构建系统、CI、硬件在环测试与本地集群	
+Neuralink	6083322003	Software Engineer Intern, Internal Apps	T	内部应用	P	为科学家和工程师做内部软件	
+Neuralink	5469305003	Software Engineer Intern, Robotics	T	手术机器人软件	V	安全关键的机器人控制软件	
+Notion	3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c	Software Engineer Intern (Summer 2027)	G	Notion 产品工程	B	全栈开发，新功能以 AI 优先	
+Notion	43ffba97-b64a-4c6a-ac13-c803253c9413	Software Engineering Intern, Full Stack (Summer 2027)	T	Notion 增长与引导	B	模板、Agent 与连接的发现，注册与上手流程	
+Notion	27090d0f-07d3-419b-adaa-837b5e22f947	Software Engineering Intern, iOS (Summer 2027)	T	Notion iOS 平台	F	移动端架构、测试、可观测性与 CI 提速	
+Notion	4ebbeec3-7c6e-4921-bd4a-0131e3cc0c04	Software Engineer Intern, Mobile (Winter 2027)	T	Notion Mobile	F	Android 与 iOS 功能	
+Notion	c61b3999-cfc9-4184-8e3e-3a21a00ebcef	Software Engineer Intern (Winter 2027)	G	Notion 产品工程（冬季）	B	同夏季版	
+Palantir	ef725594-42dd-4f0d-ba8e-df8179dbc6cb	Information Security Engineer, Internship	T	Palantir 信息安全	S	安全改进项目，端到端负责	
+Palantir	373eb939-6f57-4836-8479-be79a5e07249	Software Engineer, Internship	G	Gotham、Foundry、Apollo 产品开发	B	数据平台功能开发	
+Palantir	130ee501-bd22-4d44-b651-39581ef97743	Software Engineer, Internship - Connectivity Platform and Product	T	Foundry Connectivity	D	外部系统连接的 SDK、集成与 Agent 安全连接	
+Palantir	45e4617d-d658-4b30-8dc9-378ca84a027a	Software Engineer, Internship - Data Connectors	T	Foundry 数据连接器	D	导入导出、变更捕获、回写与连接器构建发布	
+Palantir	8bcf4f33-0a79-4248-bbfd-49ac4be9dd8e	Software Engineer, Internship - Defense Tech	T	Gotham 国防	B	态势图、告警分诊与资源规划工具	
+Palantir	b229baac-494b-4a0d-9a13-2e38806e06f3	Software Engineer, Internship - Infrastructure	T	Foundations 基础设施	C	三大平台共用的后端、构建与效率基础设施	
+Palantir	09846827-b931-4a9f-bd64-c3bb8860187b	Software Engineer, Internship - Privacy & Civil Liberties Engineering	T	隐私与公民自由工程	S	访问控制、审计与数据保护相关产品	
+Palantir	373367a9-3160-49d8-b7af-2efec062fad1	Software Engineer, Internship - Production Infrastructure	T	Rubix、Apollo、Mission Manager	C	高敏环境的 Kubernetes 平台与部署交付	
+Palantir	da774f81-c98c-4dcf-9b9c-949fd7d90a13	Software Engineer, Internship - Query Engines	T	Foundry 查询引擎	D	查询计划优化、算子执行与读写效率，基于 Spark 与 DataFusion	
+Palantir	cd64bcd4-50bb-4aeb-a135-4e0487ffd312	Software Engineer, Internship - Sovereign AI Systems	T	Sovereign AI	A	Agent 的上下文、工具接口、身份权限与评测	
+Palantir	655f9937-a4ce-4e7d-80e2-a6659af07329	Year at Palantir - Software Engineer, Internship	G	Year at Palantir（可选 FDSE 或 SWE）	B	客户部署或平台开发；FDSE 部分不在目标范围	
+Pinterest	8138090	Master's Machine Learning Internship 2027 (USA)	S	Pinterest ML（硕士）	R	推荐、广告与内容理解的 ML	
+Pinterest	8140140	PhD Machine Learning Internship 2027 (USA)	S	Pinterest ML（PhD）	R	自主研究项目，推荐与内容理解	
+Pinterest	8443043	Software Engineer Intern, AI Enablement (USA)	T	Pinterest AI Enablement	P	内部工具与 AI 自动化	
+Pinterest	7199220	Software Engineer Intern 2026	G	Pinterest 工程团队	G	随团队开发产品与平台	
+Pure Storage	8249749	Software Engineer Intern (Summer 2027)	G	Everpure（原 Pure Storage）	D	存储与云产品，从需求到测试的完整项目	
+Ramp	b39ceb08-a0a7-4f8b-a760-2fb88e209956	Applied Scientist Intern	T	Ramp 应用科学	K	信贷承保、反欺诈与支出管理模型	
+Ramp	a13ae586-f4cb-4385-8822-c42b9b54ed74	Software Engineering Intern, Frontend	S	Ramp 前端	F	企业财务界面，TypeScript、React	
+Ramp	acf6b28d-767f-483f-8ff2-114620cd7e04	Software Engineering Intern, Backend	S	Ramp 后端	K	支付、账务等后端系统	
+Ramp	fcf118cc-521a-4a62-9d13-945e5b6e3cb8	Software Engineering Intern, Android	S	Ramp Android	F	Android 应用	
+Robinhood	8417735	Software Engineering Intern, iOS (Summer 2027)	T	Robinhood iOS	F	从设计到上线的移动端功能	
+Roblox	8242621	[2027] Applied Scientist - PhD Intern	S	Roblox 应用科学	M	3D、生成式 AI 与安全，PhD	
+Roblox	6823568	[Summer 2026] Software Engineer Intern	G	Roblox 工程团队	G	平台、工具与社区功能	
+Rubrik	8187334	Software Engineering Intern, Summer 2027	G	Rubrik 工程团队	D	数据安全产品、内部工具与 ML 功能	
+Salesforce	JR366248	AI Labs Summer Internship, Emerging Talent	S	Salesforce AI Labs 四个方向	A	产品工程、研究、产品与客户方向，构建 Agent 产品	
+Salesforce	JR365111	Summer 2027 Intern - AI Research	T	Salesforce AI Research	M	研究方向探索与客户验证	
+Salesforce	JR366655	Summer 2027 Intern - AI Research Incubator	T	Salesforce AI 研究孵化	A	把研究变成客户原型	
+Salesforce	JR364911	Summer 2027 Intern - Software Engineer (Security/Government)	T	GovCloud 开发平台	C	高合规环境的分布式系统，要求公民身份	
+Salesforce	JR340771	Summer 2027 Intern - Software Engineer	G	Salesforce 工程团队	G	平台与 Agent 相关功能	
+Scale AI	4735665005	Machine Learning Research Intern (Summer 2027)	T	Scale ML 研究	E	训练后、评测、合成数据与 Agent 研究	
+Scale AI	58cf8fe8-1a98-42de-92d9-2a915d02739d	Software Engineering Intern (Summer 2027)	G	Scale AI 工程团队	A	RL 与训练后数据流水线、评测基础设施、可观测可测试的 Agent 应用	
+Scale AI	10f26a2e-0806-4a95-ab5a-9937df1917fa	AI Builder Intern	T	Scale 数据与技术部	A	内部 Agent 工作流与自动化，实际交付使用	
+Scale AI	7073623	Machine Learning Research Intern (Summer 2026)	T	Scale ML 研究（上一周期）	E	训练后、红队、合成数据与评测科学	
+Sierra	34b31b67-268c-4270-b48f-72e59064c96e	Software Engineer Intern, Agent (Summer 2027)	T	Sierra Agent 工程	A	为客户搭建并上线客服 Agent	
+Sierra	ef896ee9-e903-4a1f-84c2-537373cb9081	Research Intern	T	Sierra 研究	E	扩展 τ-bench，研究 Agent 可靠性与训练后方法，PhD	
+Snorkel AI	6275583004	Research Internship — Frontier Benchmarks & Environments	T	Snorkel 前沿基准与环境	E	基准、数据与 RL 环境研究，PhD	
+Snorkel AI	6275128004	Research Internship — Open Benchmarks Red Team	T	Snorkel 开放基准红队	E	找出并修复公开基准的漏洞，PhD	
+Snorkel AI	6277005004	Research Internship — RL	T	Snorkel RL	M	长程多轮任务的 RL 与数据协同，PhD	
+Stripe	8333074	Master's Machine Learning Engineer, Intern	S	Stripe Applied ML	K	反欺诈、支付基础模型与 Stripe Assistant	
+Stripe	8128745	Software Engineer, Intern (Summer)	G	Stripe 工程团队	K	支付与金融基础设施，过往项目含支付基础模型异常检测	
+Veeva	4738ae75-9f7b-4082-b129-69fb82f6d7b2	Intern Software Engineer (Summer 2027)	G	Veeva 工程发展计划	B	生命科学企业软件	
+Verkada	5210813007	Backend Software Engineering Intern 2027	S	Verkada 后端	C	安防云平台后端	
+Verkada	5211595007	Embedded Software Engineering Intern 2027	S	Verkada 嵌入式	V	摄像头等设备端软件	
+Verkada	5210942007	Frontend Software Engineering Intern 2027	S	Verkada 前端	F	安防管理界面	
+Verkada	5219131007	Mobile Software Engineering Intern 2027	S	Verkada 移动端	F	iOS 与 Android 应用	
+Waymo	8257205	2027 Summer Intern, BS/MS/PhD, Software Engineer, Eval Data Infra	T	Waymo 评测数据基础设施	D	ML 与评测数据集流水线、数据挖掘与平台	
+Waymo	8350832	2027 Summer Intern, BS/MS, Software Engineer, Multiverse	T	Waymo Multiverse（虚拟路考）	E	大规模仿真评测流水线	
+Waymo	8304574	2027 Summer Intern, MS/PhD, Machine Learning, Driver Refinement Foundations	T	Waymo Driver Refinement	M	数据挖掘与生成、模型训练实验	
+Waymo	8464008	2027 Summer Intern, MS/PhD, Machine Learning Engineer	T	Waymo 停车场靠边停车	V	数据整理与训练后微调，接入规划器	
+Waymo	8279620	2027 Summer Intern, MS/PhD, Machine Learning, Planning/Prediction	T	Waymo 规划与预测	V	生成式模型用于规划	
+Waymo	8358262	2027 Summer Intern, MS/PhD, Machine Learning, Simulation Realism (World Model)	T	Waymo 仿真真实感	M	视频与物理世界模型、蒸馏与推理提速	
+Waymo	8193731	2027 Summer Intern, MS/PhD, Software Engineer	T	Waymo SWE	V	分析 ML 与生产系统行为差异并移植	
+Waymo	8234161	2027 Summer Intern, MS/PhD, Software Engineering, Onboard Software Integrity	T	Waymo 车载软件完整性	V	定位并发与浮点导致的非确定性	
+Waymo	8287385	2027 Summer Intern, MS/PhD, Software Engineer, ML Frameworks and Efficiency	T	Waymo ML 框架与效率	I	RL 训练基础设施与性能分析	
+Waymo	8233746	2027 Summer Intern, MS/PhD, Software Engineer, Sys Intel & Machine Learning	T	Waymo 系统智能与 ML	I	LoRA、蒸馏与量化，保证车载延迟	
+Waymo	8221851	2027 Summer Intern, MS/PhD, Software/ML Engineer, Simulation	T	Waymo 仿真	M	多模态数据流水线、VLM 场景识别与自动标注	
+Waymo	8458009	2027 Summer Intern, MS/PhD, Waymo Planner Technology - Machine Learning Engineer	T	Waymo 规划器技术	V	深度 RL 规划模型与失败分析	
+Waymo	8306841	2027 Summer Intern, PhD, AI Foundations - Recipes	T	Waymo AI Foundations	M	基础模型训练配方，PhD	
+Waymo	8351210	2027 Summer Intern, PhD, Machine Learning - Generative World Models & Controllable Simulation	T	Waymo 世界模型与可控生成	M	可控生成与测试时计算，PhD	
+Waymo	8262154	2027 Summer Intern, PhD, Machine Learning, Planning/Prediction	T	Waymo 规划与预测	V	开环与闭环评测，PhD	
+Waymo	8237997	2027 Summer Intern, PhD, Machine Learning Research, Planning/Prediction	T	Waymo 规划与预测研究	V	生成式规划模型，PhD	
+Waymo	8283558	2027 Summer Intern, PhD, Machine Learning - World Models and RL Post-Training	T	Waymo 世界模型与 RL 训练后	M	训练后 RL、奖励模型与真实感判别，PhD	
+Waymo	8418200	2027 Summer Intern, PhD, Research, Multimodal LLM	T	Waymo 多模态 LLM	M	MoE 蒸馏到紧凑模型，PhD	
+Waymo	8337719	2027 Summer Intern, PhD, Research Scientist	T	Waymo 研究	E	基础判别模型，PhD	
+Waymo	8227640	2027 Summer Intern, PhD, Research Scientist, Foundation Models	T	Waymo 基础模型	M	不确定性感知的多任务分类，PhD	
+Waymo	8292367	2027 Summer Intern, PhD, Research Scientist, Visual Reasoning	T	Waymo 视觉推理	M	时空推理与训练后方法，PhD	
+Zoox	0168ad29-2fd8-4c91-865c-b9fff8aa30c1	AI Engineering Intern, Operational Safety [Summer 2027]	T	Zoox 运营安全	A	安全事件分诊的 AI 工作流与分布外场景检测	
+Zoox	7b20b929-d9a4-4995-a472-16cd4925a877	PhD Software Engineer Intern, Autonomy Software [Summer 2027]	S	Zoox 自动驾驶软件	V	自动驾驶算法与模型，PhD	
+Zoox	88f6cb68-1534-44af-80db-10e43c203520	Software Engineer Intern, Software Platforms & Product [Summer 2027]	S	Zoox 平台与产品	C	车队服务、工具、测试自动化与可观测性	
+Zoox	8b32157b-ab44-4078-85ea-1d8d7b747a20	Software Engineer Intern, Software Systems [Summer 2027]	S	Zoox 软件系统	V	性能分析、网络调度与仿真组件	
+Microsoft	dfcd25f0-d01f-4554-8165-fc714b5a58ff	Research Intern - MSR AI Interaction and Learning	T	MSR AI Interaction and Learning	M	AI 交互与学习研究，PhD	
+Microsoft	eb269ccd-8fc0-4ce5-ae95-0665ca6ce468	Research Intern - Efficient AI	T	MSR Efficient AI	I	高效 AI 研究，PhD	
+Microsoft	603ff757-d0e7-46fc-a15d-c9b8f2e0d12b	Research Intern - AI GPU Optimization for Inference	T	AI GPU 推理优化	I	前沿模型推理算法原型，PhD	
+Microsoft	ef8a61f9-888f-4e90-8516-8ee777851b21	Research Intern - AI System Architecture Modeling and Performance	T	Azure Maia 系统架构	I	CPU、GPU 与网络协同的建模与基准，PhD	
+Microsoft	16db2d2f-ebe2-4ccb-8526-7d28df513068	Research Intern - AI System Architecture Modeling and Performance	T	Azure Maia 系统架构（重复编号）	I	同上	ef8a61f9-888f-4e90-8516-8ee777851b21
+Microsoft	345f4ca0-e9df-4ce7-8726-b732420f841d	Research Intern - AI /Machine Learning Numerics & Efficiency	T	AI 数值与效率	I	低精度数值与训练推理效率，PhD	
+Microsoft	a25956ba-3ed6-4f4c-86b1-999dbee31f1e	Research Intern - Deep Learning Group	T	MSR Deep Learning Group	M	深度学习研究，PhD	
+Microsoft	88576189-software-engineer-ai-ml-llm-int	Software Engineer: AI/ML & LLM Intern Opportunities for University Students, Redmond	S	Microsoft AI/ML 与 LLM 方向	A	模型集成、检索、推理服务、评测框架与 AI 基础设施	
+Microsoft	56462852-software-engineer-systems-inter	Software Engineer: Systems Intern Opportunities for University Students, Redmond @ Microsoft	S	Microsoft 系统方向（Azure Boost、Windows、Azure Linux）	C	操作系统、底层系统与固件	
+Uber	306243	Software Engineering Intern (PhD)	S	Uber 工程（PhD）	C	应用 GenAI、容量优化与云安全	
+Apple	200664780	Machine Learning and Artificial Intelligence Undergrad Internships	G	Apple AIML（本科与硕士）	M	机器学习方法与产品体验	
+Apple	200664323	Software PhD Internships	G	Apple 软件工程	G	Siri、iCloud、地图等后端，系统与界面开发	
+Apple	200664223	Machine Learning and Artificial Intelligence PhD Internships	G	Apple AIML（PhD）	M	机器学习研究	
+TikTok	48e64078-f24e-4d8b-94db-fc473ecd3e35	Software Engineer Intern - Video-on-Demand Algorithm	T	TikTok 视频点播算法	C	预加载、码率自适应、带宽估计与 CDN 分配	
+TikTok	f644a733-2af7-4cd0-9f5d-a5c4cf759466	Machine Learning Engineer Project Intern - Global Monetization Product and Technology	T	TikTok 搜索广告	R	相关性模型、多模态与排序策略	
+TikTok	b19bf617-b366-4afb-8982-916f11242630	Machine Learning Engineer Intern - TikTok Privacy and Security	T	TikTok 隐私与安全（硕士）	S	用 ML、LLM 处理隐私事件与审查信号	
+TikTok	4ce135cb-89ae-4a9a-bb45-818c7e041fb7	Machine Learning Engineer Intern	T	TikTok 隐私与安全（PhD）	S	同上	
+TikTok	262b80d8-2327-414d-acca-19c0a99325c7	AI Agent Research Engineer Project Intern - TikTok Generalized Arch	T	TikTok 通用架构	A	数据 Agent：工具调用、上下文、记忆与错误恢复	
+TikTok	fbf4266e-b848-473e-8302-c9828621276d	Machine Learning Engineer Intern - PhD	T	TikTok 搜索（PhD）	R	搜索功能与服务、行为分析	
+TikTok	8f47d73c-faa0-4332-89e2-eebc74191786	Machine Learning Engineer Intern	T	TikTok 搜索（本科）	R	搜索功能与服务、行为分析	
+TikTok	7be3b067-334e-4e71-9af4-fa7933195bdb	Software Engineer Intern - TikTok Search	T	TikTok 搜索工程	R	搜索平台性能、稳定性与离线处理	
+TikTok	35deb214-2c24-48d6-997e-01fca6eab130	Machine Learning Engineer Intern	T	TikTok 电商推荐	R	生成式推荐、LLM 用于推荐与 GPU 效率	
+TikTok	9c92be34-fc24-4149-8e94-eea572329c07	Software Engineer Intern	T	TikTok 商业风控 BRIC	K	用 Agent 优化风控引擎与治理规则	
+Meta	d1ce89b6-8753-424e-9133-0256a822e657	Research Science Intern - Optimization and ML	T	Meta AI for Science	M	优化与 ML 研究，PhD	
+Meta	cf49f96a-ec34-4c82-85ad-6214ed997331	Research Scientist Intern, AI Core Machine Learning (PhD)	T	Meta AI 核心 ML	M	基础 ML 研究，PhD	
+Meta	eb47b4bd-478d-4927-b07e-73fddb9c1edd	Research Scientist Intern, Machine Learning for Robotics (PhD)	T	Meta 机器人 ML	V	机器人学习，PhD	
+Meta	96dafcaa-2476-4a84-96ac-a87e54927f0c	Research Scientist Intern, AI Agents and Machine Learning (PhD)	T	Meta 广告排序：AI Agent	M	推理、规划与经验学习的 Agent，PhD	
+Meta	929a4211-aa7e-4011-9c18-b021c6b75c2c	Research Scientist Intern, Monetization Ranking & AI Foundations (PhD)	T	Meta 广告排序与 AI 基础	R	广告排序与基础模型，PhD	
+ByteDance	98b5a9b6-9b3e-4e0a-9a9c-906ca759af1a	Software Engineer Intern (Infrastructure Distributed Storage) - 2027 Start	T	ByteDance 分布式存储	D	对象、块、文件存储与消息队列	
+ByteDance	8822c8c6-f61f-4478-974a-ecb7282600a0	Software Engineer - Intern (CIS) - 2027 Start	T	ByteDance 企业信息系统	A	内部系统与企业 Agent 生态	
+ByteDance	ea9475c0-e1a5-49fd-aa4c-d3989ac5c9b7	Student Researcher - (Seed Model - LLM) - 2027 Start	T	ByteDance Seed LLM	M	预训练、训练后、推理与记忆研究	
+ByteDance	a35fbd54-2c09-4c0e-8677-4b9065708400	Research Intern (AI-Native Databases) - 2027 Start (PhD)	T	ByteDance AI 原生数据库	D	多模态检索与 Agent 实时记忆的数据库，PhD	
+ByteDance	98ba4abf-1726-45e5-a03c-c711dfb81c84	Software Engineer Intern (Relational Database) - 2027 Summer	T	ByteDance 关系型数据库	D	数据库内核与服务	
+ByteDance	12ce91e5-ff1f-4f2b-bbb6-297143bdf479	Cloud Acceleration Research Intern (DPU & AI Infra) - 2027 Start (PhD)	T	ByteDance DPU 与 AI 基础设施	I	虚拟化、RDMA 网络与存储卸载，PhD	
+ByteDance	b17bf4d1-60d8-41c7-b75c-116011568e8c	Research Intern (Frontier AI Systems) - 2027 Start (PhD)	T	ByteDance 前沿 AI 系统	I	训练、RL 与 Agent 负载的下一代基础设施，PhD	
+ByteDance	19652a32-abb6-4c77-8971-0c6514ed8034	Machine Learning Engineer Intern (E-Commerce Risk Control)- 2027 Start (PhD)	T	ByteDance 电商风控	K	多 Agent 风险识别、可追踪与反馈优化，PhD	
+ByteDance	9d9a6729-76a5-4fb4-b71f-ea04e053c877	Software Engineer Intern (Global Payment) - 2027 Summer	T	ByteDance 全球支付	K	支付、退款、结算与商户服务	
+Netflix	42d26e6e-582f-40ae-a167-aaf309234ec3	Machine Learning/AI Scientist Intern (PhD), Summer 2027	S	Netflix 五个研究方向	M	个性化、语言语音、视觉、因果等研究，PhD	
+Netflix	12e6ae89-706f-4dd4-99b3-3c0bd8d03e40	Machine Learning/AI Engineer Intern (Master's or PhD), Summer 2027	G	Netflix ML 工程	R	推荐、搜索、流媒体质量的 ML 系统	
+Netflix	fa621e40-4b60-4912-8246-670d0d5554a6	Software Engineer Intern - Summer 2027	G	Netflix 软件工程	G	按匹配分配团队	
+Netflix	17482259-9e95-4558-adef-daf45ff85e78	Machine Learning/AI Scientist PhD Intern, Winter 2027	G	Netflix ML 研究（冬季）	M	推荐、视觉、因果与优化，PhD	
+Netflix	5a9ddf5e-7efd-444f-9eb2-f4e5c80da75c	Machine Learning/AI Infrastructure Engineering Intern (AI Platform) PhD, Winter 2027	T	Netflix AI Platform	I	训练平台、训练后设施与 GPU 推理，PhD	
+Netflix	dee128c9-ea09-43a7-b1c8-6ab36d14287e	AI/ML Scientist Intern, AIMS AI Foundations (PhD) – Fall 2026	T	Netflix AIMS AI Foundations	E	Agent、LLM 评测与多模态数据，PhD	
+PayPal	29d1ca4c-8aae-42e9-8f47-ad9a51a8afe4	Machine Learning Engineer PhD Intern - Summer 2027	T	PayPal 合规 ML	K	合规与风险模型，PhD	
+Qualcomm	f42b1092-da53-437e-b4bf-be0383fdc5ba	Software Engineering Internship - Summer 2027	G	Qualcomm 软件工程	V	无线设备软件	
+Qualcomm	88fbea40-e83c-4282-b349-ee92bb29be3f	Machine Learning & Artificial Intelligence Engineering Internship – Summer 2027	S	Qualcomm 端侧 AI	I	移动与嵌入式 ML 工具	
+Intuit	5dd56415-18be-4d9a-9af3-671669a58563	Summer 2027: PhD AI Research Intern	T	Intuit AI 研究	M	生成式 AI、RL 与神经符号研究，PhD	
+Intuit	a57d347e-4ce0-4590-bf80-9368dd106660	Summer 2027: Software Engineering Intern - Cybersecurity	T	Intuit 网络安全工程	S	安全产品的全栈开发	
+Two Sigma	3bf3d7c6-3d8d-41c3-98eb-a48df978d6e4	Software Engineering Internship (Summer 2027) - New York	G	Two Sigma 软件工程	C	研究与交易基础设施，入职前匹配团队	
+Two Sigma	6bb2553b-f9bc-4c0b-ae90-ae4d6dabeeee	AI Research Scientist - Intern [2027 Summer] - New York	T	Two Sigma AI 研究	M	金融数据上的 AI 方法	
+Google	cd7682b8-7722-4a26-9813-42ece290a387	Software Engineering Intern, PhD, Summer 2027	G	Google SWE（PhD），含 SRE	G	研究型工程或 SRE	
+Google	956086a7-d67a-4072-93ae-47bf3687b548	Software Engineering Intern, MS, Summer 2027	G	Google SWE（硕士）	G	全公司项目匹配	
+Google	820400f1-d2e5-43b3-94b0-c8913692b46a	Software Engineering Intern, BS, Summer 2027	G	Google SWE（本科）	G	全公司项目匹配	
+Google	57319513-software-engineering-intern-bs-	Software Engineering Intern, BS, Summer 2026	G	Google SWE（本科，上一周期）	G	全公司项目匹配	
+NVIDIA	JR2030956	Research Intern, AI Agent Evaluation and Generation - Summer 2027	T	NVIDIA Agent 评测研究	E	从规格与轨迹生成 Agent 评测，PhD	
+NVIDIA	JR2028524	Agentic AI Engineer Intern - Summer 2027	T	NVIDIA Agentic AI	A	编码 Agent 与分布式 Agent 平台	
+NVIDIA	JR2030517	AI and Quant DevTech Engineering Intern – Summer 2027	T	NVIDIA AI 与量化 DevTech	I	GPU 并行算法与瓶颈消除	
+NVIDIA	JR2027548	Deep Learning Scientist Intern, LLM, Multimodal and Agentic AI - Summer 2027	T	NVIDIA LLM 与多模态	M	基础模型训练、微调与评测	
+NVIDIA	JR2028607	Compiler Software Engineering Intern - Summer 2027	T	NVIDIA 编译器后端 OCG	I	深度学习编译器优化	
+NVIDIA	90492708-nvidia-2027-internships-softwar	NVIDIA 2027 Internships: Software Engineering	G	NVIDIA 软件工程池	C	开发工具、系统调试、云存储与虚拟化等方向，按匹配分配	
+NVIDIA	7018729	NVIDIA 2026 Internships: Deep Learning - US	G	NVIDIA 深度学习池（上一周期）	I	多方向深度学习实习	
+NVIDIA	57742518-nvidia-2026-internships-softwar	NVIDIA 2026 Internships: Software Engineering - US	G	NVIDIA 软件工程池（上一周期）	C	同 2027 版	
+NVIDIA	84994152-applied-research-intern-nlp-fal	Applied Research Intern, NLP - Fall 2026	T	NVIDIA NeMo-RL 与 Nemotron	M	训练后算法与开源贡献	
+NVIDIA	80759193-software-performance-at-scale-i	Software Performance at Scale Intern - Fall 2026	T	NVIDIA 大规模软件性能	I	GPU 集群负载分析与性能优化	
+Snap	H127SWEI	Software Engineer Intern, Summer 2027	G	Snap 工程团队	G	高性能代码与产品功能	
+Snap	H127SWEMLEI	Machine Learning Engineer Intern, Summer 2027	S	Snap ML	R	用户与广告模型	
+Hewlett Packard Enterprise	1214074	Cloud Developer Intern	T	HPE 云开发（事件驱动后端）	C	gRPC 服务、消息队列与分布式行为排查	
+Hewlett Packard Enterprise	1217939	HPE Labs - AI Enablement Intern	T	HPE Labs AI Enablement	A	LLM 与 Agent 方案从原型到评测、护栏与上线	
+Hewlett Packard Enterprise	1217413	AI/ML Developer Intern	T	HPE 网络 AIOps（Aruba、Juniper）	A	网络故障诊断、根因与修复的 ML 与 Agent	
+Hewlett Packard Enterprise	1213397	AI & HPC Performance Engineering Intern	T	HPE AI 与 HPC 性能	I	性能相关的技术支持与测试	
+Hewlett Packard Enterprise	1213416	HPC – AI Networking Intern - Network Transport	T	HPE HPC 网络传输	I	AI 与 HPC 网络传输层	
+Hewlett Packard Enterprise	1213401	Systems Software Engineer Intern	T	HPE 构建与 CI	P	构建、部署与测试自动化	
+Hewlett Packard Enterprise	1213625	Software Engineer Intern	S	HPE 系统软件	C	操作系统、网络与数据库相关软件的开发测试	
+Cohesity	R04791	Software Engineering Intern (Summer 2027)	G	Cohesity 工程池	D	云、存储、数据管理与安全	
+Adobe	R172998	2027 Intern - AI & Architecture	T	Adobe 企业架构	A	辅助架构评审的 AI 助手与规范检索	
+Adobe	R171666	2027 Intern - Software Engineer	G	Adobe 工程池	B	产品功能的开发、测试与 AI 代码核验	
+Adobe	R171519	2027 Intern - Machine Learning Engineer	G	Adobe ML 工程池	A	LLM 应用、推荐、检索或多模态，覆盖训练到监控	
+Expedia Group	R-110311	Software Development Engineering Intern - 2027 - Austin, San Jose, Seattle	G	Expedia 工程池	B	旅行电商的前后端与数据库	
+Expedia Group	R-110379	Applied Science Intern - Masters - 2027 - Austin, San Jose, Seattle	G	Expedia 应用科学	R	旅行搜索模型、流水线与 A/B 测试	
+Expedia Group	R-98585	Machine Learning Science Intern - PhD - 2026 - Austin, San Jose	G	Expedia ML 科学（PhD，上一周期）	R	旅行场景 ML 研究	
+Palo Alto Networks	JR-011590	Intern - Software Engineer	G	Palo Alto Networks 工程池	S	网络安全产品开发	
+Palo Alto Networks	JR-011602	Intern - Software Engineer	T	Cloud-Delivered Security Services	S	威胁数据自动化与流量检测	
+Gusto	b251ec7b-f829-40c1-81e0-97f54d07609a	Software Engineer Internship (Summer 2027)	G	Gusto 工程团队	B	薪资与人力产品，参与技术方案与测试	
+UiPath	b90323c9-0bc8-4283-aa0f-b384fce8003f	Software Engineer Intern	G	UiPath 工程团队	B	自动化平台功能的设计与维护	
+Glean	94015ee8-32d2-4ad0-8394-3cb30e464aaa	Software Engineer, Intern (Summer 2027)	G	Glean 工程团队	A	后端、产品、ML 与搜索、基础设施或安全	
+Glean	57889178-software-engineer-intern-summer	Software Engineer, Intern (Summer 2027) @ Glean	G	Glean 工程团队（镜像）	A	同上	94015ee8-32d2-4ad0-8394-3cb30e464aaa
+Replit	b84cde68-8811-482e-ad0d-fb3108bad985	Software Engineering Intern – Winter 2027	G	Replit 工程团队（冬季）	A	AI 开发环境、协作与云基础设施	
+Replit	jobhkkdraj77odg9l3lampd67pg9l8	Software Engineering Intern (Summer 2027)	G	Replit 工程团队	A	同上	
+Harvey	b884d6ac-a1a0-4677-80ed-ce53c57be6e9	Software Engineering Intern (Summer 2027)	G	Harvey 工程团队	A	法律 AI 平台功能，要求对 AI 生成代码的质量负责	
+Harvey	8362977	Software Engineering Intern (Summer 2026)	G	Harvey 工程团队（上一周期）	A	法律 AI 平台功能	
+Clay	773da2cb-d9d3-4abc-aa5d-04b61ce3c66c	Software Engineering Intern	G	Clay 工程团队	A	销售数据与 Agent 工作流	
+Together AI	ee3c8843-976f-40ef-8c08-493ad8cd764e	Software Engineer Intern (Winter 2027)	G	Together AI 工程团队（冬季）	I	底层系统到客户界面	
+Together AI	5bd84b46-5f5b-4bd6-acd2-13e9a0918f91	Software Engineer Intern (Summer 2027)	G	Together AI 工程团队	I	底层系统到客户界面	
+Abridge	7b78baf6-f74f-4d7b-924f-a68d5e0e0dbf	Software Engineer, Intern	G	Abridge 工程团队	A	临床文档 Agent：检索、结构化工具调用与链式推理	
+Superhuman	18052ece-e9bc-41d6-bcd9-f20ab241dcc2	Software Engineering Intern - Summer 2027	G	Superhuman 工程团队	B	写作与效率产品的端到端项目	
+Vercel	940140be-314d-40e2-8614-14d3a19bb049	Software Engineering Intern - Summer '27	G	Vercel 工程团队	C	客户可用的生产功能，线上排障	
+Vercel	282e63a7-0fb1-40c2-b5f5-6afd0e4a66d7	Software Engineering Intern - Winter '27	G	Vercel 工程团队（冬季）	C	同上	
+Sentry	4165516a-c0f2-4f44-a98a-ad4501fb11ad	Software Engineer, Intern (Summer 2027)	G	Sentry 产品或基础设施	C	错误监控产品，从方案到上线	
+Cohere	fc950795-e3d8-4ecb-8799-9fe711d3e880	Machine Learning Intern/Co-op (Winter 2027)	G	Cohere ML	M	大模型训练与服务	
+Cohere	6a053db8-23fb-4075-8cbb-7ed2328d5f43	Software Engineer Intern (Winter 2027)	G	Cohere 工程团队	A	API 平台、数据管道与 ML 基础设施	
+Snowflake	8180075	Software Engineer Intern (Core Engineering)	G	Snowflake Core Engineering	D	数据库引擎与云平台	
+Snowflake	jobhok8apb6maadeligl7gpabeek88	Software Engineer Intern (AI / ML) - Spring 2027	S	Snowflake AI/ML	A	AI 功能与 ML 系统	
+MongoDB	7118855	2026 - Software Engineering Intern, AMER	G	MongoDB 工程团队	D	数据库产品与服务的生产代码	
+MongoDB	7461286	2026 - Data Engineering Intern, NYC	T	MongoDB 数据管道与平台	D	内部数据管道与平台	
+MongoDB	7681636	2026 - Performance Testing Engineering Intern, ATX	T	MongoDB 性能测试	D	与竞品数据库的性能测试与分析	
+MongoDB	7627751	2026 - Software Engineering Intern - Internal Engineering, NYC	T	MongoDB 内部工程	P	面向 GTM 的内部应用与 AI 工具	
+Rippling	jobhq7mbolo7mn9p63mabamplqlmmp	Machine Learning Engineer Intern - Summer 2026	T	Rippling 机器学习	A	人力与财务平台的 ML 功能	

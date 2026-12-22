@@ -1,5 +1,7 @@
 # ServiceNow 研究报告
 
+> **Preliminary Findings**：本页第一批结论（含匹配度、优先级和准备建议）仍待验证，现阶段不作为决策依据。Phase 1B 的新增研究见文末，只讨论公司、产品、团队和工程问题。
+
 调研日期 2026-12-22｜Company ID `CO-007`｜NYSE: NOW
 
 ## 结论
@@ -75,3 +77,71 @@
 ## 缺失信息
 
 实习转正率、面试各轮通过率、团队匹配规则和 Sponsorship 官方政策均为 Unknown。
+
+---
+
+# Phase 1B 补充：业务到工程需求的反向研究
+
+更新 2026-12-22。商业数据见第 1 节，运行时与评测见 [产品页](../products/servicenow-agent-platform.md)。最近季度总营收 $4.11B，同比 20.5%。[[SEC](../sources/sec-financials.md)]
+
+## A. 谁使用，谁付费，解决什么问题
+
+| 产品线 | 使用者 | 付费者 | 解决的问题 |
+|---|---|---|---|
+| ITSM、ITOM | IT 服务台和运维 | CIO | 工单、变更和资产分散，故障处理没有统一记录 |
+| 安全与风险 | 安全运营、合规 | CISO | 漏洞和风险事件无法落到责任人 |
+| HR、客服工作流 | 员工、客服 | 业务部门负责人 | 跨部门流程靠邮件和人工转交 |
+| Now Assist、AI Control Tower | 全体员工、AI 治理团队 | CIO | agent 数量增长后，缺少权限、成本和行为的统一管理 |
+
+客户买的是能执行并留下审计记录的流程，数据库和界面只是载体。agent 能否安全地修改生产记录，因此比回答是否流畅更重要。[推断]
+
+## B. 核心架构与工程难点
+
+1. **单一数据模型加每客户独立实例。** 好处是隔离和合规，代价是海量实例的升级、备份和容量管理。[推断]
+2. **RaptorDB。** 目标是同一份数据同时承担事务和分析。公司给出的提速倍数来自自家场景，[内部案例](https://www.servicenow.com/in/customers/now-on-now-raptordb.html)。没有找到存储引擎层面的公开资料。
+3. **Workflow Data Fabric。** 对外部数据仓库做零拷贝访问，难点转为远端延迟、权限映射和结果一致性。[推断；产品范围见 [Avasant](https://avasant.com/report/servicenow-knowledge-2026-navigating-the-shift-to-autonomous-enterprise-ai/)]
+4. **长时间运行的 agent。** Moveworks 团队的 JD 写明 lease、checkpoint、消息顺序和持久化状态机。这是本次样本里描述得最具体的 agent 运行时岗位。[事实]
+
+## C. 壁垒、竞争与公司规模
+
+| 维度 | 判断 |
+|---|---|
+| 壁垒来源 | 客户关系和流程沉淀最强，其次是配置数据（CMDB）和合作伙伴渠道。底层模型不是壁垒。[推断] |
+| 直接竞争 | 10-K 点名 Microsoft、Oracle、SAP、Salesforce、Workday |
+| 替代方案 | Atlassian Jira Service Management；企业用通用 agent 直接连各系统 |
+| 大公司的优势 | 审计、权限、合规认证和既有合同 |
+| 创业公司的优势 | 没有历史界面和席位定价的负担。收购 Moveworks 说明这部分能力公司选择了买入 [推断] |
+
+## D. 招聘信号
+
+- AI Engineering 的本科、硕士岗位属于 **General Hiring**：先按技能面试，再匹配团队。
+- 安全软件和 AI 安全两个实习属于 **Team-Specific**，写明 prompt 集成、基础评测、漏洞验证。
+- AI Engineering 的实习职责包含监控和生产故障处理，工作不止于写功能。[事实，JD]
+
+## E. 能力的持久性 [推断]
+
+| 更可能保持高门槛 | 更容易被 AI 自动化 |
+|---|---|
+| 工具执行的幂等、恢复和补偿 | 表单、规则和简单流程配置 |
+| 跨系统权限与审计模型 | 常见脚本和集成样板 |
+| 有状态环境下的 agent 评测 | 基础工单分类与摘要 |
+
+最后一列对公司本身也是风险：流程配置变便宜，会压缩实施服务的价值。
+
+## F. 仍未确认
+
+RaptorDB 内部设计、AI Engineering 内部的团队清单、agent 用量计费的单价与毛利。
+
+## G. 岗位样本
+
+<!-- jobs:ServiceNow -->
+实习样本 5 份（集中招聘后匹配团队 3，具体团队或产品 2）；New Grad 2 份；有经验岗位对照样本 1 份。
+
+| Job ID | 岗位 | 对应团队或产品 | 实际工作 | 学历 | 周期 | 状态 |
+|---|---|---|---|---|---|---|
+| JOB-NOW-001 | [AI Engineering - Software Engineer Internships - Summer 2027 (Masters)](https://careers.servicenow.com/jobs/jbr0002226/ai-engineering-software-engineer-internships-summer-2027-masters/) | ServiceNow AI Engineering | 端到端功能、测试、CI/CD、生产监控与故障处理 | MS | Summer 2027 | Open |
+| JOB-NOW-002 | [AI Engineering - Assoc Software Engineer Internships - Summer 2027 (Bachelors)](https://careers.servicenow.com/jobs/jbr0002194/ai-engineering-assoc-software-engineer-internships-summer-2027-bachelors/) | ServiceNow AI Engineering | 同硕士版，指导更多 | BS | Summer 2027 | Open |
+| JOB-NOW-003 | [UTG - Software Engineer Internships - Summer 2026](https://builtin.com/job/utg-software-engineer-internships-summer-2026/7055471) | ServiceNow 工程池 | 按面试技能匹配团队 | BS/MS | Summer 2026 | Closed |
+| JOB-NOW-004 | [Security Software Engineer Intern](https://careers.servicenow.com/jobs/jbr0002605/security-software-engineer-intern/) | ServiceNow 安全工程 | 功能开发、单元测试、prompt 与 API 集成、基础评测、CI/CD | MS | 2027 | Open |
+| JOB-NOW-005 | [AI Security Engineer Intern](https://careers.servicenow.com/jobs/jbr0001816/ai-security-engineer-intern/) | ServiceNow AI 安全 | 安全测试、漏洞验证与修复建议 | MS | 2027 | Open |
+<!-- /jobs -->
