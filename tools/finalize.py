@@ -33,7 +33,7 @@ def main():
         if hit and hit not in seen: jid = hit; seen.add(hit)
         elif r["level"] == "Experienced": jid = f"EXP-{cd}-{n['x' + cd] + 1:03d}"; n["x" + cd] += 1
         else: n[cd] += 1; jid = f"JOB-{cd}-{n[cd]:03d}"
-        o = {k: r[k] for k in ("company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "role", "audience", "grad", "sponsorship", "pay", "skills", "skills_req", "skills_pref", "status", "src", "url")}
+        o = {k: r[k] for k in ("company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "role", "audience", "grad", "sponsorship", "pay", "skills", "skills_req", "skills_pref", "status", "src", "url")}; o["skills_resp"] = r.get("skills_resp"); o["skills_company"] = r.get("skills_company")
         if r["company"] == "Glean": o["audience"] = "BS/MS/PhD"
         if r["company"] == "Ramp" and "week" in o["pay"] or o["pay"].endswith("- $45."): o["pay"] = "Unknown"
         o["pay"] = o["pay"].rstrip(".,")
@@ -41,7 +41,12 @@ def main():
     out += list(b1rows(seen)) + list(manual()); assert len({o["job_id"] for o in out}) == len(out), "duplicate ids"; print("not annotated:", miss)
     out.sort(key=lambda o: ({"Intern": 0, "New Grad": 1, "Experienced": 2}[o["level"]], o["company"].lower(), o["job_id"]))
     (RAW / "final.json").write_text(json.dumps(out, ensure_ascii=False))
-    H = ["job_id", "company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "hiring", "team", "theme", "duty", "role", "audience", "grad", "sponsorship", "pay", "skills_req", "skills_pref", "skills", "status", "src", "url", "accessed"]
+    for o in out:
+        a, c = o.get("audience") or "Unknown", o.get("cycle") or "Unknown"
+        o["degree_group"] = "Unknown" if a == "Unknown" else "在读未限定" if a.startswith("在读") else "仅本科" if a == "BS" else "仅 PhD" if a == "PhD" else "明确接受硕士" if "MS" in a else a
+        o["season"] = c.split()[0] if " " in c else "未写季节"
+        o["id_type"] = "第三方平台 ID" if "mirror" in o["src"] and "official or" not in o["src"] or "linkedin.com" in o["url"] else "企业或官方招聘系统 ID"
+    H = ["job_id", "company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "hiring", "team", "theme", "duty", "role", "audience", "grad", "sponsorship", "pay", "skills_req", "skills_pref", "skills", "status", "src", "url", "accessed", "degree_group", "season", "id_type", "skills_resp", "skills_company"]
     for lvl, f in (("Intern", "jobs-intern.csv"), ("New Grad", "jobs-new-grad.csv"), ("Experienced", "jobs-experienced-sample.csv")):
         with open(D / f, "w", newline="") as h:
             w = csv.writer(h); w.writerow(H); L = [o for o in out if o["level"] == lvl]
