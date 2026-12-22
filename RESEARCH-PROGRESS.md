@@ -29,7 +29,7 @@ Abridge、Affirm、Appian、Benchling、Block、C3 AI、Clay、Cohere、Cohesity
 ## 待补事项
 
 1. Snowflake 夏季实习、Coinbase 与 Robinhood 后端岗位：登录 LinkedIn 搜索后仍未看到。
-2. 登录后的 Glassdoor、一亩三分地内容。
+2. 一亩三分地面经专区与更多公司的 Glassdoor 面试页。
 3. 2028 周期岗位开放后的对照。
 4. 完整观看或阅读重点技术演讲与 10-K 风险章节。
 5. 竞争与壁垒推断的独立验证。

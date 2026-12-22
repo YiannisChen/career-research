@@ -85,6 +85,8 @@
 - Levels.fyi 显示 2026 至 2027 年美国 SWE 实习时薪中位数 $45，共 1,131 份自报。[[Levels.fyi](https://www.levels.fyi/internships/)] 自报样本偏向知名公司。
 - 一名候选人自述，Amazon 2027 实习在线测评包含编程、模拟工作邮箱和工作风格，并有 AI 调试任务。[候选人自述，[LeetCode](https://leetcode.com/discuss/post/8516494/amazon-sde-internship-2027-oa-experience-54ub/)] 单一来源。
 
+- 补查 Glassdoor 与一亩三分地后，两点得到加强：Google 通过面试后仍可能长时间等待团队匹配；Amazon 实习测评包含 AI 辅助的代码调试。见 [招聘流程信息](../interviews/phase-1b-hiring-process-signals.md)。
+
 ## 八、数据盲区
 
 见 [来源覆盖与限制](../sources/phase-1b-source-coverage.md)。最重要的四项：历史周期样本偏少；Snowflake 等公司仍缺实习正文；工作许可信息大多未披露；公司内部架构只能看到公开部分。

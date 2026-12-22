@@ -13,8 +13,9 @@
 3. [竞争关系分析](companies/phase-1b-competition-map.md)
 4. [技能需求统计](skills/phase-1b-skill-demand.md)
 5. [来源覆盖与限制](sources/phase-1b-source-coverage.md)
-6. [研究进度](RESEARCH-PROGRESS.md)
-7. [岗位数据说明](data/README.md)
+6. [招聘流程与团队匹配信息](interviews/phase-1b-hiring-process-signals.md)
+7. [研究进度](RESEARCH-PROGRESS.md)
+8. [岗位数据说明](data/README.md)
 
 ## 表格与原始资料
 

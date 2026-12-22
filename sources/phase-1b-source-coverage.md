@@ -28,14 +28,14 @@
 | GitHub 开源资料 | 少量使用 | 只看文档，没有审查源代码 |
 | YouTube 与技术演讲 | 少量使用 | 核对 DSQL 演讲列表，阅读一篇评测演讲的整理稿。没有完整观看视频 |
 | LinkedIn | 公开页面与登录页面，小规模 | 先未登录查看 5 次搜索和 1 个职位页；补查时用登录状态人工查看约 20 次搜索和 10 个职位页。未打开个人主页，未投递 |
-| Glassdoor | 未深入 | 只见到搜索摘要，未引用具体结论 |
+| Glassdoor | 已使用，小规模 | 登录状态下看了 Google 与 Amazon 实习面试页第一屏，见 [流程信息](../interviews/phase-1b-hiring-process-signals.md) |
 | Levels.fyi | 已使用 | 实习薪资总览一页，自报数据 |
 | Reddit | 不可用 | 浏览器工具不允许访问该网站 |
-| 一亩三分地 | 暂未取得内容 | 第一轮出现人机验证，未绕过。补查时用户的 Chrome 能正常打开首页和站内搜索，但扩展随即断开，还没有读到帖子 |
+| 一亩三分地 | 已使用，小规模 | 登录状态下看了 3 组站内搜索结果，未打开需要积分的内容 |
 | Blind | 按要求暂不使用 | |
 | Simplify | 仅用于发现 | 最终证据来自岗位原文 |
 
-第一轮时 Chrome 扩展没有连接。随后的补查用登录状态看了 LinkedIn：找到 Microsoft CoreAI 本科 SWE 和 UX Engineer、Meta 安全、数据与 PhD 岗位、Cisco SRE、Robinhood 安全实习；Snowflake、CrowdStrike、Visa、Capital One 没有看到相符的软件实习；搜索 “Summer 2028” 没有发现 2028 岗位。补查途中扩展断开。
+第一轮时 Chrome 扩展没有连接。随后的补查用登录状态看了 LinkedIn：找到 Microsoft CoreAI 本科 SWE 和 UX Engineer、Meta 安全、数据与 PhD 岗位、Cisco SRE、Robinhood 安全实习；Snowflake、CrowdStrike、Visa、Capital One 没有看到相符的软件实习；搜索 “Summer 2028” 没有发现 2028 岗位。补查途中扩展断开过一次，重连后继续看了 Glassdoor 和一亩三分地。
 
 ## 3. 未取得的公司与原因
 
@@ -71,4 +71,3 @@
 | CrowdStrike、Cisco、Visa、Capital One | 分别搜索公司名加 software engineer intern 2027 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=CrowdStrike%20software%20engineer%20intern%202027&location=United%20States&f_E=1) |
 | 2028 岗位早期信号 | software engineer intern "Summer 2028"；按最新排序 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=%22Summer%202028%22%20software%20engineer%20intern&location=United%20States&sortBy=DD) |
 | 团队匹配经历 | r/csMajors 搜索 team matching 2027 | [Reddit](https://www.reddit.com/r/csMajors/search/?q=team%20matching%202027&sort=new) |
-| 中文面经 | 公司名加 2027 实习 | [一亩三分地](https://www.1point3acres.com/bbs/) |
