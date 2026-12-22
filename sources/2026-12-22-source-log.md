@@ -34,3 +34,15 @@
 - 没有逐字听取 earnings call，相关内容来自财报与媒体转述。
 - 三家公司的转正率、referral 效果、团队匹配规则和实习 Sponsorship 政策。
 - 获得 Offer 者的完整简历与项目代码。
+
+## Google Drive 原始资料
+
+[Career Research 文件夹](https://drive.google.com/drive/folders/1rqs1VzVt-OaXFLYaej-rQNJP76iGr27k)
+
+| 文件 | 状态 |
+|---|---|
+| [Lakebase 论文](https://drive.google.com/file/d/1T0beCT1rXuYaHy7ox6nqbuTIsRH80ihD/view) | 已保存 |
+| [EnterpriseOps-Gym 论文](https://drive.google.com/file/d/1sP6Ewu6ji9C1QxUzGzycemfA4jqL4P0v/view) | 已保存 |
+| [Databricks 面试准备 PDF](https://drive.google.com/file/d/1znMYXjeWLVPjzeXROGjC4FLEMk39kCue/view) | 已保存 |
+| [22 份 JD 档案](https://drive.google.com/file/d/1xQr17QcKGCJP7uyFzeRAKlK7-Tfa1z2t/view) | 已保存，内容为摘要，不是 JD 原文 |
+| ServiceNow 10-K 与 Q3 财报、Adobe 10-K 与 Q4 财报、Adobe Agent Orchestrator 白皮书 | 未保存：SEC 与 Adobe 网站对自动下载返回 403。请用上方链接手动下载 |
