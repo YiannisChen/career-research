@@ -15,8 +15,8 @@
 | 产品 | 解决的问题 | 工程难点 |
 |---|---|---|
 | 数据仓库与 Adaptive Compute | 客户不会选计算规格，容易超配 | 账户内共享计算池、自动选择资源。公司称 DML 较 Gen1 最多快 3.5 倍 [[Snowflake](https://www.snowflake.com/en/blog/adaptive-compute-performance/)] |
-| Iceberg、Horizon Catalog、Polaris | 客户要求数据保持开放格式 | 外部表的性能、并发提交、跨引擎权限 [JD ] |
-| Spark Runtime | 把 Spark 任务搬到自有引擎 | 语义兼容、计划转换、编译 [JD ] |
+| Iceberg、Horizon Catalog、Polaris | 客户要求数据保持开放格式 | 外部表的性能、并发提交、跨引擎权限 [JD：Data Lake 团队] |
+| Spark Runtime | 把 Spark 任务搬到自有引擎 | 语义兼容、计划转换、编译 [JD：Compiler & Spark Runtime 团队] |
 | Snowflake Postgres、Unistore | 事务数据与分析数据分离 | 行存与列存同步、延迟隔离 |
 | Cortex Agents、AI Search | 在数据所在处使用模型 | 检索质量、权限继承、推理成本 |
 | Observe | 可观测性数据成本高 | 高吞吐采集与查询 |
