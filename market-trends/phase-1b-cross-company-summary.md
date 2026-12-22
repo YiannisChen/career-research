@@ -9,7 +9,7 @@
 3. **事务与分析数据正在合并，agent 是共同理由。** Databricks Lakebase、Snowflake Postgres、Microsoft HorizonDB、AWS Aurora DSQL、ServiceNow RaptorDB 都在缩短业务数据到分析和 AI 的距离，技术路线各不相同。[事实加归纳]
 4. **AI 成本推动系统岗位。** 推理引擎、编译器、GPU 利用率和蒸馏在云、芯片、推荐和自动驾驶公司都出现，但样本中这类岗位多要求硕士或 PhD。[事实]
 5. **推荐系统进入基础模型阶段。** Meta GEM、Pinterest PinFM、Netflix、LinkedIn 都把长行为序列或 LLM 用于检索和排序，主要难点随之变成训练成本和线上延迟。[事实加归纳]
-6. **AI 代码能力要求变成核验能力。** 核心样本中 38% 提到 AI 编码工具。Amazon、Adobe、Harvey 等明确要求验证或对质量负责。[事实]
+6. **AI 代码能力要求变成核验能力。** 核心样本中 32% 在岗位内容里提到 AI 编码工具（去掉公司介绍和招聘声明后）。Amazon、Adobe、Harvey 等明确要求验证或对质量负责。[事实]
 
 ## 二、按业务类型比较
 
