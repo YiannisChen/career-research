@@ -45,4 +45,4 @@
 | [EnterpriseOps-Gym 论文](https://drive.google.com/file/d/1sP6Ewu6ji9C1QxUzGzycemfA4jqL4P0v/view) | 已保存 |
 | [Databricks 面试准备 PDF](https://drive.google.com/file/d/1znMYXjeWLVPjzeXROGjC4FLEMk39kCue/view) | 已保存 |
 | [22 份 JD 档案](https://drive.google.com/file/d/1xQr17QcKGCJP7uyFzeRAKlK7-Tfa1z2t/view) | 已保存，内容为摘要，不是 JD 原文 |
-| ServiceNow 10-K 与 Q3 财报、Adobe 10-K 与 Q4 财报、Adobe Agent Orchestrator 白皮书 | 未保存：SEC 与 Adobe 网站对自动下载返回 403。请用上方链接手动下载 |
+| ServiceNow 10-K 与 Q3 财报、Adobe 10-K 与 Q4 财报、[Adobe Agent Orchestrator 白皮书](https://www.adobe.com/cc-shared/assets/pdf/trust-center/ungated/whitepapers/experience-cloud/adobe-experience-platform-agent-orchestrator-security-overview.pdf) | 未保存：SEC 与 Adobe 网站对自动下载返回 403。财报链接见“主要来源”，可手动下载 |

@@ -51,7 +51,7 @@ ID 与 Google Sheets 的 Job Listings 一致。
 | 职责摘要 | 1 月到 4 月的 Winter 项目 |
 | International / Sponsorship | JD 未提及 Sponsorship 或签证（Unknown） |
 | Compensation | Bay Area $54–60/hr；Bellevue $51.5–60/hr |
-| 状态 | Closed（2026-12-22 不在官方看板） |
+| 状态 | Closed（2026-12-22 不在官方看板，原链接返回 404） |
 | 备注 | F-1 需先满一学年才有 CPT，入学第一个冬季通常不适用 |
 | 链接 | [原始页面](https://www.databricks.com/company/careers/university-recruiting---engineering/software-engineering-intern-2027-start---winter-8732364002) |
 | Research Date | 2026-12-22 |
