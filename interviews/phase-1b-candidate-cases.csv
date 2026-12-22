@@ -1,0 +1,24 @@
+source,company,posted_or_interview,degree,prior_experience,application_date,oa,format,difficulty,behavioral,team_matching,result,international_status
+Glassdoor,Google,2026-12,Unknown,Unknown,Unknown,有 OA,OA + 2 轮技术面,Average,Unknown,Unknown,未录用,Unknown
+Glassdoor,Google,2026-12,Unknown,Unknown,网申（历时约 3 个月）,有 OA（基础题）,OA + 2 轮算法面 + 团队匹配,Average,Unknown,填表后与团队负责人通话,录用,Unknown
+Glassdoor,Google,2026-12,Unknown,Unknown,Unknown,Unknown,2 轮后加面第 3 轮,Easy,Unknown,Unknown,未录用,Unknown
+Glassdoor,Google,2026-12,Unknown,Unknown,Unknown,Unknown,2 轮技术面,Average,无,Unknown,未录用,Unknown
+Glassdoor,Google,2026-12,Unknown,Unknown,Unknown,Unknown,2 轮技术面（在文档里写代码）,Easy,无,Unknown,未录用,Unknown
+Glassdoor,Amazon,2026-11,Unknown,Unknown,网申（4 周）,有 OA,OA + 行为面 + 技术面,Average,有（问到 AI 使用）,面试团队先选了他人,录用,Unknown
+Glassdoor,Amazon,2026-12,Unknown,Unknown,Unknown,OA 摄像头监考（算法 40 分钟，代码库 50 分钟）,仅写到 OA,Average,Unknown,Unknown,未录用,Unknown
+Glassdoor,Amazon,2026-11,Unknown,Unknown,Unknown,OA 含算法与 AI 辅助代码调试,OA + 2 轮视频面,Average,有,Unknown,未录用,Unknown
+Glassdoor,Databricks,2026-11,Unknown,Unknown,其他渠道（历时 2 周）,Unknown,招聘初筛 + 技术面（OOP 与 AI 辅助编码）+ 行为面,Average,有,Unknown,未录用,Unknown
+Glassdoor,Databricks,2026-11,Unknown,有过往经历,网申,Unknown,招聘初筛,Easy,经历讨论,Unknown,未录用,Unknown
+Glassdoor,Databricks,2026-08,Unknown,Unknown,Unknown,Unknown,连续 2 轮技术面,Average,Unknown,Unknown,拒绝 offer,Unknown
+Glassdoor,Databricks,2026-10,Unknown,Unknown,Unknown,Unknown,简历筛选 + 实现题面 + 算法题面 + 经理行为面,Average,有,Unknown,录用,Unknown
+Glassdoor,Snowflake,2026-11（柏林）,Unknown,Unknown,Unknown,有 OA，3 周未回音,仅 OA,Average,Unknown,Unknown,未定,Unknown
+Glassdoor,Snowflake,2026-09,Unknown,Unknown,Unknown,算法 OA,OA + 招聘通话 + 2 轮算法面 + 经理面,Easy,有,多轮经理面,录用,Unknown
+Glassdoor,Microsoft,2026-10,Unknown,有过往实习（面试中讨论）,Unknown,HackerRank OA,2 轮面试，只问行为和项目,Easy,有,Unknown,录用,Unknown
+Glassdoor,Microsoft,2026-12,Unknown,Unknown,Unknown,有 OA,OA + 算法面 + OOP 面,Easy,两轮都含,Unknown,录用,Unknown
+一亩三分地,Google,2026-12,硕士,2 段 SWE 实习 + ML 研究,Unknown,Unknown,已过技术面,Unknown,Unknown,等待匹配,进行中,Unknown
+一亩三分地,Google,2026-11,本科,有 SWE 实习与科研,Unknown,Unknown,已过技术面,Unknown,Unknown,等待匹配,进行中,Unknown
+一亩三分地,Google,2026-12,本科,Unknown,Unknown,Unknown,已过技术面，约 6 周无团队联系,Unknown,Unknown,等待匹配,进行中,Unknown
+一亩三分地,Google,2026-12,本科,Unknown,Unknown,Unknown,已过面试，匹配池约 1 个月,Unknown,Unknown,等待匹配,进行中,Unknown
+一亩三分地,Google,2026-11,本科,Unknown,Unknown,8 月面试,已过面试,Unknown,Unknown,8 月至 11 月仍在匹配,进行中,Unknown
+一亩三分地,Google,2026-11,硕士,Unknown,Unknown,Unknown,已过技术面,Unknown,Unknown,2 次团队通话，1 次匹配但方向不合,进行中,Unknown
+一亩三分地,Robinhood / NVIDIA,2026-11,Unknown,Unknown,Unknown,Unknown,两个 2027 实习 offer 比较,Unknown,Unknown,Unknown,录用,F-1

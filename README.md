@@ -8,6 +8,8 @@
 
 ## 从这里开始（Phase 1B）
 
+**补全阶段新增**：[前后对比](market-trends/phase-1b-before-after.md)、[7 家公司证据链](products/phase-1b-deep-dive-evidence-chains.md)、[候选人情报](interviews/phase-1b-candidate-intelligence.md)、[工具诊断](sources/tool-access-diagnosis.md)。
+
 1. [跨公司总结](market-trends/phase-1b-cross-company-summary.md)
 2. [产品、团队与工程问题对照](products/phase-1b-product-team-engineering-map.md)
 3. [竞争关系分析](companies/phase-1b-competition-map.md)

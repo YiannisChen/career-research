@@ -71,3 +71,24 @@
 | CrowdStrike、Cisco、Visa、Capital One | 分别搜索公司名加 software engineer intern 2027 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=CrowdStrike%20software%20engineer%20intern%202027&location=United%20States&f_E=1) |
 | 2028 岗位早期信号 | software engineer intern "Summer 2028"；按最新排序 | [LinkedIn](https://www.linkedin.com/jobs/search/?keywords=%22Summer%202028%22%20software%20engineer%20intern&location=United%20States&sortBy=DD) |
 | 团队匹配经历 | r/csMajors 搜索 team matching 2027 | [Reddit](https://www.reddit.com/r/csMajors/search/?q=team%20matching%202027&sort=new) |
+
+## 补全阶段的来源使用情况
+
+访问次数按本机会话记录里带网址的工具调用估算，含子任务读取；搜索引擎查询不计入。“有效证据”是被写进报告的页面数，为人工估计。
+
+| 来源 | 访问次数 | 读到正文 | 有效证据 | 覆盖公司 | 限制与可改进处 |
+|---|---|---|---|---|---|
+| LinkedIn Jobs | 约 37 | 约 35 | 8 份 JD | 约 9 | Company Pages 与 Hiring Posts 本轮未做 |
+| Glassdoor | 5 | 5 | 5 页 | 5 | 只看第一屏 |
+| 一亩三分地 | 9 | 7 | 2 页搜索 | 主要是 Google | 只看搜索列表 |
+| Reddit | 2 | 0 | 0 | 0 | 工具拒绝访问 |
+| Levels.fyi | 1 | 1 | 1 页 | Unknown | 本轮没有新增 |
+| YouTube 字幕 | 2 | 1 场演讲 | 1 | Amazon | 可对其他产品线照做 |
+| GitHub 开源 | 2 | 2 | 2 | Google、Snowflake | 只读了说明，没审代码 |
+| 工程博客 | 约 15 | 约 12 | 约 7 | 5 | ServiceNow、Snowflake 返回 403 |
+| 产品文档 | 约 23 | 约 21 | 约 16 | 7 | ServiceNow 只读到部分 |
+| SEC 8-K（财报新闻稿） | 2 | 2 | 2 | ServiceNow、Google | 10-K、10-Q 本轮未读 |
+| 投资者关系页面 | 约 19 | 约 15 | 6 | 6 | Databricks 未上市 |
+| 电话会全文 | 0 | 0 | 0 | 0 | 本轮未读 |
+| 论文 | 3 | 3 | 1 | Amazon | Unknown |
+| Blind | 0 | 0 | 0 | 0 | 按要求跳过 |
