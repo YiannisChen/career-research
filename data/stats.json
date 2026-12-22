@@ -1,0 +1,2286 @@
+{
+ "intern": 258,
+ "intern_companies": 75,
+ "core": 188,
+ "core_companies": 65,
+ "new_grad": 35,
+ "experienced": 423,
+ "role": [
+  [
+   "General SWE",
+   93
+  ],
+  [
+   "MLE",
+   46
+  ],
+  [
+   "Research / Applied Science",
+   44
+  ],
+  [
+   "AI Engineer / Applied AI",
+   21
+  ],
+  [
+   "Infra / Data SWE",
+   18
+  ],
+  [
+   "Security SWE",
+   10
+  ],
+  [
+   "Frontend / Mobile SWE",
+   9
+  ],
+  [
+   "AI Infra / Systems",
+   9
+  ],
+  [
+   "Embedded / Robotics SWE",
+   5
+  ],
+  [
+   "Backend SWE",
+   2
+  ],
+  [
+   "Data Science",
+   1
+  ]
+ ],
+ "core_role": [
+  [
+   "General SWE",
+   89
+  ],
+  [
+   "MLE",
+   30
+  ],
+  [
+   "AI Engineer / Applied AI",
+   18
+  ],
+  [
+   "Infra / Data SWE",
+   18
+  ],
+  [
+   "Frontend / Mobile SWE",
+   9
+  ],
+  [
+   "Security SWE",
+   9
+  ],
+  [
+   "AI Infra / Systems",
+   8
+  ],
+  [
+   "Embedded / Robotics SWE",
+   5
+  ],
+  [
+   "Backend SWE",
+   2
+  ]
+ ],
+ "audience": [
+  [
+   "PhD",
+   60
+  ],
+  [
+   "BS/MS",
+   59
+  ],
+  [
+   "BS/MS/PhD",
+   41
+  ],
+  [
+   "MS/PhD",
+   26
+  ],
+  [
+   "BS",
+   25
+  ],
+  [
+   "在读，学位未限定",
+   18
+  ],
+  [
+   "Unknown",
+   18
+  ],
+  [
+   "MS",
+   11
+  ]
+ ],
+ "core_audience": [
+  [
+   "BS/MS",
+   58
+  ],
+  [
+   "BS/MS/PhD",
+   38
+  ],
+  [
+   "BS",
+   25
+  ],
+  [
+   "MS/PhD",
+   20
+  ],
+  [
+   "在读，学位未限定",
+   18
+  ],
+  [
+   "Unknown",
+   18
+  ],
+  [
+   "MS",
+   11
+  ]
+ ],
+ "cycle": [
+  [
+   "Summer 2027",
+   90
+  ],
+  [
+   "2027",
+   63
+  ],
+  [
+   "Unknown",
+   58
+  ],
+  [
+   "Winter 2027",
+   15
+  ],
+  [
+   "2026",
+   12
+  ],
+  [
+   "Summer 2026",
+   12
+  ],
+  [
+   "Fall 2026",
+   5
+  ],
+  [
+   "Winter 2026",
+   1
+  ],
+  [
+   "Summer 2025",
+   1
+  ],
+  [
+   "Spring 2027",
+   1
+  ]
+ ],
+ "core_cycle": [
+  [
+   "Summer 2027",
+   72
+  ],
+  [
+   "2027",
+   40
+  ],
+  [
+   "Unknown",
+   37
+  ],
+  [
+   "Winter 2027",
+   12
+  ],
+  [
+   "2026",
+   11
+  ],
+  [
+   "Summer 2026",
+   10
+  ],
+  [
+   "Fall 2026",
+   3
+  ],
+  [
+   "Winter 2026",
+   1
+  ],
+  [
+   "Summer 2025",
+   1
+  ],
+  [
+   "Spring 2027",
+   1
+  ]
+ ],
+ "sponsorship": [
+  [
+   "Unknown",
+   206
+  ],
+  [
+   "不提供",
+   14
+  ],
+  [
+   "提及工作许可",
+   12
+  ],
+  [
+   "限美国公民 / 美国人身份 / 许可",
+   11
+  ],
+  [
+   "仅提及出口管制",
+   8
+  ],
+  [
+   "提供 / 可支持",
+   5
+  ],
+  [
+   "F-1 CPT 可，J-1 不支持",
+   2
+  ]
+ ],
+ "core_sponsorship": [
+  [
+   "Unknown",
+   145
+  ],
+  [
+   "限美国公民 / 美国人身份 / 许可",
+   11
+  ],
+  [
+   "不提供",
+   11
+  ],
+  [
+   "仅提及出口管制",
+   7
+  ],
+  [
+   "提及工作许可",
+   7
+  ],
+  [
+   "提供 / 可支持",
+   5
+  ],
+  [
+   "F-1 CPT 可，J-1 不支持",
+   2
+  ]
+ ],
+ "status": [
+  [
+   "Open",
+   202
+  ],
+  [
+   "Closed",
+   56
+  ]
+ ],
+ "core_status": [
+  [
+   "Open",
+   136
+  ],
+  [
+   "Closed",
+   52
+  ]
+ ],
+ "src": [
+  [
+   "official API",
+   150
+  ],
+  [
+   "official page",
+   51
+  ],
+  [
+   "web archive",
+   23
+  ],
+  [
+   "third-party mirror",
+   23
+  ],
+  [
+   "batch 1 (official or mirror)",
+   11
+  ]
+ ],
+ "core_src": [
+  [
+   "official API",
+   113
+  ],
+  [
+   "web archive",
+   23
+  ],
+  [
+   "official page",
+   22
+  ],
+  [
+   "third-party mirror",
+   21
+  ],
+  [
+   "batch 1 (official or mirror)",
+   9
+  ]
+ ],
+ "hiring": [
+  [
+   "具体团队或产品",
+   149
+  ],
+  [
+   "集中招聘后匹配团队",
+   79
+  ],
+  [
+   "按技术方向招聘",
+   30
+  ]
+ ],
+ "core_hiring": [
+  [
+   "具体团队或产品",
+   90
+  ],
+  [
+   "集中招聘后匹配团队",
+   74
+  ],
+  [
+   "按技术方向招聘",
+   24
+  ]
+ ],
+ "theme": [
+  [
+   "模型训练与研究",
+   39
+  ],
+  [
+   "AI 应用与 Agent",
+   28
+  ],
+  [
+   "机器人、自动驾驶与嵌入式",
+   24
+  ],
+  [
+   "AI 基础设施、推理与编译",
+   21
+  ],
+  [
+   "云、分布式与平台可靠性",
+   21
+  ],
+  [
+   "产品全栈与后端",
+   20
+  ],
+  [
+   "数据库、存储与数据基础设施",
+   20
+  ],
+  [
+   "通用池，未指定",
+   18
+  ],
+  [
+   "推荐、搜索与广告",
+   17
+  ],
+  [
+   "安全与隐私",
+   14
+  ],
+  [
+   "前端与移动",
+   11
+  ],
+  [
+   "评测与基准",
+   10
+  ],
+  [
+   "金融、支付与风控",
+   9
+  ],
+  [
+   "内部工具与开发者效率",
+   6
+  ]
+ ],
+ "core_theme": [
+  [
+   "AI 应用与 Agent",
+   28
+  ],
+  [
+   "产品全栈与后端",
+   20
+  ],
+  [
+   "云、分布式与平台可靠性",
+   20
+  ],
+  [
+   "数据库、存储与数据基础设施",
+   19
+  ],
+  [
+   "机器人、自动驾驶与嵌入式",
+   19
+  ],
+  [
+   "通用池，未指定",
+   17
+  ],
+  [
+   "AI 基础设施、推理与编译",
+   12
+  ],
+  [
+   "安全与隐私",
+   12
+  ],
+  [
+   "前端与移动",
+   11
+  ],
+  [
+   "模型训练与研究",
+   9
+  ],
+  [
+   "推荐、搜索与广告",
+   9
+  ],
+  [
+   "内部工具与开发者效率",
+   6
+  ],
+  [
+   "金融、支付与风控",
+   4
+  ],
+  [
+   "评测与基准",
+   2
+  ]
+ ],
+ "skills_all": [
+  [
+   "Python",
+   191,
+   74
+  ],
+  [
+   "Communication",
+   160,
+   62
+  ],
+  [
+   "ML fundamentals",
+   139,
+   54
+  ],
+  [
+   "C++",
+   121,
+   47
+  ],
+  [
+   "LLM / GenAI",
+   112,
+   43
+  ],
+  [
+   "Java",
+   104,
+   40
+  ],
+  [
+   "Agents / tool use",
+   92,
+   36
+  ],
+  [
+   "Observability / reliability",
+   87,
+   34
+  ],
+  [
+   "Distributed systems",
+   87,
+   34
+  ],
+  [
+   "Testing / code quality",
+   86,
+   33
+  ],
+  [
+   "AI coding tools",
+   83,
+   32
+  ],
+  [
+   "JavaScript / TypeScript",
+   71,
+   28
+  ],
+  [
+   "Prior internship / experience",
+   71,
+   28
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   70,
+   27
+  ],
+  [
+   "Data structures & algorithms",
+   69,
+   27
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   67,
+   26
+  ],
+  [
+   "Training / fine-tuning",
+   67,
+   26
+  ],
+  [
+   "Databases / storage",
+   65,
+   25
+  ],
+  [
+   "Go",
+   60,
+   23
+  ],
+  [
+   "Inference / GPU performance",
+   56,
+   22
+  ],
+  [
+   "Model evaluation",
+   47,
+   18
+  ],
+  [
+   "Data pipelines / Spark",
+   46,
+   18
+  ],
+  [
+   "Operating systems / low-level",
+   44,
+   17
+  ],
+  [
+   "SQL",
+   42,
+   16
+  ],
+  [
+   "Networking",
+   38,
+   15
+  ],
+  [
+   "APIs / services",
+   34,
+   13
+  ],
+  [
+   "RAG / retrieval / search",
+   32,
+   12
+  ],
+  [
+   "Rust",
+   32,
+   12
+  ],
+  [
+   "React",
+   26,
+   10
+  ],
+  [
+   "Recommendation / ranking",
+   21,
+   8
+  ],
+  [
+   "C#",
+   20,
+   8
+  ],
+  [
+   "Kotlin / Swift",
+   19,
+   7
+  ],
+  [
+   "Kubernetes / containers",
+   16,
+   6
+  ],
+  [
+   "Scala",
+   11,
+   4
+  ]
+ ],
+ "skills_core": [
+  [
+   "Python",
+   135,
+   72
+  ],
+  [
+   "Communication",
+   120,
+   64
+  ],
+  [
+   "C++",
+   94,
+   50
+  ],
+  [
+   "Java",
+   85,
+   45
+  ],
+  [
+   "ML fundamentals",
+   77,
+   41
+  ],
+  [
+   "AI coding tools",
+   72,
+   38
+  ],
+  [
+   "Testing / code quality",
+   70,
+   37
+  ],
+  [
+   "Observability / reliability",
+   69,
+   37
+  ],
+  [
+   "LLM / GenAI",
+   68,
+   36
+  ],
+  [
+   "JavaScript / TypeScript",
+   68,
+   36
+  ],
+  [
+   "Distributed systems",
+   63,
+   34
+  ],
+  [
+   "Data structures & algorithms",
+   61,
+   32
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   61,
+   32
+  ],
+  [
+   "Databases / storage",
+   57,
+   30
+  ],
+  [
+   "Go",
+   55,
+   29
+  ],
+  [
+   "Agents / tool use",
+   54,
+   29
+  ],
+  [
+   "Prior internship / experience",
+   54,
+   29
+  ],
+  [
+   "Operating systems / low-level",
+   37,
+   20
+  ],
+  [
+   "SQL",
+   36,
+   19
+  ],
+  [
+   "APIs / services",
+   33,
+   18
+  ],
+  [
+   "Data pipelines / Spark",
+   32,
+   17
+  ],
+  [
+   "Networking",
+   32,
+   17
+  ],
+  [
+   "Rust",
+   29,
+   15
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   28,
+   15
+  ],
+  [
+   "Inference / GPU performance",
+   26,
+   14
+  ],
+  [
+   "Training / fine-tuning",
+   24,
+   13
+  ],
+  [
+   "React",
+   24,
+   13
+  ],
+  [
+   "RAG / retrieval / search",
+   20,
+   11
+  ],
+  [
+   "C#",
+   20,
+   11
+  ],
+  [
+   "Model evaluation",
+   18,
+   10
+  ],
+  [
+   "Kotlin / Swift",
+   18,
+   10
+  ],
+  [
+   "Kubernetes / containers",
+   15,
+   8
+  ],
+  [
+   "Recommendation / ranking",
+   10,
+   5
+  ],
+  [
+   "Scala",
+   6,
+   3
+  ]
+ ],
+ "skills_core_swe": [
+  [
+   "Python",
+   87,
+   66
+  ],
+  [
+   "Communication",
+   86,
+   65
+  ],
+  [
+   "Java",
+   68,
+   52
+  ],
+  [
+   "C++",
+   66,
+   50
+  ],
+  [
+   "JavaScript / TypeScript",
+   59,
+   45
+  ],
+  [
+   "Observability / reliability",
+   55,
+   42
+  ],
+  [
+   "Testing / code quality",
+   53,
+   40
+  ],
+  [
+   "Data structures & algorithms",
+   50,
+   38
+  ],
+  [
+   "AI coding tools",
+   50,
+   38
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   49,
+   37
+  ],
+  [
+   "Databases / storage",
+   48,
+   36
+  ],
+  [
+   "Distributed systems",
+   45,
+   34
+  ],
+  [
+   "Go",
+   45,
+   34
+  ],
+  [
+   "Prior internship / experience",
+   45,
+   34
+  ],
+  [
+   "LLM / GenAI",
+   37,
+   28
+  ],
+  [
+   "ML fundamentals",
+   35,
+   27
+  ],
+  [
+   "Agents / tool use",
+   35,
+   27
+  ],
+  [
+   "Operating systems / low-level",
+   29,
+   22
+  ],
+  [
+   "APIs / services",
+   27,
+   20
+  ],
+  [
+   "SQL",
+   27,
+   20
+  ],
+  [
+   "Networking",
+   27,
+   20
+  ],
+  [
+   "Rust",
+   25,
+   19
+  ],
+  [
+   "React",
+   21,
+   16
+  ],
+  [
+   "Data pipelines / Spark",
+   20,
+   15
+  ],
+  [
+   "C#",
+   18,
+   14
+  ],
+  [
+   "Kotlin / Swift",
+   16,
+   12
+  ],
+  [
+   "Kubernetes / containers",
+   11,
+   8
+  ],
+  [
+   "RAG / retrieval / search",
+   9,
+   7
+  ],
+  [
+   "Inference / GPU performance",
+   7,
+   5
+  ],
+  [
+   "Model evaluation",
+   6,
+   5
+  ],
+  [
+   "Training / fine-tuning",
+   6,
+   5
+  ],
+  [
+   "Scala",
+   4,
+   3
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   3,
+   2
+  ]
+ ],
+ "skills_core_ai": [
+  [
+   "Python",
+   48,
+   86
+  ],
+  [
+   "ML fundamentals",
+   42,
+   75
+  ],
+  [
+   "Communication",
+   34,
+   61
+  ],
+  [
+   "LLM / GenAI",
+   31,
+   55
+  ],
+  [
+   "C++",
+   28,
+   50
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   25,
+   45
+  ],
+  [
+   "AI coding tools",
+   22,
+   39
+  ],
+  [
+   "Agents / tool use",
+   19,
+   34
+  ],
+  [
+   "Inference / GPU performance",
+   19,
+   34
+  ],
+  [
+   "Distributed systems",
+   18,
+   32
+  ],
+  [
+   "Training / fine-tuning",
+   18,
+   32
+  ],
+  [
+   "Java",
+   17,
+   30
+  ],
+  [
+   "Testing / code quality",
+   17,
+   30
+  ],
+  [
+   "Observability / reliability",
+   14,
+   25
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   12,
+   21
+  ],
+  [
+   "Model evaluation",
+   12,
+   21
+  ],
+  [
+   "Data pipelines / Spark",
+   12,
+   21
+  ],
+  [
+   "RAG / retrieval / search",
+   11,
+   20
+  ],
+  [
+   "Data structures & algorithms",
+   11,
+   20
+  ],
+  [
+   "Recommendation / ranking",
+   10,
+   18
+  ],
+  [
+   "Go",
+   10,
+   18
+  ],
+  [
+   "JavaScript / TypeScript",
+   9,
+   16
+  ],
+  [
+   "SQL",
+   9,
+   16
+  ],
+  [
+   "Databases / storage",
+   9,
+   16
+  ],
+  [
+   "Prior internship / experience",
+   9,
+   16
+  ],
+  [
+   "Operating systems / low-level",
+   8,
+   14
+  ],
+  [
+   "APIs / services",
+   6,
+   11
+  ],
+  [
+   "Networking",
+   5,
+   9
+  ],
+  [
+   "Rust",
+   4,
+   7
+  ],
+  [
+   "Kubernetes / containers",
+   4,
+   7
+  ],
+  [
+   "React",
+   3,
+   5
+  ],
+  [
+   "C#",
+   2,
+   4
+  ],
+  [
+   "Kotlin / Swift",
+   2,
+   4
+  ],
+  [
+   "Scala",
+   2,
+   4
+  ]
+ ],
+ "n_core_swe": 132,
+ "skills_experienced": [
+  [
+   "Observability / reliability",
+   282,
+   67
+  ],
+  [
+   "Agents / tool use",
+   243,
+   57
+  ],
+  [
+   "Python",
+   213,
+   50
+  ],
+  [
+   "Communication",
+   211,
+   50
+  ],
+  [
+   "Distributed systems",
+   200,
+   47
+  ],
+  [
+   "APIs / services",
+   182,
+   43
+  ],
+  [
+   "Testing / code quality",
+   181,
+   43
+  ],
+  [
+   "LLM / GenAI",
+   163,
+   39
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   153,
+   36
+  ],
+  [
+   "AI coding tools",
+   135,
+   32
+  ],
+  [
+   "Kubernetes / containers",
+   132,
+   31
+  ],
+  [
+   "Go",
+   132,
+   31
+  ],
+  [
+   "Databases / storage",
+   123,
+   29
+  ],
+  [
+   "SQL",
+   104,
+   25
+  ],
+  [
+   "Data pipelines / Spark",
+   104,
+   25
+  ],
+  [
+   "Model evaluation",
+   101,
+   24
+  ],
+  [
+   "JavaScript / TypeScript",
+   101,
+   24
+  ],
+  [
+   "C++",
+   96,
+   23
+  ],
+  [
+   "ML fundamentals",
+   95,
+   22
+  ],
+  [
+   "Java",
+   85,
+   20
+  ],
+  [
+   "Inference / GPU performance",
+   83,
+   20
+  ],
+  [
+   "Networking",
+   67,
+   16
+  ],
+  [
+   "RAG / retrieval / search",
+   64,
+   15
+  ],
+  [
+   "Training / fine-tuning",
+   63,
+   15
+  ],
+  [
+   "React",
+   51,
+   12
+  ],
+  [
+   "Rust",
+   42,
+   10
+  ],
+  [
+   "Operating systems / low-level",
+   40,
+   9
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   33,
+   8
+  ],
+  [
+   "Data structures & algorithms",
+   32,
+   8
+  ],
+  [
+   "Recommendation / ranking",
+   27,
+   6
+  ],
+  [
+   "Kotlin / Swift",
+   23,
+   5
+  ],
+  [
+   "Scala",
+   20,
+   5
+  ],
+  [
+   "C#",
+   13,
+   3
+  ],
+  [
+   "Prior internship / experience",
+   2,
+   0
+  ]
+ ],
+ "skills_new_grad": [
+  [
+   "Python",
+   25,
+   71
+  ],
+  [
+   "Communication",
+   19,
+   54
+  ],
+  [
+   "Java",
+   18,
+   51
+  ],
+  [
+   "C++",
+   17,
+   49
+  ],
+  [
+   "JavaScript / TypeScript",
+   16,
+   46
+  ],
+  [
+   "Go",
+   16,
+   46
+  ],
+  [
+   "Data structures & algorithms",
+   14,
+   40
+  ],
+  [
+   "Databases / storage",
+   14,
+   40
+  ],
+  [
+   "Observability / reliability",
+   14,
+   40
+  ],
+  [
+   "Distributed systems",
+   12,
+   34
+  ],
+  [
+   "Agents / tool use",
+   12,
+   34
+  ],
+  [
+   "React",
+   12,
+   34
+  ],
+  [
+   "Testing / code quality",
+   11,
+   31
+  ],
+  [
+   "APIs / services",
+   11,
+   31
+  ],
+  [
+   "LLM / GenAI",
+   11,
+   31
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   8,
+   23
+  ],
+  [
+   "Data pipelines / Spark",
+   8,
+   23
+  ],
+  [
+   "AI coding tools",
+   7,
+   20
+  ],
+  [
+   "ML fundamentals",
+   7,
+   20
+  ],
+  [
+   "RAG / retrieval / search",
+   6,
+   17
+  ],
+  [
+   "SQL",
+   6,
+   17
+  ],
+  [
+   "Operating systems / low-level",
+   5,
+   14
+  ],
+  [
+   "Model evaluation",
+   5,
+   14
+  ],
+  [
+   "Training / fine-tuning",
+   5,
+   14
+  ],
+  [
+   "Prior internship / experience",
+   5,
+   14
+  ],
+  [
+   "Rust",
+   4,
+   11
+  ],
+  [
+   "Networking",
+   3,
+   9
+  ],
+  [
+   "Scala",
+   3,
+   9
+  ],
+  [
+   "Inference / GPU performance",
+   3,
+   9
+  ],
+  [
+   "Kubernetes / containers",
+   3,
+   9
+  ],
+  [
+   "Kotlin / Swift",
+   2,
+   6
+  ],
+  [
+   "C#",
+   2,
+   6
+  ],
+  [
+   "Recommendation / ranking",
+   2,
+   6
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   1,
+   3
+  ]
+ ],
+ "skills_core_by_company": [
+  [
+   "Python",
+   50
+  ],
+  [
+   "Communication",
+   45
+  ],
+  [
+   "Testing / code quality",
+   38
+  ],
+  [
+   "Java",
+   35
+  ],
+  [
+   "C++",
+   34
+  ],
+  [
+   "Observability / reliability",
+   34
+  ],
+  [
+   "LLM / GenAI",
+   33
+  ],
+  [
+   "AI coding tools",
+   32
+  ],
+  [
+   "JavaScript / TypeScript",
+   32
+  ],
+  [
+   "ML fundamentals",
+   31
+  ],
+  [
+   "Agents / tool use",
+   30
+  ],
+  [
+   "Data structures & algorithms",
+   29
+  ],
+  [
+   "Distributed systems",
+   28
+  ],
+  [
+   "Go",
+   28
+  ],
+  [
+   "Cloud (AWS / GCP / Azure)",
+   26
+  ],
+  [
+   "Prior internship / experience",
+   25
+  ],
+  [
+   "APIs / services",
+   22
+  ],
+  [
+   "Data pipelines / Spark",
+   22
+  ],
+  [
+   "Operating systems / low-level",
+   21
+  ],
+  [
+   "PyTorch / TensorFlow / JAX",
+   20
+  ],
+  [
+   "Databases / storage",
+   19
+  ],
+  [
+   "Networking",
+   19
+  ],
+  [
+   "SQL",
+   16
+  ],
+  [
+   "Inference / GPU performance",
+   16
+  ],
+  [
+   "Training / fine-tuning",
+   15
+  ],
+  [
+   "Model evaluation",
+   15
+  ],
+  [
+   "React",
+   14
+  ],
+  [
+   "RAG / retrieval / search",
+   14
+  ],
+  [
+   "Kotlin / Swift",
+   13
+  ],
+  [
+   "Rust",
+   12
+  ],
+  [
+   "Kubernetes / containers",
+   11
+  ],
+  [
+   "Recommendation / ranking",
+   8
+  ],
+  [
+   "C#",
+   6
+  ],
+  [
+   "Scala",
+   5
+  ]
+ ],
+ "reqsection_core": {
+  "n": 132,
+  "any": [
+   [
+    "Python",
+    74,
+    56,
+    69
+   ],
+   [
+    "Communication",
+    65,
+    49,
+    53
+   ],
+   [
+    "C++",
+    52,
+    39,
+    52
+   ],
+   [
+    "ML fundamentals",
+    43,
+    33,
+    28
+   ],
+   [
+    "Prior internship / experience",
+    43,
+    33,
+    22
+   ],
+   [
+    "Java",
+    36,
+    27,
+    32
+   ],
+   [
+    "LLM / GenAI",
+    33,
+    25,
+    22
+   ],
+   [
+    "Distributed systems",
+    32,
+    24,
+    21
+   ],
+   [
+    "Data structures & algorithms",
+    32,
+    24,
+    29
+   ],
+   [
+    "AI coding tools",
+    31,
+    23,
+    16
+   ],
+   [
+    "Cloud (AWS / GCP / Azure)",
+    29,
+    22,
+    6
+   ],
+   [
+    "JavaScript / TypeScript",
+    28,
+    21,
+    25
+   ],
+   [
+    "SQL",
+    26,
+    20,
+    9
+   ],
+   [
+    "Databases / storage",
+    25,
+    19,
+    10
+   ],
+   [
+    "Go",
+    23,
+    17,
+    21
+   ],
+   [
+    "Operating systems / low-level",
+    21,
+    16,
+    15
+   ],
+   [
+    "PyTorch / TensorFlow / JAX",
+    21,
+    16,
+    15
+   ],
+   [
+    "Observability / reliability",
+    20,
+    15,
+    15
+   ],
+   [
+    "Agents / tool use",
+    20,
+    15,
+    12
+   ],
+   [
+    "Networking",
+    18,
+    14,
+    13
+   ],
+   [
+    "React",
+    17,
+    13,
+    12
+   ],
+   [
+    "Data pipelines / Spark",
+    16,
+    12,
+    8
+   ],
+   [
+    "Inference / GPU performance",
+    14,
+    11,
+    7
+   ],
+   [
+    "Testing / code quality",
+    13,
+    10,
+    9
+   ],
+   [
+    "RAG / retrieval / search",
+    12,
+    9,
+    3
+   ],
+   [
+    "Training / fine-tuning",
+    11,
+    8,
+    8
+   ],
+   [
+    "Rust",
+    11,
+    8,
+    11
+   ],
+   [
+    "APIs / services",
+    8,
+    6,
+    7
+   ],
+   [
+    "Kubernetes / containers",
+    8,
+    6,
+    5
+   ],
+   [
+    "Kotlin / Swift",
+    8,
+    6,
+    6
+   ],
+   [
+    "Model evaluation",
+    7,
+    5,
+    3
+   ],
+   [
+    "C#",
+    7,
+    5,
+    5
+   ],
+   [
+    "Recommendation / ranking",
+    7,
+    5,
+    3
+   ],
+   [
+    "Scala",
+    3,
+    2,
+    3
+   ]
+  ]
+ },
+ "reqsection_core_swe": {
+  "n": 87,
+  "any": [
+   [
+    "Communication",
+    47,
+    54,
+    38
+   ],
+   [
+    "Python",
+    44,
+    51,
+    42
+   ],
+   [
+    "Prior internship / experience",
+    34,
+    39,
+    18
+   ],
+   [
+    "C++",
+    34,
+    39,
+    34
+   ],
+   [
+    "Java",
+    31,
+    36,
+    28
+   ],
+   [
+    "Data structures & algorithms",
+    26,
+    30,
+    25
+   ],
+   [
+    "JavaScript / TypeScript",
+    25,
+    29,
+    23
+   ],
+   [
+    "Cloud (AWS / GCP / Azure)",
+    22,
+    25,
+    5
+   ],
+   [
+    "Distributed systems",
+    21,
+    24,
+    17
+   ],
+   [
+    "Go",
+    20,
+    23,
+    18
+   ],
+   [
+    "SQL",
+    18,
+    21,
+    5
+   ],
+   [
+    "Databases / storage",
+    18,
+    21,
+    7
+   ],
+   [
+    "AI coding tools",
+    18,
+    21,
+    9
+   ],
+   [
+    "LLM / GenAI",
+    15,
+    17,
+    10
+   ],
+   [
+    "React",
+    15,
+    17,
+    11
+   ],
+   [
+    "Networking",
+    15,
+    17,
+    10
+   ],
+   [
+    "Observability / reliability",
+    14,
+    16,
+    11
+   ],
+   [
+    "Operating systems / low-level",
+    14,
+    16,
+    12
+   ],
+   [
+    "ML fundamentals",
+    12,
+    14,
+    6
+   ],
+   [
+    "Testing / code quality",
+    9,
+    10,
+    7
+   ],
+   [
+    "Rust",
+    9,
+    10,
+    9
+   ],
+   [
+    "Data pipelines / Spark",
+    8,
+    9,
+    5
+   ],
+   [
+    "Kotlin / Swift",
+    8,
+    9,
+    6
+   ],
+   [
+    "Agents / tool use",
+    7,
+    8,
+    3
+   ],
+   [
+    "C#",
+    6,
+    7,
+    4
+   ],
+   [
+    "Kubernetes / containers",
+    6,
+    7,
+    5
+   ],
+   [
+    "APIs / services",
+    5,
+    6,
+    5
+   ],
+   [
+    "RAG / retrieval / search",
+    4,
+    5,
+    1
+   ],
+   [
+    "Inference / GPU performance",
+    4,
+    5,
+    3
+   ],
+   [
+    "Scala",
+    2,
+    2,
+    2
+   ],
+   [
+    "PyTorch / TensorFlow / JAX",
+    2,
+    2,
+    1
+   ],
+   [
+    "Model evaluation",
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "reqsection_core_ai": {
+  "n": 45,
+  "any": [
+   [
+    "ML fundamentals",
+    31,
+    69,
+    22
+   ],
+   [
+    "Python",
+    30,
+    67,
+    27
+   ],
+   [
+    "PyTorch / TensorFlow / JAX",
+    19,
+    42,
+    14
+   ],
+   [
+    "Communication",
+    18,
+    40,
+    15
+   ],
+   [
+    "LLM / GenAI",
+    18,
+    40,
+    12
+   ],
+   [
+    "C++",
+    18,
+    40,
+    18
+   ],
+   [
+    "AI coding tools",
+    13,
+    29,
+    7
+   ],
+   [
+    "Agents / tool use",
+    13,
+    29,
+    9
+   ],
+   [
+    "Training / fine-tuning",
+    11,
+    24,
+    8
+   ],
+   [
+    "Distributed systems",
+    11,
+    24,
+    4
+   ],
+   [
+    "Inference / GPU performance",
+    10,
+    22,
+    4
+   ],
+   [
+    "Prior internship / experience",
+    9,
+    20,
+    4
+   ],
+   [
+    "RAG / retrieval / search",
+    8,
+    18,
+    2
+   ],
+   [
+    "SQL",
+    8,
+    18,
+    4
+   ],
+   [
+    "Data pipelines / Spark",
+    8,
+    18,
+    3
+   ],
+   [
+    "Cloud (AWS / GCP / Azure)",
+    7,
+    16,
+    1
+   ],
+   [
+    "Databases / storage",
+    7,
+    16,
+    3
+   ],
+   [
+    "Recommendation / ranking",
+    7,
+    16,
+    3
+   ],
+   [
+    "Operating systems / low-level",
+    7,
+    16,
+    3
+   ],
+   [
+    "Observability / reliability",
+    6,
+    13,
+    4
+   ],
+   [
+    "Data structures & algorithms",
+    6,
+    13,
+    4
+   ],
+   [
+    "Model evaluation",
+    6,
+    13,
+    2
+   ],
+   [
+    "Java",
+    5,
+    11,
+    4
+   ],
+   [
+    "Testing / code quality",
+    4,
+    9,
+    2
+   ],
+   [
+    "Networking",
+    3,
+    7,
+    3
+   ],
+   [
+    "APIs / services",
+    3,
+    7,
+    2
+   ],
+   [
+    "JavaScript / TypeScript",
+    3,
+    7,
+    2
+   ],
+   [
+    "Go",
+    3,
+    7,
+    3
+   ],
+   [
+    "Rust",
+    2,
+    4,
+    2
+   ],
+   [
+    "Kubernetes / containers",
+    2,
+    4,
+    0
+   ],
+   [
+    "React",
+    2,
+    4,
+    1
+   ],
+   [
+    "C#",
+    1,
+    2,
+    1
+   ],
+   [
+    "Scala",
+    1,
+    2,
+    1
+   ]
+  ]
+ },
+ "pay_known": 159,
+ "grad_known": 133,
+ "posted_known": 236
+}
