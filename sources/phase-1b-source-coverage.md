@@ -44,7 +44,7 @@
 | Workday 接口拒绝访问，未绕过 | Autodesk、Capital One、Cisco、CrowdStrike、Mastercard、Tempus、Visa、Walmart、Workday |
 | 官网或接口拒绝、无法解析 | Tesla、Intel、AMD、Atlassian、Dell、Oracle；Microsoft 搜索接口；Uber 岗位列表 |
 | 公开看板地址无效 | Airtable、Applied Intuition、Cerebras、ClickHouse、Cursor、Fireworks、Hebbia、Mistral、Sourcegraph、Temporal、Whatnot、Weights & Biases |
-| 只有标题，没有可用正文 | Snowflake Fall 2026、Coinbase 通用 SWE、Microsoft CoreAI |
+| 只有标题，没有可用正文 | Snowflake Fall 2026、Coinbase 通用 SWE |
 | 历史页面没有存档正文 | Snowflake、Figma、Robinhood、Amazon、ServiceNow、Cloudflare 的部分历史岗位 |
 | 官方看板没有实习 | OpenAI、Anthropic 等，已在有经验岗位对照中记录 |
 
