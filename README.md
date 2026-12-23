@@ -24,6 +24,8 @@
 - [2027 Fall 美国硕士逆周期入场与 2028–2029 技术就业周期](market-trends/2027-us-masters-countercyclical-entry.md)：历史证据、宏观假设、AI 应用需求、后续研究 backlog。
 - [美国硕士决策日志与 2029 复盘协议](career-strategy/2026-12-24-us-masters-decision-journal.md)：事前判断、风险、市场 Beta / 个人 Alpha / 运气归因框架。
 
+- [Phase 2 宏观与就业研究任务单](market-trends/phase-2-macro-research-brief.md)：历史利率与就业回测、毕业生供给、AI 结构性变化和复盘要求（待执行）。
+
 独立研究专题，尚待验证，不改变 Phase 1B Review 状态或现有公司结论。
 
 ## 表格与原始资料
