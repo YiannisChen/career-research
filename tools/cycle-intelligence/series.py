@@ -33,6 +33,10 @@ S = {
     "JTS540099JOR": ("JOLTS openings rate, professional and business services", "percent", "M", "SA", "US NAICS 54-56", "12-month change, pp", 2, True, "As above"),
     "JTU5100HIR": ("JOLTS hires rate, information", "percent of employment", "M", "NSA", "US NAICS 51", "12-month change, pp", 2, True, "Small sample, noisy"),
     "CGBD2024": ("Unemployment rate, bachelor's degree only, age 20-24", "percent", "M", "NSA", "US CPS, all majors and nationalities", "12-month change, pp", 1, True, "Not CS, not international, not master's; noisy"),
+    "QREV5415TUSY": ("Computer systems design and related services revenue", "mn USD per quarter", "Q", "SA", "US NAICS 5415, taxable employer firms", "log change", 5, True, "Nominal; starts 2003Q4"),
+    "REV5112TAXABL144QSA": ("Software publishers revenue", "mn USD per quarter", "Q", "SA", "US NAICS 5112, taxable employer firms", "log change", 5, True, "Nominal; starts 2003Q4; cloud and licence mix changed"),
+    "B985RC1Q027SBEA": ("Private fixed investment in software", "bn USD, SAAR", "Q", "SA", "US", "log change", 4, True, "Nominal; revised history"),
+    "A679RC1Q027SBEA": ("Private fixed investment in information processing equipment and software", "bn USD, SAAR", "Q", "SA", "US", "log change", 4, True, "Nominal; includes data-centre servers and imports"),
     "SWE_POSTINGS": ("Indeed software development postings index", "2020-02-01 = 100", "D->M mean", "SA", "US postings on Indeed", "log change", 1, True, "Starts 2020-02; revised seasonal method 2024-11; postings are not hires"),
     "ALL_POSTINGS": ("Indeed total postings index", "2020-02-01 = 100", "D->M mean", "SA", "US postings on Indeed", "log change", 1, True, "As above"),
 }

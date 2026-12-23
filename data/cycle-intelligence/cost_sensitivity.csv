@@ -1,0 +1,15 @@
+item,favourable,unfavourable,npv_favourable,npv_unfavourable,swing,evidence
+us_salary,150000.0,94212.0,27180.7,-63645.3,90825.9,mixed
+cn_salary,91000.0,248752.0,27319.5,-62877.3,90196.8,mixed
+living_per_month,2300.0,3463.0,28403.7,-37265.6,65669.3,mixed
+opt_fee_initial,0.0,70000.0,-13211.3,-76189.2,62977.9,sourced
+real_discount 0% / 10%,0.0,0.1,3811.0,-26186.1,29997.1,assumption
+opt_fee_stem,0.0,30000.0,-13211.3,-38812.3,25600.9,sourced
+internship_hourly,58.0,38.0,9339.8,-13211.3,22551.1,sourced
+scholarship,0.2,0.0,-7287.1,-22097.6,14810.5,mixed
+fx: CNY 10% weaker / stronger,7.4,6.0,-8084.1,-19477.9,11393.8,assumption
+us_real_raise,0.0,0.0,-9475.1,-18729.9,9254.8,assumption
+cn_real_raise,0.0,0.1,-9433.7,-17157.3,7723.6,assumption
+health_plan_per_year,0.0,3049.0,-6336.7,-13211.3,6874.7,sourced
+travel_visa_setup,3500.0,8000.0,-11711.3,-16211.3,4500.0,assumption
+books_per_year,500.0,1004.0,-11770.2,-13211.3,1441.1,sourced

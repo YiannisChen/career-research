@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 if [[ "${1:-}" == "--offline" ]]; then CYCLE_OFFLINE=1 python3 backtest.py; exit; fi
-python3 fetch_data.py && python3 build_panel.py && python3 backtest.py && python3 cohort_model.py && python3 grad_window.py && python3 make_charts.py && python3 test_cycle.py
+python3 fetch_data.py && python3 fetch_company.py && python3 build_panel.py && python3 backtest.py && python3 cohort_model.py && python3 grad_window.py && python3 company_panel.py && python3 cost_model.py && python3 make_charts.py && python3 test_cycle.py

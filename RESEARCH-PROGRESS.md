@@ -53,7 +53,8 @@ Abridge、Affirm、Appian、Benchling、Block、C3 AI、Clay、Cohere、Cohesity
 | RQ3 人才供给 | 完成最少可用版本 | [供给](market-trends/cycle-intelligence/talent-supply-cohorts.md) |
 | RQ4 信号与窗口 | 部分完成，实习没有长期序列 | [情景](market-trends/cycle-intelligence/2027-2029-scenario-outlook.md) |
 | RQ5 AI 断点 | 描述性检验完成 | [AI](market-trends/cycle-intelligence/ai-structural-break.md) |
-| RQ6 公司层面指标、RQ7 成本敏感性 | Not started | 无 |
-| RQ8 复盘框架 | 部分完成 | [假设记录](data/cycle-intelligence/hypotheses_review.md) |
+| RQ6 公司层面指标 | 完成 27 家上市公司，待 Review | [公司指标](market-trends/cycle-intelligence/company-demand-indicators.md) |
+| RQ7 成本敏感性 | 完成条件式模型，奖学金文件待核对 | [成本](market-trends/cycle-intelligence/cost-sensitivity.md) |
+| RQ8 复盘框架 | 框架完成，漏斗数据待 2027 年秋季 | [归因框架](market-trends/cycle-intelligence/attribution-update.md)、[假设记录](data/cycle-intelligence/hypotheses_review.md) |
 
 受阻：NCES 2024 版学位表、DHS SEVIS 原始页、BLS 下载站、Reuters 原文无法打开；国际 CS 硕士申请、录取与就业率没有公开序列。

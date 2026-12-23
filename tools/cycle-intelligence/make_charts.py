@@ -9,7 +9,7 @@ from series import CHARTS, OUT
 C = ["#257de0", "#00b894", "#f47230"]; INK, SUB, GRID, SURF = "#191919", "#666666", "#e6e6e6", "#ffffff"
 cjk = [f.name for f in fm.fontManager.ttflist if any(k in f.name for k in ("Noto Sans CJK", "WenQuanYi", "PingFang", "Microsoft YaHei"))]
 plt.rcParams.update({"font.family": cjk[:1] + ["DejaVu Sans"], "axes.unicode_minus": False, "figure.facecolor": SURF, "axes.facecolor": SURF, "axes.edgecolor": GRID, "axes.labelcolor": SUB, "xtick.color": SUB, "ytick.color": SUB,
-                     "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True, "grid.color": GRID, "grid.linewidth": .8, "lines.linewidth": 2, "font.size": 10, "axes.titlesize": 11, "axes.titlelocation": "left", "legend.frameon": False})
+                     "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True, "grid.color": GRID, "grid.linewidth": .8, "lines.linewidth": 2, "font.size": 10, "text.parse_math": False, "axes.titlesize": 11, "axes.titlelocation": "left", "legend.frameon": False})
 
 def shade(ax, rec):
     r = rec.fillna(0); on = r.index[(r == 1) & (r.shift(1, fill_value=0) == 0)]; off = r.index[(r == 1) & (r.shift(-1, fill_value=0) == 0)]
@@ -101,5 +101,32 @@ def main():
     ax.plot([], [], "o", color=C[2], label=f"卖方机构 2027 加降息后的区间中点，n = {len(v)}"); ax.axhline(4.125, color=SUB, lw=1, ls="--"); ax.text(2029.12, 4.14, "当前 4.125", fontsize=9, color=SUB, ha="right")
     ax.set_xticks(xs); ax.set_xlim(2026.85, 2029.15); ax.set_ylim(3, 5.2); ax.set_ylabel("%"); ax.legend(loc="lower left")
     save(fig, "09-policy-rate-forecasts", "多数预测先加息，到 2028 年才回到当前水平附近", "口径不同：FOMC 为年末中点，CBO 为第四季度平均，卖方为 2027 年所列动作之后的区间中点。卖方 2029 年没有公开数字。\n来源：Federal Reserve、CBO、Reuters 汇总（二手）。截至 2026-12-23。")
+
+    pn = pd.read_csv(OUT / "company_panel.csv"); q = pn[(pn.ticker != "AMZN") & ~pn.deal_year & (pn.fy >= 2010)].dropna(subset=["headcount_growth", "revenue_growth"]); g = q.groupby("fy")[["revenue_growth", "headcount_growth"]].median(); dc = pd.read_csv(OUT / "company_decoupling.csv"); n26 = int((q.fy == 2026).sum())
+    fig, ax = plt.subplots(1, 2, figsize=(12, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for k, c, l in (("revenue_growth", C[2], "营收增速"), ("headcount_growth", C[0], "员工数增速")): ax[0].plot(g.index, g[k], color=c, marker="o", ms=5, label=l)
+    ax[0].axhline(0, color=SUB, lw=.8); ax[0].legend(ncol=2, loc="upper left"); ax[0].set_ylim(-2, 36); ax[0].set_title("各公司中位数，对数 %"); ax[0].set_xlabel(f"财年截止年份（2026 只有 {n26} 家）")
+    for (a, b), c, l in (((2010, 2019), C[2], "2010–19"), ((2023, 2026), C[0], "2023–26")):
+        z = q[q.fy.between(a, b)]; ax[1].plot(z.revenue_growth, z.headcount_growth, "o", color=c, ms=6, mec=SURF, mew=.8, label=f"{l}，n = {len(z)}")
+        r = dc[(dc["sample"] == "all firms") & (dc.period == ("2010-19" if a == 2010 else "2023-26"))].iloc[0]; xx = np.array([-5, 60]); ax[1].plot(xx, r.intercept + r.slope * xx, color=c)
+    ax[1].axhline(0, color=SUB, lw=.8); ax[1].set_xlim(-12, 82); ax[1].set_ylim(-32, 72); ax[1].set_xlabel("营收增速，对数 %"); ax[1].set_ylabel("同年员工数增速，对数 %"); ax[1].legend(loc="upper left"); ax[1].set_title("同样的营收增速，对应的员工增速更低")
+    save(fig, "10-revenue-vs-headcount", "2023 年起，大型科技公司营收继续增长，但员工增长明显放慢", "26 家美国上市科技公司，不含 Amazon，剔除主要并购与分拆年份；坐标范围外的个别点未显示。员工数为全球、全部职业。\n来源：SEC XBRL（营收）；StockAnalysis 整理的 10-K 员工数（二手，抽查 4 项一致）。描述性比较，不能识别 AI 的因果影响。")
+
+    ag = pd.read_csv(OUT / "company_aggregate.csv"); ag = ag[ag.group.str.startswith("builders") & ag.fiscal_year.between(2014, 2025)]
+    fig, ax = plt.subplots(2, 1, figsize=(10, 6.8), sharex=True)
+    for x, k, t, f in ((ax[0], "capex_bn", "CapEx，十亿美元", "{:.0f}"), (ax[1], "employees", "员工数，千人", "{:.0f}")):
+        v = ag[k] / (1000 if k == "employees" else 1); x.bar(ag.fiscal_year, v, width=.65, color=C[0]); x.set_title(t); x.set_ylim(0, v.max() * 1.12)
+        for y in (2022, 2025): x.text(y, v[ag.fiscal_year == y].iloc[0], f.format(v[ag.fiscal_year == y].iloc[0]), ha="center", va="bottom", fontsize=9, color=INK)
+    ax[1].set_xticks(range(2014, 2026)); ax[1].set_xlabel("财年截止年份")
+    a22, a25 = (ag[ag.fiscal_year == y].iloc[0] for y in (2022, 2025))
+    save(fig, "11-capex-vs-headcount", f"四家 AI 基建公司：三年间 CapEx 增至 {a25.capex_bn / a22.capex_bn:.1f} 倍，员工数只增加 {100 * (a25.employees / a22.employees - 1):.0f}%", "Microsoft、Alphabet、Meta、Oracle 合计。CapEx 为现金流量表中的固定资产购置，不含融资租赁。员工数包含并购（如 Oracle 收购 Cerner）。\n来源：SEC XBRL；员工数同上图。")
+
+    t = pd.read_csv(OUT / "cost_sensitivity.csv"); b = pd.read_csv(OUT / "cost_scenarios.csv").npv.iloc[0] / 1000
+    nm = {"us_salary": "美国起薪：$15.0 万 / $9.4 万", "cn_salary": "国内替代年薪：¥9.1 万 / ¥24.9 万", "living_per_month": "生活费每月：$2,300 / $3,463", "opt_fee_initial": "初次 OPT 收费提案：不承担 / 全部承担 $7 万", "opt_fee_stem": "STEM OPT 收费提案：不承担 / 全部承担 $3 万", "internship_hourly": "实习与 co-op 时薪：$58 / $38", "scholarship": "奖学金：25% / 0%",
+          "real_discount 0% / 10%": "实际折现率：0% / 10%", "fx: CNY 10% weaker / stronger": "人民币：贬值 10% / 升值 10%", "health_plan_per_year": "学校医保：豁免 / 全价"}
+    t = t[t.item.isin(nm)].iloc[::-1]; fig, ax = plt.subplots(figsize=(11, 5.8)); y = np.arange(len(t))
+    ax.barh(y, t.npv_favourable / 1000 - b, left=b, height=.55, color=C[0], label="有利取值"); ax.barh(y, t.npv_unfavourable / 1000 - b, left=b, height=.55, color=C[2], label="不利取值")
+    ax.axvline(b, color=INK, lw=1); ax.axvline(0, color=SUB, lw=.8, ls="--"); ax.set_yticks(y, [nm[i] for i in t.item]); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("赴美路径相对国内路径的净现值，千美元（虚线为盈亏平衡，黑线为基准）"); ax.legend(loc="lower right")
+    save(fig, "12-cost-sensitivity", "奖学金的影响小于起薪、国内替代收入、生活费和 OPT 收费", "每次只改变一个输入。前提是毕业后随即在美国就业；时间为 2027-09 至 2032-12，2026–27 年不变价，实际折现率 5%。\n基准：奖学金 15%，有暑期实习和 6 个月 co-op。来源：Northeastern、SJSU、NACE、MyCOS、国家统计局等，含作者假设，见 cost_inputs.csv。")
 
 if __name__ == "__main__": main()

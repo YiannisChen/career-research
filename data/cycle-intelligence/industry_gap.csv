@@ -1,0 +1,9 @@
+indicator,window,quarters,indicator_growth,payroll_growth,corr,slope_2004_19,gap_vs_2004_19_line
+5415 revenue,2004-19,61,6.585,4.296,0.441,0.226,0.0
+5415 revenue,2020-21,8,6.386,2.555,0.972,0.226,-1.696
+5415 revenue,2022,4,9.694,6.052,,0.226,1.055
+5415 revenue,2023-26,15,5.089,-0.921,0.278,0.226,-4.88
+Software investment,2004-19,116,7.888,5.755,0.779,0.768,0.0
+Software investment,2020-21,8,8.762,2.555,0.978,0.768,-3.871
+Software investment,2022,4,11.997,6.052,,0.768,-2.857
+Software investment,2023-26,15,7.743,-0.921,-0.222,0.768,-6.564

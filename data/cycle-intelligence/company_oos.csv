@@ -1,0 +1,61 @@
+sample,window,model,n,years,RMSE,MAE,RMSE_vs_AR,years_better_than_AR,t_by_year
+main,all,No change,161,9,18.388,14.227,1.605,2,2.713
+main,all,Historical mean,161,9,13.867,10.887,1.21,1,4.161
+main,all,AR,161,9,11.458,8.035,1.0,0,
+main,all,AR+Revenue,161,9,11.326,7.932,0.988,5,-0.456
+main,all,AR+Margin,161,9,13.252,8.76,1.157,2,1.354
+main,all,AR+R&D,161,9,11.823,8.066,1.032,3,1.231
+main,all,AR+CapEx,161,9,11.443,8.003,0.999,6,-0.575
+main,all,AR+Rate,161,9,10.954,7.852,0.956,2,-0.195
+main,all,AR+Revenue+Margin,161,9,13.294,8.679,1.16,3,1.216
+main,all,AR+Revenue+Margin+Rate,161,9,12.909,8.421,1.127,3,0.949
+main,to 2021,No change,70,4,23.08,18.865,1.884,0,4.431
+main,to 2021,Historical mean,70,4,14.652,10.938,1.196,1,2.344
+main,to 2021,AR,70,4,12.253,8.385,1.0,0,
+main,to 2021,AR+Revenue,70,4,12.387,8.488,1.011,1,1.715
+main,to 2021,AR+Margin,70,4,15.827,9.963,1.292,0,1.424
+main,to 2021,AR+R&D,70,4,12.88,8.454,1.051,2,0.988
+main,to 2021,AR+CapEx,70,4,12.274,8.42,1.002,2,0.537
+main,to 2021,AR+Rate,70,4,12.68,8.972,1.035,0,4.98
+main,to 2021,AR+Revenue+Margin,70,4,16.098,9.883,1.314,1,1.274
+main,to 2021,AR+Revenue+Margin+Rate,70,4,16.365,10.268,1.336,1,1.382
+main,from 2022,No change,91,5,13.727,10.659,1.27,2,0.906
+main,from 2022,Historical mean,91,5,13.231,10.848,1.224,0,3.171
+main,from 2022,AR,91,5,10.807,7.767,1.0,0,
+main,from 2022,AR+Revenue,91,5,10.436,7.505,0.966,4,-0.845
+main,from 2022,AR+Margin,91,5,10.862,7.834,1.005,2,0.964
+main,from 2022,AR+R&D,91,5,10.94,7.767,1.012,1,2.752
+main,from 2022,AR+CapEx,91,5,10.761,7.683,0.996,4,-0.652
+main,from 2022,AR+Rate,91,5,9.413,6.991,0.871,2,-0.377
+main,from 2022,AR+Revenue+Margin,91,5,10.646,7.753,0.985,2,0.056
+main,from 2022,AR+Revenue+Margin+Rate,91,5,9.425,7.0,0.872,2,-0.247
+with deal years,all,No change,187,10,19.263,14.795,1.659,1,3.486
+with deal years,all,Historical mean,187,10,14.311,11.014,1.232,1,4.806
+with deal years,all,AR,187,10,11.614,8.508,1.0,0,
+with deal years,all,AR+Revenue,187,10,11.321,8.324,0.975,4,-0.315
+with deal years,all,AR+Margin,187,10,18.034,9.759,1.553,5,1.325
+with deal years,all,AR+R&D,187,10,12.283,8.683,1.058,3,1.123
+with deal years,all,AR+CapEx,187,10,11.797,8.693,1.016,6,1.381
+with deal years,all,AR+Rate,187,10,11.084,8.127,0.954,3,-0.318
+with deal years,all,AR+Revenue+Margin,187,10,17.247,9.538,1.485,4,1.387
+with deal years,all,AR+Revenue+Margin+Rate,187,10,16.923,9.179,1.457,5,1.344
+with deal years,to 2021,No change,87,5,22.697,18.378,1.908,0,7.247
+with deal years,to 2021,Historical mean,87,5,15.026,11.206,1.263,0,3.645
+with deal years,to 2021,AR,87,5,11.893,8.498,1.0,0,
+with deal years,to 2021,AR+Revenue,87,5,11.508,8.326,0.968,2,-0.228
+with deal years,to 2021,AR+Margin,87,5,23.503,11.263,1.976,2,1.397
+with deal years,to 2021,AR+R&D,87,5,13.255,8.886,1.114,1,1.135
+with deal years,to 2021,AR+CapEx,87,5,12.065,8.765,1.014,3,1.011
+with deal years,to 2021,AR+Rate,87,5,12.301,8.895,1.034,1,1.547
+with deal years,to 2021,AR+Revenue+Margin,87,5,22.175,10.72,1.865,2,1.462
+with deal years,to 2021,AR+Revenue+Margin+Rate,87,5,22.314,11.171,1.876,3,1.5
+with deal years,from 2022,No change,100,5,15.676,11.677,1.379,1,1.089
+with deal years,from 2022,Historical mean,100,5,13.659,10.847,1.202,1,3.007
+with deal years,from 2022,AR,100,5,11.365,8.517,1.0,0,
+with deal years,from 2022,AR+Revenue,100,5,11.155,8.323,0.982,2,-0.191
+with deal years,from 2022,AR+Margin,100,5,11.296,8.45,0.994,3,-0.932
+with deal years,from 2022,AR+R&D,100,5,11.371,8.506,1.001,2,0.197
+with deal years,from 2022,AR+CapEx,100,5,11.559,8.63,1.017,3,0.863
+with deal years,from 2022,AR+Rate,100,5,9.904,7.459,0.871,2,-0.586
+with deal years,from 2022,AR+Revenue+Margin,100,5,11.333,8.509,0.997,2,0.184
+with deal years,from 2022,AR+Revenue+Margin+Rate,100,5,10.119,7.446,0.89,2,-0.296

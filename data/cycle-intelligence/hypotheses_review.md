@@ -55,3 +55,16 @@ P1 依据是 2022 年后零增长预测优于趋势模型，且近 3 个月仍�
 | Industry Beta | entry-level 占软件岗位 4.5%；agent 实习索引 43 条 |
 | Personal Alpha | 待 2027 年起记录 |
 | Luck / residual | 待记录 |
+
+## 记录 2：2026-12-23，补充 RQ6 与 RQ7
+
+以下为追加，不修改记录 1。
+
+| 假设 | 新证据 | 状态变化 |
+|---|---|---|
+| H1 | Khoury 学分单价由 $1,875 升至 $1,922（NEU-TUITION）；Silicon Valley 校区页显示 Spring 2027 入学 15% 奖学金（NEU-SV）。没有历年折扣数据，不能判断净价是否下降 | 不变：partially supported，置信度低 |
+| H2 | 2023–26 财年 26 家公司员工增速全部低于旧营收关系，平均低 7.4pp。营收恢复不等于招聘恢复 | 不变：not supported so far，反证增强 |
+| H4 | 四家 AI 基建公司 CapEx 三年增至 2.7 倍，员工 +3%。投资不等于招聘；无法区分岗位类型 | 不变 |
+| H6 | 奖学金 15% 到 25% 只改变约 $6,000 净现值；没有 co-op 使净现值减少约 $3.2 万；毕业后无美国工作为 −$13.8 万。结论依赖国内替代收入假设 | 由 not tested 改为 partially supported，置信度低到中 |
+
+新增可检验判断 P5、P6 见[归因框架](../../market-trends/cycle-intelligence/attribution-update.md)。

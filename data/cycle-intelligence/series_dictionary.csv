@@ -23,5 +23,9 @@ JTS540099HIR,"JOLTS hires rate, professional and business services",percent of e
 JTS540099JOR,"JOLTS openings rate, professional and business services",percent,M,SA,US NAICS 54-56,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTS540099JOR,True,As above
 JTU5100HIR,"JOLTS hires rate, information",percent of employment,M,NSA,US NAICS 51,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTU5100HIR,True,"Small sample, noisy"
 CGBD2024,"Unemployment rate, bachelor's degree only, age 20-24",percent,M,NSA,"US CPS, all majors and nationalities",US,2000-01-01,2026-11-01,322,"12-month change, pp",1,FRED-CGBD2024,True,"Not CS, not international, not master's; noisy"
+QREV5415TUSY,Computer systems design and related services revenue,mn USD per quarter,Q,SA,"US NAICS 5415, taxable employer firms",US,2003-10-01,2026-07-01,92,log change,5,FRED-QREV5415TUSY,True,Nominal; starts 2003Q4
+REV5112TAXABL144QSA,Software publishers revenue,mn USD per quarter,Q,SA,"US NAICS 5112, taxable employer firms",US,2003-10-01,2026-07-01,92,log change,5,FRED-REV5112TAXABL144QSA,True,Nominal; starts 2003Q4; cloud and licence mix changed
+B985RC1Q027SBEA,Private fixed investment in software,"bn USD, SAAR",Q,SA,US,US,1989-01-01,2026-07-01,151,log change,4,FRED-B985RC1Q027SBEA,True,Nominal; revised history
+A679RC1Q027SBEA,Private fixed investment in information processing equipment and software,"bn USD, SAAR",Q,SA,US,US,1989-01-01,2026-07-01,151,log change,4,FRED-A679RC1Q027SBEA,True,Nominal; includes data-centre servers and imports
 ALL_POSTINGS,Indeed total postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,As above
 SWE_POSTINGS,Indeed software development postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,Starts 2020-02; revised seasonal method 2024-11; postings are not hires

@@ -1,6 +1,8 @@
 """Run: python3 -I is not needed; plain `python3 test_cycle.py`. Fails loudly on any broken assumption."""
 import numpy as np, pandas as pd
 import backtest as b
+import company_panel as c
+import cost_model as m
 from build_panel import load_panel
 from series import OUT, S
 
@@ -37,12 +39,34 @@ def test_files():
     assert "BAA10YM" not in set(o.series_id)
     assert set(o.series_id) == {k for k, v in S.items() if v[7]}
     for _, g in o.groupby("series_id"): assert g.observation_period.is_monotonic_increasing
-    m = pd.read_csv(OUT / "source_manifest.csv"); assert m.source_id.is_unique
-    for f in ("series_dictionary", "forecasts", "cohort_inputs"):
-        t = pd.read_csv(OUT / f"{f}.csv"); assert set(t.source_id) <= set(m.source_id), (f, set(t.source_id) - set(m.source_id))
+    man = pd.read_csv(OUT / "source_manifest.csv"); assert man.source_id.is_unique
+    for f in ("series_dictionary", "forecasts", "cohort_inputs", "company_headcount"):
+        t = pd.read_csv(OUT / f"{f}.csv"); assert set(t.source_id) <= set(man.source_id), (f, set(t.source_id) - set(man.source_id))
+    for x in pd.read_csv(OUT / "cost_inputs.csv").source_id: assert set(x.split("; ")) <= set(man.source_id) | {"ASSUMPTION", "JOURNAL"}, x
     f = pd.read_csv(OUT / "forecasts.csv"); assert f.forecast_id.is_unique
-    sc = pd.read_csv(OUT / "signal_cards.csv"); ids = {x for c in sc.source_ids for x in c.split("; ")}; assert ids <= set(m.source_id), ids - set(m.source_id)
+    sc = pd.read_csv(OUT / "signal_cards.csv"); ids = {x for c in sc.source_ids for x in c.split("; ")}; assert ids <= set(man.source_id), ids - set(man.source_id)
+
+def test_company(p):
+    """Typed from the filings: revenue in the 10-K, headcount in the 10-K text. Then no future data in the company forecasts."""
+    a = pd.read_csv(OUT / "company_annual.csv"); h = pd.read_csv(OUT / "company_headcount.csv"); v = lambda t, d, k: a[(a.ticker == t) & (a.fiscal_year_end == d) & (a.metric == k)].value_usd.iloc[0]
+    assert not a.duplicated(["ticker", "fiscal_year_end", "metric"]).any() and not h.duplicated(["ticker", "fiscal_year_end"]).any() and (h.employees > 0).all()
+    assert round(v("MSFT", "2026-06-30", "revenue") / 1e9, 2) == 331.84 and round(v("META", "2025-12-31", "revenue") / 1e9, 2) == 200.97
+    for t, d, n in (("MSFT", "2026-06-30", 223000), ("ORCL", "2026-05-31", 141000), ("META", "2025-12-31", 78865), ("CRM", "2025-01-31", 76453)): assert h[(h.ticker == t) & (h.fiscal_year_end == d)].employees.iloc[0] == n
+    d = c.company_table(p); r = d[(d.ticker == "MSFT") & (d.fy == 2026)].iloc[0]; assert abs(r.hc - 100 * np.log(223000 / 228000)) < 1e-9
+    assert (d.y_date.dropna() > d.hc_date[d.y_date.notna()]).all()
+    f = c.company_oos(d); q = d.copy(); late = q.y_date > "2021-12-31"; q.loc[late, "y"] = q.loc[late, "y"] * -9        # corrupt later outcomes only
+    g = c.company_oos(q); k = [x for x in f if x != "actual"]; pd.testing.assert_frame_equal(f[f.target_fy <= 2022][k], g[g.target_fy <= 2022][k])
+
+def test_cost():
+    """Outlay recomputed by hand, taxes at bracket edges, and the sign of each lever."""
+    s = m.summary(m.BASE); tuition = 32 * 1922 * .85; months = 28
+    hand = tuition * 1.0025 + 450 + 5000 + 3049 * months / 12 + 3 * 225 + 3 * 1004 + months * 3037 - m.us_net(38 * 40 * 12, 2028) - m.us_net(38 * 40 * 26, 2029)
+    assert abs(s["net_outlay_to_graduation"] - hand) < 1, (s, hand)
+    assert abs(m.bracket(50400, m.FED) - (1240 + 4560)) < 1e-6 and m.bracket(-5, m.FED) == 0
+    n = lambda **k: m.summary(m.BASE | k)["npv"]
+    assert n(us_salary=1.4e5) > n() > n(scholarship=0.) and n(cn_salary=2e5) < n() and n(opt_fee_initial=7e4) < n()
+    x = m.breakeven_salary(m.BASE); assert abs(n(us_salary=x)) < 1
 
 if __name__ == "__main__":
     p = load_panel()
-    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files")
+    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files"); test_company(p); print("ok company panel"); test_cost(); print("ok cost model")
