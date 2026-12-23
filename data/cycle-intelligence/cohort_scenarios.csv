@@ -1,0 +1,127 @@
+metric,weights,scenario,year,value,status
+completions index (AY 2024/25 = 100),base,further contraction,2021/22,52.1,model from observed entrants
+completions index (AY 2024/25 = 100),base,further contraction,2022/23,78.3,model from observed entrants
+completions index (AY 2024/25 = 100),base,further contraction,2023/24,96.9,model from observed entrants
+completions index (AY 2024/25 = 100),base,further contraction,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),base,further contraction,2025/26,87.7,model from observed entrants
+completions index (AY 2024/25 = 100),base,further contraction,2026/27,68.1,scenario
+completions index (AY 2024/25 = 100),base,further contraction,2027/28,53.5,scenario
+completions index (AY 2024/25 = 100),base,further contraction,2028/29,43.4,scenario
+"OPT stock, all fields, thousand",base,further contraction,2024/25,294.0,calibration/check
+"OPT stock, all fields, thousand",base,further contraction,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",base,further contraction,2026/27,329.0,scenario
+"OPT stock, all fields, thousand",base,further contraction,2027/28,283.2,scenario
+"OPT stock, all fields, thousand",base,further contraction,2028/29,229.1,scenario
+"OPT stock, all fields, thousand",base,further contraction,2029/30,182.1,scenario
+completions index (AY 2024/25 = 100),base,base,2021/22,52.1,model from observed entrants
+completions index (AY 2024/25 = 100),base,base,2022/23,78.3,model from observed entrants
+completions index (AY 2024/25 = 100),base,base,2023/24,96.9,model from observed entrants
+completions index (AY 2024/25 = 100),base,base,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),base,base,2025/26,87.7,model from observed entrants
+completions index (AY 2024/25 = 100),base,base,2026/27,68.6,scenario
+completions index (AY 2024/25 = 100),base,base,2027/28,57.3,scenario
+completions index (AY 2024/25 = 100),base,base,2028/29,53.5,scenario
+"OPT stock, all fields, thousand",base,base,2024/25,294.0,calibration/check
+"OPT stock, all fields, thousand",base,base,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",base,base,2026/27,329.0,scenario
+"OPT stock, all fields, thousand",base,base,2027/28,284.2,scenario
+"OPT stock, all fields, thousand",base,base,2028/29,236.9,scenario
+"OPT stock, all fields, thousand",base,base,2029/30,205.3,scenario
+completions index (AY 2024/25 = 100),base,rebound,2021/22,52.1,model from observed entrants
+completions index (AY 2024/25 = 100),base,rebound,2022/23,78.3,model from observed entrants
+completions index (AY 2024/25 = 100),base,rebound,2023/24,96.9,model from observed entrants
+completions index (AY 2024/25 = 100),base,rebound,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),base,rebound,2025/26,87.7,model from observed entrants
+completions index (AY 2024/25 = 100),base,rebound,2026/27,69.1,scenario
+completions index (AY 2024/25 = 100),base,rebound,2027/28,61.2,scenario
+completions index (AY 2024/25 = 100),base,rebound,2028/29,65.2,scenario
+"OPT stock, all fields, thousand",base,rebound,2024/25,294.0,calibration/check
+"OPT stock, all fields, thousand",base,rebound,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",base,rebound,2026/27,329.0,scenario
+"OPT stock, all fields, thousand",base,rebound,2027/28,285.1,scenario
+"OPT stock, all fields, thousand",base,rebound,2028/29,245.0,scenario
+"OPT stock, all fields, thousand",base,rebound,2029/30,231.7,scenario
+completions index (AY 2024/25 = 100),faster,further contraction,2021/22,54.2,model from observed entrants
+completions index (AY 2024/25 = 100),faster,further contraction,2022/23,85.3,model from observed entrants
+completions index (AY 2024/25 = 100),faster,further contraction,2023/24,99.7,model from observed entrants
+completions index (AY 2024/25 = 100),faster,further contraction,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),faster,further contraction,2025/26,84.9,model from observed entrants
+completions index (AY 2024/25 = 100),faster,further contraction,2026/27,65.2,scenario
+completions index (AY 2024/25 = 100),faster,further contraction,2027/28,51.7,scenario
+completions index (AY 2024/25 = 100),faster,further contraction,2028/29,42.4,scenario
+"OPT stock, all fields, thousand",faster,further contraction,2024/25,300.9,calibration/check
+"OPT stock, all fields, thousand",faster,further contraction,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",faster,further contraction,2026/27,317.3,scenario
+"OPT stock, all fields, thousand",faster,further contraction,2027/28,267.6,scenario
+"OPT stock, all fields, thousand",faster,further contraction,2028/29,214.8,scenario
+"OPT stock, all fields, thousand",faster,further contraction,2029/30,171.5,scenario
+completions index (AY 2024/25 = 100),faster,base,2021/22,54.2,model from observed entrants
+completions index (AY 2024/25 = 100),faster,base,2022/23,85.3,model from observed entrants
+completions index (AY 2024/25 = 100),faster,base,2023/24,99.7,model from observed entrants
+completions index (AY 2024/25 = 100),faster,base,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),faster,base,2025/26,84.9,model from observed entrants
+completions index (AY 2024/25 = 100),faster,base,2026/27,66.1,scenario
+completions index (AY 2024/25 = 100),faster,base,2027/28,56.6,scenario
+completions index (AY 2024/25 = 100),faster,base,2028/29,53.8,scenario
+"OPT stock, all fields, thousand",faster,base,2024/25,300.9,calibration/check
+"OPT stock, all fields, thousand",faster,base,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",faster,base,2026/27,317.3,scenario
+"OPT stock, all fields, thousand",faster,base,2027/28,269.2,scenario
+"OPT stock, all fields, thousand",faster,base,2028/29,225.1,scenario
+"OPT stock, all fields, thousand",faster,base,2029/30,198.2,scenario
+completions index (AY 2024/25 = 100),faster,rebound,2021/22,54.2,model from observed entrants
+completions index (AY 2024/25 = 100),faster,rebound,2022/23,85.3,model from observed entrants
+completions index (AY 2024/25 = 100),faster,rebound,2023/24,99.7,model from observed entrants
+completions index (AY 2024/25 = 100),faster,rebound,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),faster,rebound,2025/26,84.9,model from observed entrants
+completions index (AY 2024/25 = 100),faster,rebound,2026/27,66.9,scenario
+completions index (AY 2024/25 = 100),faster,rebound,2027/28,61.8,scenario
+completions index (AY 2024/25 = 100),faster,rebound,2028/29,67.5,scenario
+"OPT stock, all fields, thousand",faster,rebound,2024/25,300.9,calibration/check
+"OPT stock, all fields, thousand",faster,rebound,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",faster,rebound,2026/27,317.3,scenario
+"OPT stock, all fields, thousand",faster,rebound,2027/28,270.8,scenario
+"OPT stock, all fields, thousand",faster,rebound,2028/29,235.8,scenario
+"OPT stock, all fields, thousand",faster,rebound,2029/30,229.5,scenario
+completions index (AY 2024/25 = 100),slower,further contraction,2021/22,51.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,further contraction,2022/23,69.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,further contraction,2023/24,93.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,further contraction,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),slower,further contraction,2025/26,91.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,further contraction,2026/27,72.2,scenario
+completions index (AY 2024/25 = 100),slower,further contraction,2027/28,56.0,scenario
+completions index (AY 2024/25 = 100),slower,further contraction,2028/29,45.0,scenario
+"OPT stock, all fields, thousand",slower,further contraction,2024/25,287.5,calibration/check
+"OPT stock, all fields, thousand",slower,further contraction,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",slower,further contraction,2026/27,345.2,scenario
+"OPT stock, all fields, thousand",slower,further contraction,2027/28,305.5,scenario
+"OPT stock, all fields, thousand",slower,further contraction,2028/29,250.0,scenario
+"OPT stock, all fields, thousand",slower,further contraction,2029/30,198.1,scenario
+completions index (AY 2024/25 = 100),slower,base,2021/22,51.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,base,2022/23,69.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,base,2023/24,93.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,base,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),slower,base,2025/26,91.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,base,2026/27,72.3,scenario
+completions index (AY 2024/25 = 100),slower,base,2027/28,58.5,scenario
+completions index (AY 2024/25 = 100),slower,base,2028/29,53.5,scenario
+"OPT stock, all fields, thousand",slower,base,2024/25,287.5,calibration/check
+"OPT stock, all fields, thousand",slower,base,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",slower,base,2026/27,345.2,scenario
+"OPT stock, all fields, thousand",slower,base,2027/28,305.9,scenario
+"OPT stock, all fields, thousand",slower,base,2028/29,255.1,scenario
+"OPT stock, all fields, thousand",slower,base,2029/30,216.9,scenario
+completions index (AY 2024/25 = 100),slower,rebound,2021/22,51.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,rebound,2022/23,69.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,rebound,2023/24,93.7,model from observed entrants
+completions index (AY 2024/25 = 100),slower,rebound,2024/25,100.0,model from observed entrants
+completions index (AY 2024/25 = 100),slower,rebound,2025/26,91.4,model from observed entrants
+completions index (AY 2024/25 = 100),slower,rebound,2026/27,72.5,scenario
+completions index (AY 2024/25 = 100),slower,rebound,2027/28,61.1,scenario
+completions index (AY 2024/25 = 100),slower,rebound,2028/29,62.8,scenario
+"OPT stock, all fields, thousand",slower,rebound,2024/25,287.5,calibration/check
+"OPT stock, all fields, thousand",slower,rebound,2025/26,335.8,calibration/check
+"OPT stock, all fields, thousand",slower,rebound,2026/27,345.2,scenario
+"OPT stock, all fields, thousand",slower,rebound,2027/28,306.2,scenario
+"OPT stock, all fields, thousand",slower,rebound,2028/29,260.2,scenario
+"OPT stock, all fields, thousand",slower,rebound,2029/30,237.6,scenario

@@ -1,0 +1,19 @@
+kind,group,companies,n_2025,n_2026,change_pct,change_pct_unique_titles,median_company_change,top5_gain,companies_up_pct,companies_down_pct,ai_pct_2025,ai_pct_2026,agent_llm_2026
+intern,全部,565,2639,2670,1.2,-3.5,0.0,180,34.0,34.7,30.6,34.9,195
+intern,全部，不含国防航天,545,2357,2290,-2.8,-3.5,0.0,172,32.8,35.2,33.4,38.6,189
+intern,AI infrastructure,2,8,4,-50.0,-50.0,-2.0,-4,50.0,50.0,50.0,75.0,0
+intern,AI labs and applications,4,5,8,60.0,40.0,1.0,3,75.0,0.0,20.0,12.5,0
+intern,Big Tech,16,224,317,41.5,31.9,1.0,171,56.2,37.5,52.7,51.1,25
+intern,Data platforms and SaaS,21,90,66,-26.7,-23.5,0.0,5,19.0,42.9,38.9,28.8,2
+intern,Defense and aerospace,20,282,380,34.8,-2.9,2.0,83,65.0,20.0,7.4,12.6,6
+intern,Traditional enterprise,29,197,183,-7.1,-10.9,0.0,41,44.8,31.0,38.6,41.5,18
+intern,其他,473,1833,1712,-6.6,-6.2,0.0,51,31.5,35.3,30.2,36.3,144
+new grad,全部,308,1314,1590,21.0,15.1,0.0,159,39.6,28.2,24.2,22.3,72
+new grad,全部，不含国防航天,286,1040,1127,8.4,11.1,0.0,80,37.1,28.7,30.1,28.7,66
+new grad,AI infrastructure,3,5,3,-40.0,-40.0,-1.0,-2,0.0,66.7,40.0,0.0,0
+new grad,AI labs and applications,6,11,8,-27.3,-30.0,-0.5,-1,33.3,50.0,27.3,12.5,1
+new grad,Big Tech,13,154,208,35.1,45.7,7.0,64,69.2,30.8,35.1,25.0,8
+new grad,Data platforms and SaaS,8,29,23,-20.7,-12.0,-0.5,5,25.0,50.0,13.8,30.4,2
+new grad,Defense and aerospace,22,274,463,69.0,31.0,5.0,151,72.7,22.7,1.8,6.5,6
+new grad,Traditional enterprise,22,95,110,15.8,13.3,0.5,26,50.0,31.8,10.5,23.6,13
+new grad,其他,234,746,775,3.9,6.1,0.0,58,35.0,26.5,32.2,30.7,42

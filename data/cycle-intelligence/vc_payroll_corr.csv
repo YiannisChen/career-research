@@ -1,0 +1,13 @@
+vc_series,payroll_growth_year_offset,n,corr
+MoneyTree (PwC/NVCA/Thomson Reuters),-1,20,0.51
+MoneyTree (PwC/NVCA/Thomson Reuters),0,20,0.83
+MoneyTree (PwC/NVCA/Thomson Reuters),1,20,0.44
+MoneyTree (PwC/NVCA/Thomson Reuters),2,20,-0.2
+PitchBook-NVCA 2017 Yearbook,-1,12,0.09
+PitchBook-NVCA 2017 Yearbook,0,12,0.76
+PitchBook-NVCA 2017 Yearbook,1,12,0.24
+PitchBook-NVCA 2017 Yearbook,2,12,-0.38
+PitchBook-NVCA Q3 2026,-1,9,-0.77
+PitchBook-NVCA Q3 2026,0,9,0.32
+PitchBook-NVCA Q3 2026,1,9,0.35
+PitchBook-NVCA Q3 2026,2,8,-0.0

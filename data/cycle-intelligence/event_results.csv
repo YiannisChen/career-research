@@ -1,0 +1,109 @@
+event,date,series,recession_within_12m,prior_12m,next_6m,next_12m,next_18m,next_24m
+last hike,1995-02-01,CES6054150001,False,12.843,7.654,13.988,20.941,29.706
+last hike,1995-02-01,USINFO,False,3.84,1.306,2.734,4.957,7.23
+last hike,1995-02-01,PAYEMS,False,3.41,0.812,1.736,2.959,4.178
+last hike,1995-02-01,SWE_POSTINGS,False,,,,,
+last hike,1995-02-01,JTS540099HIR (3m avg),False,,,,,
+last hike,1995-02-01,CGBD2024 (12m avg),False,,,,,
+first cut,1995-07-06,CES6054150001,False,14.344,6.853,13.266,21.78,29.709
+first cut,1995-07-06,USINFO,False,4.084,1.36,3.314,5.464,8.217
+first cut,1995-07-06,PAYEMS,False,2.392,0.793,2.222,3.329,4.768
+first cut,1995-07-06,SWE_POSTINGS,False,,,,,
+first cut,1995-07-06,JTS540099HIR (3m avg),False,,,,,
+first cut,1995-07-06,CGBD2024 (12m avg),False,,,,,
+first hike,1997-03-25,CES6054150001,False,16.193,7.605,15.3,24.314,31.699
+first hike,1997-03-25,USINFO,False,4.743,2.081,4.276,6.271,9.16
+first hike,1997-03-25,PAYEMS,False,2.489,1.29,2.569,3.822,4.991
+first hike,1997-03-25,SWE_POSTINGS,False,,,,,
+first hike,1997-03-25,JTS540099HIR (3m avg),False,,,,,
+first hike,1997-03-25,CGBD2024 (12m avg),False,,,,,
+last hike,1997-03-25,CES6054150001,False,16.193,7.605,15.3,24.314,31.699
+last hike,1997-03-25,USINFO,False,4.743,2.081,4.276,6.271,9.16
+last hike,1997-03-25,PAYEMS,False,2.489,1.29,2.569,3.822,4.991
+last hike,1997-03-25,SWE_POSTINGS,False,,,,,
+last hike,1997-03-25,JTS540099HIR (3m avg),False,,,,,
+last hike,1997-03-25,CGBD2024 (12m avg),False,,,,,
+first cut,1998-09-29,CES6054150001,False,16.709,7.385,14.176,18.836,23.406
+first cut,1998-09-29,USINFO,False,4.19,2.889,7.0,10.255,12.594
+first cut,1998-09-29,PAYEMS,False,2.532,1.169,2.36,3.763,4.318
+first cut,1998-09-29,SWE_POSTINGS,False,,,,,
+first cut,1998-09-29,JTS540099HIR (3m avg),False,,,,,
+first cut,1998-09-29,CGBD2024 (12m avg),False,,,,,
+first hike,1999-06-30,CES6054150001,False,15.916,5.003,9.36,14.786,14.877
+first hike,1999-06-30,USINFO,False,5.929,3.662,6.729,8.498,6.729
+first hike,1999-06-30,PAYEMS,False,2.358,1.308,2.282,2.775,2.461
+first hike,1999-06-30,SWE_POSTINGS,False,,,,,
+first hike,1999-06-30,JTS540099HIR (3m avg),False,,,,,
+first hike,1999-06-30,CGBD2024 (12m avg),False,,,,,
+last hike,2000-05-16,CES6054150001,True,10.431,5.133,7.14,-0.355,-6.754
+last hike,2000-05-16,USINFO,True,6.397,1.918,1.319,-2.21,-5.633
+last hike,2000-05-16,PAYEMS,True,2.524,0.341,0.229,-0.73,-1.121
+last hike,2000-05-16,SWE_POSTINGS,True,,,,,
+last hike,2000-05-16,JTS540099HIR (3m avg),True,,,,,
+last hike,2000-05-16,CGBD2024 (12m avg),True,,,,,
+first cut,2001-01-03,CES6054150001,True,9.857,-2.206,-10.105,-14.402,-17.23
+first cut,2001-01-03,USINFO,True,4.379,-2.51,-5.997,-9.313,-12.835
+first cut,2001-01-03,PAYEMS,True,1.283,-0.401,-1.399,-1.61,-1.618
+first cut,2001-01-03,SWE_POSTINGS,True,,,,,
+first cut,2001-01-03,JTS540099HIR (3m avg),True,,-0.2,-0.8,-0.867,-0.567
+first cut,2001-01-03,CGBD2024 (12m avg),True,,-0.008,1.092,1.375,1.225
+first hike,2004-06-30,CES6054150001,False,2.234,3.057,3.964,6.888,11.512
+first hike,2004-06-30,USINFO,False,-1.456,-1.899,-2.551,-2.715,-3.241
+first hike,2004-06-30,PAYEMS,False,1.228,0.632,1.621,2.521,3.389
+first hike,2004-06-30,SWE_POSTINGS,False,,,,,
+first hike,2004-06-30,JTS540099HIR (3m avg),False,0.067,0.3,0.7,0.3,1.0
+first hike,2004-06-30,CGBD2024 (12m avg),False,0.117,-0.408,-0.817,-1.025,-1.417
+last hike,2006-06-29,CES6054150001,False,7.548,2.503,6.54,10.015,11.566
+last hike,2006-06-29,USINFO,False,-0.689,-0.066,0.066,-0.33,-1.16
+last hike,2006-06-29,PAYEMS,False,1.768,0.667,1.263,1.498,0.995
+last hike,2006-06-29,SWE_POSTINGS,False,,,,,
+last hike,2006-06-29,JTS540099HIR (3m avg),False,0.3,-0.267,-0.6,-0.533,-1.1
+last hike,2006-06-29,CGBD2024 (12m avg),False,-0.6,0.2,0.408,0.633,0.7
+first cut,2007-09-18,CES6054150001,True,6.426,2.794,3.479,2.154,1.699
+first cut,2007-09-18,USINFO,True,0.099,-0.33,-2.303,-5.667,-9.041
+first cut,2007-09-18,PAYEMS,True,0.926,0.116,-0.974,-4.143,-5.855
+first cut,2007-09-18,SWE_POSTINGS,True,,,,,
+first cut,2007-09-18,JTS540099HIR (3m avg),True,0.133,-0.667,-1.1,-1.733,-1.7
+first cut,2007-09-18,CGBD2024 (12m avg),True,0.683,0.158,0.2,1.325,2.95
+first hike,2015-12-16,CES6054150001,False,5.098,2.104,3.741,4.689,6.054
+first hike,2015-12-16,USINFO,False,0.873,1.438,2.008,1.795,2.043
+first hike,2015-12-16,PAYEMS,False,1.914,0.745,1.616,2.421,3.06
+first hike,2015-12-16,SWE_POSTINGS,False,,,,,
+first hike,2015-12-16,JTS540099HIR (3m avg),False,0.7,-0.3,-0.4,-0.133,-0.6
+first hike,2015-12-16,CGBD2024 (12m avg),False,-1.333,-0.375,-0.508,-0.617,-0.692
+last hike,2018-12-20,CES6054150001,False,3.827,2.081,2.711,0.615,3.094
+last hike,2018-12-20,USINFO,False,1.164,0.838,1.393,-8.373,-4.998
+last hike,2018-12-20,PAYEMS,False,1.538,0.685,1.316,-8.449,-4.968
+last hike,2018-12-20,SWE_POSTINGS,False,,,,,
+last hike,2018-12-20,JTS540099HIR (3m avg),False,0.033,0.0,0.067,0.333,0.5
+last hike,2018-12-20,CGBD2024 (12m avg),False,0.192,-0.092,-0.292,2.908,5.467
+first cut,2019-08-01,CES6054150001,True,4.084,0.795,-1.628,1.46,5.084
+first cut,2019-08-01,USINFO,True,0.876,1.558,-8.179,-3.589,1.318
+first cut,2019-08-01,PAYEMS,True,1.259,0.741,-7.091,-5.29,-2.583
+first cut,2019-08-01,SWE_POSTINGS,True,,,,,
+first cut,2019-08-01,JTS540099HIR (3m avg),True,0.133,-0.133,0.333,0.2,0.633
+first cut,2019-08-01,CGBD2024 (12m avg),True,0.367,-0.292,4.175,6.033,2.875
+first hike,2022-03-17,CES6054150001,False,7.498,1.337,1.911,0.817,0.135
+first hike,2022-03-17,USINFO,False,8.575,2.519,1.022,-1.435,-2.245
+first hike,2022-03-17,PAYEMS,False,4.794,1.487,2.493,3.316,3.985
+first hike,2022-03-17,SWE_POSTINGS,False,71.186,-27.391,-80.238,-108.522,-117.323
+first hike,2022-03-17,JTS540099HIR (3m avg),False,0.4,-0.8,-1.2,-1.433,-1.4
+first hike,2022-03-17,CGBD2024 (12m avg),False,-5.442,-0.917,-0.583,-0.692,-0.542
+last hike,2023-07-27,CES6054150001,False,0.552,-0.968,-1.144,-1.813,-3.083
+last hike,2023-07-27,USINFO,False,-3.052,-1.274,-2.839,-4.22,-4.777
+last hike,2023-07-27,PAYEMS,False,1.922,0.632,1.087,1.416,1.589
+last hike,2023-07-27,SWE_POSTINGS,False,-88.345,-15.101,-17.491,-21.345,-24.375
+last hike,2023-07-27,JTS540099HIR (3m avg),False,-0.967,0.133,-0.367,-0.1,0.1
+last hike,2023-07-27,CGBD2024 (12m avg),False,-0.175,0.208,0.692,1.017,1.058
+first cut,2024-09-19,CES6054150001,False,-0.772,-1.184,-2.073,-2.829,-3.626
+first cut,2024-09-19,USINFO,False,-2.45,-1.248,-1.527,-3.863,-5.925
+first cut,2024-09-19,PAYEMS,False,0.951,0.294,0.402,0.466,0.731
+first cut,2024-09-19,SWE_POSTINGS,False,-10.78,-10.748,-6.908,3.302,11.018
+first cut,2024-09-19,JTS540099HIR (3m avg),False,-0.2,0.4,0.167,0.0,0.033
+first cut,2024-09-19,CGBD2024 (12m avg),False,0.675,0.342,0.467,,
+first hike,2026-09-17,CES6054150001,False,-1.553,,,,
+first hike,2026-09-17,USINFO,False,-4.397,,,,
+first hike,2026-09-17,PAYEMS,False,0.329,,,,
+first hike,2026-09-17,SWE_POSTINGS,False,17.926,,,,
+first hike,2026-09-17,JTS540099HIR (3m avg),False,-0.133,,,,
+first hike,2026-09-17,CGBD2024 (12m avg),False,,,,,

@@ -1,0 +1,103 @@
+forecast_id,provider,variable,forecast_type,published_at,as_of,target_period,value,value_low,value_high,units,basis,source_id,confidence_notes,status
+F001,FOMC participants,Real GDP growth,SEP median,2026-12-09,2026-12-09,2027,2.5,2.2,2.5,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F002,FOMC participants,Real GDP growth,SEP median,2026-12-09,2026-12-09,2028,2.2,2.2,2.4,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F003,FOMC participants,Real GDP growth,SEP median,2026-12-09,2026-12-09,2029,2.3,2.1,2.4,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F004,FOMC participants,Real GDP growth,SEP median,2026-12-09,2026-12-09,longer run,2.2,2.0,2.2,percent,Q4/Q4 (not year-specific),SEP-20261209,low/high = central tendency,published
+F005,FOMC participants,Unemployment rate,SEP median,2026-12-09,2026-12-09,2027,4.2,4.1,4.4,percent,Q4 average,SEP-20261209,low/high = central tendency,published
+F006,FOMC participants,Unemployment rate,SEP median,2026-12-09,2026-12-09,2028,4.2,4.1,4.5,percent,Q4 average,SEP-20261209,low/high = central tendency,published
+F007,FOMC participants,Unemployment rate,SEP median,2026-12-09,2026-12-09,2029,4.2,4.0,4.3,percent,Q4 average,SEP-20261209,low/high = central tendency,published
+F008,FOMC participants,Unemployment rate,SEP median,2026-12-09,2026-12-09,longer run,4.2,4.0,4.3,percent,Q4 average (not year-specific),SEP-20261209,low/high = central tendency,published
+F009,FOMC participants,Core PCE inflation,SEP median,2026-12-09,2026-12-09,2027,2.7,2.6,2.9,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F010,FOMC participants,Core PCE inflation,SEP median,2026-12-09,2026-12-09,2028,2.3,2.2,2.4,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F011,FOMC participants,Core PCE inflation,SEP median,2026-12-09,2026-12-09,2029,2.0,2.0,2.1,percent,Q4/Q4,SEP-20261209,low/high = central tendency,published
+F012,FOMC participants,Federal funds rate,SEP median,2026-12-09,2026-12-09,2027,4.6,4.6,4.9,percent,year-end target midpoint,SEP-20261209,low/high = central tendency,published
+F013,FOMC participants,Federal funds rate,SEP median,2026-12-09,2026-12-09,2028,4.1,3.9,4.6,percent,year-end target midpoint,SEP-20261209,low/high = central tendency,published
+F014,FOMC participants,Federal funds rate,SEP median,2026-12-09,2026-12-09,2029,3.6,3.4,3.9,percent,year-end target midpoint,SEP-20261209,low/high = central tendency,published
+F015,FOMC participants,Federal funds rate,SEP median,2026-12-09,2026-12-09,longer run,3.4,3.1,3.6,percent,year-end target midpoint (not year-specific),SEP-20261209,low/high = central tendency,published
+F016,FOMC participants,Real GDP growth,SEP median,2026-09-16,2026-09-16,2027,2.4,2.2,2.6,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F017,FOMC participants,Real GDP growth,SEP median,2026-09-16,2026-09-16,2028,2.2,2.1,2.3,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F018,FOMC participants,Real GDP growth,SEP median,2026-09-16,2026-09-16,2029,2.1,2.0,2.2,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F019,FOMC participants,Real GDP growth,SEP median,2026-09-16,2026-09-16,longer run,2.0,2.0,2.2,percent,Q4/Q4 (not year-specific),SEP-20260916,low/high = central tendency,published
+F020,FOMC participants,Unemployment rate,SEP median,2026-09-16,2026-09-16,2027,4.1,4.0,4.2,percent,Q4 average,SEP-20260916,low/high = central tendency,published
+F021,FOMC participants,Unemployment rate,SEP median,2026-09-16,2026-09-16,2028,4.1,4.0,4.2,percent,Q4 average,SEP-20260916,low/high = central tendency,published
+F022,FOMC participants,Unemployment rate,SEP median,2026-09-16,2026-09-16,2029,4.1,4.0,4.3,percent,Q4 average,SEP-20260916,low/high = central tendency,published
+F023,FOMC participants,Unemployment rate,SEP median,2026-09-16,2026-09-16,longer run,4.2,4.0,4.3,percent,Q4 average (not year-specific),SEP-20260916,low/high = central tendency,published
+F024,FOMC participants,Core PCE inflation,SEP median,2026-09-16,2026-09-16,2027,2.5,2.3,2.6,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F025,FOMC participants,Core PCE inflation,SEP median,2026-09-16,2026-09-16,2028,2.2,2.0,2.2,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F026,FOMC participants,Core PCE inflation,SEP median,2026-09-16,2026-09-16,2029,2.0,2.0,2.0,percent,Q4/Q4,SEP-20260916,low/high = central tendency,published
+F027,FOMC participants,Federal funds rate,SEP median,2026-09-16,2026-09-16,2027,4.1,3.6,4.4,percent,year-end target midpoint,SEP-20260916,low/high = central tendency,published
+F028,FOMC participants,Federal funds rate,SEP median,2026-09-16,2026-09-16,2028,3.9,3.1,4.1,percent,year-end target midpoint,SEP-20260916,low/high = central tendency,published
+F029,FOMC participants,Federal funds rate,SEP median,2026-09-16,2026-09-16,2029,3.6,3.1,3.6,percent,year-end target midpoint,SEP-20260916,low/high = central tendency,published
+F030,FOMC participants,Federal funds rate,SEP median,2026-09-16,2026-09-16,longer run,3.2,3.0,3.6,percent,year-end target midpoint (not year-specific),SEP-20260916,low/high = central tendency,published
+F031,CBO,Real GDP growth,official baseline,2026-12,2026-12-07,2027,2.2,,,percent,Q4/Q4,CBO-63032,,published
+F032,CBO,Real GDP growth,official baseline,2026-12,2026-12-07,2028,2.2,,,percent,Q4/Q4,CBO-63032,,published
+F033,CBO,Real GDP growth,official baseline,2026-12,2026-12-07,2029,2.0,,,percent,Q4/Q4,CBO-63032,,published
+F034,CBO,Core PCE inflation,official baseline,2026-12,2026-12-07,2027,2.5,,,percent,Q4/Q4,CBO-63032,,published
+F035,CBO,Core PCE inflation,official baseline,2026-12,2026-12-07,2028,2.2,,,percent,Q4/Q4,CBO-63032,,published
+F036,CBO,Core PCE inflation,official baseline,2026-12,2026-12-07,2029,2.1,,,percent,Q4/Q4,CBO-63032,,published
+F037,CBO,Unemployment rate,official baseline,2026-12,2026-12-07,2027,4.0,,,percent,Q4 average,CBO-63032,,published
+F038,CBO,Unemployment rate,official baseline,2026-12,2026-12-07,2028,4.1,,,percent,Q4 average,CBO-63032,,published
+F039,CBO,Unemployment rate,official baseline,2026-12,2026-12-07,2029,4.1,,,percent,Q4 average,CBO-63032,,published
+F040,CBO,Federal funds rate,official baseline,2026-12,2026-12-07,2027,4.4,,,percent,"Q4 average, effective",CBO-63032,,published
+F041,CBO,Federal funds rate,official baseline,2026-12,2026-12-07,2028,4.2,,,percent,"Q4 average, effective",CBO-63032,,published
+F042,CBO,Federal funds rate,official baseline,2026-12,2026-12-07,2029,4.1,,,percent,"Q4 average, effective",CBO-63032,,published
+F043,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026-11-16,2027,2.3,,,percent,annual average,SPF-2026Q4,new,published
+F044,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026-11-16,2028,2.1,,,percent,annual average,SPF-2026Q4,new,published
+F045,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026-11-16,2029,2.2,,,percent,annual average,SPF-2026Q4,new,published
+F046,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026-11-16,2027,4.3,,,percent,annual average,SPF-2026Q4,new,published
+F047,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026-11-16,2028,4.2,,,percent,annual average,SPF-2026Q4,new,published
+F048,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026-11-16,2029,4.3,,,percent,annual average,SPF-2026Q4,new,published
+F049,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026-11-16,2027,2.5,,,percent,Q4/Q4,SPF-2026Q4,new,published
+F050,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026-11-16,2028,2.2,,,percent,Q4/Q4,SPF-2026Q4,new,published
+F051,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026-11-16,2029,Unknown,,,percent,Q4/Q4,SPF-2026Q4,new,Unknown
+F052,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026Q3,2027,2.2,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F053,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026Q3,2028,2.1,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F054,Survey of Professional Forecasters,Real GDP growth,survey median,2026-11-16,2026Q3,2029,2.4,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F055,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026Q3,2027,4.3,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F056,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026Q3,2028,4.2,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F057,Survey of Professional Forecasters,Unemployment rate,survey median,2026-11-16,2026Q3,2029,4.3,,,percent,annual average,SPF-2026Q4,previous (Q3 survey),published
+F058,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026Q3,2027,2.4,,,percent,Q4/Q4,SPF-2026Q4,previous (Q3 survey),published
+F059,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026Q3,2028,2.2,,,percent,Q4/Q4,SPF-2026Q4,previous (Q3 survey),published
+F060,Survey of Professional Forecasters,Core PCE inflation,survey median,2026-11-16,2026Q3,2029,Unknown,,,percent,Q4/Q4,SPF-2026Q4,previous (Q3 survey),Unknown
+F061,Survey of Professional Forecasters,Probability of a negative GDP quarter,survey mean,2026-11-16,2026-11-16,2027Q4,21.8,,,percent,single quarter,SPF-2026Q4,,published
+F062,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,2027-01-27 meeting,4.33,,,percent,"implied effective rate, includes risk premium",CONDOR,third-party calculation,published
+F063,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,2027-03-17 meeting,4.52,,,percent,"implied effective rate, includes risk premium",CONDOR,third-party calculation,published
+F064,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,2027-04-28 meeting,4.61,,,percent,"implied effective rate, includes risk premium",CONDOR,third-party calculation,published
+F065,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,"terminal, within path to 2028",4.76,,,percent,"implied effective rate, includes risk premium",CONDOR,third-party calculation,published
+F066,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,2028 year-end,Unknown,,,percent,,CONDOR,no value on the accessible page,Unknown
+F067,Futures/OIS market,Federal funds rate,market-implied,2026-12-23,2026-12-23,2029 year-end,Unknown,,,percent,,CONDOR,no value on the accessible page,Unknown
+F068,Morgan Stanley,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.875,4.75,5.0,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar, Apr",published
+F069,J.P. Morgan,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F070,UBS (Global Research),Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F071,Barclays,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F072,Goldman Sachs,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.125,4.0,4.25,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hike Mar, cut Nov",published
+F073,BofA,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F074,Deutsche Bank,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F075,Nomura,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.625,4.5,4.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hikes Jan, Mar",published
+F076,Macquarie,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.375,4.25,4.5,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,hike Jan,published
+F077,Societe Generale,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.375,4.25,4.5,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,hike Jan,published
+F078,HSBC,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.125,4.0,4.25,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,no change,published
+F079,Wells Fargo,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.125,4.0,4.25,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,no change,published
+F080,Standard Chartered,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.125,4.0,4.25,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,no change,published
+F081,Citigroup,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,3.625,3.5,3.75,percent,target range after all listed 2027 moves; midpoint derived,RTRS-FACTBOX,"hike Jan, cuts Jun, Sep, Nov",published
+F082,UBS (Global Wealth Management),Federal funds rate,sell-side base,2026-12-10,2026-12-10,2027,4.375,4.25,4.5,percent,target range after listed 2027 moves,RTRS-FACTBOX,same group as UBS Global Research: excluded from the count,superseded
+F083,UBS (Global Wealth Management),Federal funds rate,sell-side base,2026-12-11,2026-12-11,2027,4.625,4.5,4.75,percent,target range after listed 2027 moves; derived from two 25 bp hikes,RTRS-UBS,same group as UBS Global Research: excluded from the count,"published, not counted"
+F084,Goldman Sachs,Federal funds rate,sell-side base,2026-11-13,2026-11-13,2027 peak,4.375,4.25,4.5,percent,peak target range,GS-20261113,"hikes Dec 2026 and Mar 2027, first cut Dec 2027",previous vintage
+F085,Goldman Sachs,Federal funds rate,sell-side base,2026-11-13,2026-11-13,2028,3.375,3.25,3.5,percent,terminal target range after three 2028 cuts,GS-20261113,predates the December FOMC,published
+F086,Goldman Sachs,Core PCE inflation,sell-side base,2026-11-13,2026-11-13,2027,2.4,,,percent,end-2027,GS-20261113,,published
+F087,Morgan Stanley,Federal funds rate,sell-side base,2026-11-18,2026-11-18,2027 peak,4.375,4.25,4.5,percent,peak target range,MS-20261118,raised by 50 bp to 4.75-5.00 by 2026-12-10,previous vintage
+F088,Morgan Stanley,Federal funds rate,sell-side base,2026-11-18,2026-11-18,2028,Unknown,,,percent,,MS-20261118,"'modest rate cutting cycle in 2028', not quantified",Unknown
+F089,Morgan Stanley,Real GDP growth,sell-side base,2026-11-18,2026-11-18,2027,2.5,,,percent,basis not stated on page,MS-20261118,,published
+F090,Morgan Stanley,Core inflation (measure not named),sell-side base,2026-11-18,2026-11-18,2027,2.6,,,percent,basis not stated on page,MS-20261118,,published
+F091,Morgan Stanley,Real GDP growth,sell-side base,2026-11-18,2026-11-18,2028,2.7,,,percent,basis not stated on page,MS-20261118,,published
+F092,Morgan Stanley,Core inflation (measure not named),sell-side base,2026-11-18,2026-11-18,2028,2.2,,,percent,basis not stated on page,MS-20261118,,published
+F093,J.P. Morgan,Real GDP growth,sell-side base,2026-12-07,2026-12-07,2027,2.0,,,percent,"'about', basis not stated",JPM-20261207,,published
+F094,J.P. Morgan,Core PCE inflation,sell-side base,2026-12-07,2026-12-07,2027,2.5,2.5,2.7,percent,"annualized; economics desk 2.5, rates desk 2.7",JPM-20261207,,published
+F095,Barclays,Federal funds rate,sell-side base,2026-12-10,2026-12-10,2028,4.125,4.0,4.25,percent,"year-end target range, derived: 4.50-4.75 less cuts in Sep and Nov 2028",RTRS-BARC,,published
+F096,J.P. Morgan,Federal funds rate,sell-side base,,,2028,Unknown,,,percent,,RTRS-FACTBOX,no public number found,Unknown
+F097,UBS (Global Research),Federal funds rate,sell-side base,,,2028,Unknown,,,percent,,RTRS-FACTBOX,no public number found,Unknown
+F098,J.P. Morgan,Federal funds rate,sell-side base,,,2029,Unknown,,,percent,,RTRS-FACTBOX,no public number found; not extrapolated,Unknown
+F099,Goldman Sachs,Federal funds rate,sell-side base,,,2029,Unknown,,,percent,,RTRS-FACTBOX,no public number found; not extrapolated,Unknown
+F100,Morgan Stanley,Federal funds rate,sell-side base,,,2029,Unknown,,,percent,,RTRS-FACTBOX,no public number found; not extrapolated,Unknown
+F101,UBS (Global Research),Federal funds rate,sell-side base,,,2029,Unknown,,,percent,,RTRS-FACTBOX,no public number found; not extrapolated,Unknown
+F102,Barclays,Federal funds rate,sell-side base,,,2029,Unknown,,,percent,,RTRS-FACTBOX,no public number found; not extrapolated,Unknown

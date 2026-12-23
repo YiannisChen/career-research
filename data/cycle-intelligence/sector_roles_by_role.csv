@@ -1,0 +1,8 @@
+role,postings,companies,intern,new_grad,early_companies,early_pct,early_non_phd,early_non_phd_no_citizen_rule,early_non_phd_text_llm,unlevelled_le2y,senior_pct,median_years,years_known_pct,text_mentions_llm_pct
+AI application engineering,380.0,73.0,44.0,5.0,25.0,12.9,29.0,28.0,14.0,15.0,53.7,5.0,63.7,62.6
+AI evaluation and observability,47.0,27.0,2.0,0.0,2.0,4.3,2.0,2.0,1.0,2.0,61.7,5.0,53.2,53.2
+AI infrastructure,183.0,48.0,1.0,0.0,1.0,0.5,1.0,1.0,0.0,5.0,55.7,5.0,65.0,47.0
+Agentic systems,113.0,42.0,1.0,2.0,2.0,2.7,3.0,3.0,3.0,0.0,51.3,6.0,58.4,83.2
+Backend and distributed systems,904.0,86.0,13.0,6.0,8.0,2.1,19.0,11.0,5.0,55.0,59.7,5.0,74.8,26.0
+Enterprise AI integration,380.0,66.0,6.0,8.0,6.0,3.7,14.0,9.0,6.0,19.0,30.3,5.0,72.9,46.3
+General and other SWE,1066.0,88.0,44.0,19.0,27.0,5.9,62.0,51.0,15.0,61.0,57.4,5.0,70.6,28.7

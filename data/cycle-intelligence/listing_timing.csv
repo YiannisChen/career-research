@@ -1,0 +1,33 @@
+kind,year,group,n,median_date,by_09-01,by_10-01,by_11-01,by_12-01
+intern,2023,全部,965,09-29,21.3,50.4,72.1,90.7
+intern,2024,全部,1163,10-03,12.1,47.2,72.0,89.4
+intern,2025,全部,3431,10-03,15.6,46.9,70.4,87.1
+intern,2025,AI infrastructure,11,11-04,9.1,9.1,9.1,90.9
+intern,2025,AI labs and applications,11,09-11,9.1,81.8,100.0,100.0
+intern,2025,Big Tech,226,10-26,10.6,28.8,59.3,79.6
+intern,2025,Data platforms and SaaS,98,09-19,27.6,60.2,79.6,91.8
+intern,2025,Defense and aerospace,303,09-29,8.3,51.2,72.9,91.7
+intern,2025,Traditional enterprise,226,10-16,10.2,39.8,66.4,82.7
+intern,2026,全部,4050,10-02,17.7,48.2,69.9,86.5
+intern,2026,AI infrastructure,7,10-07,0.0,28.6,71.4,100.0
+intern,2026,AI labs and applications,16,10-02,18.8,43.8,93.8,93.8
+intern,2026,Big Tech,317,10-09,15.5,41.6,68.1,82.0
+intern,2026,Data platforms and SaaS,66,09-27,21.2,51.5,81.8,98.5
+intern,2026,Defense and aerospace,407,09-22,19.7,57.2,79.1,91.4
+intern,2026,Traditional enterprise,211,09-29,15.6,51.7,79.1,91.5
+new grad,2023,全部,160,09-12,40.0,65.6,83.1,91.9
+new grad,2024,全部,285,10-04,18.2,45.3,69.5,89.1
+new grad,2025,全部,2026,10-30,21.8,37.5,61.3,84.3
+new grad,2025,AI infrastructure,6,10-25,33.3,33.3,50.0,83.3
+new grad,2025,AI labs and applications,20,09-07,25.0,75.0,95.0,100.0
+new grad,2025,Big Tech,165,11-13,16.4,24.2,44.2,75.2
+new grad,2025,Data platforms and SaaS,41,10-17,14.6,46.3,58.5,87.8
+new grad,2025,Defense and aerospace,285,10-31,12.3,31.6,51.2,78.2
+new grad,2025,Traditional enterprise,111,11-01,12.6,28.8,49.5,78.4
+new grad,2026,全部,3042,09-24,33.3,53.1,73.1,88.0
+new grad,2026,AI infrastructure,4,09-17,25.0,100.0,100.0,100.0
+new grad,2026,AI labs and applications,22,10-07,4.5,36.4,86.4,95.5
+new grad,2026,Big Tech,211,10-19,23.7,37.9,60.7,78.7
+new grad,2026,Data platforms and SaaS,28,10-19,14.3,39.3,67.9,89.3
+new grad,2026,Defense and aerospace,506,09-14,37.5,58.9,79.4,90.9
+new grad,2026,Traditional enterprise,143,09-14,24.5,65.0,81.1,90.2

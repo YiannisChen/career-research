@@ -1,0 +1,24 @@
+item,favourable,base,unfavourable,unit,source_id,evidence,notes
+tuition_per_credit,1922,1922,1922,USD,NEU-TUITION,sourced,"2026-27 rate, Khoury graduate programs; 2025-26 was 1,875 (+2.5%). 2027-28 not published"
+credits,32,32,32,credits,NEU-MSCS,sourced,MSCS total
+scholarship,0.25,0.25,0.15,share of tuition,NEU-SV; JOURNAL,confirmed by the candidate,"25% confirmed by the candidate on 2026-12-23. Campus page shows 15% for Spring 2027 entrants, kept as the sensitivity case"
+health_plan_per_year,0,3049,3049,USD,NEU-TUITION,sourced,NUSHP 2026-27; may be waived with equivalent cover
+health_fee_per_year,225,225,225,USD,NEU-TUITION,sourced,Not verified that it applies at Silicon Valley
+international_fee_once,450,450,450,USD,NEU-TUITION,sourced,One time
+strf_per_1000,2.5,2.5,2.5,"USD per 1,000 of charges",NEU-CATALOG,sourced,California Student Tuition Recovery Fund
+living_per_month,2300,3037,3463,USD,SJSU-COA; NEU-I20,mixed,"Base = SJSU off-campus graduate budget 2026-27 without books, 27,335 over 9 months. High = Northeastern I-20 estimate, 27,700 over 8 months. Low is an assumption (shared room)"
+books_per_year,500,1004,1004,USD,SJSU-COA,sourced,Low is an assumption
+travel_visa_setup,3500,5000,8000,USD,ASSUMPTION,assumption,"Flights, visa, deposit, laptop. Replace with actuals"
+internship_hourly,58,38,38,USD per hour,KHOURY-COOP; REPO-JD,sourced,"Base = average for Khoury master's co-ops 2025-26 (top quarter average 58). Median of company medians in this repo's intern JDs is 58.65, a sample tilted to large firms"
+internship_weeks,12,12,12,weeks,ASSUMPTION,assumption,"40 hours a week, summer 2028"
+coop_weeks,26,26,26,weeks,KHOURY-COOP,sourced,Six-month co-op; no tuition is charged during co-op
+us_salary,150000,125000,94212,"USD per year, base pay",REPO-JD; NACE-MS26,mixed,"High cost case = NACE projected average for CS master's, class of 2026, national. Base is an assumption near the median lower bound (128,000) in this repo's 2027 new-grad JDs. Bonus and stock excluded"
+us_real_raise,0.05,0.03,0.0,per year,ASSUMPTION,assumption,Real growth
+cn_salary,91000,160000,248752,CNY per year,MYCOS-26; NBS-WAGE25,mixed,"91,000 = 7,582 a month, computer jobs, class of 2025 bachelor's. 248,752 = all employees, non-private IT units (128,166 in private units). Base is an assumption between them. Low = favours the US path"
+cn_real_raise,0.03,0.05,0.07,per year,ASSUMPTION,assumption,Real growth
+cn_living_per_month,5000,5000,5000,CNY,ASSUMPTION,assumption,Replace with actuals
+cn_return_premium,0.2,0.0,0.0,share,ASSUMPTION,assumption,Pay premium in China after a US degree without a US job
+fx,6.703,6.703,6.703,CNY per USD,FRED-DEXCHUS,sourced,2026-12-18
+real_discount,0.05,0.05,0.05,per year,ASSUMPTION,assumption,Sensitivity 0% and 10% reported
+opt_fee_initial,0,0,70000,USD,OPT-FEE,sourced,"Proposed, not in force. Charged to the school, which may pass it on"
+opt_fee_stem,0,0,30000,USD,OPT-FEE,sourced,"Proposed, not in force"

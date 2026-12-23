@@ -26,7 +26,8 @@
 
 - [Phase 2 宏观与就业研究任务单](market-trends/phase-2-macro-research-brief.md)：历史利率与就业回测、毕业生供给、AI 结构性变化和复盘要求（待执行）。
 
-- **下一次研究会话执行规范：** [Career Cycle Intelligence PRD](market-trends/cycle-intelligence-prd.md) · [Technical & Research Specification](market-trends/cycle-intelligence-tsd.md)（2026-12-25 计划执行，未开始）。
+- **下一次研究会话执行规范：** [Career Cycle Intelligence PRD](market-trends/cycle-intelligence-prd.md) · [Technical & Research Specification](market-trends/cycle-intelligence-tsd.md)（2026-12-23 已执行）。
+- **研究结果：** [Career Cycle Intelligence 决策简报](market-trends/cycle-intelligence/decision-brief.md) · [全部报告与评审入口](market-trends/cycle-intelligence/README.md)。外部评审和 AI agent 请从后者开始；尚未按[评审标准](market-trends/cycle-intelligence-benchmark.md)打分，不声称全部达标。
 
 独立研究专题，尚待验证，不改变 Phase 1B Review 状态或现有公司结论。
 

@@ -1,0 +1,9 @@
+sector,company
+AI infrastructure,CoreWeave;Crusoe;Lambda;Together AI;Baseten;Modal;Tenstorrent;Pinecone
+AI model labs,OpenAI;Anthropic;Cohere
+AI application,Harvey;Sierra;Decagon;Cognition;Abridge;Glean;Perplexity;ElevenLabs;Writer;Replit;Clay;LangChain;Braintrust;Warp;Scale AI;Snorkel AI
+Data and developer platforms,Databricks;Snowflake;MongoDB;Datadog;Elastic;Cloudflare;Cockroach Labs;Fivetran;Redis;GitLab;Vercel;Supabase;Planetscale;Render;Sentry;Chainguard;Pure Storage;Rubrik
+Enterprise SaaS,Salesforce;HubSpot;Okta;Twilio;UiPath;Veeva;Appian;C3 AI;Zscaler;Vanta;Zip;Asana;Notion;Linear;Figma;Dropbox;Samsara;Verkada;Gusto;Benchling;Toast
+Consumer and fintech platforms,Airbnb;DoorDash;Instacart;Lyft;Pinterest;Reddit;Roblox;Discord;Duolingo;Epic Games;LinkedIn;Stripe;Block;Coinbase;Robinhood;Affirm;Brex;Ramp;Plaid;Chime;SoFi
+Traditional enterprise and finance,Capital One;Jane Street;Hudson River Trading
+Autonomy robotics defense,Waymo;Zoox;Nuro;Figure;Anduril;Palantir;Neuralink

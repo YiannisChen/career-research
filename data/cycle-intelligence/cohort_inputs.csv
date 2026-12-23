@@ -1,0 +1,78 @@
+origin_group,degree_level,CIP_field,geography,cohort_year,metric,count_or_rate,denominator,sample,source_id,as_of
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2016/17,new_enrollment,124888,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2017/18,new_enrollment,117960,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2018/19,new_enrollment,119828,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2019/20,new_enrollment,120332,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2020/21,new_enrollment,66082,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2021/22,new_enrollment,146526,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2022/23,new_enrollment,168920,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2023/24,new_enrollment,176084,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2024/25,new_enrollment,150536,,IIE census,OD26,2026-11-16
+International (F/J and other nonimmigrants),Graduate (master's+doctoral+professional),All,US,2025/26,new_enrollment,112004,,IIE census,OD26,2026-11-16
+International,Master's,All,US,2024/25,total_enrollment,306123,,IIE census,OD26,2026-11-16
+International,Doctoral,All,US,2024/25,total_enrollment,153418,,IIE census,OD26,2026-11-16
+International,Post-completion OPT,All,US,2024/25,total_enrollment,187749,,IIE census,OD26,2026-11-16
+International,STEM OPT,All,US,2024/25,total_enrollment,106504,,IIE census,OD26,2026-11-16
+International,Master's,All,US,2025/26,total_enrollment,237655,,IIE census,OD26,2026-11-16
+International,Doctoral,All,US,2025/26,total_enrollment,158152,,IIE census,OD26,2026-11-16
+International,Post-completion OPT,All,US,2025/26,total_enrollment,196159,,IIE census,OD26,2026-11-16
+International,STEM OPT,All,US,2025/26,total_enrollment,139626,,IIE census,OD26,2026-11-16
+All,Master's,11 Computer and information sciences,US,2014-15,completions,31475,,IPEDS universe,NCES-D17,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2014-15,completions,17352,31475,IPEDS universe,NCES-D17,see source
+All,Master's,14 Engineering,US,2014-15,completions,46117,,IPEDS universe,NCES-D17,see source
+U.S. nonresident,Master's,14 Engineering,US,2014-15,completions,23703,46117,IPEDS universe,NCES-D17,see source
+All,Master's,11 Computer and information sciences,US,2015-16,completions,40128,,IPEDS universe,NCES-D17,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2015-16,completions,25308,40128,IPEDS universe,NCES-D17,see source
+All,Master's,14 Engineering,US,2015-16,completions,51621,,IPEDS universe,NCES-D17,see source
+U.S. nonresident,Master's,14 Engineering,US,2015-16,completions,29265,51621,IPEDS universe,NCES-D17,see source
+All,Master's,11 Computer and information sciences,US,2016-17,completions,46553,,IPEDS universe,NCES-D19,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2016-17,completions,30073,46553,IPEDS universe,NCES-D19,see source
+All,Master's,14 Engineering,US,2016-17,completions,52826,,IPEDS universe,NCES-D19,see source
+U.S. nonresident,Master's,14 Engineering,US,2016-17,completions,30177,52826,IPEDS universe,NCES-D19,see source
+All,Master's,11 Computer and information sciences,US,2017-18,completions,46468,,IPEDS universe,NCES-D19,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2017-18,completions,28818,46468,IPEDS universe,NCES-D19,see source
+All,Master's,14 Engineering,US,2017-18,completions,51721,,IPEDS universe,NCES-D19,see source
+U.S. nonresident,Master's,14 Engineering,US,2017-18,completions,28582,51721,IPEDS universe,NCES-D19,see source
+All,Master's,11 Computer and information sciences,US,2018-19,completions,45671,,IPEDS universe,NCES-D21,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2018-19,completions,25961,45671,IPEDS universe,NCES-D21,see source
+All,Master's,14 Engineering,US,2018-19,completions,49701,,IPEDS universe,NCES-D21,see source
+U.S. nonresident,Master's,14 Engineering,US,2018-19,completions,25891,49701,IPEDS universe,NCES-D21,see source
+All,Master's,11 Computer and information sciences,US,2019-20,completions,51521,,IPEDS universe,NCES-D21,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2019-20,completions,29209,51521,IPEDS universe,NCES-D21,see source
+All,Master's,14 Engineering,US,2019-20,completions,47266,,IPEDS universe,NCES-D21,see source
+U.S. nonresident,Master's,14 Engineering,US,2019-20,completions,23732,47266,IPEDS universe,NCES-D21,see source
+All,Master's,11 Computer and information sciences,US,2020-21,completions,54174,,IPEDS universe,NCES-D23,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2020-21,completions,28810,54174,IPEDS universe,NCES-D23,see source
+All,Master's,14 Engineering,US,2020-21,completions,47277,,IPEDS universe,NCES-D23,see source
+U.S. nonresident,Master's,14 Engineering,US,2020-21,completions,22910,47277,IPEDS universe,NCES-D23,see source
+All,Master's,11 Computer and information sciences,US,2021-22,completions,51338,,IPEDS universe,NCES-D23,see source
+U.S. nonresident,Master's,11 Computer and information sciences,US,2021-22,completions,22891,51338,IPEDS universe,NCES-D23,see source
+All,Master's,14 Engineering,US,2021-22,completions,42997,,IPEDS universe,NCES-D23,see source
+U.S. nonresident,Master's,14 Engineering,US,2021-22,completions,16208,42997,IPEDS universe,NCES-D23,see source
+All,Bachelor's,11 Computer and information sciences,US,2015-16,completions,64402,,IPEDS universe,NCES-325.35,see source
+All,Bachelor's,11 Computer and information sciences,US,2017-18,completions,79597,,IPEDS universe,NCES-325.35,see source
+All,Bachelor's,11 Computer and information sciences,US,2019-20,completions,97054,,IPEDS universe,NCES-325.35,see source
+All,Bachelor's,11 Computer and information sciences,US,2020-21,completions,104883,,IPEDS universe,NCES-325.35,see source
+All,Bachelor's,11 Computer and information sciences,US,2021-22,completions,108503,,IPEDS universe,NCES-325.35,see source
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2021,total_enrollment yoy %,4.3,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,Graduate,11 Computer and information sciences,US,Fall 2021,total_enrollment yoy %,16.3,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2022,total_enrollment yoy %,10.4,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,Graduate,11 Computer and information sciences,US,Fall 2022,total_enrollment yoy %,18.5,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2023,total_enrollment yoy %,9.4,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,Graduate,11 Computer and information sciences,US,Fall 2023,total_enrollment yoy %,13.2,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2024,total_enrollment yoy %,5.0,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,Graduate,11 Computer and information sciences,US,Fall 2024,total_enrollment yoy %,0.9,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2025,total_enrollment yoy %,-8.1,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,Graduate,11 Computer and information sciences,US,Fall 2025,total_enrollment yoy %,-14.0,,Clearinghouse participants,NSC-HIST,2026-01-15
+All,"Undergraduate, 4-year",11 Computer and information sciences,US,Fall 2026,total_enrollment yoy %,-12.4,,Clearinghouse participants,NSC-2026F,2026-10-29
+All,Graduate,11 Computer and information sciences,US,Fall 2026,total_enrollment yoy %,-10.4,,Clearinghouse participants,NSC-2026F,2026-10-29
+All,Master's,CS,US,2025,completions,23180,,CRA respondents,CRA-2025,2025
+Nonresident,Master's,CS,US,2025,completions share %,59.9,23180,CRA respondents,CRA-2025,2025
+All,Master's,CS,US,2025,new_enrollment yoy %,-10.3,,CRA longitudinal cohort,CRA-2025,2025
+All,Master's,CS,US,2025,total_enrollment yoy %,-26.2,35735,CRA longitudinal cohort,CRA-2025,2025
+International,All levels,All,US,Fall 2026,new_enrollment yoy %,-15,,800+ institutions,OD26-SNAP,2026-11-16
+International,Graduate,All,US,Fall 2026,total_enrollment yoy %,-15,,800+ institutions,OD26-SNAP,2026-11-16
+International,OPT,All,US,Fall 2026,total_enrollment yoy %,-6,,800+ institutions,OD26-SNAP,2026-11-16
+International,Master's,All,US,Oct 2026,active SEVIS records yoy %,-14.8,,all active records,SEVIS-SEC,2026-10
+International,Master's,11 / 14,US,2022-23 onward,completions,Unknown,,,NCES-325.35,2026-12-23
+International,Master's,11 / 14,US,2025-2026,applications / offers / yield,Unknown,,,NCES-325.35,2026-12-23
