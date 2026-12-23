@@ -1,0 +1,105 @@
+"""Charts from the panel and the result tables. Static PNG, light surface, one y axis per panel."""
+import numpy as np, pandas as pd
+import logging, matplotlib; matplotlib.use("Agg"); logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
+from build_panel import load_panel
+from series import CHARTS, OUT
+
+C = ["#257de0", "#00b894", "#f47230"]; INK, SUB, GRID, SURF = "#191919", "#666666", "#e6e6e6", "#ffffff"
+cjk = [f.name for f in fm.fontManager.ttflist if any(k in f.name for k in ("Noto Sans CJK", "WenQuanYi", "PingFang", "Microsoft YaHei"))]
+plt.rcParams.update({"font.family": cjk[:1] + ["DejaVu Sans"], "axes.unicode_minus": False, "figure.facecolor": SURF, "axes.facecolor": SURF, "axes.edgecolor": GRID, "axes.labelcolor": SUB, "xtick.color": SUB, "ytick.color": SUB,
+                     "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True, "grid.color": GRID, "grid.linewidth": .8, "lines.linewidth": 2, "font.size": 10, "axes.titlesize": 11, "axes.titlelocation": "left", "legend.frameon": False})
+
+def shade(ax, rec):
+    r = rec.fillna(0); on = r.index[(r == 1) & (r.shift(1, fill_value=0) == 0)]; off = r.index[(r == 1) & (r.shift(-1, fill_value=0) == 0)]
+    for a, b in zip(on, off): ax.axvspan(a, b, color="#d9d8d2", lw=0, alpha=.6)
+
+def save(fig, name, title, src):
+    fig.suptitle(title, x=.01, ha="left", fontsize=13, fontweight="bold"); fig.text(.01, .005, src, fontsize=8, color=SUB, ha="left", va="bottom")
+    fig.tight_layout(rect=(0, .02 + .02 * src.count("\n"), 1, .97)); fig.savefig(CHARTS / f"{name}.png", dpi=160); plt.close(fig)
+
+def yoy(p, k): return 100 * (np.log(p[k]) - np.log(p[k].shift(12)))
+
+def main():
+    CHARTS.mkdir(parents=True, exist_ok=True); p = load_panel(); a = p["1990":]
+    fig, ax = plt.subplots(3, 1, figsize=(10, 9), sharex=True)
+    ax[0].plot(a.FEDFUNDS, color=C[0]); ax[0].set_title("联邦基金有效利率，%")
+    ax[1].plot(yoy(p, "CES6054150001")["1991":], color=C[0], label="计算机系统设计"); ax[1].plot(yoy(p, "PAYEMS")["1991":], color=C[2], label="全部非农"); ax[1].axhline(0, color=SUB, lw=.8); ax[1].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .98)); ax[1].set_title("雇员人数同比，对数 %")
+    ax[2].plot(a.JTS540099HIR.rolling(3).mean(), color=C[0], label="专业与商业服务"); ax[2].plot(a.JTSHIR.rolling(3).mean(), color=C[2], label="全部非农"); ax[2].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .98)); ax[2].set_title("JOLTS 招聘率（hires），占雇员 %，3 个月平均，2001 年起")
+    for x in ax: shade(x, a.USREC)
+    save(fig, "01-rates-vs-tech-labor", "降息不等于科技就业回升：1990–2026", "月度，季调（利率除外），截至 2026-11（JOLTS 2026-10）。灰色为 NBER 衰退。来源：Fed、BLS、NBER，经 FRED。\n计算机系统设计为 NAICS 5415 全部职业，不等于软件工程师。")
+
+    fig, ax = plt.subplots(2, 1, figsize=(10, 6.6), sharex=True)
+    ax[0].plot(a.FEDFUNDS["2000":], color=C[0]); ax[0].set_title("联邦基金有效利率，%")
+    m = lambda k: a[k].rolling(12, min_periods=11).mean()["2000-12":]
+    ax[1].plot(m("CGBD2024"), color=C[0], label="本科学历 20–24 岁"); ax[1].plot(m("UNRATE"), color=C[2], label="全体 16 岁以上"); ax[1].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .98)); ax[1].set_title("失业率，%，12 个月平均"); ax[1].set_ylim(0)
+    for x in ax: shade(x, a.USREC["2000":])
+    save(fig, "02-rates-vs-early-career", "2024-09 开始的降息没有带来年轻本科毕业生失业率回落", "月度，截至 2026-11；2025-10 因政府停摆缺值，用 11 个月平均。来源：BLS CPS、Fed，经 FRED。\n涵盖所有专业和国籍，不能代表国际 CS 硕士。")
+
+    fig, ax = plt.subplots(3, 1, figsize=(10, 9), sharex=True); b = p["2020-02":]
+    ax[0].plot(b.FEDFUNDS, color=C[0]); ax[0].set_title("联邦基金有效利率，%")
+    ax[1].plot(b.SWE_POSTINGS, color=C[0], label="软件开发"); ax[1].plot(b.ALL_POSTINGS, color=C[2], label="全部岗位"); ax[1].axhline(100, color=SUB, lw=.8); ax[1].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .98)); ax[1].set_title("Indeed 岗位指数，2020-02-01 = 100")
+    for k, c, l in (("CES6054150001", C[0], "计算机系统设计"), ("PAYEMS", C[2], "全部非农")): ax[2].plot(100 * b[k] / b[k].iloc[0], color=c, label=l)
+    ax[2].axhline(100, color=SUB, lw=.8); ax[2].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, .98)); ax[2].set_title("雇员人数，2020-02 = 100")
+    save(fig, "03-postings-vs-payroll", "软件岗位广告自 2025-03 回升 32%，雇员人数同期下降 2.4%", "月均值，截至 2026-11。来源：Indeed Hiring Lab（CC BY 4.0）、BLS、Fed，经 FRED。\n岗位广告不是实际招聘；岗位指数只覆盖一个利率周期。")
+
+    fig, ax = plt.subplots(figsize=(10, 5.6)); s = np.log(p.CES6054150001) * 100
+    ev = pd.read_csv(OUT / "event_results.csv"); ev = ev[(ev.event == "first cut") & (ev.series == "CES6054150001")]
+    ends = []
+    for r in ev.itertuples():
+        t0 = pd.Timestamp(r.date).to_period("M").to_timestamp(); q = s[t0 - pd.DateOffset(months=6): t0 + pd.DateOffset(months=24)] - s[t0]
+        x = [(i.year - t0.year) * 12 + i.month - t0.month for i in q.index]; ax.plot(x, q, color=C[2] if r.recession_within_12m else C[0]); ends.append([q.iloc[-1], f"{t0:%Y-%m}", x[-1]])
+    ends.sort(); 
+    for i in range(1, len(ends)): ends[i][0] = max(ends[i][0], ends[i - 1][0] + 2.0)
+    for y, l, x in ends: ax.text(x + .4, y, l, va="center", fontsize=9, color=SUB)
+    ax.axvline(0, color=SUB, lw=.8); ax.axhline(0, color=SUB, lw=.8); ax.set_xlim(-6, 27); ax.set_xticks(range(-6, 25, 6)); ax.set_xlabel("距首次降息的月数"); ax.set_ylabel("相对首次降息当月，对数 %")
+    ax.plot([], [], color=C[0], label="12 个月内无衰退"); ax.plot([], [], color=C[2], label="12 个月内进入衰退"); ax.legend(loc="upper left")
+    save(fig, "04-first-cut-events", "六次首次降息后，计算机系统设计就业没有共同走势", "NAICS 5415 雇员人数，月度季调，1995–2026，n = 6 次事件。2019-08 的衰退由疫情触发。来源：BLS、Fed、NBER，经 FRED。")
+
+    lg = pd.read_csv(OUT / "lag_results.csv"); fig, ax = plt.subplots(2, 1, figsize=(10, 8.4), sharex=True)
+    for r, c, l in (("1990-2011", C[0], "1991–2011"), ("2012-19", C[1], "2012–19"), ("2022-26", C[2], "2022–26")):
+        q = lg[(lg.predictor == "FEDFUNDS") & (lg.outcome == "CES6054150001") & (lg.regime == r)]; ax[0].plot(q.horizon, q.effect_estimate, color=c, label=l, marker="o", ms=5); ax[0].fill_between(q.horizon, q.CI_low.clip(-1, 1), q.CI_high.clip(-1, 1), color=c, alpha=.10, lw=0)
+    ax[0].legend(ncol=3, loc="lower left"); ax[0].set_title("计算机系统设计雇员同比：三个时期的符号互相矛盾")
+    q = lg[(lg.predictor == "FEDFUNDS") & (lg.outcome == "SWE_POSTINGS") & (lg.regime == "2022-26")]; ax[1].plot(q.horizon, q.effect_estimate, color=C[2], marker="o", ms=5); ax[1].fill_between(q.horizon, q.CI_low.clip(-1, 1), q.CI_high.clip(-1, 1), color=C[2], alpha=.12, lw=0); ax[1].set_title("软件岗位指数同比，2022–26：6 个月处相关很高，但只有一个周期，反向（−18 个月）同样很高")
+    for x in ax: x.axhline(0, color=SUB, lw=.8); x.axvspan(-25, 0, color="#eeede8", lw=0, zorder=0); x.set_ylim(-1.05, 1.05); x.set_xlim(-25, 25); x.set_ylabel("相关系数 r")
+    ax[1].set_xticks([-24, -18, -12, -6, 0, 6, 12, 18, 24]); ax[1].set_xlabel("h（月）：正值为利率变化领先，灰色区域为反向安慰剂检验")
+    save(fig, "05-lag-correlations", "利率 12 个月变化与就业 12 个月变化的相关系数", "阴影为 95% 区间（Newey-West，自由度按不重叠年数），截断在 ±1。月度重叠窗口，n = 35–264。来源：Fed、BLS、Indeed。")
+
+    oo = pd.read_csv(OUT / "oos_results.csv"); q = oo[(oo.outcome == "CES6054150001") & (oo["eval"] == "all")]; ms = ["No change", "Historical mean", "Momentum", "AR+Rate", "AR+2y", "AR+Credit", "AR+SLOOS", "AR+Rate+Credit+Growth", "Rate"]
+    nm = {"No change": "零增长", "Historical mean": "历史均值", "Momentum": "沿用过去 12 个月增速", "AR+Rate": "AR + 利率", "AR+2y": "AR + 2 年期国债", "AR+Credit": "AR + 信用利差", "AR+SLOOS": "AR + 银行放贷标准", "AR+Rate+Credit+Growth": "AR + 全部宏观变量", "Rate": "只用利率"}
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    for i, h in enumerate((3, 6, 12)):
+        v = [q[(q.horizon == h) & (q.model == m)].RMSE_vs_AR.iloc[0] for m in ms]; ax.plot(v, np.arange(len(ms)) + (i - 1) * .18, "o", color=C[i], ms=8, label=f"{h} 个月")
+    ax.axvline(1, color=INK, lw=1); ax.text(1.01, -.75, "AR 基准 = 1", fontsize=9, color=SUB); ax.set_yticks(range(len(ms)), [nm[m] for m in ms]); ax.set_ylim(len(ms) - .5, -1); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("RMSE ÷ AR 模型 RMSE，大于 1 表示更差"); ax.legend(title="预测期", loc="center right")
+    save(fig, "06-oos-skill", "加入利率没有改善样本外预测", "预测对象：计算机系统设计雇员人数增长，2012–2026 逐月扩展窗口，n = 167–176。数据为最新修订版，考虑发布滞后。来源：BLS、Fed、Moody's，经 FRED。")
+
+    br = pd.read_csv(OUT / "break_frozen_model.csv"); q = br[(br.trained_from == 2003) & (br.trained_to == "2022-11")].sort_values("gap_in_sd")
+    nm = {"CES6054150001": "计算机系统设计", "USINFO": "信息业", "CES5051800001": "数据处理与托管", "CES6054120001": "会计", "CES6054130001": "建筑与工程服务", "CES6054160001": "管理与技术咨询", "USCONS": "建筑施工", "PAYEMS": "全部非农"}; tech = {"CES6054150001", "USINFO", "CES5051800001"}
+    fig, ax = plt.subplots(figsize=(10, 4.8)); ax.barh([nm[k] for k in q.series], q.mean_gap, height=.55, color=[C[0] if k in tech else C[2] for k in q.series])
+    for i, (v, sd) in enumerate(zip(q.mean_gap, q.gap_in_sd)): ax.text(v - .1, i, f"{v:.1f}（{sd:.1f} SD）", va="center", ha="right", fontsize=9, color=SUB)
+    ax.set_xlim(q.mean_gap.min() - 1.6, .2); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.axvline(0, color=SUB, lw=.8); ax.set_xlabel("实际同比减模型预测，百分点")
+    ax.barh([0], [0], color=C[0], label="科技相关"); ax.barh([0], [0], color=C[2], label="对照行业"); ax.legend(loc="lower left", bbox_to_anchor=(0, 1), ncol=2)
+    save(fig, "07-structural-break", "2023-11 之后的就业低于旧关系，但缺口不限于科技行业", "模型：12 个月增速 ~ 前期增速 + 利率变化 + Baa 利差，用 2003 至 2022-11（剔除 2020–21）估计后冻结系数；检验期 2023-11 至 2026-11，n = 37。\nSD 为样本内残差标准差。这是描述性比较，不能识别 AI 的因果影响。来源：BLS、Fed、Moody's，经 FRED。")
+
+    from cohort_model import NEW, OPT
+    co = pd.read_csv(OUT / "cohort_summary.csv"); fig, ax = plt.subplots(1, 3, figsize=(12, 4.8)); y = list(NEW)
+    ax[0].bar(y, NEW.values(), width=.7, color=C[0]); ax[0].set_title("新入学国际研究生，千人（实际）"); ax[0].set_xticks(y[::3])
+    for k, x, t in (("completions index (AY 2024/25 = 100)", ax[1], "毕业人数指数，2024/25 = 100"), ("OPT stock, all fields, thousand", ax[2], "OPT 存量，千人，全部专业")):
+        q = co[co.metric == k]; o = q[q.status != "scenario"]; f = pd.concat([o.tail(1), q[q.status == "scenario"]]); pos = {v: i for i, v in enumerate(q.year)}
+        x.plot([pos[v] for v in o.year], o.base, color=C[0], marker="o"); x.plot([pos[v] for v in f.year], f.base, color=C[0], ls="--"); x.plot([pos[v] for v in f.year[1:]], f.base[1:], "o", color=C[0], mfc=SURF); x.fill_between([pos[v] for v in f.year], f.low, f.high, color=C[0], alpha=.15, lw=0)
+        x.set_xticks(list(pos.values())[::2], [v[2:] for v in list(pos)[::2]]); x.set_title(t); x.set_ylim(0)
+    ax[2].plot([0, 1], [sum(OPT[2024]) , sum(OPT[2025])], "D", color=C[2], ms=7, label="Open Doors 实际值"); ax[2].legend(loc="lower left")
+    save(fig, "08-supply-cohorts", "国际研究生毕业流量先降，OPT 存量随后下降", "实线由已观察到的入学人数推算，虚线为情景，阴影为 9 种情景与时长假设的范围。含全部专业及博士，不是 CS 求职者人数。来源：IIE Open Doors 2026，作者推算。")
+
+    fc = pd.read_csv(OUT / "forecasts.csv"); g = fc[(fc.variable == "Federal funds rate")]; num = lambda d: pd.to_numeric(d.value, errors="coerce")
+    fig, ax = plt.subplots(figsize=(10, 5.2)); xs = [2027, 2028, 2029]
+    for sid, c, l, st in (("SEP-20261209", C[0], "FOMC 中位数，2026-12，年末", "-"), ("SEP-20260916", C[0], "FOMC 中位数，2026-09，年末", ":"), ("CBO-63032", C[1], "CBO，2026-12，Q4 均值", "-")):
+        q = g[(g.source_id == sid) & g.target_period.isin(["2027", "2028", "2029"])]; ax.plot(xs, num(q), color=c, ls=st, marker="o", label=l)
+    q = g[(g.source_id == "RTRS-FACTBOX") & (g.target_period == "2027") & (g.status == "published")]; v = num(q); cnt = v.value_counts()
+    for val, n in cnt.items(): ax.plot([2027 + .06 + .035 * i for i in range(n)], [val] * n, "o", color=C[2], ms=6)
+    ax.plot([], [], "o", color=C[2], label=f"卖方机构 2027 加降息后的区间中点，n = {len(v)}"); ax.axhline(4.125, color=SUB, lw=1, ls="--"); ax.text(2029.12, 4.14, "当前 4.125", fontsize=9, color=SUB, ha="right")
+    ax.set_xticks(xs); ax.set_xlim(2026.85, 2029.15); ax.set_ylim(3, 5.2); ax.set_ylabel("%"); ax.legend(loc="lower left")
+    save(fig, "09-policy-rate-forecasts", "多数预测先加息，到 2028 年才回到当前水平附近", "口径不同：FOMC 为年末中点，CBO 为第四季度平均，卖方为 2027 年所列动作之后的区间中点。卖方 2029 年没有公开数字。\n来源：Federal Reserve、CBO、Reuters 汇总（二手）。截至 2026-12-23。")
+
+if __name__ == "__main__": main()

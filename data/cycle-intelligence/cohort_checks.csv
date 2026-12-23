@@ -1,0 +1,16 @@
+check,weights,year,model,actual
+"NCES CS nonresident master's, yoy %",base,2019/20,-0.1,12.5
+"NCES CS nonresident master's, yoy %",base,2020/21,-6.2,-1.4
+"NCES CS nonresident master's, yoy %",base,2021/22,-20.6,-20.5
+"post-completion OPT, thousand",base,2024/25,190.1,187.7
+"STEM OPT, thousand",base,2024/25,103.9,106.5
+"NCES CS nonresident master's, yoy %",faster,2019/20,0.5,12.5
+"NCES CS nonresident master's, yoy %",faster,2020/21,-10.9,-1.4
+"NCES CS nonresident master's, yoy %",faster,2021/22,-14.2,-20.5
+"post-completion OPT, thousand",faster,2024/25,195.6,187.7
+"STEM OPT, thousand",faster,2024/25,105.3,106.5
+"NCES CS nonresident master's, yoy %",slower,2019/20,-1.1,12.5
+"NCES CS nonresident master's, yoy %",slower,2020/21,-1.5,-1.4
+"NCES CS nonresident master's, yoy %",slower,2021/22,-24.1,-20.5
+"post-completion OPT, thousand",slower,2024/25,183.8,187.7
+"STEM OPT, thousand",slower,2024/25,103.7,106.5

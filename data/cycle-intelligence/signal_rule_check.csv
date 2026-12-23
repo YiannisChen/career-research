@@ -1,0 +1,21 @@
+rule,window,n,n_on,growth_after_on,growth_after_off,share_positive_on,base_rate_positive,missed
+"payroll 3m growth >0, two quarters running",1991-2025,414,327,6.421,-0.707,0.905,0.79,0.095
+funds rate lower than 12m ago,1991-2025,414,161,3.676,5.717,0.696,0.79,0.657
+funds rate higher than 12m ago,1991-2025,414,161,5.447,4.59,0.776,0.79,0.618
+"PBS hires rate up YoY, two quarters running",1991-2025,284,107,4.87,2.002,0.953,0.761,0.528
+Baa spread below its 12m average,1991-2025,414,227,5.809,3.849,0.868,0.79,0.398
+"payroll 3m growth >0, two quarters running",ex 2020-21,390,311,6.463,-1.326,0.9,0.777,0.076
+funds rate lower than 12m ago,ex 2020-21,390,145,3.463,5.727,0.662,0.777,0.683
+funds rate higher than 12m ago,ex 2020-21,390,161,5.447,4.49,0.776,0.777,0.587
+"PBS hires rate up YoY, two quarters running",ex 2020-21,260,94,4.694,1.814,0.947,0.738,0.536
+Baa spread below its 12m average,ex 2020-21,390,210,5.851,3.759,0.857,0.777,0.406
+"payroll 3m growth >0, two quarters running",2012-25,167,126,3.597,-0.126,0.889,0.719,0.067
+funds rate lower than 12m ago,2012-25,167,33,2.176,2.808,0.545,0.719,0.85
+funds rate higher than 12m ago,2012-25,167,74,1.231,3.838,0.595,0.719,0.633
+"PBS hires rate up YoY, two quarters running",2012-25,167,61,4.008,1.92,0.918,0.719,0.533
+Baa spread below its 12m average,2012-25,167,98,2.898,2.378,0.735,0.719,0.4
+"payroll 3m growth >0, two quarters running",2022-25,47,14,0.321,-1.467,0.571,0.17,0.0
+funds rate lower than 12m ago,2022-25,47,14,-1.676,-0.62,0.0,0.17,1.0
+funds rate higher than 12m ago,2022-25,47,29,-0.897,-0.996,0.172,0.17,0.375
+"PBS hires rate up YoY, two quarters running",2022-25,47,11,0.689,-1.431,0.727,0.17,0.0
+Baa spread below its 12m average,2022-25,47,26,-1.096,-0.736,0.077,0.17,0.75

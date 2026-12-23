@@ -1,0 +1,27 @@
+series_id,concept,unit,frequency,seasonal_adjustment,population,geography,start,end,n,transformation,publication_lag_months,source_id,stored_in_repo,break_notes
+FEDFUNDS,"Effective federal funds rate, monthly average",percent,M,NSA,US policy rate,US,1989-01-01,2026-11-01,455,"12-month change, pp",1,FRED-FEDFUNDS,True,Zero lower bound 2009-15 and 2020-22 compresses variation
+DFEDTAR,Federal funds target rate (single target),percent,D,NSA,US policy rate,US,1989-01-01,2008-12-15,7289,event dates,0,FRED-DFEDTAR,True,Ends 2008-12-15; replaced by a range
+DFEDTARU,"Federal funds target range, upper limit",percent,D,NSA,US policy rate,US,2008-12-16,2026-12-23,6582,event dates,0,FRED-DFEDTARU,True,Starts 2008-12-16
+GS2,2-year Treasury constant maturity yield,percent,M,NSA,US Treasury market,US,1989-01-01,2026-11-01,455,"12-month change, pp",1,FRED-GS2,True,Contains expected policy and term premium
+BAA10YM,Moody's Baa corporate yield minus 10-year Treasury,percentage points,M,NSA,US corporate bonds,US,1989-01-01,2026-11-01,455,level,1,FRED-BAA10YM,False,"Moody's copyright: not stored in the repo, refetch from FRED"
+DRTSCILM,"SLOOS net share of banks tightening C&I loans, large and middle-market firms",net percent,Q,NSA,US banks,US,1990-04-01,2026-10-01,147,level,2,FRED-DRTSCILM,True,"Diffusion measure, not a volume"
+PCEPILFE,Core PCE price index,index 2017=100,M,SA,US,US,1989-01-01,2026-11-01,455,12-month percent change,2,FRED-PCEPILFE,True,Revised history
+GDPC1,Real GDP,"bn chained 2017 USD, SAAR",Q,SA,US,US,1989-01-01,2026-07-01,151,4-quarter percent change,4,FRED-GDPC1,True,Revised history
+UNRATE,Unemployment rate,percent,M,SA,US civilian labor force 16+,US,1989-01-01,2026-11-01,454,"12-month change, pp",1,FRED-UNRATE,True,
+USREC,NBER recession indicator,0/1,M,NA,US,US,1989-01-01,2026-11-01,455,event classification,0,FRED-USREC,True,Dated by NBER long after the fact: never used as a predictor
+PAYEMS,Total nonfarm payrolls,thousand jobs,M,SA,US nonfarm,US,1989-01-01,2026-11-01,455,log change,1,FRED-PAYEMS,True,Stock of jobs; annual benchmark revisions
+CES6054150001,Computer systems design and related services payrolls,thousand jobs,M,SA,"US NAICS 5415, all occupations",US,1990-01-01,2026-11-01,443,log change,1,FRED-CES6054150001,True,"Not all software engineers; excludes in-house teams at Amazon, banks, etc."
+USINFO,Information sector payrolls,thousand jobs,M,SA,"US NAICS 51, all occupations",US,1989-01-01,2026-11-01,455,log change,1,FRED-USINFO,True,"Includes film, telecom, publishing; 2023 strike"
+CES5051800001,"Data processing, hosting and related payrolls",thousand jobs,M,SA,US NAICS 518,US,1990-01-01,2026-11-01,443,log change,1,FRED-CES5051800001,True,NAICS 2022 reclassification
+CES6054120001,Accounting and bookkeeping payrolls (comparator),thousand jobs,M,SA,US NAICS 5412,US,1990-01-01,2026-11-01,443,log change,1,FRED-CES6054120001,True,"White-collar comparator, also AI-exposed"
+CES6054130001,Architectural and engineering services payrolls (comparator),thousand jobs,M,SA,US NAICS 5413,US,1990-01-01,2026-11-01,443,log change,1,FRED-CES6054130001,True,White-collar comparator
+CES6054160001,Management and technical consulting payrolls (comparator),thousand jobs,M,SA,US NAICS 5416,US,1990-01-01,2026-11-01,443,log change,1,FRED-CES6054160001,True,White-collar comparator
+USCONS,Construction payrolls (comparator),thousand jobs,M,SA,US construction,US,1989-01-01,2026-11-01,455,log change,1,FRED-USCONS,True,"Rate-sensitive, low AI exposure"
+JTSHIR,"JOLTS hires rate, total nonfarm",percent of employment,M,SA,US nonfarm,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTSHIR,True,Flow
+JTSJOR,"JOLTS openings rate, total nonfarm",percent,M,SA,US nonfarm,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTSJOR,True,Stock at month end
+JTS540099HIR,"JOLTS hires rate, professional and business services",percent of employment,M,SA,US NAICS 54-56,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTS540099HIR,True,Includes temporary help and janitorial: tech-adjacent only
+JTS540099JOR,"JOLTS openings rate, professional and business services",percent,M,SA,US NAICS 54-56,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTS540099JOR,True,As above
+JTU5100HIR,"JOLTS hires rate, information",percent of employment,M,NSA,US NAICS 51,US,2000-12-01,2026-10-01,311,"12-month change, pp",2,FRED-JTU5100HIR,True,"Small sample, noisy"
+CGBD2024,"Unemployment rate, bachelor's degree only, age 20-24",percent,M,NSA,"US CPS, all majors and nationalities",US,2000-01-01,2026-11-01,322,"12-month change, pp",1,FRED-CGBD2024,True,"Not CS, not international, not master's; noisy"
+ALL_POSTINGS,Indeed total postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,As above
+SWE_POSTINGS,Indeed software development postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,Starts 2020-02; revised seasonal method 2024-11; postings are not hires

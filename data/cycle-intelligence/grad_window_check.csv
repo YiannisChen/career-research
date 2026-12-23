@@ -1,0 +1,83 @@
+job_id,company,grad,dec_2029_equivalent,may_2029_equivalent
+JOB-ADBE-001,Adobe,December 2027 – June 2028,No,Yes
+JOB-ADBE-002,Adobe,December 2027 – June 2028,No,Yes
+JOB-ADBE-007,Adobe,Dec 2027 – June 2028,No,Yes
+JOB-AMZN-001,Amazon,Winter 2027,No,No
+JOB-AMZN-002,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-003,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-004,Amazon,December 2027,No,No
+JOB-AMZN-005,Amazon,fall 2027 – December 2028 – 2028,Yes,Yes
+JOB-AMZN-006,Amazon,需在实习后继续就读,Yes,Yes
+JOB-AMZN-007,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-008,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-009,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-010,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-011,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-AMZN-014,Amazon,October 2027 – December 2030,Yes,Yes
+JOB-AMZN-015,Amazon,October 2027 – December 2030,Yes,Yes
+JOB-AMZN-016,Amazon,October 2027 – December 2030,Yes,Yes
+JOB-AMZN-018,Amazon,October 2027 – September 2029,Yes,Yes
+JOB-ANDUR-003,Anduril,需在实习后继续就读,Yes,Yes
+JOB-ANDUR-004,Anduril,需在实习后继续就读,Yes,Yes
+JOB-ANDUR-005,Anduril,需在实习后继续就读,Yes,Yes
+JOB-APPIA-001,Appian,需在实习后继续就读,Yes,Yes
+JOB-APPIA-002,Appian,需在实习后继续就读,Yes,Yes
+JOB-BENCH-001,Benchling,Dec 2027 – Summer 2028,No,Yes
+JOB-BYTED-003,ByteDance,需在实习后继续就读,Yes,Yes
+JOB-COHS-001,Cohesity,December 2027 – June 2028,No,Yes
+JOB-DBX-001,Databricks,fall 2027 – spring 2028,No,Yes
+JOB-DBX-002,Databricks,Fall 2027 或 Spring 2028,No,Yes
+JOB-DBX-005,Databricks,Fall 2027 或 Spring 2028,No,Yes
+JOB-DOORD-002,DoorDash,Fall 2027 – Summer 2028,No,Yes
+JOB-DOORD-003,DoorDash,Fall 2027 – Summer 2028 – May or June 2027,No,Yes
+JOB-DOORD-004,DoorDash,Fall 2027 – Summer 2028 – May or June 2027,No,Yes
+JOB-EXPE-001,Expedia Group,December 2027 – July 2028,No,Yes
+JOB-EXPE-002,Expedia Group,2027,Ambiguous,Ambiguous
+JOB-GLEAN-001,Glean,Fall 2027 – Spring 2028,No,Yes
+JOB-GOOG-002,Google,需在实习后继续就读,Yes,Yes
+JOB-GOOG-003,Google,需在实习后继续就读,Yes,Yes
+JOB-GUSTO-001,Gusto,May 2028 – December 2028,Yes,Yes
+JOB-HARVE-001,Harvey,December 2027,No,No
+JOB-LINKE-002,LinkedIn,December 2027 – 2027,No,No
+JOB-LINKE-005,LinkedIn,December 2027 – 2027,No,No
+JOB-LINKE-006,LinkedIn,December 2028 – 2027,Yes,No
+JOB-LINKE-007,LinkedIn,Summer 2027,No,No
+JOB-MSFT-009,Microsoft,实习后至少还有一学期,Yes,Yes
+JOB-MSFT-010,Microsoft,实习后至少还有一学期,Yes,Yes
+JOB-NETFL-002,Netflix,需在实习后继续就读,Yes,Yes
+JOB-NETFL-003,Netflix,December 2027 – Spring/Summer 2028,No,Yes
+JOB-NOTIO-004,Notion,Summer 2028,No,Yes
+JOB-NOTIO-005,Notion,Summer 2028,No,Yes
+JOB-NOTIO-006,Notion,Summer 2028,No,Yes
+JOB-NOTIO-007,Notion,December 2027,No,No
+JOB-NOTIO-008,Notion,December 2027,No,No
+JOB-PSTG-001,Pure Storage,December 2027,No,No
+JOB-QUALC-001,Qualcomm,November 2027,No,No
+JOB-QUALC-002,Qualcomm,November 2027,No,No
+JOB-REPLI-001,Replit,需在实习后继续就读,Yes,Yes
+JOB-REPLI-002,Replit,需在实习后继续就读,Yes,Yes
+JOB-ROBIN-001,Robinhood,Winter 2027 – Spring 2028,No,Yes
+JOB-ROBIN-002,Robinhood,Spring 2027 或之后,Yes,Yes
+JOB-RUBRI-001,Rubrik,December 2027 – Spring 2028,No,Yes
+JOB-CRM-005,Salesforce,需在实习后继续就读,Yes,Yes
+JOB-SCAL-001,Scale AI,Fall 2027 – Spring 2028 – Summer 2027,No,Yes
+JOB-SCAL-002,Scale AI,Fall 2027 – Spring 2028,No,Yes
+JOB-NOW-001,ServiceNow,不早于 May 2028,Yes,Yes
+JOB-NOW-002,ServiceNow,不早于 May 2028,Yes,Yes
+JOB-NOW-004,ServiceNow,不早于 Dec 2027,Yes,Yes
+JOB-NOW-005,ServiceNow,Dec 2027 或之后,Yes,Yes
+JOB-SIERR-002,Sierra,December 2027 – June 2028,No,Yes
+JOB-SNAP-001,Snap,December 2027 – Spring 2028 – May or June 2027,No,Yes
+JOB-SNAP-002,Snap,December 2027 – Spring 2028 – May or June 2027,No,Yes
+JOB-STRIP-001,Stripe,winter 2027 – spring/summer 2028,No,Yes
+JOB-TWOS-002,Two Sigma,需在实习后继续就读,Yes,Yes
+JOB-VEEVA-001,Veeva,Spring 2028,No,Yes
+JOB-VERCE-001,Vercel,Fall 2027 – Spring 2028,No,Yes
+JOB-VERCE-002,Vercel,Fall 2027 – Spring 2028,No,Yes
+JOB-VERKA-001,Verkada,June 2028,No,Yes
+JOB-VERKA-002,Verkada,June 2028,No,Yes
+JOB-VERKA-003,Verkada,June 2028,No,Yes
+JOB-VERKA-004,Verkada,2028,Ambiguous,Ambiguous
+JOB-ZOOX-001,Zoox,Fall 2027 – Summer 2028,No,Yes
+JOB-ZOOX-003,Zoox,Fall 2027 – Summer 2028,No,Yes
+JOB-ZOOX-004,Zoox,Fall 2027 – Summer 2028,No,Yes
