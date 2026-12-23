@@ -57,4 +57,6 @@ Abridge、Affirm、Appian、Benchling、Block、C3 AI、Clay、Cohere、Cohesity
 | RQ7 成本敏感性 | 完成条件式模型，奖学金文件待核对 | [成本](market-trends/cycle-intelligence/cost-sensitivity.md) |
 | RQ8 复盘框架 | 框架完成，漏斗数据待 2027 年秋季 | [归因框架](market-trends/cycle-intelligence/attribution-update.md)、[假设记录](data/cycle-intelligence/hypotheses_review.md) |
 
+**Phase 2 修订（2026-12-23，待独立 Review）：** 入口为[决策简报](market-trends/cycle-intelligence/decision-brief.md)，修改与未完成项见[修订记录](market-trends/cycle-intelligence/revision-log.md)。
+
 受阻：NCES 2024 版学位表、DHS SEVIS 原始页、BLS 下载站、Reuters 原文无法打开；国际 CS 硕士申请、录取与就业率没有公开序列。

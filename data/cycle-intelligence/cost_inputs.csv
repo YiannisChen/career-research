@@ -1,7 +1,7 @@
 item,favourable,base,unfavourable,unit,source_id,evidence,notes
 tuition_per_credit,1922,1922,1922,USD,NEU-TUITION,sourced,"2026-27 rate, Khoury graduate programs; 2025-26 was 1,875 (+2.5%). 2027-28 not published"
 credits,32,32,32,credits,NEU-MSCS,sourced,MSCS total
-scholarship,0.25,0.15,0.0,share of tuition,NEU-SV; JOURNAL,mixed,Campus page shows 15% for Spring 2027 entrants. 25% is self-reported in the decision journal and not confirmed by an official letter. Low = best case
+scholarship,0.25,0.25,0.15,share of tuition,NEU-SV; JOURNAL,confirmed by the candidate,"25% confirmed by the candidate on 2026-12-23. Campus page shows 15% for Spring 2027 entrants, kept as the sensitivity case"
 health_plan_per_year,0,3049,3049,USD,NEU-TUITION,sourced,NUSHP 2026-27; may be waived with equivalent cover
 health_fee_per_year,225,225,225,USD,NEU-TUITION,sourced,Not verified that it applies at Silicon Valley
 international_fee_once,450,450,450,USD,NEU-TUITION,sourced,One time

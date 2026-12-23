@@ -2,19 +2,33 @@
 
 数据截至 2026-12-23。范围见 [PRD](../cycle-intelligence-prd.md) 与 [TSD](../cycle-intelligence-tsd.md)。本研究独立于 Phase 1B，没有修改[原始决策日志](../../career-strategy/2026-12-24-us-masters-decision-journal.md)。
 
+> **Phase 2（2026-12-23）：先读[决策简报](decision-brief.md)。** 修改内容见[修订记录](revision-log.md)。
+
 ## 结论
 
-**「降息带来科技招聘复苏，再叠加人才供给收缩」这个完整命题没有得到支持。** 供给收缩有证据，利率择时没有证据，AI 对初级岗位的影响偏不利。
+**供给收缩有证据，初级需求有早期回升迹象但未证实，利率择时没有证据。** 策略不应押注宏观复苏。
 
-- **利率**：1990 年以来没有稳定的领先时滞。加入利率后，样本外预测反而更差。
-- **预测**：当前在加息。FOMC 中位数显示 2027 年末 4.6%，高于现在的 4.125%；2029 年没有卖方公开预测。
-- **供给**：新入学国际研究生两年下降 36%。基准推算显示，2028/29 年毕业人数约为高点的一半，OPT 存量下降较晚。
-- **需求**：软件岗位广告回升 32%，雇员仍下降 2.4%，entry-level 只占软件岗位 4.5%。
-- **公司**：2023 年以来营收增长不再带来同等的员工增长，26 家样本公司全部如此。CapEx、R&D 和利润率不是可靠的招聘信号。
-- **成本**：基准情形下到 2032 年底大致打平（−$1.3 万）。最大的风险是毕业后没有美国工作，其次是 OPT 收费；奖学金比例影响较小。
-- **行动**：2027 年 6 月 30 日前准备好，不等宏观信号。优先确认毕业日期，它影响的岗位比例很大。
+- **供给**：2028/29 学年国际 CS 硕士毕业约比 2024/25 低 50%，但全部 CS 毕业生只低约 19%。
+- **需求**：同一批公司的 New Grad 软件条目 +21%，实习 +3%；行业雇员仍同比 −1.3%。
+- **传导**：岗位广告、临时用工和职位空缺已离开低点，雇员没有跟上。降息到雇员见底曾用 2 到 31 个月。
+- **AI**：需求主要写给有经验者。初级入口是通用 SWE，行业上以 Big Tech、企业 SaaS 和传统企业为主。
+- **资格**：134 份目标角色实习中，按 May 2029 毕业只有 3 份能确认符合，79 份 Unknown。Dec 2029 没有能确认符合的。
+- **行动**：确认 May 2029 毕业是否可行；2027 年 6 月 30 日前准备好；8–9 月每天投。
 
-## H1–H6
+## Phase 2 报告
+
+| 问题 | 报告 |
+|---|---|
+| 决策简报，回答七个验收问题 | [decision-brief.md](decision-brief.md) |
+| 企业扩张如何传导到招聘 | [hiring-transmission.md](hiring-transmission.md) |
+| 国际 STEM 供给 | [talent-supply-cohorts.md](talent-supply-cohorts.md) |
+| AI 行业与初级机会 | [ai-sector-opportunities.md](ai-sector-opportunities.md) |
+| 逐岗位资格 | [candidate-eligibility.md](candidate-eligibility.md) |
+| 领先指标与时间差 | [leading-indicators.md](leading-indicators.md) |
+| 五种情景与行动 | [scenario-action-matrix.md](scenario-action-matrix.md) |
+| 修订记录与未完成项 | [revision-log.md](revision-log.md) |
+
+## H1–H6（第一版状态，Phase 2 更新见[记录 3](../../data/cycle-intelligence/hypotheses_review.md)）
 
 | 假设 | 状态 | 最强支持 | 最强反证 | 置信度 |
 |---|---|---|---|---|

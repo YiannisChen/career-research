@@ -1,0 +1,9 @@
+kind,year,software_listings,companies,ai_title_pct,agent_llm_title_pct,comparable_with
+intern,2023,1208,520,11.8,0.6,2023-24 only
+intern,2024,1326,502,10.3,0.8,2023-24 only
+intern,2025,4088,1112,29.2,5.1,2025-26 with care
+intern,2026,4985,1610,35.1,7.6,2025-26 with care
+new grad,2023,202,121,5.4,0.5,2023-24 only
+new grad,2024,349,189,3.7,0.3,2023-24 only
+new grad,2025,2358,863,21.5,3.6,2025-26 with care
+new grad,2026,3616,1470,25.8,6.3,2025-26 with care

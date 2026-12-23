@@ -122,11 +122,52 @@ def main():
     save(fig, "11-capex-vs-headcount", f"四家 AI 基建公司：三年间 CapEx 增至 {a25.capex_bn / a22.capex_bn:.1f} 倍，员工数只增加 {100 * (a25.employees / a22.employees - 1):.0f}%", "Microsoft、Alphabet、Meta、Oracle 合计。CapEx 为现金流量表中的固定资产购置，不含融资租赁。员工数包含并购（如 Oracle 收购 Cerner）。\n来源：SEC XBRL；员工数同上图。")
 
     t = pd.read_csv(OUT / "cost_sensitivity.csv"); b = pd.read_csv(OUT / "cost_scenarios.csv").npv.iloc[0] / 1000
-    nm = {"us_salary": "美国起薪：$15.0 万 / $9.4 万", "cn_salary": "国内替代年薪：¥9.1 万 / ¥24.9 万", "living_per_month": "生活费每月：$2,300 / $3,463", "opt_fee_initial": "初次 OPT 收费提案：不承担 / 全部承担 $7 万", "opt_fee_stem": "STEM OPT 收费提案：不承担 / 全部承担 $3 万", "internship_hourly": "实习与 co-op 时薪：$58 / $38", "scholarship": "奖学金：25% / 0%",
+    nm = {"us_salary": "美国起薪：$15.0 万 / $9.4 万", "cn_salary": "国内替代年薪：¥9.1 万 / ¥24.9 万", "living_per_month": "生活费每月：$2,300 / $3,463", "opt_fee_initial": "初次 OPT 收费提案：不承担 / 全部承担 $7 万", "opt_fee_stem": "STEM OPT 收费提案：不承担 / 全部承担 $3 万", "internship_hourly": "实习与 co-op 时薪：$58 / $38", "scholarship": "奖学金：25%（已确认）/ 15%",
           "real_discount 0% / 10%": "实际折现率：0% / 10%", "fx: CNY 10% weaker / stronger": "人民币：贬值 10% / 升值 10%", "health_plan_per_year": "学校医保：豁免 / 全价"}
     t = t[t.item.isin(nm)].iloc[::-1]; fig, ax = plt.subplots(figsize=(11, 5.8)); y = np.arange(len(t))
     ax.barh(y, t.npv_favourable / 1000 - b, left=b, height=.55, color=C[0], label="有利取值"); ax.barh(y, t.npv_unfavourable / 1000 - b, left=b, height=.55, color=C[2], label="不利取值")
     ax.axvline(b, color=INK, lw=1); ax.axvline(0, color=SUB, lw=.8, ls="--"); ax.set_yticks(y, [nm[i] for i in t.item]); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("赴美路径相对国内路径的净现值，千美元（虚线为盈亏平衡，黑线为基准）"); ax.legend(loc="lower right")
-    save(fig, "12-cost-sensitivity", "奖学金的影响小于起薪、国内替代收入、生活费和 OPT 收费", "每次只改变一个输入。前提是毕业后随即在美国就业；时间为 2027-09 至 2032-12，2026–27 年不变价，实际折现率 5%。\n基准：奖学金 15%，有暑期实习和 6 个月 co-op。来源：Northeastern、SJSU、NACE、MyCOS、国家统计局等，含作者假设，见 cost_inputs.csv。")
+    save(fig, "12-cost-sensitivity", "奖学金的影响小于起薪、国内替代收入、生活费和 OPT 收费", "每次只改变一个输入。前提是毕业后随即在美国就业；时间为 2027-09 至 2032-12，2026–27 年不变价，实际折现率 5%。\n基准：奖学金 25%，有暑期实习和 6 个月 co-op。来源：Northeastern、SJSU、NACE、MyCOS、国家统计局等，含作者假设，见 cost_inputs.csv。")
+
+    phase2(p)
+
+def phase2(p):
+    t = pd.read_csv(OUT / "transmission_timing.csv"); eps = ["dot-com recovery", "GFC recovery", "COVID recovery"]; nm = {"dot-com recovery": "2003 年低点", "GFC recovery": "2009 年低点", "COVID recovery": "2020 年低点"}
+    ks = [k for k in t.series_id.unique() if k in ("FEDFUNDS", "DRTSCILM", "NASDAQCOM", "BAA10YM", "CPROFIT", "TEMPHELPS", "JTS540099JOL", "SWE_POSTINGS")]; ks = sorted(ks, key=lambda k: -t[(t.series_id == k) & t.episode.isin(eps)].lead_months.max())
+    fig, ax = plt.subplots(figsize=(10, 5.6)); lab = t.drop_duplicates("series_id").set_index("series_id").indicator
+    for i, k in enumerate(ks):
+        v = t[(t.series_id == k) & t.episode.isin(eps)].dropna(subset=["lead_months"]); ax.plot([v.lead_months.min(), v.lead_months.max()], [i, i], color=GRID, lw=4, zorder=1)
+    for j, e in enumerate(eps):
+        v = t[t.episode == e].set_index("series_id").lead_months; ax.plot([v.get(k, np.nan) for k in ks], np.arange(len(ks)) + (j - 1) * .17, "o", color=C[j], ms=9, mec=SURF, label=nm[e])
+    ax.axvline(0, color=INK, lw=1); ax.text(.4, -.72, "雇员见底", fontsize=9, color=SUB); ax.set_yticks(range(len(ks)), [lab[k] + ("（首次降息）" if k == "FEDFUNDS" else "") for k in ks]); ax.set_ylim(len(ks) - .4, -1); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("比计算机系统设计雇员见底早多少个月（负值为更晚）"); ax.legend(loc="lower right")
+    save(fig, "13-transmission-timing", "金融指标大多先于雇员转向，但提前量每次差别很大", "每个点是一次复苏中的转折日期，月度序列用 3 个月平均。只有三次复苏，是日期对照，不是统计检验。缺点表示当时没有数据或没有转折。\n来源：Fed、Moody's、Nasdaq、BEA、BLS、Indeed，经 FRED。")
+
+    s = pd.read_csv(OUT / "supply_segments.csv"); fig, ax = plt.subplots(1, 3, figsize=(12, 4.8), sharex=True)
+    for x, k, ti in zip(ax, ("A 国际 CS 硕士，毕业", "C CS 本科，毕业", "A+B+C 合计"), ("国际 CS 硕士", "CS 本科", "CS 本科与硕士合计")):
+        q = s[s.segment == k].reset_index(drop=True); n = int((q.status != "scenario").sum()); b0 = q.base[2]
+        x.plot(q.index[:n], 100 * q.base[:n] / b0, color=C[0], marker="o"); x.plot(q.index[n - 1:], 100 * q.base[n - 1:] / b0, color=C[0], ls="--"); x.fill_between(q.index, 100 + q.vs_2024_25_low_pct, 100 + q.vs_2024_25_high_pct, color=C[0], alpha=.15, lw=0)
+        i6 = q.index[q.year == "2028/29"][0]; r = q.loc[i6]; x.annotate(f"2028/29：{r.vs_2024_25_base_pct:+.0f}%\n（{r.vs_2024_25_low_pct:+.0f}% 至 {r.vs_2024_25_high_pct:+.0f}%）", (i6, 100 * r.base / b0), xytext=(i6 - .2, 16), ha="center", fontsize=10); x.set_title(ti); x.set_ylim(0, 120); x.set_xticks(range(0, 8), [y[2:] for y in q.year], fontsize=9)
+    ax[0].set_ylabel("毕业人数，2024/25 学年 = 100")
+    save(fig, "14-supply-segments", "国际 CS 硕士可能减半，但全部 CS 毕业生只少约两成", "实线由已观察到的在读与新生人数推算，虚线为情景，阴影为 27 组假设的范围。假设其他 CS 硕士人数不变。毕业人数不等于求职者人数。\n来源：NSF 26-308、NSB 2026、IIE Open Doors 2026、National Student Clearinghouse，作者推算。")
+
+    g = pd.read_csv(OUT / "eligibility.csv"); g = g[g.in_2027_cycle & g.target_role & (g.degree == "Pass") & (g.level == "Intern") & (g.grad_S1 != "Unknown")]
+    fig, ax = plt.subplots(figsize=(10, 3.9)); lb = ["May 2029 毕业\n2028 夏季实习", "Dec 2029 毕业\n2028 夏季实习", "Dec 2029 毕业\n2029 夏季实习"]
+    for j, (u, l) in enumerate((("post", "岗位"), ("co", "公司"))):
+        v = [len(g[g["grad_" + k] == "Pass"]) if u == "post" else g[g["grad_" + k] == "Pass"].company.nunique() for k in ("S1", "S2", "S2next")]; tot = len(g) if u == "post" else g.company.nunique(); y = np.arange(3) + (j - .5) * .36
+        ax.barh(y, v, height=.32, color=C[j], label=f"{l}（共 {tot}）")
+        for a, w in zip(y, v): ax.text(w + .6, a, str(w), va="center", fontsize=10)
+    ax.set_yticks(range(3), lb); ax.invert_yaxis(); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("毕业时间符合要求的数量"); ax.set_xlim(0, 60); ax.legend(loc="lower right")
+    save(fig, "15-graduation-gate", "毕业时间规则：May 2029 对 2028 实习最友好，Dec 2029 更适合 2029 实习", "样本：2027 周期、目标角色、接受硕士，且写明毕业时间的实习岗位，日期按周期平移。只看毕业时间，不含工作许可，因此不等于可以投递成功。\n来源：企业招聘页，截至 2026-12-23，便利样本。")
+
+    q = pd.read_csv(OUT / "sector_roles_by_sector.csv").sort_values("early_pct"); q = q[q.postings >= 100]; zh = {"AI application": "AI 应用公司", "AI infrastructure": "AI 基础设施", "AI model labs": "AI 模型公司", "Autonomy robotics defense": "自动驾驶、机器人、国防", "Consumer and fintech platforms": "消费与金融科技平台", "Data and developer platforms": "数据与开发者平台", "Enterprise SaaS": "企业 SaaS"}
+    fig, ax = plt.subplots(figsize=(10, 4.6)); y = np.arange(len(q)); ax.barh(y, q.early_pct, height=.55, color=C[0])
+    for a, r in zip(y, q.itertuples()): ax.text(r.early_pct + .12, a, f"{r.early_pct:.1f}%  （{r.intern + r.new_grad:.0f} / {r.postings:.0f} 个，{r.early_companies:.0f} / {r.companies:.0f} 家公司）", va="center", fontsize=9, color=SUB)
+    ax.set_yticks(y, [zh[k] for k in q.sector]); ax.set_xlim(0, 13.5); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("实习与 New Grad 占该行业在招工程岗位的比例，%")
+    save(fig, "16-sector-entry-share", "AI 公司在招岗位多，但很少写给实习生和应届生", "2026-12-23 一天的快照，92 家公司美国工程岗位，按标题去重。12 月多数实习岗位已关闭，比例低于招聘旺季。不含 Google、Microsoft、Amazon、Meta、Apple、NVIDIA。\n来源：企业官方招聘接口。")
+
+    d = pd.read_csv(OUT / "listing_timing.csv"); d = d[(d.kind == "intern") & (d.group == "全部")]; fig, ax = plt.subplots(figsize=(10, 4.4)); xs = [0, 1, 2, 3, 4]
+    for r, c, ls in zip(d.itertuples(), (C[0], C[1], C[2], INK), ("-", "-", "-", "--")): ax.plot(xs, [0, r.by_1, r.by_2, r.by_3, r.by_4] if hasattr(r, "by_1") else [0] + [getattr(r, f"_{i}") for i in range(6, 10)], color=c, ls=ls, marker="o", ms=5, label=str(r.year))
+    ax.axhline(50, color=SUB, lw=.8, ls=":"); ax.set_xticks(xs, ["8 月 1 日", "9 月 1 日", "10 月 1 日", "11 月 1 日", "12 月 1 日"]); ax.set_ylim(0, 100); ax.set_ylabel("已发布的累计比例，%"); ax.legend(ncol=4, loc="upper left")
+    save(fig, "17-intern-listing-timing", "四年来软件实习的发布节奏几乎不变：约一半在 10 月 1 日前出现", "分母为当年 8 月 1 日至 12 月 23 日发布的软件类实习条目，8 月前发布的不在内。n = 1,208、1,326、4,088、4,985。\n收录方式在 2025 年改变，因此只比较年内节奏，不比较数量。来源：SimplifyJobs 公开列表。")
 
 if __name__ == "__main__": main()

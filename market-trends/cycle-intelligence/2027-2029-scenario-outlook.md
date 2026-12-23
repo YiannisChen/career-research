@@ -2,6 +2,8 @@
 
 数据截至 2026-12-23。信号明细见 [signal_cards.csv](../../data/cycle-intelligence/signal_cards.csv)。所有情景都不附概率，因为历史样本不足以校准。
 
+> **已被取代的部分：**毕业日期对照见[资格判定](candidate-eligibility.md)，情景矩阵见[情景与行动表](scenario-action-matrix.md)，信号见[领先指标](leading-indicators.md)。本页保留作对照。
+
 ## 摘要
 
 1. **2028 Summer 实习的关键窗口是 2027 年 8 月至 10 月，而且可能更早。** 宏观信号来不及指导这一轮，准备工作不应等待任何信号。

@@ -25,6 +25,10 @@ def us_net(w, year):
 def cn_net(w):
     s = .175 * w; return w - s - bracket(w - s - 60000, CN)              # 10.5% social insurance + 7% housing fund, no contribution cap
 
+def search_cost(v, g, start):
+    """Living cost while looking for work, same rule in every scenario: US costs for the first 3 months (the 90-day OPT unemployment limit), China costs after that."""
+    n = (start - g).n - 1; return np.array([v["living_per_month"] if i < 3 else v["cn_living_per_month"] / v["fx"] for i in range(n)])
+
 def path(v, grad="2029-12", us_job=True, job_gap=0, coop=True, intern=True, end=END):
     end = pd.Period(end, "M")
     """Monthly USD flows for the US path and for the alternative."""
@@ -44,11 +48,11 @@ def path(v, grad="2029-12", us_job=True, job_gap=0, coop=True, intern=True, end=
     start = g + 1 + job_gap; after = m[m >= start]
     if us_job:
         us[pd.Period("2029-06") if grad == "2029-05" else pd.Period("2029-11")] -= v["opt_fee_initial"]; us[min(g + 12, end)] -= v["opt_fee_stem"]
-        idle = m[(m > g) & (m < start)]; us[idle] -= v["living_per_month"]
+        us[m[(m > g) & (m < start)]] -= search_cost(v, g, start)
         for t in after:
             k = (t - start).n // 12; w = v["us_salary"] * (1 + v["us_real_raise"]) ** k; us[t] += us_net(w, t.year) / 12 - v["living_per_month"]
     else:
-        idle = m[(m > g) & (m < start)]; us[idle] -= v["cn_living_per_month"] / v["fx"]
+        us[m[(m > g) & (m < start)]] -= search_cost(v, g, start)
         for t in after:
             k = (t - start).n // 12; w = v["cn_salary"] * (1 + v["cn_return_premium"]) * (1 + v["cn_real_raise"]) ** k; us[t] += (cn_net(w) / 12 - v["cn_living_per_month"]) / v["fx"]
     for i, t in enumerate(m): cn[t] = (cn_net(v["cn_salary"] * (1 + v["cn_real_raise"]) ** (i // 12)) / 12 - v["cn_living_per_month"]) / v["fx"]
@@ -73,7 +77,7 @@ def breakeven_share(v, **k):
 FEE = {"opt_fee_initial": 70000., "opt_fee_stem": 30000.}
 def scenarios():
     B = BASE; hi, lo = I.favourable.astype(float).to_dict(), I.unfavourable.astype(float).to_dict()
-    return {"Base: 15% scholarship, internship and co-op, US job": (B, {}), "25% scholarship (self-reported)": (B | {"scholarship": .25}, {}), "No scholarship": (B | {"scholarship": 0.}, {}), "May 2029 graduation, no co-op": (B, dict(grad="2029-05", coop=False)),
+    return {"Base: 25% scholarship, internship and co-op, US job": (B, {}), "15% scholarship": (B | {"scholarship": .15}, {}), "No scholarship": (B | {"scholarship": 0.}, {}), "May 2029 graduation, no co-op": (B, dict(grad="2029-05", coop=False)),
             "No co-op, same December 2029 graduation": (B, dict(coop=False)), "No internship, no co-op": (B, dict(coop=False, intern=False)), "US job starts 3 months late": (B, dict(job_gap=3)), "US salary at the NACE average": (B | {"us_salary": 94212.}, {}),
             "OPT fees fully passed to the student": (B | FEE, {}), "OPT fees half passed on": (B | {k: x / 2 for k, x in FEE.items()}, {}), "No US job, back in China after 6 months": (B, dict(us_job=False, job_gap=6)),
             "No internship, no co-op, no US job": (B, dict(coop=False, intern=False, us_job=False, job_gap=6)), "All inputs favourable": (hi, {}), "All inputs unfavourable, OPT fees passed on, US job": (lo, {})}

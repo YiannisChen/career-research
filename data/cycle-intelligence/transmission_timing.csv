@@ -1,0 +1,45 @@
+episode,payroll_turn,payroll_date,series_id,indicator,indicator_turn,indicator_date,lead_months,window
+dot-com recovery,trough,2003-08,FEDFUNDS,联邦基金利率,first cut,2001-01,31.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,BAA10YM,Baa 信用利差,peak,2002-10,10.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,DRTSCILM,银行放贷标准,peak,2001-01,31.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,NASDAQCOM,Nasdaq 指数,trough,2002-09,11.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,CPROFIT,企业利润,trough,2001-07,25.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,B985RC1Q027SBEA,软件投资,trough,2002-10,10.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,QREV5415TUSY,5415 行业营收,trough,none in window,,2000-10..2005-06
+dot-com recovery,trough,2003-08,TEMPHELPS,临时用工人数,trough,2002-01,19.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,JTS540099JOL,专业服务职位空缺,trough,2002-03,17.0,2000-10..2005-06
+dot-com recovery,trough,2003-08,SWE_POSTINGS,软件岗位广告,trough,none in window,,2000-10..2005-06
+dot-com recovery,trough,2003-08,PAYEMS,全部非农就业,trough,2003-07,1.0,2000-10..2005-06
+GFC recovery,trough,2009-07,FEDFUNDS,联邦基金利率,first cut,2007-09,22.0,2007-07..2011-06
+GFC recovery,trough,2009-07,BAA10YM,Baa 信用利差,peak,2008-12,7.0,2007-07..2011-06
+GFC recovery,trough,2009-07,DRTSCILM,银行放贷标准,peak,2008-10,9.0,2007-07..2011-06
+GFC recovery,trough,2009-07,NASDAQCOM,Nasdaq 指数,trough,2009-02,5.0,2007-07..2011-06
+GFC recovery,trough,2009-07,CPROFIT,企业利润,trough,2008-10,9.0,2007-07..2011-06
+GFC recovery,trough,2009-07,B985RC1Q027SBEA,软件投资,trough,none in window,,2007-07..2011-06
+GFC recovery,trough,2009-07,QREV5415TUSY,5415 行业营收,trough,none in window,,2007-07..2011-06
+GFC recovery,trough,2009-07,TEMPHELPS,临时用工人数,trough,2009-07,0.0,2007-07..2011-06
+GFC recovery,trough,2009-07,JTS540099JOL,专业服务职位空缺,trough,2009-07,0.0,2007-07..2011-06
+GFC recovery,trough,2009-07,SWE_POSTINGS,软件岗位广告,trough,none in window,,2007-07..2011-06
+GFC recovery,trough,2009-07,PAYEMS,全部非农就业,trough,2010-01,-6.0,2007-07..2011-06
+COVID recovery,trough,2020-05,FEDFUNDS,联邦基金利率,first cut,2020-03,2.0,2020-02..2021-06
+COVID recovery,trough,2020-05,BAA10YM,Baa 信用利差,peak,2020-04,1.0,2020-02..2021-06
+COVID recovery,trough,2020-05,DRTSCILM,银行放贷标准,peak,2020-07,-2.0,2020-02..2021-06
+COVID recovery,trough,2020-05,NASDAQCOM,Nasdaq 指数,trough,2020-04,1.0,2020-02..2021-06
+COVID recovery,trough,2020-05,CPROFIT,企业利润,trough,none in window,,2020-02..2021-06
+COVID recovery,trough,2020-05,B985RC1Q027SBEA,软件投资,trough,none in window,,2020-02..2021-06
+COVID recovery,trough,2020-05,QREV5415TUSY,5415 行业营收,trough,2020-07,-2.0,2020-02..2021-06
+COVID recovery,trough,2020-05,TEMPHELPS,临时用工人数,trough,2020-05,0.0,2020-02..2021-06
+COVID recovery,trough,2020-05,JTS540099JOL,专业服务职位空缺,trough,2020-05,0.0,2020-02..2021-06
+COVID recovery,trough,2020-05,SWE_POSTINGS,软件岗位广告,trough,2020-06,-1.0,2020-02..2021-06
+COVID recovery,trough,2020-05,PAYEMS,全部非农就业,trough,2020-05,0.0,2020-02..2021-06
+2022-23 contraction,peak,2023-03,FEDFUNDS,联邦基金利率,first hike,2022-03,12.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,BAA10YM,Baa 信用利差,trough,2021-11,16.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,DRTSCILM,银行放贷标准,trough,2021-07,20.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,NASDAQCOM,Nasdaq 指数,peak,2021-11,16.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,CPROFIT,企业利润,peak,none in window,,2021-01..2023-09
+2022-23 contraction,peak,2023-03,B985RC1Q027SBEA,软件投资,peak,none in window,,2021-01..2023-09
+2022-23 contraction,peak,2023-03,QREV5415TUSY,5415 行业营收,peak,2023-01,2.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,TEMPHELPS,临时用工人数,peak,2022-03,12.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,JTS540099JOL,专业服务职位空缺,peak,2022-03,12.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,SWE_POSTINGS,软件岗位广告,peak,2022-03,12.0,2021-01..2023-09
+2022-23 contraction,peak,2023-03,PAYEMS,全部非农就业,peak,none in window,,2021-01..2023-09

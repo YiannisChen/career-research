@@ -37,6 +37,10 @@ S = {
     "REV5112TAXABL144QSA": ("Software publishers revenue", "mn USD per quarter", "Q", "SA", "US NAICS 5112, taxable employer firms", "log change", 5, True, "Nominal; starts 2003Q4; cloud and licence mix changed"),
     "B985RC1Q027SBEA": ("Private fixed investment in software", "bn USD, SAAR", "Q", "SA", "US", "log change", 4, True, "Nominal; revised history"),
     "A679RC1Q027SBEA": ("Private fixed investment in information processing equipment and software", "bn USD, SAAR", "Q", "SA", "US", "log change", 4, True, "Nominal; includes data-centre servers and imports"),
+    "NASDAQCOM": ("Nasdaq Composite, daily close", "index", "D->M mean", "NSA", "US listed equities", "episode turning points", 0, False, "Nasdaq copyright: not stored in the repo, refetch from FRED"),
+    "TEMPHELPS": ("Temporary help services payrolls", "thousand jobs", "M", "SA", "US NAICS 56132", "episode turning points", 1, True, "All occupations; secular decline since 2022"),
+    "CPROFIT": ("Corporate profits with IVA and CCAdj", "bn USD, SAAR", "Q", "SA", "US corporations", "episode turning points", 5, True, "Nominal; all industries; revised history"),
+    "JTS540099JOL": ("JOLTS openings level, professional and business services", "thousand", "M", "SA", "US NAICS 54-56", "episode turning points", 2, True, "Tech-adjacent only"),
     "SWE_POSTINGS": ("Indeed software development postings index", "2020-02-01 = 100", "D->M mean", "SA", "US postings on Indeed", "log change", 1, True, "Starts 2020-02; revised seasonal method 2024-11; postings are not hires"),
     "ALL_POSTINGS": ("Indeed total postings index", "2020-02-01 = 100", "D->M mean", "SA", "US postings on Indeed", "log change", 1, True, "As above"),
 }

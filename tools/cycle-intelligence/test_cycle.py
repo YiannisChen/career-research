@@ -59,7 +59,7 @@ def test_company(p):
 
 def test_cost():
     """Outlay recomputed by hand, taxes at bracket edges, and the sign of each lever."""
-    s = m.summary(m.BASE); tuition = 32 * 1922 * .85; months = 28
+    s = m.summary(m.BASE); tuition = 32 * 1922 * .75; months = 28
     hand = tuition * 1.0025 + 450 + 5000 + 3049 * months / 12 + 3 * 225 + 3 * 1004 + months * 3037 - m.us_net(38 * 40 * 12, 2028) - m.us_net(38 * 40 * 26, 2029)
     assert abs(s["net_outlay_to_graduation"] - hand) < 1, (s, hand)
     assert abs(m.bracket(50400, m.FED) - (1240 + 4560)) < 1e-6 and m.bracket(-5, m.FED) == 0
@@ -67,6 +67,25 @@ def test_cost():
     assert n(us_salary=1.4e5) > n() > n(scholarship=0.) and n(cn_salary=2e5) < n() and n(opt_fee_initial=7e4) < n()
     x = m.breakeven_salary(m.BASE); assert abs(n(us_salary=x)) < 1
 
+def test_phase2():
+    """Turning-point dating on a made-up series, the date-window parser on real phrasings, the verdict rule, and consistency of the committed tables."""
+    import eligibility as e, supply_segments as u, transmission as t
+    i = pd.date_range("2000-01-01", periods=60, freq="MS"); x = pd.Series(np.abs(np.arange(60) - 30.), i)
+    assert t.turn(x, "2001-01", "2004-06", "trough") == i[30] and t.turn(x, "2001-01", "2004-06", "peak") is None                 # a max on the window edge is not a turn
+    m = lambda y, k: y * 12 + k
+    assert e.window("graduating between Fall 2027 & Summer 2028", True) == (m(2027, 9), m(2028, 9))
+    assert e.window("a graduation date expected in or after December 2027", True) == (m(2027, 12), None)
+    assert e.window("Must graduate before Summer 2028.", True) == (None, m(2028, 5)) and e.window("graduating by June 2028", True) == (None, m(2028, 6))
+    assert e.window("December 2027", False) is None                                                                              # one date without its sentence stays Unknown
+    r = lambda **k: pd.Series(dict(level="Intern", degree="Pass", grad_S1="Pass", work_auth="Pass", cpt_timing="Pass（需学校批准）") | k)
+    assert e.verdict(r(), "S1") == "confirmed eligible" and e.verdict(r(work_auth="Unknown"), "S1") == "Unknown" and e.verdict(r(work_auth="Unknown", degree="Fail"), "S1") == "confirmed ineligible"
+    d = pd.read_csv(OUT / "eligibility.csv"); assert not d.duplicated(["company", "title", "level", "url"]).any()
+    for s in ("S1", "S2"): assert ((d["verdict_" + s] != "confirmed eligible") | (d.degree.eq("Pass") & d["grad_" + s].eq("Pass") & d.work_auth.eq("Pass"))).all()
+    q = u.run(); z = q[(q.scenario == "base") & (q.weights == "base") & (q.intl_share == "base") & (q.year == "2022/23")].set_index("segment").thousand
+    assert abs(z["A+B+C 合计"] - (77.223 + 114.078)) < 1e-6
+    man = set(pd.read_csv(OUT / "source_manifest.csv").source_id)
+    for f in ("vc_annual", "nace_projections", "leading_indicators"): assert {a for c in pd.read_csv(OUT / f"{f}.csv")["source_ids" if f == "leading_indicators" else "source_id"] for a in c.split("; ")} <= man, f
+
 if __name__ == "__main__":
     p = load_panel()
-    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files"); test_company(p); print("ok company panel"); test_cost(); print("ok cost model")
+    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files"); test_company(p); print("ok company panel"); test_cost(); print("ok cost model"); test_phase2(); print("ok phase 2")

@@ -1,0 +1,10 @@
+target,cohort,projection_pct,statistic,release,source_id
+full-time,Class of 2019,16.6,mean,fall 2018,NACE-2019
+full-time,Class of 2022,31.6,mean,spring 2022,NACE-2023
+full-time,Class of 2023,14.7,mean,fall 2022,NACE-2023
+full-time,Class of 2026,1.6,mean,fall 2025,NACE-2026
+full-time,Class of 2026,-2.4,median (restated),fall 2025,NACE-2026S
+full-time,Class of 2026,5.6,median,spring 2026,NACE-2026S
+full-time,Class of 2027,14.0,median,fall 2026,NACE-2027
+intern,2024-25,-3.1,not stated,spring 2025,NACE-INT26
+intern,2025-26,3.9,not stated,spring 2026,NACE-INT26

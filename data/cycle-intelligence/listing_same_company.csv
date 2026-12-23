@@ -1,0 +1,15 @@
+kind,group,companies,n_2025,n_2026,change_pct,companies_up_pct,companies_down_pct,ai_pct_2025,ai_pct_2026,agent_llm_2026
+intern,全部,610,3153,3260,3.4,35.7,33.8,30.0,34.4,229
+intern,AI infrastructure,2,19,6,-68.4,50.0,50.0,52.6,83.3,0
+intern,AI labs and applications,4,5,9,80.0,100.0,0.0,20.0,11.1,0
+intern,Big Tech,16,294,401,36.4,43.8,43.8,55.1,52.1,34
+intern,Data platforms and SaaS,22,133,96,-27.8,18.2,50.0,38.3,29.2,2
+intern,Traditional enterprise,30,226,222,-1.8,53.3,30.0,36.7,38.3,24
+intern,其他,536,2476,2526,2.0,34.7,33.2,25.8,31.4,169
+new grad,全部,355,1550,1878,21.2,40.6,28.7,23.0,23.1,95
+new grad,AI infrastructure,3,5,3,-40.0,0.0,66.7,40.0,0.0,0
+new grad,AI labs and applications,7,13,11,-15.4,28.6,42.9,30.8,18.2,2
+new grad,Big Tech,14,181,237,30.9,64.3,35.7,33.7,25.7,10
+new grad,Data platforms and SaaS,10,42,41,-2.4,30.0,50.0,11.9,26.8,2
+new grad,Traditional enterprise,26,115,132,14.8,57.7,26.9,8.7,22.7,15
+new grad,其他,295,1194,1454,21.8,39.0,27.1,22.9,22.7,66

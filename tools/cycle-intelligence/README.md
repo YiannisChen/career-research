@@ -19,12 +19,17 @@ bash run_all.sh --offline  # 只用仓库内的 observations.csv 重算回测，
 | `fetch_company.py` | 下载 27 家公司的 SEC XBRL，取 10-K 首次披露值 | `company_annual.csv` |
 | `company_panel.py` | 公司与行业需求指标：回归、样本外、营收与员工脱钩 | `company_*.csv`、`industry_*.csv` |
 | `cost_model.py` | 留学净投入敏感性，输入在 `cost_inputs.csv` | `cost_scenarios.csv`、`cost_sensitivity.csv`、`cost_grid.csv` |
-| `make_charts.py` | 12 张图，需要一种中文字体 | `market-trends/cycle-intelligence/charts/` |
+| `supply_segments.py` | CS 毕业生分段推算，到 2029/30 | `supply_segments.csv` |
+| `transmission.py` | 四次周期的转折时间、VC 相关、当前位置 | `transmission_*.csv`、`vc_payroll_corr.csv` |
+| `eligibility.py` | 逐岗位六道条件。需要 `data/raw/board_*.json`（`python3 tools/collect_boards.py`），否则保留已提交的结果 | `eligibility.csv`、`eligibility_summary.csv` |
+| `sectors.py` | 行业、角色与级别分类，同样需要岗位全文 | `sector_roles_*.csv` |
+| `listings.py` | SimplifyJobs 历史快照的占比、同公司比较、节奏、地区。取数命令写在脚本开头 | `listing_*.csv` |
+| `make_charts.py` | 17 张图，需要一种中文字体 | `market-trends/cycle-intelligence/charts/` |
 | `test_cycle.py` | 滞后符号、无未来数据泄漏、手工核对数值、表间引用 | 终端 |
 
 联网需要的域名：fred.stlouisfed.org、alfred.stlouisfed.org、raw.githubusercontent.com、www.federalreserve.gov、data.sec.gov。
 
-`source_manifest.csv`、`forecasts.csv`、`cohort_inputs.csv`、`signal_cards.csv`、`company_headcount.csv`、`cost_inputs.csv` 是人工核对后录入的表，脚本不会覆盖。Moody's 利差有版权，只在本机缓存，离线模式会跳过用到它的模型。重新下载会得到新的修订版数据，数值可能与报告略有出入；报告对应 2026-12-23 的版本。
+`source_manifest.csv`、`forecasts.csv`、`cohort_inputs.csv`、`signal_cards.csv`、`company_headcount.csv`、`cost_inputs.csv`、`vc_annual.csv`、`nace_projections.csv`、`company_sectors.csv`、`leading_indicators.csv` 是人工核对后录入的表，脚本不会覆盖。Moody's 利差有版权，只在本机缓存，离线模式会跳过用到它的模型。重新下载会得到新的修订版数据，数值可能与报告略有出入；报告对应 2026-12-23 的版本。
 
 ## 运行记录
 
@@ -33,3 +38,4 @@ bash run_all.sh --offline  # 只用仓库内的 observations.csv 重算回测，
 | 2026-12-23 | `run_all.sh` 完整运行 | 101 / 101 个文件下载成功，4 组检查通过，用时 3 分 32 秒，重跑后结果表与前一次完全一致 |
 | 2026-12-23 | 加入公司与成本模块后完整运行 | 105 / 105 个宏观文件和 28 / 28 个 SEC 文件下载成功，6 组检查通过，4 分 23 秒，原有结果表没有变化 |
 | 2026-12-23 | `run_all.sh --offline` | 完成，40 秒。因不含 Baa 利差模型，共同样本多 1 个月，RMSE 与正式结果有小幅差异（多数小于 0.06） |
+| 2026-12-23 | Phase 2 完整重跑（各步骤并行执行） | 109 / 109 个宏观文件下载成功，7 组检查通过，约 3 分 43 秒，重跑后全部结果表与图没有变化。岗位接口多数 Workday 雇主返回 429 |

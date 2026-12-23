@@ -27,5 +27,9 @@ QREV5415TUSY,Computer systems design and related services revenue,mn USD per qua
 REV5112TAXABL144QSA,Software publishers revenue,mn USD per quarter,Q,SA,"US NAICS 5112, taxable employer firms",US,2003-10-01,2026-07-01,92,log change,5,FRED-REV5112TAXABL144QSA,True,Nominal; starts 2003Q4; cloud and licence mix changed
 B985RC1Q027SBEA,Private fixed investment in software,"bn USD, SAAR",Q,SA,US,US,1989-01-01,2026-07-01,151,log change,4,FRED-B985RC1Q027SBEA,True,Nominal; revised history
 A679RC1Q027SBEA,Private fixed investment in information processing equipment and software,"bn USD, SAAR",Q,SA,US,US,1989-01-01,2026-07-01,151,log change,4,FRED-A679RC1Q027SBEA,True,Nominal; includes data-centre servers and imports
+NASDAQCOM,"Nasdaq Composite, daily close",index,D->M mean,NSA,US listed equities,US,1989-01-01,2026-11-01,455,episode turning points,0,FRED-NASDAQCOM,False,"Nasdaq copyright: not stored in the repo, refetch from FRED"
+TEMPHELPS,Temporary help services payrolls,thousand jobs,M,SA,US NAICS 56132,US,1990-01-01,2026-11-01,443,episode turning points,1,FRED-TEMPHELPS,True,All occupations; secular decline since 2022
+CPROFIT,Corporate profits with IVA and CCAdj,"bn USD, SAAR",Q,SA,US corporations,US,1989-01-01,2026-07-01,151,episode turning points,5,FRED-CPROFIT,True,Nominal; all industries; revised history
+JTS540099JOL,"JOLTS openings level, professional and business services",thousand,M,SA,US NAICS 54-56,US,2000-12-01,2026-10-01,311,episode turning points,2,FRED-JTS540099JOL,True,Tech-adjacent only
 ALL_POSTINGS,Indeed total postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,As above
 SWE_POSTINGS,Indeed software development postings index,2020-02-01 = 100,D->M mean,SA,US postings on Indeed,US,2020-02-01,2026-11-01,82,log change,1,INDEED,True,Starts 2020-02; revised seasonal method 2024-11; postings are not hires

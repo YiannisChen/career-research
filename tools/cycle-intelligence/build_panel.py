@@ -25,6 +25,7 @@ def indeed():
 
 def raw_series():
     out = {s: read_fred(s) for s in S if not s.endswith("POSTINGS")}
+    n = out["NASDAQCOM"]; out["NASDAQCOM"] = n.resample("MS").mean().iloc[:None if n.index[-1].day >= 25 else -1]     # drop the partial month
     ind, last = indeed()
     out.update(ind)
     if last.day < 25:                       # incomplete month
