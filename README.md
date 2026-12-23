@@ -19,6 +19,13 @@
 7. [研究进度](RESEARCH-PROGRESS.md)
 8. [岗位数据说明](data/README.md)
 
+## 宏观周期与决策日志（2026-12-24）
+
+- [2027 Fall 美国硕士逆周期入场与 2028–2029 技术就业周期](market-trends/2027-us-masters-countercyclical-entry.md)：历史证据、宏观假设、AI 应用需求、后续研究 backlog。
+- [美国硕士决策日志与 2029 复盘协议](career-strategy/2026-12-24-us-masters-decision-journal.md)：事前判断、风险、市场 Beta / 个人 Alpha / 运气归因框架。
+
+独立研究专题，尚待验证，不改变 Phase 1B Review 状态或现有公司结论。
+
 ## 表格与原始资料
 
 - [Career Research Dashboard](https://docs.google.com/spreadsheets/d/1LJGx9emPAtYezhaR4-QNCswRadgdZl7m9ecPgdiQYHs)：公司、岗位、产品团队映射、技能统计、来源覆盖
