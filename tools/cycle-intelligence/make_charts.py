@@ -163,11 +163,11 @@ def phase2(p):
     fig, ax = plt.subplots(figsize=(10, 4.6)); y = np.arange(len(q)); ax.barh(y, q.early_pct, height=.55, color=C[0])
     for a, r in zip(y, q.itertuples()): ax.text(r.early_pct + .12, a, f"{r.early_pct:.1f}%  （{r.intern + r.new_grad:.0f} / {r.postings:.0f} 个，{r.early_companies:.0f} / {r.companies:.0f} 家公司）", va="center", fontsize=9, color=SUB)
     ax.set_yticks(y, [zh[k] for k in q.sector]); ax.set_xlim(0, 13.5); ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_xlabel("实习与 New Grad 占该行业在招工程岗位的比例，%")
-    save(fig, "16-sector-entry-share", "AI 公司在招岗位多，但很少写给实习生和应届生", "2026-12-23 一天的快照，92 家公司美国工程岗位，按标题去重。12 月多数实习岗位已关闭，比例低于招聘旺季。不含 Google、Microsoft、Amazon、Meta、Apple、NVIDIA。\n来源：企业官方招聘接口。")
+    save(fig, "16-sector-entry-share", "AI 公司在招岗位多，但很少写给实习生和应届生", "2026-12-23 一天的快照，94 家公司美国工程岗位，按标题去重。12 月多数实习岗位已关闭，比例低于招聘旺季。不含 Google、Microsoft、Amazon、Meta、Apple、NVIDIA。\n来源：企业官方招聘接口。")
 
     d = pd.read_csv(OUT / "listing_timing.csv"); d = d[(d.kind == "intern") & (d.group == "全部")]; fig, ax = plt.subplots(figsize=(10, 4.4)); xs = [0, 1, 2, 3, 4]
     for r, c, ls in zip(d.itertuples(), (C[0], C[1], C[2], INK), ("-", "-", "-", "--")): ax.plot(xs, [0, r.by_1, r.by_2, r.by_3, r.by_4] if hasattr(r, "by_1") else [0] + [getattr(r, f"_{i}") for i in range(6, 10)], color=c, ls=ls, marker="o", ms=5, label=str(r.year))
     ax.axhline(50, color=SUB, lw=.8, ls=":"); ax.set_xticks(xs, ["8 月 1 日", "9 月 1 日", "10 月 1 日", "11 月 1 日", "12 月 1 日"]); ax.set_ylim(0, 100); ax.set_ylabel("已发布的累计比例，%"); ax.legend(ncol=4, loc="upper left")
-    save(fig, "17-intern-listing-timing", "四年来软件实习的发布节奏几乎不变：约一半在 10 月 1 日前出现", "分母为当年 8 月 1 日至 12 月 23 日发布的软件类实习条目，8 月前发布的不在内。n = 1,208、1,326、4,088、4,985。\n收录方式在 2025 年改变，因此只比较年内节奏，不比较数量。来源：SimplifyJobs 公开列表。")
+    save(fig, "17-intern-listing-timing", "四年来软件实习的发布节奏几乎不变：约一半在 10 月 1 日前出现", "分母为当年 8 月 1 日至 12 月 23 日发布的软件类实习条目，8 月前发布的不在内。n = 965、1,163、3,431、4,050。\n收录方式在 2025 年改变，因此只比较年内节奏，不比较数量。来源：SimplifyJobs 公开列表。")
 
 if __name__ == "__main__": main()

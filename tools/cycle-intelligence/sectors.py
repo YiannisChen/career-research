@@ -8,6 +8,7 @@ import pandas as pd
 from series import OUT, ROOT
 sys.path.insert(0, str(ROOT / "tools"))
 import build_jobs as b
+from us_geo import us_posting
 
 # first match wins, so narrow roles come before broad ones
 ROLES = [("Agentic systems", r"\bagent(s|ic)?\b(?! (success|experience|support))|multi-agent"),
@@ -18,7 +19,7 @@ ROLES = [("Agentic systems", r"\bagent(s|ic)?\b(?! (success|experience|support))
          ("Backend and distributed systems", r"back.?end|distributed|infrastructure|platform|database|storage|data engineer|\bsre\b|reliability|cloud|api|systems|core"),
          ("General and other SWE", r"software|full.?stack|front.?end|developer|\bswe\b|member of technical staff|product engineer|mobile|ios|android")]
 ENG = re.compile(r"engineer|developer|\bswe\b|\bsde\b|member of technical staff|architect|scientist|programmer", re.I)
-NOT = re.compile(r"mechanical|electrical|hardware|manufactur|civil|facilit|quality|supply|sales(?!force)|account|recruit|construction|process engineer|test technician|network engineer|chip|asic|silicon|optical|thermal|structural|field engineer|power |avionics|propulsion|industrial|firmware|biolog|chemi|clinical|surg|financial|business|analytics|data scientist|support engineer|manager|director|head of|\bvp\b", re.I)
+NOT = re.compile(r"mechanical|electrical|hardware|manufactur|civil|facilit|quality|supply|sales(?!force)|account|recruit|construction|process engineer|test technician|network engineer|chip|asic|silicon|optical|thermal|structural|field engineer|power |avionics|propulsion|industrial|firmware|biolog|chemi|clinical|surg|financial|business|analytics|data scientist|support engineer|low observables|radar|\brf\b|mission systems|test & evaluation|high school|resident solutions|senior/junior|manager|director|head of|\bvp\b", re.I)
 SENIOR = re.compile(r"senior|\bsr\b|staff(?! ?,? software engineer intern)|principal|\blead\b|distinguished|\bfellow\b|\biii\b|\biv\b|\bl[5-8]\b|expert", re.I)
 YEARS = re.compile(r"(\d{1,2})\s*(?:\+|(?:\s*(?:-|–|to)\s*\d{1,2}))?\s*(?:or more )?years?(?:’|')?\s*(?:of)?[^.\n]{0,60}(?:experience|engineering|software|industry|building|develop)", re.I)
 
@@ -29,7 +30,7 @@ def main():
     for f in sorted(b.RAW.glob("board_*.json")):
         for j in json.loads(f.read_text()):
             t = j["title"]
-            if not (ENG.search(t) or b.INT.search(t) and b.TECH.search(t)) or NOT.search(t) or not b.USLOC.search(j["loc"] or ""): continue
+            if not (ENG.search(t) or b.INT.search(t) and b.TECH.search(t)) or NOT.search(t) or not us_posting(t, j["loc"] or ""): continue
             role = next((r for r, p in ROLES if re.search(p, t, re.I)), None); k = (j["company"], re.sub(r"\W+", " ", t.lower()).strip())
             if not role or k in seen: continue
             seen.add(k); m = YEARS.search(j["text"] or ""); y = int(m[1]) if m and int(m[1]) <= 20 else None; l = level(t)

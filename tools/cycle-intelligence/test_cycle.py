@@ -77,6 +77,7 @@ def test_phase2():
     assert e.window("a graduation date expected in or after December 2027", True) == (m(2027, 12), None)
     assert e.window("Must graduate before Summer 2028.", True) == (None, m(2028, 5)) and e.window("graduating by June 2028", True) == (None, m(2028, 6))
     assert e.window("December 2027", False) is None                                                                              # one date without its sentence stays Unknown
+    assert e.window("with a graduate date in early to mid 2028", True) == (m(2028, 1), m(2028, 8))
     r = lambda **k: pd.Series(dict(level="Intern", degree="Pass", grad_S1="Pass", work_auth="Pass", cpt_timing="Pass（需学校批准）") | k)
     assert e.verdict(r(), "S1") == "confirmed eligible" and e.verdict(r(work_auth="Unknown"), "S1") == "Unknown" and e.verdict(r(work_auth="Unknown", degree="Fail"), "S1") == "confirmed ineligible"
     d = pd.read_csv(OUT / "eligibility.csv"); assert not d.duplicated(["company", "title", "level", "url"]).any()
@@ -86,6 +87,16 @@ def test_phase2():
     man = set(pd.read_csv(OUT / "source_manifest.csv").source_id)
     for f in ("vc_annual", "nace_projections", "leading_indicators"): assert {a for c in pd.read_csv(OUT / f"{f}.csv")["source_ids" if f == "leading_indicators" else "source_id"] for a in c.split("; ")} <= man, f
 
+def test_us_geo():
+    """Real strings from the boards. The first version of the filter read CA as California in "Toronto, ON, CA" and "or" as Oregon."""
+    from us_geo import is_us, us_posting
+    for x in ("Toronto, ON, CA", "Toronto, CA", "CA-Ontario-Toronto", "CA-Quebec-Remote", "Canada - Remote (ON, AB, BC, or NS Only)", "Tel Aviv - IL", "Tel Aviv, IL", "IL-Tel Aviv-MSO", "CO-Colombia-Remote", "London or Dublin", "Sydney or Melbourne",
+              "Pune or Bangalore, India", "Poland OR Romania", "Dublin, Ireland", "Remote", "Remote in Canada", "In-Office", ""): assert not is_us(x), x
+    for x in ("San Francisco, CA", "US-CA-Dublin", "Dublin, CA", "Dublin, OH", "Vancouver, WA", "Melbourne, FL", "Remote in USA", "SF or Remote (US/Canada)", "Toronto, ON, CA; Seattle, WA, US", "West Lafayette, Indiana", "Georgia - Atlanta", "Honolulu, HI",
+              "Toronto, Seattle, San Francisco, New York", ["Montreal, QC, Canada", "Austin, TX"]): assert is_us(x), x
+    assert not us_posting("Forward Deployed Software Engineer, Internship - France", "New York, NY") and us_posting("Software Engineer Intern (2027) - Austin, TX", "In-Office") and not us_posting("Software Engineer Intern (2027) - London, UK", "In-Office")
+    d = pd.read_csv(OUT / "eligibility.csv"); assert not d.title.str.contains("Toronto|Canada|London|France|Tel Aviv").any() and set(d.us_location) == {"已写明", "地点未写"}
+
 if __name__ == "__main__":
     p = load_panel()
-    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files"); test_company(p); print("ok company panel"); test_cost(); print("ok cost model"); test_phase2(); print("ok phase 2")
+    test_lag_sign(); print("ok lag sign"); test_no_leakage(p); print("ok no leakage"); test_hand_values(p); print("ok hand values"); test_files(); print("ok files"); test_company(p); print("ok company panel"); test_cost(); print("ok cost model"); test_phase2(); print("ok phase 2"); test_us_geo(); print("ok US location filter")

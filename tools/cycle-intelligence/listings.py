@@ -8,6 +8,7 @@ git show $(git rev-list -1 --before=Y-12-23T23:59Z HEAD):.github/scripts/listing
 """
 import json, re
 import pandas as pd
+from us_geo import is_us
 from series import OUT, RAW
 
 YEARS = (2023, 2024, 2025, 2026)
@@ -20,6 +21,8 @@ GROUP = {"Big Tech": "Google|Microsoft|Amazon|Meta|Apple|NVIDIA|Oracle|IBM|Cisco
          "AI labs and applications": "OpenAI|Anthropic|Cohere|Scale AI|Harvey|Sierra|Decagon|Cognition|Abridge|Glean|Perplexity|ElevenLabs|Writer|Replit|Cursor|Anysphere|Hebbia|Mercor|Snorkel AI|Character.ai|xAI|Suno|Runway",
          "Data platforms and SaaS": "Databricks|Snowflake|MongoDB|Datadog|Cloudflare|ServiceNow|Workday|Atlassian|Okta|Twilio|Box|Dropbox|Figma|Notion|Rubrik|Nutanix|Palo Alto Networks|CrowdStrike|Zscaler|Intuit|Autodesk|Splunk|HubSpot|Asana|GitLab|Confluent|Verkada|Samsara|Gusto|Rippling|Veeva|Appian|UiPath|C3.ai|C3 AI",
          "Traditional enterprise": "JPMorgan Chase|JPMorganChase|J.P. Morgan|Goldman Sachs|Morgan Stanley|Bank of America|Citi|Citigroup|Wells Fargo|Capital One|American Express|Visa|Mastercard|Fidelity|Fidelity Investments|State Farm|Allstate|Liberty Mutual|Progressive|Travelers|Walmart|Target|Home Depot|The Home Depot|Lowe's|Costco|John Deere|Caterpillar|General Motors|Ford|Ford Motor|Honeywell|GE Aerospace|GE Healthcare|GE Vernova|Siemens|Johnson & Johnson|Pfizer|Merck|Eli Lilly|UnitedHealth Group|Optum|CVS Health|Disney|The Walt Disney Company|Comcast|Verizon|AT&T|T-Mobile|FedEx|UPS|Nike|PepsiCo|ExxonMobil|Chevron|Shell|S&P Global|Moody's|BlackRock|Charles Schwab|PayPal|Nationwide|USAA|Geico|GEICO|Medtronic|Abbott|Thomson Reuters|Bloomberg"}
+# many of these jobs need US citizenship or a clearance, so a rise here is not a rise for an F-1 student
+GROUP["Defense and aerospace"] = "RTX|Raytheon|L3Harris Technologies|L3Harris|Northrop Grumman|Lockheed Martin|The Boeing Company|Boeing|General Dynamics|General Dynamics Information Technology|General Dynamics Mission Systems|Booz Allen|Booz Allen Hamilton|Shield AI|Anduril|Anduril Industries|SpaceX|Leidos|SAIC|CACI|BAE Systems|Peraton|MITRE|ManTech|Blue Origin|Palantir|Parsons|KBR|Sierra Nevada|Sierra Nevada Corporation|Johns Hopkins Applied Physics Laboratory|Draper|AeroVironment|HII|Textron|Collins Aerospace"
 G = {n.lower(): g for g, s in GROUP.items() for n in s.split("|")}
 
 def load():
@@ -29,6 +32,7 @@ def load():
             f = RAW / "listings" / f"{n}-{y}-12-23.json"
             if not f.exists(): return None
             d = pd.DataFrame(json.loads(f.read_text())); d["date"] = pd.to_datetime(d.date_posted, unit="s"); d = d[d.date >= f"{y}-08-01"]
+            d = d[d.locations.map(is_us)]          # the lists also carry Canadian and remote-abroad rows
             out.append(pd.DataFrame(dict(kind=k, year=y, company=d.company_name.str.strip(), title=d.title, date=d.date, loc=d.locations.map(lambda x: "; ".join(x) if isinstance(x, list) else str(x)))))
     d = pd.concat(out, ignore_index=True); d = d[d.title.str.contains(SW)].copy()
     d["key"] = d.company.str.lower(); d = d.drop_duplicates(["kind", "year", "key", "title", "loc"])
@@ -43,9 +47,9 @@ def main():
     r = []
     for k, q in d[d.year >= 2025].groupby("kind"):
         both = set(q[q.year == 2025].key) & set(q[q.year == 2026].key); q = q[q.key.isin(both)]
-        for g, z in [("全部", q)] + list(q.groupby("group")):
-            t = pd.crosstab(z.key, z.year).reindex(columns=[2025, 2026], fill_value=0); w = z[z.year == 2026]; w5 = z[z.year == 2025]
-            r.append(dict(kind=k, group=g, companies=len(t), n_2025=t[2025].sum(), n_2026=t[2026].sum(), change_pct=100 * (t[2026].sum() / t[2025].sum() - 1), companies_up_pct=100 * (t[2026] > t[2025]).mean(), companies_down_pct=100 * (t[2026] < t[2025]).mean(), ai_pct_2025=100 * w5.ai.mean(), ai_pct_2026=100 * w.ai.mean(), agent_llm_2026=int((w.agent & ~w.phd).sum())))
+        for g, z in [("全部", q), ("全部，不含国防航天", q[q.group != "Defense and aerospace"])] + list(q.groupby("group")):
+            t = pd.crosstab(z.key, z.year).reindex(columns=[2025, 2026], fill_value=0); u = z.drop_duplicates(["year", "key", "title"]).groupby("year").size(); w = z[z.year == 2026]; w5 = z[z.year == 2025]
+            r.append(dict(kind=k, group=g, companies=len(t), n_2025=t[2025].sum(), n_2026=t[2026].sum(), change_pct=100 * (t[2026].sum() / t[2025].sum() - 1), change_pct_unique_titles=100 * (u.get(2026, 0) / u.get(2025, 1) - 1), median_company_change=(t[2026] - t[2025]).median(), top5_gain=int((t[2026] - t[2025]).nlargest(5).sum()), companies_up_pct=100 * (t[2026] > t[2025]).mean(), companies_down_pct=100 * (t[2026] < t[2025]).mean(), ai_pct_2025=100 * w5.ai.mean(), ai_pct_2026=100 * w.ai.mean(), agent_llm_2026=int((w.agent & ~w.phd).sum())))
     r = pd.DataFrame(r).round(1); r.to_csv(OUT / "listing_same_company.csv", index=False); print(r.to_string())
     m = []
     for (k, y), z in d.groupby(["kind", "year"]):

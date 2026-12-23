@@ -1,18 +1,40 @@
 # Career Cycle Intelligence：一页结论
 
+**English summary.** This folder tests whether the 2027–2029 US tech labor cycle favours a CS master's student entering in Fall 2027 (F-1, SWE / Backend / AI roles). Result: the supply contraction is supported by data, a junior-hiring recovery is not confirmed, and timing by interest rates has no out-of-sample support. The full reports are in Chinese; tables and code use English field names.
+
 数据截至 2026-12-23。范围见 [PRD](../cycle-intelligence-prd.md) 与 [TSD](../cycle-intelligence-tsd.md)。本研究独立于 Phase 1B，没有修改[原始决策日志](../../career-strategy/2026-12-24-us-masters-decision-journal.md)。
 
 > **Phase 2（2026-12-23）：先读[决策简报](decision-brief.md)。** 修改内容见[修订记录](revision-log.md)。
 
+## 给外部评审与 AI agent
+
+| 想做什么 | 看哪里 |
+|---|---|
+| 3 分钟了解结论 | 本页“结论”，再看[决策简报](decision-brief.md) |
+| 查某个数字的来源 | [source_manifest.csv](../../data/cycle-intelligence/source_manifest.csv)（117 条，用 `source_id` 关联各表） |
+| 查数字怎么算出来 | [脚本与输出对照](../../tools/cycle-intelligence/README.md) |
+| 核对报告与数据是否一致 | 在 `tools/cycle-intelligence` 运行 `python3 check_reports.py` 与 `python3 test_cycle.py`，不需要联网 |
+| 看改过什么、哪些没完成 | [修订记录](revision-log.md) |
+| 看事前假设与可证伪判断 | [hypotheses_review.md](../../data/cycle-intelligence/hypotheses_review.md)（P1–P9） |
+| 按评分标准评审 | [评审标准](../cycle-intelligence-benchmark.md)。**本研究没有按它打分，不声称已完全达标** |
+
+**引用时请注意：**
+
+- `[事实]`、`[派生]`、`[推断]`、`[情景推算]` 是不同等级的证据。`Unknown` 表示没有证据，不表示“否”。
+- 毕业窗口符合不等于有资格。请用 `verdict_S1`、`verdict_S2` 两列，不要只用 `grad_*`。
+- 岗位条目不是录用人数。同公司 New Grad 的 +21% 主要来自国防航天，对 F-1 学生应引用 +8%。
+- 毕业人数是情景推算，不是预测，也不等于求职者人数。
+- 数据冲突时以 Phase 2 报告和 CSV 为准。第一版页面保留作对照，被取代的部分在页首标出。
+
 ## 结论
 
-**供给收缩有证据，初级需求有早期回升迹象但未证实，利率择时没有证据。** 策略不应押注宏观复苏。
+**供给收缩有证据，初级需求接近持平、回升未证实，利率择时没有证据。** 策略不应押注宏观复苏。
 
 - **供给**：2028/29 学年国际 CS 硕士毕业约比 2024/25 低 50%，但全部 CS 毕业生只低约 19%。
-- **需求**：同一批公司的 New Grad 软件条目 +21%，实习 +3%；行业雇员仍同比 −1.3%。
+- **需求**：同一批公司的 New Grad 软件条目 +21%，但不含国防航天只有 +8%；实习 +1%；行业雇员仍同比 −1.3%。
 - **传导**：岗位广告、临时用工和职位空缺已离开低点，雇员没有跟上。降息到雇员见底曾用 2 到 31 个月。
 - **AI**：需求主要写给有经验者。初级入口是通用 SWE，行业上以 Big Tech、企业 SaaS 和传统企业为主。
-- **资格**：134 份目标角色实习中，按 May 2029 毕业只有 3 份能确认符合，79 份 Unknown。Dec 2029 没有能确认符合的。
+- **资格**：135 份目标角色实习中，按 May 2029 毕业只有 3 份能确认符合，80 份 Unknown。Dec 2029 没有能确认符合的。
 - **行动**：确认 May 2029 毕业是否可行；2027 年 6 月 30 日前准备好；8–9 月每天投。
 
 ## Phase 2 报告
@@ -58,14 +80,14 @@
 
 | Gate | 结果 | 说明 |
 |---|---|---|
-| GF-1 来源与口径 | 通过 | 92 条来源；二手来源单独标注 |
+| GF-1 来源与口径 | 通过 | 117 条来源；二手来源单独标注 |
 | GF-2 方法有效性 | 通过，有保留 | 有滞后、样本外和安慰剂检验；仅主要就业序列做了历史版本复核 |
 | GF-3 预测台账 | 通过，有保留 | 5 家指定卖方齐全；市场隐含利率与卖方汇总为二手 |
 | GF-4 情景覆盖 | 通过 | 五种情景，不附概率 |
-| GF-5 反证与监测 | 通过 | 13 张信号卡 |
+| GF-5 反证与监测 | 通过 | 13 张信号卡，Phase 2 增为 14 项指标 |
 | GF-6 可复现 | 通过 | 脚本从头运行成功；离线模式可重算主要回测 |
 
-以上是作者自查，不代替独立评审。仓库 main 分支在研究期间新增了一份评审标准。为避免按评分表写作，看到其用途后没有继续阅读；已看到的部分是评审原则和 G1–G6 的要求。
+以上是作者自查，不代替独立评审，也不表示评审标准全部达标。[评审标准](../cycle-intelligence-benchmark.md)由你预先写定，我只读过评审原则和 G1–G6，没有据此打分。已知未满足或只部分满足的要求：2029 年卖方预测、实习长期序列、国际学生进入 SWE 的比例、传统企业的逐岗位资格、AI 的因果影响。
 
 ## 主要限制
 

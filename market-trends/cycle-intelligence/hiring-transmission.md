@@ -57,14 +57,14 @@ VC 数据来自三个口径不同的版本：[1995–2015](https://leeds-faculty
 
 | 证据 | 数值 | 限制 |
 |---|---|---|
-| 同一批公司的 New Grad 软件条目，2025 到 2026 年 8–12 月 | 355 家公司，**+21%**；增加的占 41%，减少的占 29% | 条目不是录用；收录规则可能改变 |
-| 同一批公司的实习软件条目，同期 | 610 家公司，**+3%**；增加与减少各约三分之一 | 同上 |
+| 同一批公司的 New Grad 软件条目，2025 到 2026 年 8–12 月 | 308 家公司，**+21%**；增加的占 40%，减少的占 28%，中位变化为 0。**不含国防航天为 +8%** | 条目不是录用；收录规则可能改变；8–9 月增加、10 月后减少，部分是提前发布 |
+| 同一批公司的实习软件条目，同期 | 565 家公司，**+1%**；增加与减少各约三分之一。不含国防航天为 −3% | 同上 |
 | NACE 2027 届校招计划 | 中位数 +14%；2026 届春季为 +5.6% | 全部专业，雇主意向 |
 | NACE 实习计划，2025–26 | +3.9%，上一年 −3.1% | 全部专业 |
 | SignalFire，2026-06 | 12 家大型科技公司的 New Grad 与初级招聘比 2019 年低约 65%，早期创业公司低约 76% | 风险投资公司的专有数据 |
-| 本仓库实习索引 | 2027 周期比 2026 周期少 9% | 与上面 +3% 方向不同，来源不同 |
+| 本仓库实习索引 | 2027 周期比 2026 周期少 9% | 与上面 +1% 接近持平的结果不同，来源不同 |
 
-**怎么读这些冲突：** 初级招聘可能从很低的位置开始回升，New Grad 比实习更明显。水平仍远低于 2019 年。[推断] 2027 届的意向也可能落空：NACE 对 2023 届的秋季计划是 +14.7%，随后科技行业大规模裁员。
+**怎么读这些冲突：** 初级招聘可能从很低的位置开始回升，但证据弱。New Grad 的增量约三分之二来自国防航天，实习基本持平。水平仍远低于 2019 年。[推断] 2027 届的意向也可能落空：NACE 对 2023 届的秋季计划是 +14.7%，随后科技行业大规模裁员。
 
 来源：[SimplifyJobs](https://github.com/SimplifyJobs/Summer2027-Internships)、[NACE 2027](https://www.naceweb.org/about-us/press/3b8e0e9b-dec7-4041-a18f-f5cddffb72ca)、[NACE 2026 春季](https://naceweb.org/talent-acquisition/trends-and-predictions/employers-expect-to-hire-5-point-6-percent-more-new-college-graduates-this-year)、[NACE 实习](https://www.naceweb.org/about-us/press/2026/employers-plan-to-expand-summer-intern-hiring-this-year)、[SignalFire](https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026)、[NACE 2023](https://cdn.uconnectlabs.com/wp-content/uploads/sites/62/2022/11/2023-nace-job-outlook.pdf)。
 

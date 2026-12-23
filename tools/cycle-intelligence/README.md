@@ -24,8 +24,10 @@ bash run_all.sh --offline  # 只用仓库内的 observations.csv 重算回测，
 | `eligibility.py` | 逐岗位六道条件。需要 `data/raw/board_*.json`（`python3 tools/collect_boards.py`），否则保留已提交的结果 | `eligibility.csv`、`eligibility_summary.csv` |
 | `sectors.py` | 行业、角色与级别分类，同样需要岗位全文 | `sector_roles_*.csv` |
 | `listings.py` | SimplifyJobs 历史快照的占比、同公司比较、节奏、地区。取数命令写在脚本开头 | `listing_*.csv` |
+| `us_geo.py` | 判断岗位地点是否在美国，供 `eligibility.py`、`sectors.py`、`listings.py` 使用 | 无 |
+| `check_reports.py` | 核对报告引用的数字与结果表，并检查内部链接 | 终端 |
 | `make_charts.py` | 17 张图，需要一种中文字体 | `market-trends/cycle-intelligence/charts/` |
-| `test_cycle.py` | 滞后符号、无未来数据泄漏、手工核对数值、表间引用 | 终端 |
+| `test_cycle.py` | 滞后符号、无未来数据泄漏、手工核对数值、表间引用、美国地点过滤 | 终端 |
 
 联网需要的域名：fred.stlouisfed.org、alfred.stlouisfed.org、raw.githubusercontent.com、www.federalreserve.gov、data.sec.gov。
 
@@ -39,3 +41,4 @@ bash run_all.sh --offline  # 只用仓库内的 observations.csv 重算回测，
 | 2026-12-23 | 加入公司与成本模块后完整运行 | 105 / 105 个宏观文件和 28 / 28 个 SEC 文件下载成功，6 组检查通过，4 分 23 秒，原有结果表没有变化 |
 | 2026-12-23 | `run_all.sh --offline` | 完成，40 秒。因不含 Baa 利差模型，共同样本多 1 个月，RMSE 与正式结果有小幅差异（多数小于 0.06） |
 | 2026-12-23 | Phase 2 完整重跑（各步骤并行执行） | 109 / 109 个宏观文件下载成功，7 组检查通过，约 3 分 43 秒，重跑后全部结果表与图没有变化。岗位接口多数 Workday 雇主返回 429 |
+| 2026-12-23 | 合并前 QA：修复美国地点过滤后重跑 `eligibility.py`、`sectors.py`、`listings.py`、`make_charts.py` 与检查 | 8 组检查通过，51 / 51 处报告数字与表一致，内部链接无失效。宏观与公司模块没有改动，未重跑 |
