@@ -41,10 +41,10 @@ Each atomic item is scored 0 / half / full (half rounded only at totals to 0.5),
 | D1 | Cohort baseline | 5 | observed admissions/enrollment/completions by degree and CS/engineering where available; coverage/definitions verified; no conversion of all int'l enrollment into job competitors |
 | D2 | Supply projection | 5 | transparent 2027–29 cohort timing/ranges with durations, completion/deferment, alternatives and sensitivity, documented missing data |
 | D3 | Reachable competition | 3 | visa/eligibility/source limitations, distinguish actual hires, vacancies and candidate denominator; no invented placement rates |
-| E1 | Scenarios and timeline | 5 | four required regimes with observable conditions and implications for 2027 internship applications and 2028–29 full-time applications; no deterministic rate-to-offer mapping |
-| E2 | Lead-lag opportunity cards | 5 | tested candidate signals with evidence/candidate horizon, provisional vs calibrated thresholds, false-positive risk, disconfirmation, cadence, conditional actions |
-| E3 | H1–H6 review & clarity | 5 | concise evidence and opposing evidence/invalidation per hypothesis, Unknown/Partial on missing, explicit next check, report links and state |
-| E4 | Completeness & handoff | 3 | report/data/code/PR links, completed vs partial vs blocked, no rewriting earlier records, clear next steps |
+| E1 | Scenarios and timeline | 4 | four required regimes with observable conditions and implications for 2027 internship applications and 2028–29 full-time applications; no deterministic rate-to-offer mapping |
+| E2 | Lead-lag opportunity cards | 4 | tested candidate signals with evidence/candidate horizon, provisional vs calibrated thresholds, false-positive risk, disconfirmation, cadence, conditional actions |
+| E3 | H1–H6 review & clarity | 3 | concise evidence and opposing evidence/invalidation per hypothesis, Unknown/Partial on missing, explicit next check, report links and state |
+| E4 | Completeness & handoff | 2 | report/data/code/PR links, completed vs partial vs blocked, no rewriting earlier records, clear next steps |
 
 P0 domain maxima: A 15, B 30, C 14, D 13, E 13 = 85.
 
