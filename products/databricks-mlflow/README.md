@@ -41,7 +41,7 @@ checked: 2026-12-24
 | 3 | 想在本地改数据：`uvx mlflow demo`，它会启动带示例数据的 server | 5 分钟 |
 | 4 | 做 [Lab](lab.md) | 约 3 小时 |
 
-官网首页链接了这个 Live Demo。我的环境访问不了它，所以**没有亲自打开过**；`mlflow demo` 在 3.19.0 上启动成功（实测）。
+官网首页链接了这个 Live Demo。2026-12-24 用无界面浏览器打开过它的 Traces、Evaluation runs、Prompts 三个列表页，均加载出示例数据；没有点进单条记录，也没有做任何操作。`mlflow demo` 在 3.19.0 上启动成功（实测）。
 
 **Trace**：写入超时后重试，回答是 `granted`，实际写了两次。
 
@@ -195,7 +195,7 @@ API 和数据模型相同，代码可迁移（[官方 FAQ](https://learn.microso
 | # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [MLflow 官网](https://mlflow.org/) | product | oss | 产品包含哪些能力 | 五分钟建立整体印象 | 5 | 读过 | 公开 |
-| 2 | [官方 Live Demo](https://demo.mlflow.org/#/experiments/1) | demo | oss | 带示例数据的 trace、评测、issue 和 prompt 界面 | 不安装就能看到产品长什么样 | 15 | 未打开 | 公开 |
+| 2 | [官方 Live Demo](https://demo.mlflow.org/#/experiments/1) | demo | oss | 带示例数据的 trace、评测、issue 和 prompt 界面 | 不安装就能看到产品长什么样 | 15 | 读过 | 公开 |
 | 3 | [LLM 与 Agent Tracing 总览](https://mlflow.org/docs/latest/genai/tracing/) | docs | oss | trace 和 span 记录什么，有哪些接入方式 | 后面所有功能都建立在 trace 上 | 20 | 读过 | 公开 |
 | 4 | [本仓库 Lab：权限申请 Agent](lab.md) | lab | oss | 追踪、评测、发布门槛、存储结构、过载丢数据 | 读完总览就动手，再回头读架构会快很多 | 180 | 亲手操作 | 公开 |
 | 5 | [自托管架构总览](https://mlflow.org/docs/latest/self-hosting/architecture/overview/) | architecture | oss | SDK、Tracking Server、Backend Store、Artifact Store 的分工 | 对照 Lab 里生成的 SQLite 表看 | 20 | 读过 | 公开 |
