@@ -1,0 +1,48 @@
+kind,item,Intern (n=35),New Grad (n=22),Experienced (n=64),All New Grad (entry only) (n=136)
+capability,系统与架构设计,26,0,50,28
+capability,调试陌生系统与根因分析,17,27,27,41
+capability,分布式系统推理,11,27,53,29
+capability,可靠性与运维,31,73,78,52
+capability,性能分析与优化,49,73,62,54
+capability,测试与代码质量,49,50,66,68
+capability,评测设计,3,9,16,10
+capability,需求到技术方案,26,50,47,38
+capability,安全与权限,51,55,55,40
+capability,数据建模与数据系统,23,36,55,51
+capability,Owner 意识与独立交付,60,77,86,69
+capability,使用并校验 AI 编码工具,17,36,17,55
+capability,构建 LLM / Agent 功能,14,9,36,45
+skill,Python,66,73,62,61
+skill,Java,46,50,34,41
+skill,C++,37,41,20,41
+skill,Go,14,45,19,27
+skill,Rust,3,5,16,20
+skill,JavaScript / TypeScript,60,59,20,46
+skill,React,23,55,14,24
+skill,SQL,20,27,30,36
+skill,C#,0,0,2,18
+skill,Kotlin / Swift,14,5,17,6
+skill,Scala,9,5,2,2
+skill,Data structures & algorithms,29,50,28,28
+skill,Distributed systems,6,23,52,24
+skill,Databases / storage,31,59,27,38
+skill,Operating systems / low-level,14,5,16,15
+skill,Networking,3,0,16,7
+skill,Cloud (AWS / GCP / Azure),34,41,38,40
+skill,Kubernetes / containers,6,5,33,12
+skill,APIs / services,23,23,34,38
+skill,Testing / code quality,29,36,55,51
+skill,Observability / reliability,26,64,61,38
+skill,Data pipelines / Spark,23,36,25,16
+skill,ML fundamentals,14,5,17,19
+skill,PyTorch / TensorFlow / JAX,3,0,8,6
+skill,LLM / GenAI,23,9,30,35
+skill,Agents / tool use,9,5,31,24
+skill,RAG / retrieval / search,0,5,5,6
+skill,Model evaluation,3,5,14,10
+skill,Recommendation / ranking,3,0,0,4
+skill,Training / fine-tuning,9,0,9,7
+skill,Inference / GPU performance,0,5,12,7
+skill,AI coding tools,11,27,14,44
+skill,Communication,46,41,47,49
+skill,Prior internship / experience,37,27,0,23

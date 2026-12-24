@@ -6,7 +6,16 @@
 
 > 第一批（PR #1）的公司优先级、岗位匹配、能力差距、项目建议和时间安排都属于 **Preliminary Findings**，现阶段不作为决策依据。Phase 1B 只研究市场、公司、产品和工程问题。
 
-## 从这里开始（Phase 1B）
+## 从这里开始（Phase 3：New Grad 与实习转正，2026-12-24，待独立评审）
+
+1. [统一职业定位与 6 个代表岗位](career-strategy/unified-career-positioning.md)
+2. [2027–2029 时间线与情景](career-strategy/recruiting-timeline-2027-2029.md)
+3. [实习转正情报](interviews/internship-return-offer-intelligence.md) · [候选人情报](interviews/new-grad-candidate-intelligence.md)
+4. [Internship / New Grad 能力差距](career-strategy/internship-vs-new-grad-capability-gap.md)
+5. [2029 New Grad 展望](market-trends/2029-new-grad-outlook.md)
+6. [数据说明](data/new-grad/README.md) · [数据源实测](sources/phase-3-access-preflight.md)
+
+## Phase 1B
 
 **补全阶段新增**：[前后对比](market-trends/phase-1b-before-after.md)、[7 家公司证据链](products/phase-1b-deep-dive-evidence-chains.md)、[候选人情报](interviews/phase-1b-candidate-intelligence.md)、[工具诊断](sources/tool-access-diagnosis.md)。
 
