@@ -29,9 +29,9 @@
 | Git 历史快照（SimplifyJobs 两个仓库，2023-08 起逐月） | 成功，主要来源；提交号见 [snapshots.csv](../data/history/snapshots.csv) |
 | 雇主公开页面与 ATS 接口 | 部分成功；逐链接结果见 [recovery_log.csv](../data/history/recovery_log.csv) |
 | 用户电脑内置浏览器读 Workday | 成功读 NVIDIA 9 条、Adobe 4 条 |
-| Common Crawl | 本环境网络未放行 |
+| Common Crawl | 网络放行后索引服务返回空响应，重试一次仍失败，未取得数据 |
 | Wayback Machine | 本环境网络不允许添加 |
-| Hugging Face 上 2023–2024 的 LinkedIn 职位数据集 | 能查到，文件下载域名未放行，**尚未读取** |
+| Hugging Face 上 2023–2024 的 LinkedIn 职位数据集 | 网络放行后读取成功，见下节 |
 | Kaggle | 下载需登录，未用 |
 | 其他追踪仓库（vanshb03、speedyapply、ReaVNaiL、AlanChen4、Agnikulu、jobright-ai） | 克隆并查看了历史深度和结构，本轮未合并 |
 
@@ -91,11 +91,31 @@ Amazon 的 Jr. Developer Program（学期中兼职）另要求 Dec 2028 之后�
 
 这是标题信号，不是技能要求。正文层面只有 ServiceNow 和 Palantir 有多年样本：ServiceNow 实习 JD 在 2024、2025 没有提 AI 编码工具，2026、2027 全部提到，但每年只有 3–8 份且含公司模板语句。不足以推出行业结论。
 
+## 2023–2024 与现在的入门级 JD 对比
+
+来源是两个第三方 LinkedIn 抓取数据集（MIT 许可）：[xanderios/linkedin-job-postings](https://huggingface.co/datasets/xanderios/linkedin-job-postings)（`99206394`）和 [datastax/linkedin_job_listings](https://huggingface.co/datasets/datastax/linkedin_job_listings)（`cb542406`）。从 19 万条里按规则筛出美国入门级软件岗 New Grad 447 条、实习 83 条，逐条信号见 [linkedin_2023_2024_entry.csv](../data/history/linkedin_2023_2024_entry.csv)。发布时间集中在 2024 年 4 月和 2023 年 11 月。
+
+同一套词表，正文命中比例：
+
+| 能力 | 2023–2024 LinkedIn（447 条） | 现在的入门级样本（136 条有正文） |
+|---|---|---|
+| 构建 LLM / Agent 功能 | 3% | 45% |
+| 使用并校验 AI 编码工具 | 5% | 55% |
+| Owner 意识与独立交付 | 22% | 69% |
+| 可靠性与运维 | 26% | 52% |
+| 分布式系统推理 | 10% | 29% |
+| 测试与代码质量 | 49% | 68% |
+| 调试与根因分析 | 31% | 41% |
+
+**怎么读：** 两个样本的雇主构成不同（前者是全行业雇主，后者以科技公司招聘系统为主），所以差距里有构成因素，不能当作精确涨幅。LLM 和 AI 编码工具从个位数到接近一半，幅度大到不太可能只由构成解释。[推断]
+
+身份：447 条里 18 条写明不 sponsor，40 条要求公民身份或 clearance，其余未写。
+
 ## 剩余缺口与下一步办法
 
 | 缺口 | 办法 |
 |---|---|
-| 2024–2025 的 JD 正文 | 放行 Hugging Face 文件域名后读 2023–2024 LinkedIn 数据集；放行 Common Crawl |
+| 目标大公司 2024–2025 的 JD 正文 | LinkedIn 数据集里目标公司只有十余条；Common Crawl 服务恢复后再试 |
 | NVIDIA、Adobe、Intel 等 Workday 批量 | 用浏览器按低频读取仍在招的岗位（已下架的读不到） |
 | Uber、Intuit、Qualcomm、Cisco、Stripe、Oracle | 这些招聘域名本环境不可达或持续拒绝；可用浏览器补 |
 | Meta New Grad | 追踪器近两个周期几乎没有；直接在官网定期查 |

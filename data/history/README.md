@@ -7,6 +7,7 @@
 | company_cycle.csv / cycle_summary.csv / same_company_panel.csv | 汇总 |
 | recovery_log.csv | 每个链接的回收结果与方式 |
 | jd_signals.csv / capability_by_cycle.csv | 完整 JD 的词表信号与毕业窗口短句 |
+| linkedin_2023_2024_entry.csv | 第三方 LinkedIn 数据集里的入门级软件岗信号，`tools/history/linkedin_datasets.py` |
 | browser_jd.csv | 浏览器读到的 13 条，要求为转述 |
 
 来源：[SimplifyJobs/New-Grad-Positions](https://github.com/SimplifyJobs/New-Grad-Positions) 与 [Summer2027-Internships](https://github.com/SimplifyJobs/Summer2027-Internships) 的 `.github/scripts/listings.json` 历史版本，以及各雇主公开招聘页面。
