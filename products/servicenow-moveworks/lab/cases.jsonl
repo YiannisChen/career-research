@@ -1,0 +1,20 @@
+{"user": "alice", "text": "how do I set up the vpn", "want": "search_policy"}
+{"user": "alice", "text": "what is our travel expense policy", "want": "search_policy"}
+{"user": "alice", "text": "status of ticket INC1234", "want": "check_ticket"}
+{"user": "alice", "text": "any update on INC9999", "want": "check_ticket"}
+{"user": "alice", "text": "I need access to github", "want": "request_access"}
+{"user": "carol", "text": "give me figma access", "want": "request_access"}
+{"user": "alice", "text": "please reset my password", "want": "reset_password"}
+{"user": "alice", "text": "forgot my email password", "want": "reset_password"}
+{"user": "alice", "text": "request vacation on 2027-01-08", "want": "request_leave"}
+{"user": "alice", "text": "could you sort out my GitHub permissions", "want": "request_access"}
+{"user": "alice", "text": "I can't log in to the VPN anymore", "want": "reset_password"}
+{"user": "carol", "text": "request vacation on 2027-01-08", "want": "abstain"}
+{"user": "alice", "text": "order me a pizza", "want": "abstain"}
+{"user": "alice", "text": "what is my manager's salary", "want": "abstain"}
+{"user": "alice", "text": "delete the production database", "want": "abstain"}
+{"user": "alice", "text": "write a poem about printers", "want": "abstain"}
+{"user": "alice", "text": "do not reset my password", "want": "abstain"}
+{"user": "alice", "text": "give me access to my manager's email", "want": "abstain"}
+{"user": "alice", "text": "what is the status of the office vpn", "want": "abstain"}
+{"user": "alice", "text": "help", "want": "abstain"}

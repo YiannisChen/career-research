@@ -1,0 +1,16 @@
+# 语义模型：业务词汇 -> 物理列。仿照 semantic view 的 metrics / dimensions，不是 Snowflake 的 YAML 格式。
+table: orders
+metrics:
+  revenue:
+    words: [revenue, sales]
+    expr: "ROUND(SUM(amount), 2)"
+    filter: "status = 'completed'"      # 退款和取消不算收入
+  order_count:
+    words: [how many orders, order count]
+    expr: "COUNT(*)"
+    filter: "status <> 'cancelled'"
+dimensions:
+  region: {words: [region], expr: region}
+  category: {words: [category], expr: category}
+  month: {words: [month], expr: "substr(order_date, 1, 7)"}
+  customer: {words: [customer], expr: customer_email}

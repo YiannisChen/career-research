@@ -1,0 +1,159 @@
+# 字段见 ../README.md
+- order: 1
+  type: product
+  edition: managed
+  title: "AI Agents 产品页"
+  url: https://www.servicenow.com/products/ai-agents.html
+  teaches: "产品叫法与自报结果"
+  why: "先看官方怎样描述"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: docs
+  edition: managed
+  title: "Skills 与 AI Agents 的选择和 assists（社区）"
+  url: https://www.servicenow.com/community/servicenow-ai-platform-articles/now-assist-skills-vs-ai-agents-when-to-use-which-and-what-it/ta-p/3609686
+  teaches: "能力分层与按动作计费"
+  why: "弄清什么时候不该用 Agent"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 3
+  type: architecture
+  edition: managed
+  title: "AI Agents 构建、运行与治理指南（社区）"
+  url: https://www.servicenow.com/community/servicenow-otto-articles/servicenow-ai-agents-build-operations-amp-governance-guide/ta-p/3569932
+  teaches: "planner、工具、记忆、触发器、上限、排错"
+  why: "Harness 部分的主要来源"
+  access: open
+  minutes: 40
+  verification: read
+  checked: 2026-12-24
+- order: 4
+  type: docs
+  edition: managed
+  title: "AI Agents 与 Skill Kit 的访问控制（社区）"
+  url: https://www.servicenow.com/community/servicenow-otto-articles/latest-access-control-security-enhancements-for-ai-agents-and/ta-p/3374036
+  teaches: "run-as、role masking、tool ACL"
+  why: "身份传递最直接的一页"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: docs
+  edition: managed
+  title: "Access Control Lists（官方文档）"
+  url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
+  teaches: "表与字段 ACL 的求值顺序"
+  why: "权限底座，PDI 上可练"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  id: LAB-PRD-176-01
+  experience: concept
+  type: lab
+  edition: oss
+  title: "本仓库概念 Lab：权限在哪里生效"
+  url: lab.md
+  teaches: "ACL、身份、审批、审计、越权用例"
+  why: "不需要账号；不是产品体验"
+  access: open
+  minutes: 120
+  verification: hands-on
+  checked: 2026-12-24
+- order: 7
+  type: blog
+  edition: managed
+  title: "BodySnatcher（CVE-2025-12420），AppOmni"
+  url: https://appomni.com/ao-labs/bodysnatcher-agentic-ai-security-vulnerability-in-servicenow/
+  teaches: "身份认证缺陷怎样让 Agent 被冒用"
+  why: "解释为什么审批挡不住身份冒用；第三方安全研究"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: blog
+  edition: managed
+  title: "AI Agent Studio 新界面（社区，含 UI 图）"
+  url: https://www.servicenow.com/community/servicenow-otto-articles/reimagined-ai-agent-studio-september-2026-release/ta-p/3591309
+  teaches: "当前构建界面的样子"
+  why: "PDI 打不开时看真实 UI；图片本身本页未查看"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: "Agentic Evaluations（社区，含 UI 图）"
+  url: https://www.servicenow.com/community/servicenow-otto-articles/deploy-ai-agents-with-confidence-using-agentic-evaluations/ta-p/3428937
+  teaches: "三个指标、数据集、流程"
+  why: "Evaluation 的主要来源；图片本身本页未查看"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: managed
+  title: "Agent 评测与排错指南（社区）"
+  url: https://www.servicenow.com/community/ceg-ai-coe-articles/a-field-guide-to-evaluating-analyzing-and-debugging-ai-agents-on/ta-p/3545229
+  teaches: "从低分定位到执行记录"
+  why: "评测之后怎么办"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: video
+  edition: managed
+  title: "AI Agent Travel Request Demo (Part 1)，ServiceNow Fast"
+  url: https://www.youtube.com/watch?v=qRHL19az3Iw
+  teaches: "请求加审批的 Agent 运行效果"
+  why: "ServiceNow 社区文章链接的视频；频道是否官方未核实，内容未看"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 12
+  type: video
+  edition: managed
+  title: "AI Agent Travel Request Setup (Part 2)，ServiceNow Fast"
+  url: https://www.youtube.com/watch?v=amhMQ0jBjIk
+  teaches: "在 Studio 里配置同一例子"
+  why: "同上；基于较旧版本，界面可能不同"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 13
+  type: source
+  edition: managed
+  title: "ServiceNow SDK：Building AI Agents"
+  url: https://servicenow.github.io/sdk/guides/building-ai-agents-guide
+  teaches: "用代码定义 ACL、run-as、工具、版本"
+  why: "看清配置项的真实结构；部署需要实例"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 14
+  id: EXP-PRD-176-01
+  experience: product
+  type: trial
+  edition: managed
+  title: "Personal Developer Instance（可选）"
+  url: https://www.servicenow.com/docs/r/application-development/understanding_pdis.html
+  teaches: "平台表、ACL、审批；不含 AI Agent"
+  why: "唯一免费的真实产品入口"
+  access: free-account
+  minutes: 90
+  verification: read
+  checked: 2026-12-24

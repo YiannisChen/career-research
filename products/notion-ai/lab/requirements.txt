@@ -1,0 +1,1 @@
+# Standard library only (sqlite3, dataclasses); nothing to install. Run with Python 3.11 and 3.13 on Linux; macOS not tested.

@@ -1,0 +1,17 @@
+# golden query：人写、人审。评测时在同一个角色下执行 golden SQL 和生成的 SQL，比较结果集。
+- id: rev_region
+  question: revenue by region
+  sql: "SELECT region, ROUND(SUM(amount),2) FROM orders WHERE status='completed' GROUP BY 1"
+- id: rev_total
+  question: what is our total revenue
+  sql: "SELECT ROUND(SUM(amount),2) FROM orders WHERE status='completed'"
+- id: cnt_category
+  question: how many orders per category
+  sql: "SELECT category, COUNT(id) FROM orders WHERE status!='cancelled' GROUP BY category"
+- id: top_customers
+  question: top 3 customer by revenue
+  ordered: true
+  sql: "SELECT customer_email, SUM(amount) AS r FROM orders WHERE status='completed' GROUP BY 1 ORDER BY r DESC, 1 LIMIT 3"
+- id: out_of_scope
+  question: what is our churn rate
+  sql: null
