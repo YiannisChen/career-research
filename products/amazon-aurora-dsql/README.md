@@ -15,7 +15,18 @@ labs: [lab.md]
 resources: resources.yaml
 official_url: https://aws.amazon.com/rds/aurora/dsql/
 demo_url: https://playground.dsql.demo.aws/
-screenshots: []
+screenshots:
+  - file: images/playground-home.png
+    caption: Playground 首页：空白、Pet Clinic、Chinook 三种 workspace
+  - url: https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-single-cluster.png
+    source: https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/
+    caption: Console：创建单个 cluster，默认开启 deletion protection
+  - url: https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-multi-cluster.png
+    source: https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/
+    caption: Console：补建第二个 Region 的 cluster
+  - url: https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png
+    source: https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/
+    caption: Console：获取 15 分钟有效的连接 token
 checked: 2026-12-24
 ---
 
@@ -28,13 +39,24 @@ checked: 2026-12-24
 ## 快速体验
 
 - **官方产品页**：<https://aws.amazon.com/rds/aurora/dsql/>
-- **官方 Live Demo**：[Aurora DSQL Playground](https://playground.dsql.demo.aws/)。官方称[不需要 AWS 账号](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-aurora-dsql-launches-playground)，浏览器里直接写 SQL，有示例数据集和 EXPLAIN 可视化；环境是临时的，保留多久 Unknown。我只读了页面说明，**没有在上面执行 SQL**（本研究环境的网络限制）。
+- **官方 Live Demo**：[Aurora DSQL Playground](https://playground.dsql.demo.aws/)。官方称[不需要 AWS 账号](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-aurora-dsql-launches-playground)，页面写明查询跑在临时集群上，不要放敏感数据；保留多久 Unknown。2026-12-24 只打开了首页，**没有进入 workspace、没有执行 SQL**（开始使用即表示同意其 Terms of Service，留给读者自己决定）。
 - **Console**：<https://console.aws.amazon.com/dsql>，需要 AWS 账号，超出免费额度会收费（见第 6 节）。未使用。
 
-**真实 UI 截图**：本页暂不嵌入。官方博客的图片域名在本研究环境被拦截，无法确认图片能加载、内容确实是产品界面。请到原页看：
+![Aurora DSQL Playground 首页，可选 Empty、Pet Clinic、Chinook 三种 workspace](images/playground-home.png)
+*Playground 首页（本仓库 2026-12-24 截取）。*
 
-- [GA 发布博客](https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/)：从文件名看有创建单 Region、多 Region 集群、peering 和连接页面的 Console 截图（2025-05，界面可能已变）。
-- [成本监控博客](https://aws.amazon.com/blogs/database/monitor-amazon-aurora-dsql-costs-with-the-aurora-dsql-console-and-cloudwatch-alarms/)：图片说明文字为 Console 的 “Usage and cost” 面板。
+以下 Console 截图来自[官方 GA 博客](https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/)（2025-05，界面可能已变），只链接原图。
+
+![Console：创建单个 cluster，默认开启 deletion protection](https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-single-cluster.png)
+*创建单个 cluster，默认开启 deletion protection。*
+
+![Console：补建第二个 Region 的 cluster](https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-multi-cluster.png)
+*补建第二个 Region 的 cluster。*
+
+![Console：获取 15 分钟有效的连接 token](https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png)
+*获取 15 分钟有效的连接 token。*
+
+费用面板的截图见[成本监控博客](https://aws.amazon.com/blogs/database/monitor-amazon-aurora-dsql-costs-with-the-aurora-dsql-console-and-cloudwatch-alarms/)。
 
 **30 分钟顺序**：产品页（3 分钟）→ 本页第 1、4 节（10 分钟）→ Playground 建两张表、跑一次 `EXPLAIN`（7 分钟）→ [并发控制文档](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html)的冲突矩阵（5 分钟）→ Lab 的 `adjudicator.py`，不需要数据库（5 分钟）。
 
@@ -228,7 +250,7 @@ DSQL 核心不开源，没有上游可读；L4 可读论文，或读 [aurora-dsq
 | # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | [Aurora DSQL 用户指南总览](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) | docs | managed | 产品范围、组件、单与多 Region | 后面内容的地图 | 10 | 读过 | 公开 |
-| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | trial | managed | 浏览器里写 SQL、看 EXPLAIN | 官方称不需账号。没有打开过 Playground 本身，只读过发布公告 | 15 | 未打开 | 公开 |
+| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | trial | managed | 浏览器里写 SQL、看 EXPLAIN | 官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL | 15 | 读过 | 公开 |
 | 3 | [本仓库 Lab：冲突、重试、热点、write skew](lab.md) | lab | oss | 应用侧要承担的并发问题 | 本地 PostgreSQL，不是 DSQL | 180 | 亲手操作 | 公开 |
 | 4 | [Concurrency control in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html) | docs | managed | OC000、OC001、FOR UPDATE、冲突矩阵 | 写应用代码前必读 | 15 | 读过 | 公开 |
 | 5 | [Marc Brooker：DSQL 开篇与目标](https://brooker.co.za/blog/2024/12/03/aurora-dsql.html) | blog | managed | 为什么做 DSQL，设计目标 | 团队工程师的个人博客系列起点 | 10 | 读过 | 公开 |

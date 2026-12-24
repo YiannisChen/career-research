@@ -18,11 +18,11 @@
   title: "Aurora DSQL Playground"
   url: https://playground.dsql.demo.aws/
   teaches: "浏览器里写 SQL、看 EXPLAIN"
-  why: "官方称不需账号。没有打开过 Playground 本身，只读过发布公告"
+  why: "官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL"
   access: open
   checked: 2026-12-24
   minutes: 15
-  verification: unverified
+  verification: read
 - order: 3
   type: lab
   edition: oss
