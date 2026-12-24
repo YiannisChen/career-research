@@ -5,8 +5,11 @@
 | 产品 | ID | 目标深度 | 状态 |
 |---|---|---|---|
 | [MLflow（Databricks）](databricks-mlflow/README.md) | PRD-003 | L3 | 样板，待验收 |
+| [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-060 | L3 | 待验收 |
+| [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-061 | L3 | 待验收 |
+| [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 待验收 |
 
-其余产品在样板验收后添加。
+其余优先产品在下一阶段添加。
 
 ## 学习深度
 
@@ -22,11 +25,11 @@
 每个产品页在第 1 节之前放 `## 快速体验`，让人几分钟内看到产品，让 agent 能从 front matter 直接取到入口：
 
 1. 官方产品页和官方 Live Demo 或 playground 链接；没有就写明没有。
-2. 真实 UI 截图（自己运行得到，或注明官方来源），放在 `images/`，只用合成数据；拿不到就写明原因，不用示意图冒充。
+2. 真实 UI 截图（自己运行得到，或注明官方来源），自己截的放在 `images/`，只用合成数据；官方截图只链接原图，不复制进仓库；拿不到就写明原因，不用示意图冒充。
 3. 推荐的体验顺序和预计时间。
 4. 没有亲自打开过的入口要直接说明。
 
-front matter 的 `screenshots` 是 `file` 加 `caption` 的列表，可以为空 `[]`。
+front matter 的 `screenshots` 是列表，可以为空 `[]`。自己的截图写 `file` 加 `caption`；官方截图写 `url`、`source`（原页面）加 `caption`。
 
 ## 目录与 metadata 约定
 
@@ -51,7 +54,7 @@ products/<slug>/
 
 | 字段 | 取值 |
 |---|---|
-| `type` | `product` `demo` `docs` `architecture` `blog` `video` `lab` `source` `trial` |
+| `type` | `product` `demo` `docs` `architecture` `blog` `paper` `video` `lab` `source` `trial` |
 | `edition` | `oss` `managed` `both` |
 | `access` | `open` `free-account` `paid` |
 | `minutes` | 预计学习分钟数（估计值），未知写 `null` |

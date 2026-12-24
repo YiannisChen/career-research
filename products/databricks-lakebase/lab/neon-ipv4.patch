@@ -1,0 +1,22 @@
+diff --git a/compute_tools/src/http/server.rs b/compute_tools/src/http/server.rs
+index 869fdef11..3e949159e 100644
+--- a/compute_tools/src/http/server.rs
++++ b/compute_tools/src/http/server.rs
+@@ -1,5 +1,5 @@
+ use std::fmt::Display;
+-use std::net::{IpAddr, Ipv6Addr, SocketAddr};
++use std::net::{IpAddr, SocketAddr};
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+@@ -193,8 +193,8 @@ fn ip(&self) -> IpAddr {
+         match self {
+             // TODO: Change this to Ipv6Addr::LOCALHOST when the GitHub runners
+             // allow binding to localhost
+-            Server::Internal { .. } => IpAddr::from(Ipv6Addr::UNSPECIFIED),
+-            Server::External { .. } => IpAddr::from(Ipv6Addr::UNSPECIFIED),
++            Server::Internal { .. } => IpAddr::from(std::net::Ipv4Addr::LOCALHOST),
++            Server::External { .. } => IpAddr::from(std::net::Ipv4Addr::LOCALHOST),
+         }
+     }
+ 

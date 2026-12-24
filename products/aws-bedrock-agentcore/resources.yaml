@@ -1,0 +1,189 @@
+# Single source for the learning resources of PRD-060. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+- order: 1
+  type: docs
+  edition: managed
+  title: "AgentCore 总览"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  teaches: "有哪些服务，彼此怎样组合"
+  why: "先建立地图"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: lab
+  edition: oss
+  title: "本仓库 Lab：Runtime 约定给了什么、没给什么"
+  url: lab.md
+  teaches: "约定、session 状态丢失、重试、幂等、后台任务"
+  why: "不花钱就能看到最容易误解的行为"
+  access: open
+  minutes: 180
+  verification: hands-on
+  checked: 2026-12-24
+- order: 3
+  type: docs
+  edition: managed
+  title: "Runtime 怎样工作"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html
+  teaches: "版本、endpoint、session、V1 与 V2"
+  why: "对照第 4 节架构图"
+  access: open
+  minutes: 30
+  verification: read
+  checked: 2026-12-24
+- order: 4
+  type: docs
+  edition: managed
+  title: "Session 隔离与生命周期"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html
+  teaches: "microVM、回收、session pinning"
+  why: "本产品最核心的一页"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: docs
+  edition: managed
+  title: "HTTP protocol contract"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html
+  teaches: "/invocations、/ping、错误码"
+  why: "Lab 实现的就是这份约定"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: managed
+  title: "异步与长任务"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html
+  teaches: "HealthyBusy 与 8 小时上限"
+  why: "解释 Lab 第 5 步"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: docs
+  edition: managed
+  title: "V2 快照启动优化"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html
+  teaches: "warmup hook；快照前的随机值会被复制"
+  why: "容易踩的坑，面试也好讲"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: managed
+  title: "Temporal policies"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html
+  teaches: "按 session 历史授权"
+  why: "看“提示词之外的控制”怎么写"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: "Release notes"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html
+  teaches: "近期变化与工具链归档"
+  why: "这个产品变得很快，动手前先看"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: blog
+  edition: managed
+  title: "新一代 AgentCore Runtime"
+  url: https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/
+  teaches: "快照、内存回收、定价方式"
+  why: "数字是公司与客户自报；没有讲快照内部实现"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: blog
+  edition: managed
+  title: "Marc Brooker：Firecracker 与 AgentCore"
+  url: https://brooker.co.za/blog/2025/09/18/firecracker
+  teaches: "为什么用 microVM"
+  why: "AWS 工程师的个人博客，解释设计动机"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: blog
+  edition: managed
+  title: "Thomson Reuters 的平台工程 Agent"
+  url: https://aws.amazon.com/blogs/machine-learning/how-thomson-reuters-built-an-agentic-platform-engineering-hub-with-amazon-bedrock-agentcore/
+  teaches: "编排、注册表、人工审批怎样拼起来"
+  why: "最具体的客户架构；结果是自报"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 13
+  type: video
+  edition: managed
+  title: "re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）"
+  url: https://www.youtube.com/watch?v=w5XJxCpUADY
+  teaches: "官方场次"
+  why: "只核对了标题和发布者，内容未看"
+  access: open
+  minutes: 60
+  verification: title-only
+  checked: 2026-12-24
+- order: 14
+  type: video
+  edition: managed
+  title: "re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）"
+  url: https://www.youtube.com/watch?v=ymwpOYMg1ng
+  teaches: "治理与控制"
+  why: "只核对了标题和发布者，内容未看"
+  access: open
+  minutes: 60
+  verification: title-only
+  checked: 2026-12-24
+- order: 15
+  type: source
+  edition: oss
+  title: "aws/bedrock-agentcore-sdk-python"
+  url: https://github.com/aws/bedrock-agentcore-sdk-python
+  teaches: "Runtime 本地服务器和客户端实现"
+  why: "L4 从 runtime/app.py 读起（本页读的是安装后的 1.30.0 包）"
+  access: open
+  minutes: 60
+  verification: read
+  checked: 2026-12-24
+- order: 16
+  type: source
+  edition: both
+  title: "awslabs/agentcore-samples"
+  url: https://github.com/awslabs/agentcore-samples
+  teaches: "各框架示例与迁移指南"
+  why: "只看了仓库说明和许可；部署示例需要账号"
+  access: open
+  minutes: 30
+  verification: title-only
+  checked: 2026-12-24
+- order: 17
+  type: trial
+  edition: managed
+  title: "AgentCore CLI 入门（可选，收费）"
+  url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html
+  teaches: "创建、本地调试、部署、删除"
+  why: "想验证云上行为时再做；需要 AWS 账号，未运行"
+  access: paid
+  minutes: 60
+  verification: read
+  checked: 2026-12-24

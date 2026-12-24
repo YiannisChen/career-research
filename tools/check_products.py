@@ -12,7 +12,7 @@ PRODUCT = "type id slug name company_id company category editions summary capabi
 LAB = "type id product_id title level hours cost account_required verified_on steps".split()
 RESOURCE = "order type edition title url teaches why access minutes verification checked".split()
 ENUMS = {
-    "type": set("product demo docs architecture blog video lab source trial".split()),
+    "type": set("product demo docs architecture blog paper video lab source trial".split()),
     "edition": {"oss", "managed", "both"},
     "access": {"open", "free-account", "paid"},
     "verification": {"hands-on", "read", "title-only", "link-only", "unverified"},
@@ -88,8 +88,11 @@ def main():
         if "\n## 快速体验\n" not in body:
             errors.append(f"{d.name}: missing 快速体验 section")
         errors += [f"{d.name}: {meta[k]} not linked in the page" for k in ("official_url", "demo_url") if meta[k] and meta[k] not in body]
-        errors += [f"{d.name}: screenshot {s['file']} missing or not shown" for s in meta["screenshots"]
-                   if not (d / s["file"]).is_file() or s["file"] not in body]
+        for s in meta["screenshots"]:
+            # own screenshot: file under the product directory; vendor screenshot: remote url plus its source page
+            ref = s.get("file") or s.get("url")
+            if not ref or ref not in body or ("file" in s and not (d / ref).is_file()) or ("url" in s and not s.get("source")):
+                errors.append(f"{d.name}: screenshot {ref} missing, not shown or without source")
         new = TABLE.sub(lambda m: m.group(1) + table(resources) + m.group(2), text)
         if not TABLE.search(text):
             errors.append(f"{d.name}: resource table markers missing")
