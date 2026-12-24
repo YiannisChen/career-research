@@ -72,7 +72,7 @@ def group(c, d):
 def cyc(title, text, posted):
     m = re.search(r"\b(20(?:2[4-8]))\b", title) or re.search(r"(?:start(?:ing)?|class of|graduat\w+)[^.\n]{0,40}?\b(20(?:2[4-8]))\b", text, re.I)
     return (m[1], "标题或正文") if m else ((str(int(posted[:4]) + (posted[5:7] >= "07")), "按发布日期推断") if posted[:4].isdigit() and posted[:4] >= "2024" else ("Unknown", ""))
-EVID = {"Amazon": "有候选人自述与 Glassdoor 记录，见 interviews/new-grad-candidate-intelligence.md", "Stripe": "LeetCode 单例", "Databricks": "LeetCode 单例 (2024)", "Salesforce": "LeetCode 2 例 (地点含印度或未知)"}
+EVID = {"Amazon": "有候选人自述与 Glassdoor 记录，见 research/interviews/new-grad-candidate-intelligence.md", "Stripe": "LeetCode 单例", "Databricks": "LeetCode 单例 (2024)", "Salesforce": "LeetCode 2 例 (地点含印度或未知)"}
 def main():
     lab = {r["url"]: r for r in csv.DictReader(open(T / "labels.tsv"), delimiter="\t")}
     old = list(csv.DictReader(open(D / "jobs-new-grad.csv")))

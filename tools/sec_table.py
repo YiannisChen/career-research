@@ -1,4 +1,4 @@
-"""把 SEC XBRL 摘要写成 sources/sec-financials.md。用法: sec_table.py facts.json"""
+"""把 SEC XBRL 摘要写成 research/sources/sec-financials.md。用法: sec_table.py facts.json"""
 import json, sys, pathlib
 d = json.load(open(sys.argv[1])); SKIP = {'COF', 'AFRM'}
 b = lambda v: f"${v/1e9:,.2f}B"
@@ -10,4 +10,4 @@ for t, v in sorted(d.items()):
     if t in SKIP or not isinstance(v, dict) or 'Q' not in v: continue
     f, q, oi = v.get('FY') or {}, v['Q'], v.get('OIQ') or {}
     o.append(f"| {t} | {v['name']} | {f.get('end','Unknown')} | {b(f['val']) if f else 'Unknown'} | {f.get('yoy','Unknown')}% | {q['end']} | {b(q['val'])} | {q['yoy']}% | {b(oi['val']) if oi and oi['end']==q['end'] else 'Unknown'} | {q['form']} {q['accn']} |")
-pathlib.Path('sources/sec-financials.md').write_text("\n".join(o)+"\n"); print(len(o)-6)
+pathlib.Path('research/sources/sec-financials.md').write_text("\n".join(o)+"\n"); print(len(o)-6)

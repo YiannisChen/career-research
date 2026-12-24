@@ -1,4 +1,4 @@
-"""由 data/stats.json 生成 skills/phase-1b-skill-demand.md，避免手工抄写数字。"""
+"""由 data/stats.json 生成 research/skills/phase-1b-skill-demand.md，避免手工抄写数字。"""
 import json, pathlib
 d = json.load(open('data/stats.json')); m = lambda k: {a: (b, c) for a, b, c in d[k]}
 co = dict(map(tuple, d['skills_core_by_company'])); nco = d['core_companies']; n = d['core']; ns = d['n_core_swe']; na = n - ns
@@ -7,9 +7,9 @@ R = {a: (b, c, q) for a, b, c, q in d['reqsection_core']['any']}; nr = d['reqsec
 p = lambda t, k: f"{t[k][1]}%" if k in t else "0%"
 rows = "\n".join(f"| {k} | {v} | {c}% | {round(100*co.get(k,0)/nco)}% | {p(R,k)} | {p(S,k)} | {p(M,k)} | {p(G,k)} | {p(X,k)} |" for k, v, c in d['skills_core'][:32])
 tab = lambda k: "\n".join(f"| {a} | {b} | {round(100*b/sum(x[1] for x in d[k]))}% |" for a, b in d[k])
-pathlib.Path('skills/phase-1b-skill-demand.md').write_text(f"""# Phase 1B 技能需求统计
+pathlib.Path('research/skills/phase-1b-skill-demand.md').write_text(f"""# Phase 1B 技能需求统计
 
-更新 2026-12-22。由 `tools/skill_report.py` 从 [stats.json](../data/stats.json) 生成。
+更新 2026-12-22。由 `tools/skill_report.py` 从 [stats.json](../../data/stats.json) 生成。
 
 ## 口径
 
@@ -48,5 +48,5 @@ pathlib.Path('skills/phase-1b-skill-demand.md').write_text(f"""# Phase 1B 技能
 
 ## 与第一批统计的关系
 
-[第一批统计](skill-frequency.md) 只有 22 份、3 家公司，属于 Preliminary Findings。两份统计口径不同，不能直接比较百分比。
+[第一批统计](../archive/skill-frequency.md) 只有 22 份、3 家公司，属于 Preliminary Findings。两份统计口径不同，不能直接比较百分比。
 """)

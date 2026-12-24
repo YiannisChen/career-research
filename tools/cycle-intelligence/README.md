@@ -26,7 +26,7 @@ bash run_all.sh --offline  # 只用仓库内的 observations.csv 重算回测，
 | `listings.py` | SimplifyJobs 历史快照的占比、同公司比较、节奏、地区。取数命令写在脚本开头 | `listing_*.csv` |
 | `us_geo.py` | 判断岗位地点是否在美国，供 `eligibility.py`、`sectors.py`、`listings.py` 使用 | 无 |
 | `check_reports.py` | 核对报告引用的数字与结果表，并检查内部链接 | 终端 |
-| `make_charts.py` | 17 张图，需要一种中文字体 | `market-trends/cycle-intelligence/charts/` |
+| `make_charts.py` | 17 张图，需要一种中文字体 | `research/market-trends/cycle-intelligence/charts/` |
 | `test_cycle.py` | 滞后符号、无未来数据泄漏、手工核对数值、表间引用、美国地点过滤 | 终端 |
 
 联网需要的域名：fred.stlouisfed.org、alfred.stlouisfed.org、raw.githubusercontent.com、www.federalreserve.gov、data.sec.gov。
