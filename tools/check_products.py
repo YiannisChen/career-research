@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = "type id slug name company_id company category editions summary capabilities related_jobs target_level labs resources official_url demo_url screenshots checked".split()
-LAB = "type id product_id title level hours cost account_required verified_on steps".split()
+LAB = "type id product_id title level hours cost account_required experience runs platforms verified_platforms verified_on steps".split()
 RESOURCE = "order type edition title url teaches why access minutes verification checked".split()
 ENUMS = {
     "type": set("product demo docs architecture blog paper video lab source trial".split()),
@@ -17,6 +17,8 @@ ENUMS = {
     "access": {"open", "free-account", "paid"},
     "verification": {"hands-on", "read", "title-only", "link-only", "unverified"},
 }
+EXPERIENCE = {"product": "真实产品", "walkthrough": "导览", "concept": "概念实验"}
+PROGRESS = {"demo", "trial", "lab"}  # resource types a learner can complete; they need a stable id
 VERIFIED = {"hands-on": "亲手操作", "read": "读过", "title-only": "只看标题", "link-only": "只验链接", "unverified": "未打开"}
 LEVELS = {"L1", "L2", "L3", "L4"}
 CAPABILITIES = set("tracing evaluation observability reliability data-modeling distributed-systems authorization performance agent-runtime retrieval".split())
@@ -29,10 +31,10 @@ def front_matter(path):
 
 
 def table(resources):
-    rows = ["| # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |", "|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(resources, key=lambda r: r["order"]):
         access = {"open": "公开", "free-account": "免费账号", "paid": "付费"}[r["access"]]
-        rows.append(f"| {r['order']} | [{r['title']}]({r['url']}) | {r['type']} | {r['edition']} | {r['teaches']} | {r['why']} "
+        rows.append(f"| {r['order']} | [{r['title']}]({r['url']}) | {r['type']} | {r['edition']} | {EXPERIENCE.get(r.get('experience'), '—')} | {r['teaches']} | {r['why']} "
                     f"| {r['minutes'] or '未知'} | {VERIFIED[r['verification']]} | {access} |")
     return "\n".join(rows) + "\n"
 
@@ -68,6 +70,8 @@ def main():
             ids.append(lab["id"])
             if lab["product_id"] != meta["id"] or lab["level"] not in LEVELS:
                 errors.append(f"{d.name}/{name}: bad product_id or level")
+            if lab["experience"] not in {"product", "concept"} or not set(lab["verified_platforms"]) <= set(lab["platforms"]):
+                errors.append(f"{d.name}/{name}: bad experience or verified_platforms")
 
         resources = yaml.safe_load((d / meta["resources"]).read_text(encoding="utf-8"))
         bad = [r.get("title") for r in resources if any(k not in r for k in RESOURCE)]
@@ -77,6 +81,19 @@ def main():
         invalid = [f"{d.name}: bad {k} '{r[k]}' in {r['title']}" for r in resources for k, ok in ENUMS.items() if r[k] not in ok]
         invalid += [f"{d.name}: bad minutes in {r['title']}" for r in resources
                     if r["minutes"] is not None and not (type(r["minutes"]) is int and r["minutes"] > 0)]
+        labs = {name: front_matter(d / name) for name in meta["labs"] if (d / name).exists()}
+        for r in resources:
+            if r["type"] not in PROGRESS:
+                continue
+            if r.get("experience") not in EXPERIENCE or not r.get("id"):
+                invalid.append(f"{d.name}: {r['title']} needs id and experience")
+                continue
+            if r["type"] == "lab":
+                lab = labs.get(r["url"], {})
+                if (r["id"], r["experience"]) != (lab.get("id"), lab.get("experience")):
+                    invalid.append(f"{d.name}: {r['title']} id/experience differ from {r['url']}")
+            else:
+                ids.append(r["id"])
         if invalid:
             errors += invalid
             continue

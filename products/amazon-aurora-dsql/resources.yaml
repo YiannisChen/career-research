@@ -1,4 +1,4 @@
-# Single source for the learning resources of PRD-061. The table in README.md is generated:
+# Single source for the learning resources of PRD-175. The table in README.md is generated:
 #   python3 tools/check_products.py --write
 # verification: hands-on | read | title-only. minutes: estimated study time. access: open | free-account | paid
 - order: 1
@@ -14,6 +14,8 @@
   verification: read
 - order: 2
   type: trial
+  id: EXP-PRD-175-01
+  experience: product
   edition: managed
   title: "Aurora DSQL Playground"
   url: https://playground.dsql.demo.aws/
@@ -25,6 +27,8 @@
   verification: read
 - order: 3
   type: lab
+  id: LAB-PRD-175-01
+  experience: concept
   edition: oss
   title: "本仓库 Lab：冲突、重试、热点、write skew"
   url: lab.md

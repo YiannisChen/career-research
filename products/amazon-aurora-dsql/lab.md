@@ -1,12 +1,16 @@
 ---
 type: lab
-id: LAB-PRD-061-01
-product_id: PRD-061
+id: LAB-PRD-175-01
+product_id: PRD-175
 title: 写冲突、重试、热点和 write skew
 level: L3
 hours: 3
 cost: free
 account_required: false
+experience: concept
+runs: 本机 PostgreSQL 和模拟裁决器，不是 DSQL
+platforms: [linux]
+verified_platforms: [linux]
 verified_on: 2026-12-24
 steps: [adjudicator, setup, conflict, skew, retry, hotkey]
 ---

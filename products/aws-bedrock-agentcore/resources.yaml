@@ -1,4 +1,4 @@
-# Single source for the learning resources of PRD-060. The table in README.md is generated:
+# Single source for the learning resources of PRD-174. The table in README.md is generated:
 #   python3 tools/check_products.py --write
 - order: 1
   type: docs
@@ -13,6 +13,8 @@
   checked: 2026-12-24
 - order: 2
   type: lab
+  id: LAB-PRD-174-01
+  experience: concept
   edition: oss
   title: "本仓库 Lab：Runtime 约定给了什么、没给什么"
   url: lab.md
@@ -178,6 +180,8 @@
   checked: 2026-12-24
 - order: 17
   type: trial
+  id: EXP-PRD-174-01
+  experience: product
   edition: managed
   title: "AgentCore CLI 入门（可选，收费）"
   url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html
@@ -186,4 +190,17 @@
   access: paid
   minutes: 60
   verification: read
+  checked: 2026-12-24
+- order: 18
+  type: demo
+  id: EXP-PRD-174-02
+  experience: walkthrough
+  edition: managed
+  title: 交互演示（Storylane）
+  url: https://aws.storylane.io/share/p609kccphl9y
+  teaches: 引导式点击演示的界面与流程
+  why: 不开账号看界面；不操作真实环境。内容未逐步查看
+  access: open
+  minutes: 10
+  verification: link-only
   checked: 2026-12-24

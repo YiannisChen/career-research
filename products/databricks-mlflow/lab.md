@@ -8,6 +8,10 @@ hours: 3
 cost: free
 account_required: false
 verified_version: "3.19.0"
+experience: product
+runs: MLflow 3.19.0 开源版
+platforms: [linux]
+verified_platforms: [linux]
 verified_on: 2026-12-24
 steps: [setup, trace, evaluate, gate, storage, outage, overload, otlp]
 ---

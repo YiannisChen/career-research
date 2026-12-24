@@ -4,10 +4,10 @@
 
 | 产品 | ID | 目标深度 | 状态 |
 |---|---|---|---|
-| [MLflow（Databricks）](databricks-mlflow/README.md) | PRD-003 | L3 | 样板，待验收 |
-| [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-060 | L3 | 待验收 |
-| [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-061 | L3 | 待验收 |
-| [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 待验收 |
+| [MLflow（Databricks）](databricks-mlflow/README.md) | PRD-003 | L3 | 样板，已验收 |
+| [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-174 | L3 | 已验收 |
+| [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-175 | L3 | 已验收 |
+| [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 已验收 |
 
 其余优先产品在下一阶段添加。
 
@@ -58,7 +58,20 @@ products/<slug>/
 | `edition` | `oss` `managed` `both` |
 | `access` | `open` `free-account` `paid` |
 | `minutes` | 预计学习分钟数（估计值），未知写 `null` |
+| `id` `experience` | 只有 `demo` `trial` `lab` 需要，见下节 |
 | `verification` | `hands-on` 亲手操作过；`read` 读过页面内容；`title-only` 只核对标题与发布者；`link-only` 只确认链接可达；`unverified` 没能打开 |
+
+### 真实产品体验与概念实验
+
+网站记录学习进度时，两类不能混在一起：
+
+| `experience` | 含义 | 能说明什么 |
+|---|---|---|
+| `product` | 操作了产品本身（含开源版、官方 playground、自己账号里的服务） | 用过这个产品 |
+| `walkthrough` | 点击式导览，不操作真实环境 | 看过界面 |
+| `concept` | 本地用别的系统或组件复现工程问题 | 理解概念，**不算用过产品** |
+
+`demo` `trial` 资源带 `id`（`EXP-<产品 ID>-NN`），`lab` 资源的 `id` 和 `experience` 与 Lab front matter 一致。Lab 另写 `runs`（实际运行的是什么）、`platforms`（预期可用）和 `verified_platforms`（实际跑过）。
 
 - `id` 沿用 Dashboard 的 `PRD-` 编号，不改不复用；Lab 为 `LAB-<产品 ID>-NN`。
 - `related_jobs` 只填 `data/jobs-*.csv` 里存在的 `job_id`；表外岗位写在正文并给链接。

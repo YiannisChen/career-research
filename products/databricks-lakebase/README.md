@@ -11,7 +11,7 @@ summary: 把 Postgres 的计算和存储拆开，让数据库可以秒级分支�
 capabilities: [distributed-systems, reliability, performance, data-modeling, agent-runtime]
 related_jobs: [JOB-DBX-001, JOB-DBX-004, JOB-AMZN-002, JOB-NG-018]
 target_level: L3
-labs: [lab.md]
+labs: [lab-lite.md, lab.md]
 resources: resources.yaml
 official_url: https://www.databricks.com/product/lakebase
 demo_url: https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase
@@ -46,12 +46,14 @@ checked: 2026-12-24
 
 ## 快速体验
 
+**体验类型**：Free Edition 是真实产品（Product Tour 只是导览）；两个 Lab 都是本地概念实验。
+
 | 入口 | 说明 |
 |---|---|
 | [官方产品页](https://www.databricks.com/product/lakebase) | 功能清单和短动画 |
 | 在线 demo | 没有找到可直接连接的公开实例。有一个官方 [Product Tour](https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase)（自助点击式，2025-06 发布，早于现在的 Autoscaling 界面；我只打开了介绍页，未启动） |
 | 真实控制台 | [Free Edition](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations)：需注册账号，免费，1 个 Lakebase 项目，仅限非商业用途（事实）。**本仓库未注册、未运行** |
-| 不要账号 | 本地跑开源 Neon（[Lab](lab.md)） |
+| 本地概念实验（不是产品体验） | [轻量路线](lab-lite.md)：只装 PostgreSQL，macOS 可用，约 1 小时；[Neon 版](lab.md)：Linux，编译开源 Neon，约 3 小时 |
 
 下面是官方文档里的控制台截图。
 
@@ -255,23 +257,25 @@ flowchart TD
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | [从单体到 Lakebase 到 LTAP（Reynold Xin）](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) | blog | managed | 读写路径、safekeeper、pageserver、LTAP | 最短的一篇完整架构说明；性能数字是公司自报 | 20 | 读过 | 公开 |
-| 2 | [本仓库 Lab：本地跑 Neon](lab.md) | lab | oss | 分支、PITR、多数派、pageserver 故障、冷启动 | 不要账号就能看到核心机制 | 180 | 亲手操作 | 公开 |
-| 3 | [Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）](https://www.vldb.org/pvldb/vol19/p4385-pandis.pdf) | paper | managed | 分支、GC、扩缩容、空间放大、评测 | 取舍和限制写得比营销页清楚。我读了相关章节，不是全文 | 60 | 读过 | 公开 |
-| 4 | [Built on object storage, served from cache](https://www.databricks.com/blog/built-object-storage-served-cache) | blog | managed | 三层缓存命中率、image 与 delta layer | 回答“数据在对象存储上为什么不慢” | 15 | 读过 | 公开 |
-| 5 | [写入快 5 倍：去掉 full page writes](https://www.databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes) | blog | managed | WAL 体积、页镜像下推到 pageserver | 很好的 Postgres 内核问题；注意 4 vCPU 只有 20% 提升 | 15 | 读过 | 公开 |
-| 6 | [Branches](https://docs.databricks.com/aws/en/oltp/projects/branches) | docs | managed | 父子关系、reset、过期、限制 | 分支语义以此为准 | 10 | 读过 | 公开 |
-| 7 | [Point-in-time restore](https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore) | docs | managed | 恢复生成新分支、窗口与限制 | 事故恢复时最容易想错的地方 | 5 | 读过 | 公开 |
-| 8 | [Scale to zero](https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero) | docs | managed | 超时、唤醒、重启后丢什么 | 写客户端重试逻辑前要看 | 5 | 读过 | 公开 |
-| 9 | [Autoscaling 默认化与 Provisioned 升级](https://docs.databricks.com/aws/en/oltp/upgrade-to-autoscaling) | docs | managed | 版本变化和差异 | 避免引用过时的 Provisioned 资料 | 8 | 读过 | 公开 |
-| 10 | [LTAP 总览与各能力状态](https://docs.databricks.com/aws/en/oltp/projects/ltap-overview) | docs | managed | GA、Beta、Preview 分别是哪些 | LTAP 最容易被整体说成已发布 | 8 | 读过 | 公开 |
-| 11 | [Synced tables](https://docs.databricks.com/aws/en/oltp/projects/sync-tables) | docs | managed | 三种同步模式、吞吐和限制 | 最常见的实际用法 | 10 | 读过 | 公开 |
-| 12 | [Agent state and memory](https://docs.databricks.com/aws/en/oltp/projects/state-management) | docs | managed | 短期 checkpoint 与长期记忆 | 把 Lakebase 接到 Agent 的官方入口 | 5 | 读过 | 公开 |
-| 13 | [Ibotta 客户案例](https://www.databricks.com/customers/ibotta/lakebase) | blog | managed | 从 warehouse 直查和 RDS 迁移的理由 | 一个典型的客户问题；数字是公司自报 | 8 | 读过 | 公开 |
-| 14 | [Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）](https://www.youtube.com/watch?v=UQynsu6qklw) | video | managed | 产品概览 | 只核对了标题和发布者，内容未看 | 20 | 只看标题 | 公开 |
-| 15 | [Safe AI-Driven Development with Lakebase Branches（Databricks）](https://www.youtube.com/watch?v=jLX5LBzEDGc) | video | managed | 用分支配合 AI 开发 | 只核对了标题和发布者，内容未看 | 15 | 只看标题 | 公开 |
-| 16 | [neondatabase/neon（Apache-2.0）](https://github.com/neondatabase/neon) | source | oss | 存储层源码和 docs/ 下的设计文档 | L4 阅读；main 在 2026 年很少更新 | 180 | 亲手操作 | 公开 |
-| 17 | [Free Edition 限制说明](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) | trial | managed | 免费体验的配额和限制 | 想看托管版界面时再注册（可选，未运行） | 5 | 读过 | 免费账号 |
+| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [从单体到 Lakebase 到 LTAP（Reynold Xin）](https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage) | blog | managed | — | 读写路径、safekeeper、pageserver、LTAP | 最短的一篇完整架构说明；性能数字是公司自报 | 20 | 读过 | 公开 |
+| 2 | [本仓库轻量 Lab：普通 PostgreSQL](lab-lite.md) | lab | oss | 概念实验 | WAL、整库拷贝代价、PITR、多数派提交超时 | macOS 可做；先于 Neon 版 | 60 | 亲手操作 | 公开 |
+| 3 | [本仓库 Lab：本地跑 Neon](lab.md) | lab | oss | 概念实验 | 分支、PITR、多数派、pageserver 故障、冷启动 | 不要账号就能看到核心机制 | 180 | 亲手操作 | 公开 |
+| 4 | [Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）](https://www.vldb.org/pvldb/vol19/p4385-pandis.pdf) | paper | managed | — | 分支、GC、扩缩容、空间放大、评测 | 取舍和限制写得比营销页清楚。我读了相关章节，不是全文 | 60 | 读过 | 公开 |
+| 5 | [Built on object storage, served from cache](https://www.databricks.com/blog/built-object-storage-served-cache) | blog | managed | — | 三层缓存命中率、image 与 delta layer | 回答“数据在对象存储上为什么不慢” | 15 | 读过 | 公开 |
+| 6 | [写入快 5 倍：去掉 full page writes](https://www.databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes) | blog | managed | — | WAL 体积、页镜像下推到 pageserver | 很好的 Postgres 内核问题；注意 4 vCPU 只有 20% 提升 | 15 | 读过 | 公开 |
+| 7 | [Branches](https://docs.databricks.com/aws/en/oltp/projects/branches) | docs | managed | — | 父子关系、reset、过期、限制 | 分支语义以此为准 | 10 | 读过 | 公开 |
+| 8 | [Point-in-time restore](https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore) | docs | managed | — | 恢复生成新分支、窗口与限制 | 事故恢复时最容易想错的地方 | 5 | 读过 | 公开 |
+| 9 | [Scale to zero](https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero) | docs | managed | — | 超时、唤醒、重启后丢什么 | 写客户端重试逻辑前要看 | 5 | 读过 | 公开 |
+| 10 | [Autoscaling 默认化与 Provisioned 升级](https://docs.databricks.com/aws/en/oltp/upgrade-to-autoscaling) | docs | managed | — | 版本变化和差异 | 避免引用过时的 Provisioned 资料 | 8 | 读过 | 公开 |
+| 11 | [LTAP 总览与各能力状态](https://docs.databricks.com/aws/en/oltp/projects/ltap-overview) | docs | managed | — | GA、Beta、Preview 分别是哪些 | LTAP 最容易被整体说成已发布 | 8 | 读过 | 公开 |
+| 12 | [Synced tables](https://docs.databricks.com/aws/en/oltp/projects/sync-tables) | docs | managed | — | 三种同步模式、吞吐和限制 | 最常见的实际用法 | 10 | 读过 | 公开 |
+| 13 | [Agent state and memory](https://docs.databricks.com/aws/en/oltp/projects/state-management) | docs | managed | — | 短期 checkpoint 与长期记忆 | 把 Lakebase 接到 Agent 的官方入口 | 5 | 读过 | 公开 |
+| 14 | [Ibotta 客户案例](https://www.databricks.com/customers/ibotta/lakebase) | blog | managed | — | 从 warehouse 直查和 RDS 迁移的理由 | 一个典型的客户问题；数字是公司自报 | 8 | 读过 | 公开 |
+| 15 | [Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）](https://www.youtube.com/watch?v=UQynsu6qklw) | video | managed | — | 产品概览 | 只核对了标题和发布者，内容未看 | 20 | 只看标题 | 公开 |
+| 16 | [Safe AI-Driven Development with Lakebase Branches（Databricks）](https://www.youtube.com/watch?v=jLX5LBzEDGc) | video | managed | — | 用分支配合 AI 开发 | 只核对了标题和发布者，内容未看 | 15 | 只看标题 | 公开 |
+| 17 | [neondatabase/neon（Apache-2.0）](https://github.com/neondatabase/neon) | source | oss | — | 存储层源码和 docs/ 下的设计文档 | L4 阅读；main 在 2026 年很少更新 | 180 | 亲手操作 | 公开 |
+| 18 | [Free Edition 限制说明](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) | trial | managed | 真实产品 | 免费体验的配额和限制 | 想看托管版界面时再注册（可选，未运行） | 5 | 读过 | 免费账号 |
+| 19 | [Lakebase Product Tour](https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase) | demo | managed | 导览 | 控制台操作流程的点击导览 | 不开账号看界面；不操作真实环境。内容未逐步查看 | 10 | 只验链接 | 公开 |
 <!-- resources:end -->

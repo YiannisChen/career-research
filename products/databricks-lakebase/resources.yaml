@@ -12,8 +12,10 @@
   minutes: 20
   verification: read
   checked: 2026-12-24
-- order: 2
+- order: 3
   type: lab
+  id: LAB-PRD-001-01
+  experience: concept
   edition: oss
   title: 本仓库 Lab：本地跑 Neon
   url: lab.md
@@ -23,7 +25,7 @@
   minutes: 180
   verification: hands-on
   checked: 2026-12-24
-- order: 3
+- order: 4
   type: paper
   edition: managed
   title: 'Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）'
@@ -34,7 +36,7 @@
   minutes: 60
   verification: read
   checked: 2026-12-24
-- order: 4
+- order: 5
   type: blog
   edition: managed
   title: Built on object storage, served from cache
@@ -45,7 +47,7 @@
   minutes: 15
   verification: read
   checked: 2026-12-24
-- order: 5
+- order: 6
   type: blog
   edition: managed
   title: 写入快 5 倍：去掉 full page writes
@@ -56,7 +58,7 @@
   minutes: 15
   verification: read
   checked: 2026-12-24
-- order: 6
+- order: 7
   type: docs
   edition: managed
   title: Branches
@@ -67,7 +69,7 @@
   minutes: 10
   verification: read
   checked: 2026-12-24
-- order: 7
+- order: 8
   type: docs
   edition: managed
   title: Point-in-time restore
@@ -78,7 +80,7 @@
   minutes: 5
   verification: read
   checked: 2026-12-24
-- order: 8
+- order: 9
   type: docs
   edition: managed
   title: Scale to zero
@@ -89,7 +91,7 @@
   minutes: 5
   verification: read
   checked: 2026-12-24
-- order: 9
+- order: 10
   type: docs
   edition: managed
   title: Autoscaling 默认化与 Provisioned 升级
@@ -100,7 +102,7 @@
   minutes: 8
   verification: read
   checked: 2026-12-24
-- order: 10
+- order: 11
   type: docs
   edition: managed
   title: LTAP 总览与各能力状态
@@ -111,7 +113,7 @@
   minutes: 8
   verification: read
   checked: 2026-12-24
-- order: 11
+- order: 12
   type: docs
   edition: managed
   title: Synced tables
@@ -122,7 +124,7 @@
   minutes: 10
   verification: read
   checked: 2026-12-24
-- order: 12
+- order: 13
   type: docs
   edition: managed
   title: Agent state and memory
@@ -133,7 +135,7 @@
   minutes: 5
   verification: read
   checked: 2026-12-24
-- order: 13
+- order: 14
   type: blog
   edition: managed
   title: Ibotta 客户案例
@@ -144,7 +146,7 @@
   minutes: 8
   verification: read
   checked: 2026-12-24
-- order: 14
+- order: 15
   type: video
   edition: managed
   title: 'Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）'
@@ -155,7 +157,7 @@
   minutes: 20
   verification: title-only
   checked: 2026-12-24
-- order: 15
+- order: 16
   type: video
   edition: managed
   title: Safe AI-Driven Development with Lakebase Branches（Databricks）
@@ -166,7 +168,7 @@
   minutes: 15
   verification: title-only
   checked: 2026-12-24
-- order: 16
+- order: 17
   type: source
   edition: oss
   title: neondatabase/neon（Apache-2.0）
@@ -177,8 +179,10 @@
   minutes: 180
   verification: hands-on
   checked: 2026-12-24
-- order: 17
+- order: 18
   type: trial
+  id: EXP-PRD-001-01
+  experience: product
   edition: managed
   title: Free Edition 限制说明
   url: https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
@@ -187,4 +191,30 @@
   access: free-account
   minutes: 5
   verification: read
+  checked: 2026-12-24
+- order: 19
+  type: demo
+  id: EXP-PRD-001-02
+  experience: walkthrough
+  edition: managed
+  title: Lakebase Product Tour
+  url: https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase
+  teaches: 控制台操作流程的点击导览
+  why: 不开账号看界面；不操作真实环境。内容未逐步查看
+  access: open
+  minutes: 10
+  verification: link-only
+  checked: 2026-12-24
+- order: 2
+  type: lab
+  id: LAB-PRD-001-02
+  experience: concept
+  edition: oss
+  title: 本仓库轻量 Lab：普通 PostgreSQL
+  url: lab-lite.md
+  teaches: WAL、整库拷贝代价、PITR、多数派提交超时
+  why: macOS 可做；先于 Neon 版
+  access: open
+  minutes: 60
+  verification: hands-on
   checked: 2026-12-24

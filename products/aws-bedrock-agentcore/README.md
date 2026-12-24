@@ -1,6 +1,6 @@
 ---
 type: product
-id: PRD-060
+id: PRD-174
 slug: aws-bedrock-agentcore
 name: Amazon Bedrock AgentCore
 company_id: CO-002
@@ -36,6 +36,8 @@ checked: 2026-12-24
 标注：**事实**有来源；**公司自报**是 AWS 或客户的宣传数字；**实测**是本地用开源 SDK 跑出来的（不是云上服务）；**推断**是判断。动手部分见 [Lab](lab.md)，约 3 小时，不需要 AWS 账号。
 
 ## 快速体验
+
+**体验类型**：真实产品体验要 AWS 账号（Storylane 只是导览）；[Lab](lab.md) 是本地概念实验。
 
 | 入口 | 说明 |
 |---|---|
@@ -236,23 +238,24 @@ Runtime 与应用之间的约定（[HTTP contract](https://docs.aws.amazon.com/b
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | [AgentCore 总览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) | docs | managed | 有哪些服务，彼此怎样组合 | 先建立地图 | 10 | 读过 | 公开 |
-| 2 | [本仓库 Lab：Runtime 约定给了什么、没给什么](lab.md) | lab | oss | 约定、session 状态丢失、重试、幂等、后台任务 | 不花钱就能看到最容易误解的行为 | 180 | 亲手操作 | 公开 |
-| 3 | [Runtime 怎样工作](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html) | docs | managed | 版本、endpoint、session、V1 与 V2 | 对照第 4 节架构图 | 30 | 读过 | 公开 |
-| 4 | [Session 隔离与生命周期](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html) | docs | managed | microVM、回收、session pinning | 本产品最核心的一页 | 20 | 读过 | 公开 |
-| 5 | [HTTP protocol contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html) | docs | managed | /invocations、/ping、错误码 | Lab 实现的就是这份约定 | 15 | 读过 | 公开 |
-| 6 | [异步与长任务](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html) | docs | managed | HealthyBusy 与 8 小时上限 | 解释 Lab 第 5 步 | 15 | 读过 | 公开 |
-| 7 | [V2 快照启动优化](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html) | docs | managed | warmup hook；快照前的随机值会被复制 | 容易踩的坑，面试也好讲 | 20 | 读过 | 公开 |
-| 8 | [Temporal policies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html) | docs | managed | 按 session 历史授权 | 看“提示词之外的控制”怎么写 | 20 | 读过 | 公开 |
-| 9 | [Release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) | docs | managed | 近期变化与工具链归档 | 这个产品变得很快，动手前先看 | 10 | 读过 | 公开 |
-| 10 | [新一代 AgentCore Runtime](https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/) | blog | managed | 快照、内存回收、定价方式 | 数字是公司与客户自报；没有讲快照内部实现 | 15 | 读过 | 公开 |
-| 11 | [Marc Brooker：Firecracker 与 AgentCore](https://brooker.co.za/blog/2025/09/18/firecracker) | blog | managed | 为什么用 microVM | AWS 工程师的个人博客，解释设计动机 | 10 | 读过 | 公开 |
-| 12 | [Thomson Reuters 的平台工程 Agent](https://aws.amazon.com/blogs/machine-learning/how-thomson-reuters-built-an-agentic-platform-engineering-hub-with-amazon-bedrock-agentcore/) | blog | managed | 编排、注册表、人工审批怎样拼起来 | 最具体的客户架构；结果是自报 | 20 | 读过 | 公开 |
-| 13 | [re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）](https://www.youtube.com/watch?v=w5XJxCpUADY) | video | managed | 官方场次 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 14 | [re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）](https://www.youtube.com/watch?v=ymwpOYMg1ng) | video | managed | 治理与控制 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 15 | [aws/bedrock-agentcore-sdk-python](https://github.com/aws/bedrock-agentcore-sdk-python) | source | oss | Runtime 本地服务器和客户端实现 | L4 从 runtime/app.py 读起（本页读的是安装后的 1.30.0 包） | 60 | 读过 | 公开 |
-| 16 | [awslabs/agentcore-samples](https://github.com/awslabs/agentcore-samples) | source | both | 各框架示例与迁移指南 | 只看了仓库说明和许可；部署示例需要账号 | 30 | 只看标题 | 公开 |
-| 17 | [AgentCore CLI 入门（可选，收费）](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html) | trial | managed | 创建、本地调试、部署、删除 | 想验证云上行为时再做；需要 AWS 账号，未运行 | 60 | 读过 | 付费 |
+| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [AgentCore 总览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) | docs | managed | — | 有哪些服务，彼此怎样组合 | 先建立地图 | 10 | 读过 | 公开 |
+| 2 | [本仓库 Lab：Runtime 约定给了什么、没给什么](lab.md) | lab | oss | 概念实验 | 约定、session 状态丢失、重试、幂等、后台任务 | 不花钱就能看到最容易误解的行为 | 180 | 亲手操作 | 公开 |
+| 3 | [Runtime 怎样工作](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html) | docs | managed | — | 版本、endpoint、session、V1 与 V2 | 对照第 4 节架构图 | 30 | 读过 | 公开 |
+| 4 | [Session 隔离与生命周期](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html) | docs | managed | — | microVM、回收、session pinning | 本产品最核心的一页 | 20 | 读过 | 公开 |
+| 5 | [HTTP protocol contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html) | docs | managed | — | /invocations、/ping、错误码 | Lab 实现的就是这份约定 | 15 | 读过 | 公开 |
+| 6 | [异步与长任务](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html) | docs | managed | — | HealthyBusy 与 8 小时上限 | 解释 Lab 第 5 步 | 15 | 读过 | 公开 |
+| 7 | [V2 快照启动优化](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html) | docs | managed | — | warmup hook；快照前的随机值会被复制 | 容易踩的坑，面试也好讲 | 20 | 读过 | 公开 |
+| 8 | [Temporal policies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html) | docs | managed | — | 按 session 历史授权 | 看“提示词之外的控制”怎么写 | 20 | 读过 | 公开 |
+| 9 | [Release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) | docs | managed | — | 近期变化与工具链归档 | 这个产品变得很快，动手前先看 | 10 | 读过 | 公开 |
+| 10 | [新一代 AgentCore Runtime](https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/) | blog | managed | — | 快照、内存回收、定价方式 | 数字是公司与客户自报；没有讲快照内部实现 | 15 | 读过 | 公开 |
+| 11 | [Marc Brooker：Firecracker 与 AgentCore](https://brooker.co.za/blog/2025/09/18/firecracker) | blog | managed | — | 为什么用 microVM | AWS 工程师的个人博客，解释设计动机 | 10 | 读过 | 公开 |
+| 12 | [Thomson Reuters 的平台工程 Agent](https://aws.amazon.com/blogs/machine-learning/how-thomson-reuters-built-an-agentic-platform-engineering-hub-with-amazon-bedrock-agentcore/) | blog | managed | — | 编排、注册表、人工审批怎样拼起来 | 最具体的客户架构；结果是自报 | 20 | 读过 | 公开 |
+| 13 | [re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）](https://www.youtube.com/watch?v=w5XJxCpUADY) | video | managed | — | 官方场次 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
+| 14 | [re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）](https://www.youtube.com/watch?v=ymwpOYMg1ng) | video | managed | — | 治理与控制 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
+| 15 | [aws/bedrock-agentcore-sdk-python](https://github.com/aws/bedrock-agentcore-sdk-python) | source | oss | — | Runtime 本地服务器和客户端实现 | L4 从 runtime/app.py 读起（本页读的是安装后的 1.30.0 包） | 60 | 读过 | 公开 |
+| 16 | [awslabs/agentcore-samples](https://github.com/awslabs/agentcore-samples) | source | both | — | 各框架示例与迁移指南 | 只看了仓库说明和许可；部署示例需要账号 | 30 | 只看标题 | 公开 |
+| 17 | [AgentCore CLI 入门（可选，收费）](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html) | trial | managed | 真实产品 | 创建、本地调试、部署、删除 | 想验证云上行为时再做；需要 AWS 账号，未运行 | 60 | 读过 | 付费 |
+| 18 | [交互演示（Storylane）](https://aws.storylane.io/share/p609kccphl9y) | demo | managed | 导览 | 引导式点击演示的界面与流程 | 不开账号看界面；不操作真实环境。内容未逐步查看 | 10 | 只验链接 | 公开 |
 <!-- resources:end -->

@@ -8,6 +8,10 @@ hours: 3
 cost: free
 account_required: false
 verified_version: "neon@fa504217, PostgreSQL 17.5"
+experience: concept
+runs: 开源 Neon，不是 Lakebase 托管服务
+platforms: [linux]
+verified_platforms: [linux]
 verified_on: 2026-12-24
 steps: [build, start, branch, pitr, quorum, pageserver, baseline, cleanup]
 ---

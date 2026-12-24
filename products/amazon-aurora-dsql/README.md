@@ -1,6 +1,6 @@
 ---
 type: product
-id: PRD-061
+id: PRD-175
 slug: amazon-aurora-dsql
 name: Amazon Aurora DSQL
 company_id: CO-002
@@ -37,6 +37,8 @@ checked: 2026-12-24
 标注：**事实**有来源；**公司自报**是 AWS 自己的数字或客户引言；**实测**是本地跑出来的（PostgreSQL 16，**不是 DSQL**）；**推断**是判断。动手部分见 [Lab](lab.md)，约 3 小时。
 
 ## 快速体验
+
+**体验类型**：Playground 和 Console 是真实产品；[Lab](lab.md) 是本地概念实验。
 
 - **官方产品页**：<https://aws.amazon.com/rds/aurora/dsql/>
 - **官方 Live Demo**：[Aurora DSQL Playground](https://playground.dsql.demo.aws/)。官方称[不需要 AWS 账号](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-aurora-dsql-launches-playground)，页面写明查询跑在临时集群上，不要放敏感数据；保留多久 Unknown。2026-12-24 只打开了首页，**没有进入 workspace、没有执行 SQL**（开始使用即表示同意其 Terms of Service，留给读者自己决定）。
@@ -247,27 +249,27 @@ DSQL 核心不开源，没有上游可读；L4 可读论文，或读 [aurora-dsq
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | [Aurora DSQL 用户指南总览](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) | docs | managed | 产品范围、组件、单与多 Region | 后面内容的地图 | 10 | 读过 | 公开 |
-| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | trial | managed | 浏览器里写 SQL、看 EXPLAIN | 官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL | 15 | 读过 | 公开 |
-| 3 | [本仓库 Lab：冲突、重试、热点、write skew](lab.md) | lab | oss | 应用侧要承担的并发问题 | 本地 PostgreSQL，不是 DSQL | 180 | 亲手操作 | 公开 |
-| 4 | [Concurrency control in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html) | docs | managed | OC000、OC001、FOR UPDATE、冲突矩阵 | 写应用代码前必读 | 15 | 读过 | 公开 |
-| 5 | [Marc Brooker：DSQL 开篇与目标](https://brooker.co.za/blog/2024/12/03/aurora-dsql.html) | blog | managed | 为什么做 DSQL，设计目标 | 团队工程师的个人博客系列起点 | 10 | 读过 | 公开 |
-| 6 | [Marc Brooker：Reads and Compute](https://brooker.co.za/blog/2024/12/04/inside-dsql.html) | blog | managed | QP、τ_start、MVCC、下推 | 读路径讲得最清楚 | 15 | 读过 | 公开 |
-| 7 | [Marc Brooker：Transactions and Durability](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html) | blog | managed | Adjudicator、Journal、提交流程 | 写路径核心 | 15 | 读过 | 公开 |
-| 8 | [Marc Brooker：Wait! Isn't That Impossible?](https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/) | blog | managed | witness、分区时哪边可用 | 理解 CAP 下的取舍 | 10 | 读过 | 公开 |
-| 9 | [Marc Brooker：OCC 与隔离级别](https://brooker.co.za/blog/2024/12/17/occ-and-isolation) | blog | managed | 为什么选 SI，write skew 从哪来 | 配合 Lab 第 4 步 | 15 | 读过 | 公开 |
-| 10 | [Marc Brooker：Decomposing Aurora DSQL](https://brooker.co.za/blog/2025/04/17/decomposing.html) | blog | managed | 哪些步骤需要协调 | 把架构变成可迁移的分析框架 | 15 | 读过 | 公开 |
-| 11 | [DSQL components（AWS Database Blog）](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components) | architecture | managed | QP、Adjudicator、Journal、Crossbar、Storage | 组件职责对照表 | 20 | 读过 | 公开 |
-| 12 | [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) | blog | managed | Crossbar 尾延迟、改用 Rust | 真实的工程决策过程；数字为公司自报 | 25 | 读过 | 公开 |
-| 13 | [Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）](https://arxiv.org/abs/2607.13276) | paper | managed | 完整协议、跨分片提交、评测与限制 | L4 主材料 | 90 | 读过 | 公开 |
-| 14 | [Concurrency control 实践博客（AWS）](https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/) | docs | managed | 退避、幂等、只追加模式 | 和 Lab 第 5、6 步对照 | 15 | 读过 | 公开 |
-| 15 | [re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）](https://www.youtube.com/watch?v=sCHlFiEEY6E) | video | managed | 架构深入 | 官方会议场次。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 16 | [re:Invent 2025 DAT455：A tale of two transactions（AWS Events）](https://www.youtube.com/watch?v=SNnUpYvBfow) | video | managed | 事务主题 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 17 | [Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）](https://www.youtube.com/watch?v=rLjK64J8ev4) | video | managed | 事务与协调 | 高校数据库组讲座。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 18 | [Aurora DSQL Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html) | docs | managed | 最新兼容性变化 | 旧文章的“不支持”清单常已过时 | 10 | 读过 | 公开 |
-| 19 | [Cluster quotas and database limits](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html) | docs | managed | 事务、表、连接限额 | 设计前先查 | 10 | 读过 | 公开 |
-| 20 | [Aurora DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/) | docs | managed | DPU、免费额度、多 Region 计费 | 开账号前先看 | 10 | 读过 | 公开 |
-| 21 | [aws-samples/aurora-dsql-samples（MIT-0）](https://github.com/aws-samples/aurora-dsql-samples) | source | oss | 各语言连接与 OCC 重试示例 | 看官方示例怎么写重试；我读过部分 Python 代码，未运行 | 30 | 读过 | 公开 |
+| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [Aurora DSQL 用户指南总览](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) | docs | managed | — | 产品范围、组件、单与多 Region | 后面内容的地图 | 10 | 读过 | 公开 |
+| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | trial | managed | 真实产品 | 浏览器里写 SQL、看 EXPLAIN | 官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL | 15 | 读过 | 公开 |
+| 3 | [本仓库 Lab：冲突、重试、热点、write skew](lab.md) | lab | oss | 概念实验 | 应用侧要承担的并发问题 | 本地 PostgreSQL，不是 DSQL | 180 | 亲手操作 | 公开 |
+| 4 | [Concurrency control in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html) | docs | managed | — | OC000、OC001、FOR UPDATE、冲突矩阵 | 写应用代码前必读 | 15 | 读过 | 公开 |
+| 5 | [Marc Brooker：DSQL 开篇与目标](https://brooker.co.za/blog/2024/12/03/aurora-dsql.html) | blog | managed | — | 为什么做 DSQL，设计目标 | 团队工程师的个人博客系列起点 | 10 | 读过 | 公开 |
+| 6 | [Marc Brooker：Reads and Compute](https://brooker.co.za/blog/2024/12/04/inside-dsql.html) | blog | managed | — | QP、τ_start、MVCC、下推 | 读路径讲得最清楚 | 15 | 读过 | 公开 |
+| 7 | [Marc Brooker：Transactions and Durability](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html) | blog | managed | — | Adjudicator、Journal、提交流程 | 写路径核心 | 15 | 读过 | 公开 |
+| 8 | [Marc Brooker：Wait! Isn't That Impossible?](https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/) | blog | managed | — | witness、分区时哪边可用 | 理解 CAP 下的取舍 | 10 | 读过 | 公开 |
+| 9 | [Marc Brooker：OCC 与隔离级别](https://brooker.co.za/blog/2024/12/17/occ-and-isolation) | blog | managed | — | 为什么选 SI，write skew 从哪来 | 配合 Lab 第 4 步 | 15 | 读过 | 公开 |
+| 10 | [Marc Brooker：Decomposing Aurora DSQL](https://brooker.co.za/blog/2025/04/17/decomposing.html) | blog | managed | — | 哪些步骤需要协调 | 把架构变成可迁移的分析框架 | 15 | 读过 | 公开 |
+| 11 | [DSQL components（AWS Database Blog）](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components) | architecture | managed | — | QP、Adjudicator、Journal、Crossbar、Storage | 组件职责对照表 | 20 | 读过 | 公开 |
+| 12 | [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) | blog | managed | — | Crossbar 尾延迟、改用 Rust | 真实的工程决策过程；数字为公司自报 | 25 | 读过 | 公开 |
+| 13 | [Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）](https://arxiv.org/abs/2607.13276) | paper | managed | — | 完整协议、跨分片提交、评测与限制 | L4 主材料 | 90 | 读过 | 公开 |
+| 14 | [Concurrency control 实践博客（AWS）](https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/) | docs | managed | — | 退避、幂等、只追加模式 | 和 Lab 第 5、6 步对照 | 15 | 读过 | 公开 |
+| 15 | [re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）](https://www.youtube.com/watch?v=sCHlFiEEY6E) | video | managed | — | 架构深入 | 官方会议场次。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
+| 16 | [re:Invent 2025 DAT455：A tale of two transactions（AWS Events）](https://www.youtube.com/watch?v=SNnUpYvBfow) | video | managed | — | 事务主题 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
+| 17 | [Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）](https://www.youtube.com/watch?v=rLjK64J8ev4) | video | managed | — | 事务与协调 | 高校数据库组讲座。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
+| 18 | [Aurora DSQL Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html) | docs | managed | — | 最新兼容性变化 | 旧文章的“不支持”清单常已过时 | 10 | 读过 | 公开 |
+| 19 | [Cluster quotas and database limits](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html) | docs | managed | — | 事务、表、连接限额 | 设计前先查 | 10 | 读过 | 公开 |
+| 20 | [Aurora DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/) | docs | managed | — | DPU、免费额度、多 Region 计费 | 开账号前先看 | 10 | 读过 | 公开 |
+| 21 | [aws-samples/aurora-dsql-samples（MIT-0）](https://github.com/aws-samples/aurora-dsql-samples) | source | oss | — | 各语言连接与 OCC 重试示例 | 看官方示例怎么写重试；我读过部分 Python 代码，未运行 | 30 | 读过 | 公开 |
 <!-- resources:end -->

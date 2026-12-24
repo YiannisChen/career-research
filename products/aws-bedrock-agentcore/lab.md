@@ -1,13 +1,17 @@
 ---
 type: lab
-id: LAB-PRD-060-01
-product_id: PRD-060
+id: LAB-PRD-174-01
+product_id: PRD-174
 title: Runtime 约定给了什么、没给什么
 level: L3
 hours: 3
 cost: free
 account_required: false
 verified_version: "bedrock-agentcore 1.30.0"
+experience: concept
+runs: 官方开源 SDK 在本机起服务，不是 AgentCore 云服务
+platforms: [linux]
+verified_platforms: [linux]
 verified_on: 2026-12-24
 steps: [setup, contract, state, retry, crash, background, sdk-retry]
 ---
