@@ -110,10 +110,10 @@ flowchart TD
 
 | 企业担心什么 | 工程问题 | 相关产品（后续阶段深入） | 我现在的差距 |
 |---|---|---|---|
-| Agent 重复执行、做到一半崩溃 | 持久化执行、幂等、恢复 | Bedrock AgentCore、ServiceNow 与 Moveworks | 没做过多 worker 恢复 |
+| Agent 重复执行、做到一半崩溃 | 持久化执行、幂等、恢复 | [Bedrock AgentCore](products/aws-bedrock-agentcore/README.md)、ServiceNow 与 Moveworks | 没做过多 worker 恢复 |
 | 越权访问或修改数据 | 身份、授权、审批、审计 | ServiceNow、Microsoft Foundry、Notion AI | 缺少权限系统实践 |
 | 改了模型或提示词后变差 | 评测集、基线、回归门槛、追踪 | [Databricks MLflow](products/databricks-mlflow/README.md)、Snowflake Cortex | 有评测经验，未进 CI |
-| 数据层扛不住事务与规模 | 一致性、扩展、尾延迟 | Aurora DSQL、Databricks Lakebase | 理解偏浅 |
+| 数据层扛不住事务与规模 | 一致性、扩展、尾延迟 | [Aurora DSQL](products/amazon-aurora-dsql/README.md)、[Databricks Lakebase](products/databricks-lakebase/README.md) | 理解偏浅 |
 
 所有岗位都还要过三关，也是目前最大的缺口（自述）：**限时独立编码**、**生产级后端证据**、**英文边写边讲**。分级见[技能与能力](docs/03-skills-capabilities.md)。
 

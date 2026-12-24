@@ -1,0 +1,33 @@
+# neon_local 配置：1 个 pageserver + 3 个 safekeeper（默认只有 1 个，看不到 quorum）
+control_plane_api = "http://127.0.0.1:1234/upcall/v1/"
+default_tenant_id = "11111111111111111111111111111111"
+generate_local_ssl_certs = false
+
+[broker]
+listen_addr = "127.0.0.1:50051"
+
+[[safekeepers]]
+id = 1
+pg_port = 5454
+http_port = 7676
+
+[[safekeepers]]
+id = 2
+pg_port = 5455
+http_port = 7677
+
+[[safekeepers]]
+id = 3
+pg_port = 5456
+http_port = 7678
+
+[[pageservers]]
+id = 1
+listen_pg_addr = "127.0.0.1:64000"
+listen_http_addr = "127.0.0.1:9898"
+pg_auth_type = "Trust"
+http_auth_type = "Trust"
+grpc_auth_type = "Trust"
+
+[endpoint_storage]
+listen_addr = "127.0.0.1:9993"

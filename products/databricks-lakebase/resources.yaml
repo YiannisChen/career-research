@@ -1,0 +1,220 @@
+# Single source for the learning resources of PRD-001. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+# minutes = estimated study time; verified = ran | read | title-only
+- order: 1
+  type: blog
+  edition: managed
+  title: 从单体到 Lakebase 到 LTAP（Reynold Xin）
+  url: https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage
+  teaches: 读写路径、safekeeper、pageserver、LTAP
+  why: 最短的一篇完整架构说明；性能数字是公司自报
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 3
+  type: lab
+  id: LAB-PRD-001-01
+  experience: concept
+  edition: oss
+  title: 本仓库 Lab：本地跑 Neon
+  url: lab.md
+  teaches: 分支、PITR、多数派、pageserver 故障、冷启动
+  why: 不要账号就能看到核心机制
+  access: open
+  minutes: 180
+  verification: hands-on
+  checked: 2026-12-24
+- order: 4
+  type: paper
+  edition: managed
+  title: 'Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）'
+  url: https://www.vldb.org/pvldb/vol19/p4385-pandis.pdf
+  teaches: 分支、GC、扩缩容、空间放大、评测
+  why: 取舍和限制写得比营销页清楚。我读了相关章节，不是全文
+  access: open
+  minutes: 60
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: blog
+  edition: managed
+  title: Built on object storage, served from cache
+  url: https://www.databricks.com/blog/built-object-storage-served-cache
+  teaches: 三层缓存命中率、image 与 delta layer
+  why: 回答“数据在对象存储上为什么不慢”
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: blog
+  edition: managed
+  title: 写入快 5 倍：去掉 full page writes
+  url: https://www.databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes
+  teaches: WAL 体积、页镜像下推到 pageserver
+  why: 很好的 Postgres 内核问题；注意 4 vCPU 只有 20% 提升
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: docs
+  edition: managed
+  title: Branches
+  url: https://docs.databricks.com/aws/en/oltp/projects/branches
+  teaches: 父子关系、reset、过期、限制
+  why: 分支语义以此为准
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: managed
+  title: Point-in-time restore
+  url: https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore
+  teaches: 恢复生成新分支、窗口与限制
+  why: 事故恢复时最容易想错的地方
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: Scale to zero
+  url: https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero
+  teaches: 超时、唤醒、重启后丢什么
+  why: 写客户端重试逻辑前要看
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: managed
+  title: Autoscaling 默认化与 Provisioned 升级
+  url: https://docs.databricks.com/aws/en/oltp/upgrade-to-autoscaling
+  teaches: 版本变化和差异
+  why: 避免引用过时的 Provisioned 资料
+  access: open
+  minutes: 8
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: docs
+  edition: managed
+  title: LTAP 总览与各能力状态
+  url: https://docs.databricks.com/aws/en/oltp/projects/ltap-overview
+  teaches: GA、Beta、Preview 分别是哪些
+  why: LTAP 最容易被整体说成已发布
+  access: open
+  minutes: 8
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: docs
+  edition: managed
+  title: Synced tables
+  url: https://docs.databricks.com/aws/en/oltp/projects/sync-tables
+  teaches: 三种同步模式、吞吐和限制
+  why: 最常见的实际用法
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 13
+  type: docs
+  edition: managed
+  title: Agent state and memory
+  url: https://docs.databricks.com/aws/en/oltp/projects/state-management
+  teaches: 短期 checkpoint 与长期记忆
+  why: 把 Lakebase 接到 Agent 的官方入口
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 14
+  type: blog
+  edition: managed
+  title: Ibotta 客户案例
+  url: https://www.databricks.com/customers/ibotta/lakebase
+  teaches: 从 warehouse 直查和 RDS 迁移的理由
+  why: 一个典型的客户问题；数字是公司自报
+  access: open
+  minutes: 8
+  verification: read
+  checked: 2026-12-24
+- order: 15
+  type: video
+  edition: managed
+  title: 'Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）'
+  url: https://www.youtube.com/watch?v=UQynsu6qklw
+  teaches: 产品概览
+  why: 只核对了标题和发布者，内容未看
+  access: open
+  minutes: 20
+  verification: title-only
+  checked: 2026-12-24
+- order: 16
+  type: video
+  edition: managed
+  title: Safe AI-Driven Development with Lakebase Branches（Databricks）
+  url: https://www.youtube.com/watch?v=jLX5LBzEDGc
+  teaches: 用分支配合 AI 开发
+  why: 只核对了标题和发布者，内容未看
+  access: open
+  minutes: 15
+  verification: title-only
+  checked: 2026-12-24
+- order: 17
+  type: source
+  edition: oss
+  title: neondatabase/neon（Apache-2.0）
+  url: https://github.com/neondatabase/neon
+  teaches: 存储层源码和 docs/ 下的设计文档
+  why: L4 阅读；main 在 2026 年很少更新
+  access: open
+  minutes: 180
+  verification: hands-on
+  checked: 2026-12-24
+- order: 18
+  type: trial
+  id: EXP-PRD-001-01
+  experience: product
+  edition: managed
+  title: Free Edition 限制说明
+  url: https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
+  teaches: 免费体验的配额和限制
+  why: 想看托管版界面时再注册（可选，未运行）
+  access: free-account
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 19
+  type: demo
+  id: EXP-PRD-001-02
+  experience: walkthrough
+  edition: managed
+  title: Lakebase Product Tour
+  url: https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase
+  teaches: 控制台操作流程的点击导览
+  why: 不开账号看界面；不操作真实环境。内容未逐步查看
+  access: open
+  minutes: 10
+  verification: link-only
+  checked: 2026-12-24
+- order: 2
+  type: lab
+  id: LAB-PRD-001-02
+  experience: concept
+  edition: oss
+  title: 本仓库轻量 Lab：普通 PostgreSQL
+  url: lab-lite.md
+  teaches: WAL、整库拷贝代价、PITR、多数派提交超时
+  why: macOS 可做；先于 Neon 版
+  access: open
+  minutes: 60
+  verification: hands-on
+  checked: 2026-12-24

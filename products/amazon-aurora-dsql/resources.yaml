@@ -1,0 +1,238 @@
+# Single source for the learning resources of PRD-175. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+# verification: hands-on | read | title-only. minutes: estimated study time. access: open | free-account | paid
+- order: 1
+  type: docs
+  edition: managed
+  title: "Aurora DSQL 用户指南总览"
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html
+  teaches: "产品范围、组件、单与多 Region"
+  why: "后面内容的地图"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 2
+  type: trial
+  id: EXP-PRD-175-01
+  experience: product
+  edition: managed
+  title: "Aurora DSQL Playground"
+  url: https://playground.dsql.demo.aws/
+  teaches: "浏览器里写 SQL、看 EXPLAIN"
+  why: "官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 3
+  type: lab
+  id: LAB-PRD-175-01
+  experience: concept
+  edition: oss
+  title: "本仓库 Lab：冲突、重试、热点、write skew"
+  url: lab.md
+  teaches: "应用侧要承担的并发问题"
+  why: "本地 PostgreSQL，不是 DSQL"
+  access: open
+  checked: 2026-12-24
+  minutes: 180
+  verification: hands-on
+- order: 4
+  type: docs
+  edition: managed
+  title: "Concurrency control in Aurora DSQL"
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html
+  teaches: "OC000、OC001、FOR UPDATE、冲突矩阵"
+  why: "写应用代码前必读"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 5
+  type: blog
+  edition: managed
+  title: "Marc Brooker：DSQL 开篇与目标"
+  url: https://brooker.co.za/blog/2024/12/03/aurora-dsql.html
+  teaches: "为什么做 DSQL，设计目标"
+  why: "团队工程师的个人博客系列起点"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 6
+  type: blog
+  edition: managed
+  title: "Marc Brooker：Reads and Compute"
+  url: https://brooker.co.za/blog/2024/12/04/inside-dsql.html
+  teaches: "QP、τ_start、MVCC、下推"
+  why: "读路径讲得最清楚"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 7
+  type: blog
+  edition: managed
+  title: "Marc Brooker：Transactions and Durability"
+  url: https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html
+  teaches: "Adjudicator、Journal、提交流程"
+  why: "写路径核心"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 8
+  type: blog
+  edition: managed
+  title: "Marc Brooker：Wait! Isn't That Impossible?"
+  url: https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/
+  teaches: "witness、分区时哪边可用"
+  why: "理解 CAP 下的取舍"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 9
+  type: blog
+  edition: managed
+  title: "Marc Brooker：OCC 与隔离级别"
+  url: https://brooker.co.za/blog/2024/12/17/occ-and-isolation
+  teaches: "为什么选 SI，write skew 从哪来"
+  why: "配合 Lab 第 4 步"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 10
+  type: blog
+  edition: managed
+  title: "Marc Brooker：Decomposing Aurora DSQL"
+  url: https://brooker.co.za/blog/2025/04/17/decomposing.html
+  teaches: "哪些步骤需要协调"
+  why: "把架构变成可迁移的分析框架"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 11
+  type: architecture
+  edition: managed
+  title: "DSQL components（AWS Database Blog）"
+  url: https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components
+  teaches: "QP、Adjudicator、Journal、Crossbar、Storage"
+  why: "组件职责对照表"
+  access: open
+  checked: 2026-12-24
+  minutes: 20
+  verification: read
+- order: 12
+  type: blog
+  edition: managed
+  title: "Just make it scale: An Aurora DSQL story"
+  url: https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html
+  teaches: "Crossbar 尾延迟、改用 Rust"
+  why: "真实的工程决策过程；数字为公司自报"
+  access: open
+  checked: 2026-12-24
+  minutes: 25
+  verification: read
+- order: 13
+  type: paper
+  edition: managed
+  title: "Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）"
+  url: https://arxiv.org/abs/2607.13276
+  teaches: "完整协议、跨分片提交、评测与限制"
+  why: "L4 主材料"
+  access: open
+  checked: 2026-12-24
+  minutes: 90
+  verification: read
+- order: 14
+  type: docs
+  edition: managed
+  title: "Concurrency control 实践博客（AWS）"
+  url: https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/
+  teaches: "退避、幂等、只追加模式"
+  why: "和 Lab 第 5、6 步对照"
+  access: open
+  checked: 2026-12-24
+  minutes: 15
+  verification: read
+- order: 15
+  type: video
+  edition: managed
+  title: "re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）"
+  url: https://www.youtube.com/watch?v=sCHlFiEEY6E
+  teaches: "架构深入"
+  why: "官方会议场次。只核对了标题和发布者，内容未看"
+  access: open
+  checked: 2026-12-24
+  minutes: 60
+  verification: title-only
+- order: 16
+  type: video
+  edition: managed
+  title: "re:Invent 2025 DAT455：A tale of two transactions（AWS Events）"
+  url: https://www.youtube.com/watch?v=SNnUpYvBfow
+  teaches: "事务主题"
+  why: "只核对了标题和发布者，内容未看"
+  access: open
+  checked: 2026-12-24
+  minutes: 60
+  verification: title-only
+- order: 17
+  type: video
+  edition: managed
+  title: "Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）"
+  url: https://www.youtube.com/watch?v=rLjK64J8ev4
+  teaches: "事务与协调"
+  why: "高校数据库组讲座。只核对了标题和发布者，内容未看"
+  access: open
+  checked: 2026-12-24
+  minutes: 60
+  verification: title-only
+- order: 18
+  type: docs
+  edition: managed
+  title: "Aurora DSQL Release notes"
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html
+  teaches: "最新兼容性变化"
+  why: "旧文章的“不支持”清单常已过时"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 19
+  type: docs
+  edition: managed
+  title: "Cluster quotas and database limits"
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html
+  teaches: "事务、表、连接限额"
+  why: "设计前先查"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 20
+  type: docs
+  edition: managed
+  title: "Aurora DSQL Pricing"
+  url: https://aws.amazon.com/rds/aurora/dsql/pricing/
+  teaches: "DPU、免费额度、多 Region 计费"
+  why: "开账号前先看"
+  access: open
+  checked: 2026-12-24
+  minutes: 10
+  verification: read
+- order: 21
+  type: source
+  edition: oss
+  title: "aws-samples/aurora-dsql-samples（MIT-0）"
+  url: https://github.com/aws-samples/aurora-dsql-samples
+  teaches: "各语言连接与 OCC 重试示例"
+  why: "看官方示例怎么写重试；我读过部分 Python 代码，未运行"
+  access: open
+  checked: 2026-12-24
+  minutes: 30
+  verification: read
