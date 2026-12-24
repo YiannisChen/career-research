@@ -6,7 +6,9 @@ Outputs in data/history/: listings_targets.csv, company_cycle.csv, cycle_summary
 """
 import collections, csv, datetime as dt, json, re
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; RAW = ROOT / "data" / "raw"; OUT = ROOT / "data" / "history"
+ROOT = Path(__file__).resolve().parents[2]
+import sys; sys.path.insert(0, str(ROOT / "tools")); import level as LV
+RAW = ROOT / "data" / "raw"; OUT = ROOT / "data" / "history"
 TARGETS = {"Google": r"google", "Microsoft": r"microsoft", "Meta": r"meta|facebook", "Apple": r"apple", "Amazon": r"amazon( web services)?|aws", "NVIDIA": r"nvidia",
     "Databricks": r"databricks", "Snowflake": r"snowflake", "ServiceNow": r"service ?now", "Adobe": r"adobe", "Salesforce": r"salesforce", "Stripe": r"stripe", "Datadog": r"datadog",
     "Cloudflare": r"cloudflare", "MongoDB": r"mongodb", "Oracle": r"oracle", "Uber": r"uber", "LinkedIn": r"linkedin", "Palantir": r"palantir( technologies)?", "OpenAI": r"openai",
@@ -22,6 +24,11 @@ def day(x): return dt.date.fromtimestamp(x["date_posted"])
 def cycle(kind, x):
     t = x["title"]; d = day(x)
     if kind == "intern":
+        # a year written in the title beats the tracker's term tag, which is sometimes stale or lists many terms
+        ty = [int(y) for y in re.findall(r"\b(202[3-9])\b", t)]
+        if ty and re.search(r"intern|co-?op|resident", t, re.I) and not re.search(r"graduat|class of|grads?\b", t, re.I):
+            if re.search(r"\b(fall|winter|spring)\b|co-?op", t, re.I) and not re.search(r"summer|intern", t, re.I): return None, ""
+            return min(ty), "title year"
         ys = {int(m[1]) for s in x.get("terms") or [] if (m := re.match(r"Summer (20\d\d)", s))}
         return (min(ys), "tracker term") if ys else (None, "")
     m = re.search(r"\b(202[4-8])\b", t)
@@ -40,7 +47,7 @@ def load():
             tgt = next((k for k, p in TARGETS.items() if p.search(co)), "")
             yield dict(kind=kind, cycle=c, cycle_basis=how, company=tgt or co, target=bool(tgt), title=t, locations="; ".join(locs)[:160], first_listed=day(x).isoformat(),
                 url=x["url"].split("?utm")[0].split("&utm")[0], sponsorship_tag=x.get("sponsorship") or "", degrees="; ".join(x.get("degrees") or []),
-                first_snapshot=x["first_snapshot"], first_sha=x["first_sha"][:12], last_snapshot=x["last_snapshot"])
+                level_by_title=LV.classify(t)[0] if kind == "new_grad" else "实习", first_snapshot=x["first_snapshot"], first_sha=x["first_sha"][:12], last_snapshot=x["last_snapshot"])
 def write(name, rows):
     with open(OUT / name, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

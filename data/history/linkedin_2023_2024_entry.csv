@@ -2,6 +2,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3693067744,2023-07-28,487174,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3693067744/,0,1,0,1,0,1,0,0,1,1,0,0,0
 2023,3694118621,2023-07-30,1523,,new_grad,Applications Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3694118621/,1,1,0,1,1,1,0,1,1,1,0,0,0
 2023,3699417053,2023-08-02,99055,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3699417053/,0,0,0,0,0,1,0,0,1,0,1,0,0
+2023,3693069263,2023-08-21,13288,,new_grad,Software Engineer I - Remote,不提供,0,,https://www.linkedin.com/jobs/view/3693069263/,0,0,0,1,1,1,0,0,0,1,0,0,0
 2023,3697361293,2023-08-21,8019,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3697361293/,0,0,0,0,1,0,0,0,0,1,0,0,0
 2023,3697388941,2023-08-21,1689,,new_grad,Production Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3697388941/,0,0,0,0,1,0,0,0,1,0,0,0,0
 2023,3697397232,2023-08-21,2681277,,new_grad,Implementation Data Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3697397232/,0,0,0,0,1,0,0,1,0,1,0,0,0
@@ -11,14 +12,17 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3693049413,2023-08-22,18476,,new_grad,Junior Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3693049413/,0,1,0,0,0,1,0,0,1,0,0,0,0
 2023,3693065919,2023-08-22,629227,,new_grad,Account Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3693065919/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2023,3693069065,2023-08-22,1841,,new_grad,Software Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3693069065/,0,1,0,0,0,1,0,0,1,0,0,1,0
+2023,3697395126,2023-08-22,27333,,new_grad,Software Engineer - Content Systems,Unknown,0,,https://www.linkedin.com/jobs/view/3697395126/,0,0,0,1,1,1,0,0,1,1,0,0,0
 2023,3701192564,2023-08-22,73002693,,new_grad,Software Developer / Cloud Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3701192564/,0,0,0,0,0,0,0,1,1,1,0,0,0
 2023,3701306922,2023-08-22,22456,,new_grad,Cobol Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3701306922/,0,1,0,0,1,1,0,1,0,1,0,1,0
+2023,3701307311,2023-08-22,3480059,,new_grad,Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3701307311/,1,1,0,0,0,1,0,0,1,1,0,0,0
 2023,3701308126,2023-08-22,79627344,,intern,Web Application Developer Intern (Unpaid),Unknown,0,,https://www.linkedin.com/jobs/view/3701308126/,1,0,0,0,1,0,0,0,1,1,0,0,0
 2023,3701312897,2023-08-22,1415,,new_grad,Calypso Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3701312897/,0,1,1,0,1,1,0,1,1,1,1,0,0
 2023,3701320912,2023-08-22,1828,,new_grad,"Associate Software Engineer (Python, API, Serverless)",Unknown,0,,https://www.linkedin.com/jobs/view/3701320912/,1,0,0,0,1,0,0,0,0,1,0,0,0
-2023,3701368586,2023-08-22,33246798,,new_grad,Software Engineer Graduate (TikTok Short Video) - 2024 Start (BS/MS/PhD),Unknown,0,,https://www.linkedin.com/jobs/view/3701368586/,0,0,0,0,0,0,0,0,1,0,0,0,0
+2023,3701371986,2023-08-22,1749533,,new_grad,Netsuite Developer Administrator - Remote,不提供,0,,https://www.linkedin.com/jobs/view/3701371986/,0,1,0,1,1,1,0,1,0,0,1,0,0
 2023,3693582896,2023-08-23,2646,,new_grad,Cashier & Front End Services,Unknown,0,,https://www.linkedin.com/jobs/view/3693582896/,0,0,0,0,0,0,0,0,0,0,0,1,0
 2023,3693583691,2023-08-23,314350,,intern,"Software Engineering Intern - Summer 2024 - Seattle, WA",Unknown,0,,https://www.linkedin.com/jobs/view/3693583691/,0,0,0,0,1,0,0,1,0,1,0,0,0
+2023,3693583972,2023-08-23,2843538,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3693583972/,0,1,0,0,0,1,0,0,0,1,0,0,0
 2023,3693584708,2023-08-23,1109157,,new_grad,Job Developer Specialist,Unknown,0,,https://www.linkedin.com/jobs/view/3693584708/,0,0,0,1,0,1,0,0,0,0,0,0,0
 2023,3693584721,2023-08-23,3848,,new_grad,Associate Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3693584721/,1,0,0,0,0,1,0,0,1,1,0,0,0
 2023,3693588071,2023-08-23,62219,,new_grad,Software Engineer (SE-2301),Unknown,0,,https://www.linkedin.com/jobs/view/3693588071/,0,1,0,0,1,1,0,0,0,1,0,1,0
@@ -26,6 +30,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3694110343,2023-08-23,19534,,new_grad,Enterprise Systems Integration Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3694110343/,1,1,0,0,1,0,0,0,0,1,1,0,0
 2023,3697395900,2023-08-23,17998520,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3697395900/,0,0,1,0,1,0,0,0,0,0,0,0,1
 2023,3699077297,2023-08-23,644776,,new_grad,Software Engineer (PHP),Unknown,0,,https://www.linkedin.com/jobs/view/3699077297/,1,0,0,0,0,1,0,0,1,1,0,0,0
+2023,3699085786,2023-08-23,1259,,new_grad,JUNIOR ANDROID DEVELOPER,Unknown,0,,https://www.linkedin.com/jobs/view/3699085786/,0,0,0,0,0,0,0,0,1,0,0,0,0
 2023,3699087477,2023-08-23,40392,,new_grad,Application Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3699087477/,1,0,0,0,1,0,0,1,1,1,0,1,0
 2023,3699088579,2023-08-23,64981,,new_grad,Junior Project Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3699088579/,0,0,0,0,0,0,0,0,1,0,0,0,0
 2023,3693599933,2023-08-24,777243,,new_grad,Platform Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3693599933/,0,1,0,0,1,1,0,1,0,0,0,0,0
@@ -38,7 +43,6 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3757495857,2023-10-09,3185,,new_grad,Software Engineering AMTS/MTS (New Grad),Unknown,0,,https://www.linkedin.com/jobs/view/3757495857/,0,0,0,1,1,1,0,0,0,1,0,0,0
 2023,3757730919,2023-10-09,8914,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3757730919/,0,1,0,0,1,1,0,0,0,0,0,0,0
 2023,3755151450,2023-10-31,10432667,,new_grad,Software Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3755151450/,0,1,0,1,1,1,0,0,0,0,0,1,0
-2023,3755152579,2023-10-31,1629106,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3755152579/,0,1,0,1,1,0,0,1,1,1,1,0,0
 2023,3756109371,2023-11-01,3056209,,new_grad,Backend Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3756109371/,0,0,0,0,1,1,0,0,0,0,0,0,0
 2023,3756383792,2023-11-02,86639237,,new_grad,IOS Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3756383792/,1,0,0,0,0,1,0,0,0,0,0,0,0
 2023,3756795556,2023-11-02,1375621,,new_grad,Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3756795556/,0,1,0,0,1,1,0,0,0,1,0,0,0
@@ -46,19 +50,24 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3749344807,2023-11-03,52199182,,new_grad,Junior Developer IT Helpdesk,Unknown,1,,https://www.linkedin.com/jobs/view/3749344807/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2023,3749345803,2023-11-03,3741,,new_grad,Java Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3749345803/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2023,3749346455,2023-11-03,3741,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3749346455/,0,0,0,0,1,1,0,0,0,1,0,0,0
+2023,3749347419,2023-11-03,3741,,new_grad,Cloud Infrastructure Engineer - Azure - Remote,Unknown,0,,https://www.linkedin.com/jobs/view/3749347419/,0,1,0,1,0,0,0,1,1,1,1,0,0
 2023,3749349654,2023-11-03,5848,,new_grad,Full Stack Engineer (D) - 515740,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3749349654/,1,1,0,1,1,1,0,1,1,1,0,0,0
 2023,3749354481,2023-11-03,373159,,new_grad,Associate Application Software Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3749354481/,1,0,0,0,0,1,0,0,1,0,0,0,0
 2023,3749357388,2023-11-03,2615835,,new_grad,Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3749357388/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2023,3749359401,2023-11-03,2615835,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3749359401/,1,0,0,0,0,1,0,0,1,0,0,0,0
-2023,3749361324,2023-11-03,100746448,,new_grad,Dotnet Fullstack Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3749361324/,1,0,0,1,0,1,0,0,1,1,1,0,0
 2023,3749375889,2023-11-03,11062162,,new_grad,"Backend Engineer - App O11y Receivers (Remote, Americas EST)",Unknown,0,,https://www.linkedin.com/jobs/view/3749375889/,1,0,1,1,0,0,0,0,0,1,0,0,0
+2023,3749901223,2023-11-03,1505,,new_grad,DevOps Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3749901223/,0,0,0,0,1,0,0,1,1,1,0,0,0
 2023,3755551749,2023-11-03,24187,,new_grad,Associate Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3755551749/,1,1,0,1,0,1,0,1,0,0,0,0,0
 2023,3755575809,2023-11-03,86813252,,new_grad,Specialist - Software Engineering,Unknown,0,,https://www.linkedin.com/jobs/view/3755575809/,1,0,0,0,1,1,0,0,0,1,0,0,0
+2023,3755577852,2023-11-03,1353,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3755577852/,1,1,0,0,1,1,0,0,0,1,1,0,0
 2023,3755583252,2023-11-03,13618662,,new_grad,Junior Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3755583252/,0,0,0,0,0,0,0,0,0,0,1,0,0
 2023,3755584604,2023-11-03,13469619,,new_grad,Python Developer ( Entry Level ),Unknown,0,,https://www.linkedin.com/jobs/view/3755584604/,0,0,0,0,1,0,0,1,0,1,0,0,0
 2023,3755585067,2023-11-03,163348,,new_grad,Software Engineer - Campus Services.,Unknown,0,,https://www.linkedin.com/jobs/view/3755585067/,0,1,1,0,0,1,0,0,1,1,1,0,0
 2023,3755586967,2023-11-03,6481,,new_grad,Engineer I-Software,Unknown,0,,https://www.linkedin.com/jobs/view/3755586967/,1,0,0,1,1,0,1,0,1,1,0,0,0
 2023,3755589765,2023-11-03,3476,,new_grad,Data Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3755589765/,0,0,0,1,1,1,0,1,0,1,0,0,0
+2023,3755589894,2023-11-03,96157938,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3755589894/,1,1,1,1,1,0,0,0,0,0,0,0,0
+2023,3755591345,2023-11-03,100943,,new_grad,Android Mobile Software Engineer - REMOTE,Unknown,0,,https://www.linkedin.com/jobs/view/3755591345/,1,1,0,0,0,1,0,0,1,0,0,0,0
+2023,3755592226,2023-11-03,10629072,,new_grad,RISC-V Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3755592226/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2023,3755592466,2023-11-03,3672,,new_grad,DevSecOps Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3755592466/,0,1,0,1,1,1,0,1,1,1,1,0,0
 2023,3756100269,2023-11-03,13469619,,new_grad,MSBI SQL Developer ( Entry Level ),Unknown,0,,https://www.linkedin.com/jobs/view/3756100269/,1,0,0,0,1,0,0,0,1,1,0,0,0
 2023,3756101361,2023-11-03,13469619,,new_grad,Java UI Developer ( Entry Level ),Unknown,0,,https://www.linkedin.com/jobs/view/3756101361/,0,1,0,0,0,0,0,0,0,1,0,0,0
@@ -67,12 +76,16 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3756103509,2023-11-03,13469619,,new_grad,Application Developer ( Entry Level ),Unknown,0,,https://www.linkedin.com/jobs/view/3756103509/,0,0,0,0,1,0,0,1,0,1,0,0,0
 2023,3756103520,2023-11-03,96134546,,intern,Frontend Developer Intern (Unpaid),Unknown,0,,https://www.linkedin.com/jobs/view/3756103520/,0,0,0,0,0,0,0,1,0,0,0,0,0
 2023,3756107348,2023-11-03,86041588,,new_grad,ServiceNow Developer (Hybrid),Unknown,0,,https://www.linkedin.com/jobs/view/3756107348/,0,0,0,0,1,0,0,1,0,0,0,0,0
+2023,3756108343,2023-11-03,10261,,new_grad,Software Developer/Trainer,Unknown,0,,https://www.linkedin.com/jobs/view/3756108343/,0,0,0,0,0,1,0,0,1,0,1,0,0
 2023,3756109816,2023-11-03,7701,,new_grad,CONOPS Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3756109816/,0,0,0,0,0,1,0,0,1,0,0,0,0
+2023,3756112153,2023-11-03,10261,,new_grad,Front End Software Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3756112153/,0,0,1,0,1,1,0,0,1,0,1,0,0
+2023,3756114489,2023-11-03,24985,,new_grad,"Production Engineer, Software",Unknown,0,,https://www.linkedin.com/jobs/view/3756114489/,1,1,0,1,1,1,0,0,0,1,1,0,0
 2023,3756925036,2023-11-03,12699415,,new_grad,Backend Software Engineer - University Graduate 2023,Unknown,0,Graduated as of Summer 2023,https://www.linkedin.com/jobs/view/3756925036/,0,0,1,1,1,0,0,0,1,1,1,0,0
 2023,3757435554,2023-11-03,5318,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3757435554/,0,0,0,0,0,0,0,0,1,0,0,1,0
 2023,3757449955,2023-11-03,7355,,new_grad,Software Engineer - Quantitative,Unknown,0,,https://www.linkedin.com/jobs/view/3757449955/,1,0,0,0,0,0,0,0,0,1,1,0,0
 2023,3757459078,2023-11-03,2579911,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757459078/,0,0,0,0,0,0,0,0,1,0,1,0,0
-2023,3757481823,2023-11-03,103486,,new_grad,Software Quality Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757481823/,0,0,0,0,1,1,0,1,1,0,0,0,0
+2023,3757473590,2023-11-03,52136858,,new_grad,Full Stack Java Developer – 75% Offsite | 975047,Unknown,0,,https://www.linkedin.com/jobs/view/3757473590/,1,1,0,1,1,0,0,1,0,1,1,0,0
+2023,3757491175,2023-11-03,4787,,new_grad,Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3757491175/,0,0,0,1,0,0,0,0,1,0,0,0,0
 2023,3757492177,2023-11-03,2973906,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757492177/,0,0,0,0,1,1,0,0,1,1,1,0,0
 2023,3757493261,2023-11-03,1933028,,new_grad,Informatica MDM Developer (Hybrid),Unknown,0,,https://www.linkedin.com/jobs/view/3757493261/,0,1,1,0,1,1,0,1,1,1,0,0,0
 2023,3757495788,2023-11-03,1771432,,intern,Software Product Marketing - 2024 Summer Internship,Unknown,0,graduation date on or after December of 2024,https://www.linkedin.com/jobs/view/3757495788/,0,0,0,0,0,0,0,0,1,0,0,1,0
@@ -80,14 +93,15 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2023,3757706586,2023-11-03,165022,,new_grad,"RPA Developer (Calhoun, Georgia, United States, 30701)",Unknown,1,,https://www.linkedin.com/jobs/view/3757706586/,0,0,0,0,0,0,0,0,0,1,1,0,0
 2023,3757723586,2023-11-03,26945,,new_grad,Software Development Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757723586/,0,1,0,0,1,1,0,0,0,1,0,0,0
 2023,3757726227,2023-11-03,26945,,new_grad,Site Reliability Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757726227/,0,0,1,1,1,0,0,0,0,1,1,0,0
+2023,3757727889,2023-11-03,2563298,,new_grad,Software Developer (Algorithm Implementation),限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3757727889/,1,0,0,0,1,1,0,0,1,0,0,0,0
 2023,3757730969,2023-11-03,3088,,new_grad,Data Engineer 1,Unknown,0,,https://www.linkedin.com/jobs/view/3757730969/,0,1,0,1,0,1,0,0,1,0,0,1,0
 2023,3757741064,2023-11-03,7550,,new_grad,New Graduate - Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3757741064/,0,0,0,1,1,0,0,0,1,1,0,0,0
 2023,3757741116,2023-11-03,42784537,,intern,2024 Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3757741116/,1,0,0,1,0,1,0,0,0,0,1,1,0
 2023,3756122131,2023-11-04,96125415,,intern,Software Engineer Intern - Mobile Application Development,Unknown,0,,https://www.linkedin.com/jobs/view/3756122131/,0,0,0,0,1,1,0,0,0,1,0,0,0
-2023,3756133362,2023-11-04,1353,,new_grad,Java Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3756133362/,1,0,0,0,0,0,0,0,0,1,1,0,0
 2023,3756150368,2023-11-04,3889,,new_grad,Web Developer - Rollins School of Public Health,Unknown,0,,https://www.linkedin.com/jobs/view/3756150368/,1,0,0,0,0,1,0,1,0,0,0,1,0
 2023,3756177537,2023-11-04,45603,,new_grad,WordPress and Magento E-Commerce Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3756177537/,0,1,0,0,1,1,0,0,1,1,0,0,0
 2023,3757748471,2023-11-04,98408178,,intern,Software Engineer Intern (Summer 2024),Unknown,0,,https://www.linkedin.com/jobs/view/3757748471/,0,1,0,0,0,1,0,0,0,0,1,1,0
+2023,3757752713,2023-11-04,34400,,new_grad,Cloud Infrastructure Engineer (AWS),Unknown,0,,https://www.linkedin.com/jobs/view/3757752713/,1,0,0,1,1,0,0,0,1,0,1,0,0
 2023,3757928945,2023-11-04,91313799,,new_grad,Software Quality Assurance Engineer [5291],Unknown,0,,https://www.linkedin.com/jobs/view/3757928945/,0,1,0,0,1,1,0,0,0,0,0,0,0
 2024,3885854922,2024-03-12,3104354.0,,new_grad,Mobile SDK SWE (multiple levels),Unknown,0,,https://www.linkedin.com/jobs/view/3885854922/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3887855640,2024-03-12,2915.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3887855640/,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -95,6 +109,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3889108701,2024-03-15,1614.0,,new_grad,Power Platform Developer-Robotic Process Automation (RPA) Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3889108701/,0,1,1,1,1,1,0,1,1,0,1,0,0
 2024,3895513774,2024-03-18,9596847.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895513774/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895517328,2024-03-18,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895517328/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3895546244,2024-03-18,2433416.0,,new_grad,Software Engineer I,Unknown,1,,https://www.linkedin.com/jobs/view/3895546244/,1,1,0,1,1,1,0,0,0,0,0,0,0
 2024,3898173830,2024-03-21,2203697.0,,new_grad,RM - Front End/ Web Engineer- (Avanade),Unknown,0,,https://www.linkedin.com/jobs/view/3898173830/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3884989874,2024-03-22,1586.0,Amazon,new_grad,"Data Engineer I, Revenue Reporting Service",Unknown,1,,https://www.linkedin.com/jobs/view/3884989874/,0,1,1,0,0,0,0,0,0,1,1,0,0
 2024,3902745810,2024-03-23,68631655.0,,intern,"Software engineer, intern",Unknown,0,graduating between December 2024 and August 2025,https://www.linkedin.com/jobs/view/3902745810/,0,0,0,0,1,0,0,0,0,0,1,0,0
@@ -107,17 +122,22 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3903805067,2024-03-24,15922247.0,,new_grad,Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3903805067/,1,1,0,1,1,1,0,0,0,0,0,0,0
 2024,3904997510,2024-03-24,1382.0,,new_grad,Software Developer (Java/C++/Python) - Quantitative Engineering - One Delta Shares - GBM Public,Unknown,0,,https://www.linkedin.com/jobs/view/3904997510/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3905284102,2024-03-24,3119710.0,,new_grad,iOS Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905284102/,1,0,0,0,1,1,0,0,1,0,0,1,0
-2024,3902336542,2024-03-25,3102.0,,new_grad,Quality Engineer-Software - Becton Dickinson,Unknown,0,,https://www.linkedin.com/jobs/view/3902336542/,0,0,0,0,0,1,0,0,0,0,1,0,0
+2024,3901993037,2024-03-25,3762.0,,new_grad,Infrastructure Engineer (Network Operations),Unknown,0,,https://www.linkedin.com/jobs/view/3901993037/,0,1,0,1,1,1,0,0,1,0,0,0,1
+2024,3902330315,2024-03-25,3762.0,,new_grad,Infrastructure Engineer (Network Operations),Unknown,0,,https://www.linkedin.com/jobs/view/3902330315/,0,1,0,1,1,1,0,0,1,0,0,0,1
+2024,3902331066,2024-03-25,3762.0,,new_grad,Infrastructure Engineer (Network Operations),Unknown,0,,https://www.linkedin.com/jobs/view/3902331066/,0,1,0,1,1,1,0,0,1,0,0,0,1
 2024,3905360646,2024-03-25,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3905360646/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905360648,2024-03-25,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3905360648/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3900959323,2024-04-04,5521.0,,new_grad,Autosar Cybersecurity Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3900959323/,1,1,0,0,0,1,0,1,1,0,0,0,0
 2024,3884921208,2024-04-05,1353.0,,new_grad,Tibco BW Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3884921208/,0,1,0,0,1,1,0,0,0,1,0,0,0
 2024,3884923055,2024-04-05,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3884923055/,0,0,0,0,0,0,0,0,0,1,1,0,0
+2024,3885815073,2024-04-05,1344.0,,new_grad,Software Engineer I - C++/Avionics,限美国公民 / 美国人身份 / 许可,1,,https://www.linkedin.com/jobs/view/3885815073/,0,1,0,0,1,1,0,1,0,0,0,0,0
+2024,3885824651,2024-04-05,115116.0,,new_grad,Infrastructure Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3885824651/,0,0,1,1,1,1,0,0,1,0,0,0,0
 2024,3885824923,2024-04-05,2152.0,,new_grad,Infrastructure Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3885824923/,1,0,0,0,0,0,0,1,0,0,0,0,0
 2024,3885826866,2024-04-05,2152.0,,new_grad,Frontend Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3885826866/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3885826874,2024-04-05,2152.0,,new_grad,Site Reliability Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3885826874/,0,1,0,1,1,1,0,1,1,0,0,0,0
 2024,3885827749,2024-04-05,2152.0,,new_grad,Infrastructure Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3885827749/,1,0,0,0,0,0,0,1,0,0,0,0,0
 2024,3885830028,2024-04-05,2152.0,,new_grad,NodeJS Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3885830028/,0,0,0,0,0,1,0,0,0,1,1,0,0
+2024,3887491557,2024-04-05,5343.0,,new_grad,Bilingual New Business Developer (Spanish/English),Unknown,0,,https://www.linkedin.com/jobs/view/3887491557/,0,0,0,0,1,0,0,0,1,0,0,0,0
 2024,3887497535,2024-04-05,2650.0,,new_grad,Associate Software Engineer/Software Engineer-AITS,不提供,0,,https://www.linkedin.com/jobs/view/3887497535/,1,0,0,1,1,1,0,1,1,1,1,0,0
 2024,3887702053,2024-04-05,18756.0,,new_grad,Software Developer,不提供,0,,https://www.linkedin.com/jobs/view/3887702053/,0,1,0,0,0,1,0,0,0,0,1,0,0
 2024,3887710542,2024-04-05,3607929.0,,new_grad,Software and Automation Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3887710542/,0,0,0,1,0,1,0,0,0,0,1,0,0
@@ -135,6 +155,8 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3884823769,2024-04-06,2381.0,,new_grad,Remote - Software Engineer - OIPA Configurator,不提供,0,,https://www.linkedin.com/jobs/view/3884823769/,0,0,0,0,1,1,0,0,0,1,1,0,0
 2024,3884833401,2024-04-06,2615835.0,,new_grad,Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3884833401/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3884834351,2024-04-06,2615835.0,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3884834351/,0,1,0,0,1,1,0,0,0,1,0,0,0
+2024,3884836210,2024-04-06,2615835.0,,new_grad,Remote .NET Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3884836210/,0,0,0,0,0,1,0,1,0,1,0,0,0
+2024,3884838225,2024-04-06,3997420.0,,new_grad,Software Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3884838225/,0,0,0,1,1,1,0,0,0,1,0,0,0
 2024,3885105100,2024-04-06,,,intern,MLE/AI Engineer Summer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3885105100/,0,0,0,0,0,0,0,0,0,0,1,1,0
 2024,3885107986,2024-04-06,27135632.0,,intern,Data Engineer (Internship),Unknown,0,,https://www.linkedin.com/jobs/view/3885107986/,0,0,1,0,0,0,0,0,0,1,1,0,0
 2024,3885108780,2024-04-06,,,intern,Software Engineer Intern,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3885108780/,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -147,7 +169,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3885864304,2024-04-06,18425303.0,,intern,2024 Summer Intern: Software Development Engineer I,Unknown,0,graduating with a bachelor’s degree between December 2024 - May 2025,https://www.linkedin.com/jobs/view/3885864304/,0,0,0,1,1,1,0,0,0,0,0,0,0
 2024,3885869218,2024-04-06,89665652.0,,intern,Full-Stack Engineer Intern (Unpaid),Unknown,0,,https://www.linkedin.com/jobs/view/3885869218/,0,0,0,0,0,0,0,0,0,0,0,0,1
 2024,3887893610,2024-04-06,3143.0,,new_grad,PT Clerk - Front End - 0808,Unknown,0,,https://www.linkedin.com/jobs/view/3887893610/,0,0,0,0,0,0,0,0,0,0,0,0,0
-2024,3888009695,2024-04-06,1912597.0,,new_grad,"Software Engineer 1, Backend",Unknown,1,,https://www.linkedin.com/jobs/view/3888009695/,0,0,0,1,0,1,0,1,0,1,0,0,0
+2024,3888009695,2024-04-06,1912597.0,,new_grad,"Software Engineer 1, Backend",Unknown,0,,https://www.linkedin.com/jobs/view/3888009695/,0,0,0,1,0,1,0,1,0,1,0,0,0
 2024,3888028880,2024-04-06,6849.0,,new_grad,ETS Developer V,Unknown,0,,https://www.linkedin.com/jobs/view/3888028880/,1,1,0,1,0,1,0,0,1,1,0,0,0
 2024,3888033396,2024-04-06,6849.0,,new_grad,PHP Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3888033396/,0,1,0,0,0,0,0,0,1,1,1,0,0
 2024,3888943341,2024-04-06,6849.0,,new_grad,Software Development Engineer in Test,Unknown,0,,https://www.linkedin.com/jobs/view/3888943341/,0,0,0,0,1,1,0,1,0,1,0,0,0
@@ -163,12 +185,15 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3889414979,2024-04-08,1007957.0,,new_grad,Software Engineer (ICAM) with Security Clearance,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3889414979/,0,0,0,0,1,1,0,1,1,0,0,0,0
 2024,3889488824,2024-04-08,1614.0,,new_grad,Software Build - Release Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3889488824/,0,0,1,0,0,0,0,0,1,0,0,0,0
 2024,3889493057,2024-04-08,1614.0,,new_grad,Software Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3889493057/,1,1,0,0,0,1,0,1,1,1,0,1,0
-2024,3886448726,2024-04-09,2615835.0,,new_grad,Azure Cloud Database Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3886448726/,0,0,0,0,0,0,0,0,1,1,0,0,0
+2024,3886450753,2024-04-09,1277.0,,new_grad,Infrastructure Engineer - GWTE,不提供,0,,https://www.linkedin.com/jobs/view/3886450753/,0,0,0,0,0,0,0,1,1,0,0,0,0
 2024,3886454123,2024-04-09,5775.0,,new_grad,Production Engineer-Seasonal,Unknown,0,,https://www.linkedin.com/jobs/view/3886454123/,0,1,0,1,0,0,0,0,0,0,1,0,0
-2024,3886478951,2024-04-09,5240076.0,,new_grad,Junior Fullstack Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3886478951/,0,0,0,0,0,1,0,0,0,0,0,0,0
+2024,3886478951,2024-04-09,5240076.0,,new_grad,Junior Fullstack Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3886478951/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3886482901,2024-04-09,90612399.0,,intern,"Intern, Computer Architecture Engineer- AI Team",Unknown,0,,https://www.linkedin.com/jobs/view/3886482901/,1,1,0,0,1,0,1,0,0,0,0,0,1
 2024,3886818294,2024-04-09,5090097.0,,new_grad,SSRS Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3886818294/,1,0,0,0,1,1,0,0,0,1,1,0,0
+2024,3887907452,2024-04-09,10149011.0,,new_grad,"Software Engineer, Machine Learning",Unknown,0,,https://www.linkedin.com/jobs/view/3887907452/,1,1,1,1,1,1,0,0,0,0,0,0,1
+2024,3887908339,2024-04-09,10149011.0,,new_grad,"Software Engineer, Machine Learning",Unknown,0,,https://www.linkedin.com/jobs/view/3887908339/,1,1,1,1,1,1,0,0,0,0,0,0,1
 2024,3887916439,2024-04-09,15173846.0,,new_grad,Wordpress Web Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3887916439/,0,1,0,1,1,1,0,1,0,1,0,0,0
+2024,3887929623,2024-04-09,4713.0,,new_grad,Software Engineer (Microsoft Dynamics 365),Unknown,0,,https://www.linkedin.com/jobs/view/3887929623/,0,1,0,0,1,1,0,1,0,0,0,0,0
 2024,3887985722,2024-04-09,1030814.0,,new_grad,"Software Engineer, Data Infrastructure at D. E. Shaw Research",Unknown,0,,https://www.linkedin.com/jobs/view/3887985722/,1,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3888815376,2024-04-09,24440.0,,new_grad,EXT JS Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3888815376/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3888943255,2024-04-09,4787.0,,new_grad,.Net Developer,不提供,0,,https://www.linkedin.com/jobs/view/3888943255/,0,0,0,0,0,0,0,0,0,1,0,0,0
@@ -178,7 +203,9 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3889283644,2024-04-09,2934.0,,intern,"Summer Intern, CDP Software Development",Unknown,0,,https://www.linkedin.com/jobs/view/3889283644/,0,1,0,0,0,1,0,0,1,1,0,1,0
 2024,3889418011,2024-04-09,2204084.0,,new_grad,Software Engineer - Warehouse Control System- Remote - (Job Number: 00058568641),Unknown,0,,https://www.linkedin.com/jobs/view/3889418011/,0,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3889498613,2024-04-09,27179912.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3889498613/,0,0,0,0,0,0,0,0,0,1,0,0,0
+2024,3889700612,2024-04-09,27179912.0,,new_grad,Front End Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3889700612/,0,0,0,0,0,1,0,0,0,0,1,0,0
 2024,3905291074,2024-04-09,2323244.0,,new_grad,Analytics Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905291074/,0,1,1,1,1,0,0,0,0,1,1,0,0
+2024,3900955816,2024-04-10,5521.0,,new_grad,C++ Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3900955816/,0,1,0,0,1,0,0,0,1,0,0,0,0
 2024,3890895943,2024-04-11,21554.0,,intern,Software Engineering- Summer Internship,Unknown,0,,https://www.linkedin.com/jobs/view/3890895943/,0,0,0,0,0,1,0,0,0,0,1,0,0
 2024,3891074304,2024-04-11,10592585.0,,new_grad,Software Engineer/SRE (Mandarin Experience Required),Unknown,0,,https://www.linkedin.com/jobs/view/3891074304/,0,0,1,0,0,0,0,1,0,0,0,0,0
 2024,3891078530,2024-04-11,29035.0,,new_grad,Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3891078530/,0,1,0,0,0,1,0,0,0,0,0,0,0
@@ -190,9 +217,9 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3894561709,2024-04-11,2152.0,,new_grad,Rpg Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3894561709/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3894562621,2024-04-11,2152.0,,new_grad,HP Nonstop Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3894562621/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3894565138,2024-04-11,2152.0,,new_grad,HP Nonstop Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3894565138/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3894565140,2024-04-11,2152.0,,new_grad,Mid Level Python Developer- IMMEDIATE NEED,Unknown,0,,https://www.linkedin.com/jobs/view/3894565140/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3894567141,2024-04-11,2152.0,,new_grad,HP Nonstop Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3894567141/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3894983882,2024-04-11,23656.0,,new_grad,AI Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3894983882/,0,0,0,1,1,1,0,0,1,0,0,1,1
-2024,3895207300,2024-04-11,14158.0,,new_grad,Oracle Application Developer- Mid-Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895207300/,0,0,0,0,0,0,0,1,0,0,0,0,0
 2024,3895272631,2024-04-11,1384.0,,intern,Software Developer - Intern,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3895272631/,0,0,0,0,0,0,0,0,1,1,0,0,1
 2024,3895513819,2024-04-11,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895513819/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895513820,2024-04-11,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895513820/,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -212,10 +239,11 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3895514880,2024-04-11,9813477.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895514880/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895514892,2024-04-11,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895514892/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895514919,2024-04-11,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3895514919/,0,0,0,0,0,0,0,0,0,0,0,0,0
-2024,3895521599,2024-04-11,18293159.0,,new_grad,Mission Software Engineer - Fury / CCA (Generalist),Unknown,0,,https://www.linkedin.com/jobs/view/3895521599/,0,1,0,1,0,1,0,0,0,0,1,0,1
 2024,3895521876,2024-04-11,68529.0,,new_grad,"Software Engineer, Automation & Tooling",Unknown,0,,https://www.linkedin.com/jobs/view/3895521876/,1,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3895536895,2024-04-11,2533593.0,,new_grad,"Software Engineer, Core Data Services",Unknown,0,,https://www.linkedin.com/jobs/view/3895536895/,0,1,1,0,1,1,0,0,1,0,1,0,0
 2024,3891254696,2024-04-12,47664328.0,,new_grad,Big Data Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3891254696/,0,0,0,1,0,1,0,1,0,1,1,0,0
 2024,3891268642,2024-04-12,256744.0,,new_grad,Oracle Application Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3891268642/,0,0,1,1,0,1,0,1,0,1,1,0,0
+2024,3891800645,2024-04-12,52638.0,,new_grad,Computer Vision/ Machine Learning Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3891800645/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3891803982,2024-04-12,5240076.0,,intern,Software Quality Engineer Intern,Unknown,0,graduation date in Fall 2024 or Spring 2025,https://www.linkedin.com/jobs/view/3891803982/,0,0,0,1,0,1,1,0,1,1,0,0,0
 2024,3894539810,2024-04-12,11655.0,,new_grad,.Net Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3894539810/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3894542789,2024-04-12,11655.0,,new_grad,ETL Developer (Talend and Ab Initio),Unknown,0,,https://www.linkedin.com/jobs/view/3894542789/,1,0,0,0,1,1,0,0,0,1,0,0,0
@@ -223,20 +251,26 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3894547586,2024-04-12,1353.0,,new_grad,Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3894547586/,1,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3894548567,2024-04-12,1353.0,,new_grad,Python API Developer (Python Binding for C++Library),Unknown,0,,https://www.linkedin.com/jobs/view/3894548567/,0,0,0,1,1,1,0,0,0,0,1,0,0
 2024,3894549545,2024-04-12,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3894549545/,0,0,0,0,0,0,0,1,1,0,0,0,0
+2024,3894551665,2024-04-12,163225.0,,new_grad,Software Engineer - Booking - Costco Travel,不提供,0,,https://www.linkedin.com/jobs/view/3894551665/,1,1,0,1,1,1,0,0,1,1,0,0,0
+2024,3894552287,2024-04-12,1353.0,,new_grad,Service Now Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3894552287/,0,0,0,1,0,0,0,0,1,1,1,0,0
 2024,3894565623,2024-04-12,32542.0,,new_grad,Junior Backend Tester (16119),Unknown,0,,https://www.linkedin.com/jobs/view/3894565623/,0,1,0,0,1,1,0,0,1,1,0,0,0
 2024,3894603792,2024-04-12,10149011.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3894603792/,1,1,0,1,0,1,0,0,0,0,0,0,0
+2024,3894628592,2024-04-12,4501.0,,new_grad,Guidewire Software Engineer - Mid Level,Unknown,0,,https://www.linkedin.com/jobs/view/3894628592/,0,0,0,1,1,1,0,0,0,1,0,0,0
+2024,3894634095,2024-04-12,4501.0,,new_grad,Guidewire Software Engineer - Mid Level,Unknown,0,,https://www.linkedin.com/jobs/view/3894634095/,0,0,0,1,1,1,0,0,0,1,0,0,0
 2024,3894657693,2024-04-12,15564.0,,intern,"Internship, Android Engineer, Mobile Software (Fall 2024)",Unknown,0,,https://www.linkedin.com/jobs/view/3894657693/,1,0,0,0,1,1,0,0,0,0,1,0,0
 2024,3895527397,2024-04-12,40783.0,,new_grad,Application Developer,不提供,0,,https://www.linkedin.com/jobs/view/3895527397/,0,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3895528144,2024-04-12,2934.0,,intern,Software Quality Engineer Intern,Unknown,0,graduation date in Fall 2024 or Spring 2025,https://www.linkedin.com/jobs/view/3895528144/,0,0,0,1,0,1,1,0,1,1,0,0,0
 2024,3895535489,2024-04-12,5160.0,,intern,Software Reliability Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3895535489/,0,0,0,1,0,0,0,1,0,0,1,0,0
 2024,3895536461,2024-04-12,5160.0,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3895536461/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3895542330,2024-04-12,252398.0,,new_grad,"Developer I, Infrastructure Development & Automation",Unknown,0,,https://www.linkedin.com/jobs/view/3895542330/,0,0,0,1,1,1,0,0,1,1,1,0,0
+2024,3895546139,2024-04-12,2973906.0,,new_grad,Jr Java Developer (Entry Level),不提供,2,,https://www.linkedin.com/jobs/view/3895546139/,1,0,0,0,1,1,0,1,1,1,1,1,0
 2024,3895551052,2024-04-12,3143.0,,new_grad,PT Courtesy Clerk-Bundler - Front End - 0021,Unknown,0,,https://www.linkedin.com/jobs/view/3895551052/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895552058,2024-04-12,3143.0,,new_grad,PT Clerk - Front End - 0021,Unknown,0,,https://www.linkedin.com/jobs/view/3895552058/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895552298,2024-04-12,3143.0,,new_grad,PT Courtesy Clerk-Bundler - Front End - 0803,Unknown,0,,https://www.linkedin.com/jobs/view/3895552298/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3895560805,2024-04-12,20089.0,,new_grad,Associate Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3895560805/,0,0,0,0,1,0,0,1,0,0,0,0,0
 2024,3895563414,2024-04-12,12770.0,,new_grad,Data Platform Engineer Data Mesh/Virtualization,Unknown,0,,https://www.linkedin.com/jobs/view/3895563414/,1,1,1,1,1,1,0,0,0,1,0,0,0
 2024,3895597958,2024-04-12,76074281.0,,new_grad,OpenText Exstream Developer - Hybrid,Unknown,0,,https://www.linkedin.com/jobs/view/3895597958/,0,1,0,1,0,0,0,1,0,1,0,0,0
+2024,3895844875,2024-04-12,4150008.0,,new_grad,PHP Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3895844875/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3901637889,2024-04-14,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3901637889/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3898157782,2024-04-15,89224.0,,new_grad,Data Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3898157782/,0,1,0,0,1,1,0,0,0,1,0,0,0
 2024,3898164466,2024-04-15,10592585.0,,new_grad,.NET Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3898164466/,0,1,0,1,0,1,0,1,0,1,0,0,0
@@ -258,23 +292,26 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3901456079,2024-04-15,1893.0,,new_grad,Chem Production Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3901456079/,0,0,0,1,1,0,0,0,0,0,0,0,0
 2024,3901489773,2024-04-15,10347780.0,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3901489773/,1,0,1,1,1,1,0,0,0,0,0,0,0
 2024,3901625829,2024-04-15,227611.0,,new_grad,Software Engineer (E-Commerce ~ Javascript) ATX / Onsite / $65k,不提供,1,,https://www.linkedin.com/jobs/view/3901625829/,0,0,0,0,0,0,0,0,0,1,0,0,0
+2024,3901643523,2024-04-15,22456.0,,new_grad,"Remote Backend Devloper (Golang, Postgres, Python)",Unknown,0,,https://www.linkedin.com/jobs/view/3901643523/,1,0,0,1,1,1,0,1,1,1,1,1,0
 2024,3901667664,2024-04-15,157353.0,,new_grad,Cashier Team Member (Front End Service) - Part Time Seasonal,Unknown,0,,https://www.linkedin.com/jobs/view/3901667664/,0,0,0,0,1,0,0,0,0,0,0,0,1
+2024,3901670521,2024-04-15,9505.0,,new_grad,"Site Reliability Engineer, Enterprise Justice",Unknown,0,,https://www.linkedin.com/jobs/view/3901670521/,0,1,0,1,1,0,0,0,1,1,0,0,0
 2024,3901674338,2024-04-15,3502352.0,,new_grad,"Backend Engineer, Subscriptions & Payments",Unknown,0,,https://www.linkedin.com/jobs/view/3901674338/,0,1,0,1,1,1,0,0,0,0,1,0,0
 2024,3901676239,2024-04-15,19022.0,,new_grad,Software Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3901676239/,0,1,0,1,0,1,0,1,1,1,0,0,0
 2024,3902912515,2024-04-15,166905.0,,new_grad,Front End Associate,Unknown,0,,https://www.linkedin.com/jobs/view/3902912515/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3899520616,2024-04-16,5139117.0,,intern,Software Engineering Intern - Summer 2024,Unknown,0,,https://www.linkedin.com/jobs/view/3899520616/,0,0,0,1,0,1,0,1,1,1,1,0,0
 2024,3899535275,2024-04-16,1286891.0,,new_grad,Axiom Developer (Onsite/Hybrid),Unknown,0,,https://www.linkedin.com/jobs/view/3899535275/,0,1,0,0,1,1,0,1,0,1,1,0,0
 2024,3899928860,2024-04-16,80209949.0,,intern,Software Quality Assurance Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3899928860/,0,1,0,0,0,1,0,0,0,0,1,0,0
-2024,3901162054,2024-04-16,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901162054/,1,0,0,0,1,1,0,0,1,0,0,0,0
-2024,3901181485,2024-04-16,14467750.0,,new_grad,Entry Level iOS Developer / training placement,Unknown,1,,https://www.linkedin.com/jobs/view/3901181485/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3901181485,2024-04-16,14467750.0,,new_grad,Entry Level iOS Developer / training placement,Unknown,0,,https://www.linkedin.com/jobs/view/3901181485/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3902909928,2024-04-16,76102337.0,,intern,RatingsDirect Software Development Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3902909928/,0,0,1,0,1,1,0,1,1,1,1,0,0
 2024,3902914762,2024-04-16,107699.0,,new_grad,Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902914762/,0,0,0,0,0,0,0,1,0,1,0,0,0
+2024,3902921380,2024-04-16,19022.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902921380/,0,0,1,0,0,1,0,1,0,1,0,0,0
 2024,3902922986,2024-04-16,17965553.0,,new_grad,Associate Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902922986/,0,0,0,1,0,0,0,0,0,0,0,0,0
 2024,3902941527,2024-04-16,165160.0,,new_grad,"Software Engineer, Associate (NJUS)",Unknown,0,,https://www.linkedin.com/jobs/view/3902941527/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2024,3902946361,2024-04-16,4787.0,,new_grad,PowerBuilder Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902946361/,0,1,0,0,1,1,0,0,0,1,0,0,0
 2024,3902949098,2024-04-16,23184.0,,intern,Software Developer Intern – Corporate Systems,Unknown,0,,https://www.linkedin.com/jobs/view/3902949098/,0,1,0,0,0,0,0,0,0,1,0,0,0
 2024,3902952176,2024-04-16,4593.0,,intern,Summer Intern 2024 - Software Engineering Internship - Firmware,Unknown,0,,https://www.linkedin.com/jobs/view/3902952176/,0,0,0,0,1,1,0,0,0,0,0,0,0
 2024,3906227609,2024-04-16,6849.0,,new_grad,Power Platform Developer (W2 Role),Unknown,0,,https://www.linkedin.com/jobs/view/3906227609/,0,0,0,0,0,1,0,1,0,0,0,0,0
+2024,3900943129,2024-04-17,162750.0,,new_grad,"Vice President, Full-Stack Engineer I",Unknown,0,,https://www.linkedin.com/jobs/view/3900943129/,0,1,0,0,1,1,0,0,1,0,0,0,0
 2024,3900943289,2024-04-17,2203697.0,,new_grad,React Front End Developer - Remote,Unknown,0,,https://www.linkedin.com/jobs/view/3900943289/,1,1,0,1,1,1,0,0,0,0,0,0,0
 2024,3900944067,2024-04-17,373159.0,,new_grad,SharePoint Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3900944067/,0,0,0,0,0,1,0,1,0,0,0,0,0
 2024,3900954968,2024-04-17,1505.0,,new_grad,Software Engineer (SecDevOps),限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3900954968/,0,0,0,0,1,0,0,0,1,1,1,0,0
@@ -282,25 +319,26 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3900961401,2024-04-17,1028.0,Oracle,new_grad,Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3900961401/,1,1,1,0,0,1,0,0,0,0,0,0,0
 2024,3900962418,2024-04-17,11790.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3900962418/,0,1,0,0,0,1,0,1,0,0,0,0,0
 2024,3900963497,2024-04-17,5372.0,,new_grad,Junior Specialist: Full-Time Research Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3900963497/,0,0,0,1,0,0,0,0,0,0,1,0,0
-2024,3900981110,2024-04-17,11056.0,,new_grad,Junior Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3900981110/,0,1,0,0,0,0,0,0,0,1,0,0,0
+2024,3900981110,2024-04-17,11056.0,,new_grad,Junior Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3900981110/,0,1,0,0,0,0,0,0,0,1,0,0,0
 2024,3901978768,2024-04-17,95763.0,,new_grad,SOA Developer (Oracle) - Remote,Unknown,0,,https://www.linkedin.com/jobs/view/3901978768/,1,0,1,1,1,1,0,1,1,1,1,0,0
 2024,3902738999,2024-04-17,163500.0,,new_grad,Embedded Software Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3902738999/,1,1,1,1,1,1,0,0,1,0,0,0,0
+2024,3902740296,2024-04-17,7075.0,,new_grad,Identity Platform Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902740296/,0,1,0,0,0,0,0,0,1,0,0,0,0
 2024,3902740623,2024-04-17,3672.0,,new_grad,DevSecOps Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3902740623/,0,1,0,1,1,1,0,1,1,1,1,0,0
 2024,3902750257,2024-04-17,247413.0,,new_grad,Case Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902750257/,0,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3902753524,2024-04-17,4898.0,,new_grad,Embedded Linux Developer (TS/SCI w/ Poly),Unknown,0,,https://www.linkedin.com/jobs/view/3902753524/,0,0,0,0,0,1,0,1,1,0,0,0,0
-2024,3902756135,2024-04-17,1115.0,,intern,SAP iXp Intern - Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902756135/,0,0,0,0,1,1,0,0,0,1,1,0,1
+2024,3902756135,2024-04-17,1115.0,,intern,SAP iXp Intern - Software Developer,Unknown,5,,https://www.linkedin.com/jobs/view/3902756135/,0,0,0,0,1,1,0,0,0,1,1,0,1
 2024,3902756739,2024-04-17,1043.0,,new_grad,Software Development Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902756739/,0,0,1,0,0,1,0,1,0,0,0,0,0
 2024,3902757351,2024-04-17,7701.0,,new_grad,Software Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3902757351/,1,1,0,0,0,1,0,0,1,0,1,0,0
 2024,3902759469,2024-04-17,35495217.0,,new_grad,Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902759469/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3903823752,2024-04-17,2152.0,,new_grad,Software Data Engineer - DPP,Unknown,0,,https://www.linkedin.com/jobs/view/3903823752/,0,0,0,1,1,1,0,0,0,1,0,0,0
 2024,3904358918,2024-04-17,10371941.0,,new_grad,Software Engineering I,Unknown,0,,https://www.linkedin.com/jobs/view/3904358918/,0,0,0,0,0,0,0,0,1,0,0,0,0
-2024,3904361732,2024-04-17,371348.0,,new_grad,"Software Engineer, Back End– B2B",Unknown,0,,https://www.linkedin.com/jobs/view/3904361732/,0,1,0,0,0,1,0,0,0,0,0,0,0
 2024,3904363505,2024-04-17,17932068.0,,new_grad,Software Engineer - Agent Backend Infrastructure,Unknown,0,,https://www.linkedin.com/jobs/view/3904363505/,0,1,1,0,1,1,0,0,0,1,1,0,0
 2024,3904364483,2024-04-17,17932068.0,,new_grad,Software Engineer - Agent Backend Infrastructure,Unknown,0,,https://www.linkedin.com/jobs/view/3904364483/,0,1,1,0,1,1,0,0,0,1,1,0,0
 2024,3904366111,2024-04-17,34765178.0,,intern,Regional Production Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3904366111/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904367799,2024-04-17,165006.0,,intern,Software Development Engineering Intern,Unknown,0,graduation date between December 2024 and June 2025,https://www.linkedin.com/jobs/view/3904367799/,1,0,0,0,1,1,0,0,0,0,0,0,0
 2024,3904381838,2024-04-17,71668100.0,,new_grad,Backend Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904381838/,0,0,0,1,1,0,0,0,0,0,1,0,0
 2024,3904381841,2024-04-17,5609.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3904381841/,0,1,0,0,0,1,0,1,0,0,0,0,0
+2024,3904386486,2024-04-17,23997.0,,new_grad,Angular Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904386486/,1,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3904386585,2024-04-17,1680.0,,new_grad,API Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904386585/,0,0,0,0,1,0,0,0,1,0,0,0,0
 2024,3904387566,2024-04-17,1680.0,,new_grad,API Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904387566/,0,0,0,0,1,0,0,0,1,0,0,0,0
 2024,3904388250,2024-04-17,14015617.0,,new_grad,New Grad Back-End Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904388250/,0,1,0,0,1,0,0,1,1,1,0,0,0
@@ -310,6 +348,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3904395018,2024-04-17,1253671.0,,new_grad,"Software Engineer, Front-End",Unknown,0,,https://www.linkedin.com/jobs/view/3904395018/,0,0,0,1,0,1,1,0,1,0,1,0,0
 2024,3904396592,2024-04-17,2012779.0,,new_grad,Junior Java Developer,Unknown,1,,https://www.linkedin.com/jobs/view/3904396592/,0,1,0,1,0,1,0,1,1,1,0,0,0
 2024,3904406917,2024-04-17,6622341.0,,new_grad,AI Engineer - Deep Learning,Unknown,0,,https://www.linkedin.com/jobs/view/3904406917/,0,0,0,0,0,0,0,0,1,0,1,0,1
+2024,3904415625,2024-04-17,18293159.0,,new_grad,Mission Software Engineer - Fury / CCA (C++/Rust),限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904415625/,0,1,0,1,0,1,0,0,1,0,1,0,1
 2024,3904418299,2024-04-17,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904418299/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904418304,2024-04-17,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904418304/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904418305,2024-04-17,2915.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904418305/,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -329,6 +368,7 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3904420106,2024-04-17,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904420106/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904420129,2024-04-17,9596847.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904420129/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904420138,2024-04-17,2911.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904420138/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3904420347,2024-04-17,18293159.0,,new_grad,Mission Software Engineer - Fury / CCA (Generalist),Unknown,0,,https://www.linkedin.com/jobs/view/3904420347/,0,1,0,1,0,1,0,0,0,0,1,0,1
 2024,3904421018,2024-04-17,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3904421018/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904421506,2024-04-17,2650.0,,new_grad,Front End Developer,不提供,0,,https://www.linkedin.com/jobs/view/3904421506/,0,0,0,0,0,0,0,0,0,1,1,0,0
 2024,3904431300,2024-04-17,19241.0,,new_grad,Site Reliability Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904431300/,1,1,0,1,1,0,0,1,1,1,1,0,0
@@ -341,8 +381,12 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3901345579,2024-04-18,49161.0,,new_grad,Associate Software Developer (Java/Scala) ,Unknown,0,,https://www.linkedin.com/jobs/view/3901345579/,0,0,0,0,1,0,0,0,0,1,0,0,0
 2024,3901349030,2024-04-18,3557.0,,new_grad,Embedded Sensor/EW Real-Time Software Engineer - ATAS - Open Rank,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3901349030/,0,0,1,0,1,1,0,0,1,0,0,0,0
 2024,3901349964,2024-04-18,132861.0,,new_grad,Production Engineer 1,Unknown,1,,https://www.linkedin.com/jobs/view/3901349964/,0,0,0,0,1,0,0,0,0,0,0,0,0
+2024,3901352285,2024-04-18,11815285.0,,new_grad,Junior Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901352285/,1,1,0,0,0,1,0,1,0,1,0,0,0
 2024,3901358547,2024-04-18,1066.0,,intern,Software Security Engineer Intern - Summer 2024,Unknown,0,,https://www.linkedin.com/jobs/view/3901358547/,0,0,0,0,0,1,0,0,1,0,1,0,0
+2024,3901359166,2024-04-18,19263.0,,new_grad,Data Platform Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3901359166/,0,1,1,1,1,0,0,0,0,1,0,0,0
+2024,3901362020,2024-04-18,19263.0,,new_grad,Data Platform Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3901362020/,0,1,1,1,1,0,0,0,0,1,0,0,0
 2024,3901375218,2024-04-18,1028.0,Oracle,new_grad,User Experience Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901375218/,0,0,1,0,1,0,0,1,0,0,0,0,0
+2024,3901375706,2024-04-18,86041588.0,,new_grad,Job Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901375706/,0,0,0,0,0,0,0,0,0,0,1,0,0
 2024,3901379320,2024-04-18,3787845.0,,new_grad,Core Infrastructure Engineer - Platforms,Unknown,0,,https://www.linkedin.com/jobs/view/3901379320/,0,1,1,1,1,0,0,0,1,0,0,0,0
 2024,3901396066,2024-04-18,8359.0,,new_grad,React.js Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901396066/,0,0,0,0,1,1,1,0,0,0,0,1,0
 2024,3901396280,2024-04-18,40018.0,,new_grad,New Shepard Ground Systems Software Integration,Unknown,0,,https://www.linkedin.com/jobs/view/3901396280/,0,0,0,0,1,1,0,0,0,0,1,0,0
@@ -350,21 +394,31 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3901939171,2024-04-18,,,new_grad,Full Stack Engineer I,Unknown,1,,https://www.linkedin.com/jobs/view/3901939171/,1,1,0,0,0,1,0,0,1,1,0,0,0
 2024,3901940826,2024-04-18,16589.0,,new_grad,Application Developer/Mgr.- Informatica/ETL,Unknown,0,,https://www.linkedin.com/jobs/view/3901940826/,0,1,0,0,1,1,0,0,0,1,1,0,0
 2024,3901940861,2024-04-18,12861.0,,intern,Software Librarian Intern (Summer 2024),不提供,0,,https://www.linkedin.com/jobs/view/3901940861/,0,1,0,0,0,0,0,0,0,0,0,1,0
+2024,3901941751,2024-04-18,3557.0,,new_grad,"Software Engineer - ELSYS - On Site - Warner Robins, GA - (Open Rank)",限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3901941751/,1,1,1,0,0,1,0,0,1,0,0,0,0
 2024,3901942525,2024-04-18,23554.0,,intern,Machine Learning Engineer (Intern - Summer 2024),限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3901942525/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3901942655,2024-04-18,3557.0,,intern,"Software Engineering Intern-Orlando, FL-Summer 2024-ASL",限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3901942655/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2024,3901943676,2024-04-18,67155308.0,,new_grad,Database Administrator (DBA)/SQL Server Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901943676/,0,1,1,1,1,1,0,1,1,1,0,0,0
 2024,3901943712,2024-04-18,15102289.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3901943712/,0,0,0,1,1,0,0,0,1,1,1,0,0
+2024,3901944659,2024-04-18,2203697.0,,new_grad,Software Development Engineer 2,Unknown,0,,https://www.linkedin.com/jobs/view/3901944659/,0,1,0,0,0,1,0,1,1,1,1,0,0
+2024,3901944728,2024-04-18,19263.0,,new_grad,Infrastructure Engineer (Data),Unknown,0,,https://www.linkedin.com/jobs/view/3901944728/,0,1,1,1,1,0,0,0,0,1,0,0,0
+2024,3901944729,2024-04-18,19263.0,,new_grad,Infrastructure Engineer (Data),Unknown,0,,https://www.linkedin.com/jobs/view/3901944729/,0,1,1,1,1,0,0,0,0,1,0,0,0
+2024,3901944746,2024-04-18,19263.0,,new_grad,Cloud Infrastructure Engineer (Data),Unknown,0,,https://www.linkedin.com/jobs/view/3901944746/,0,1,1,1,1,0,0,0,0,1,0,0,0
 2024,3901946394,2024-04-18,1025.0,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3901946394/,1,0,0,0,0,1,0,0,1,1,1,0,0
 2024,3901947461,2024-04-18,2203697.0,,new_grad,Software Engineer – Full Stack,Unknown,0,,https://www.linkedin.com/jobs/view/3901947461/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3901950111,2024-04-18,1792.0,,new_grad,Health Economic Software Devloper Associate,Unknown,0,,https://www.linkedin.com/jobs/view/3901950111/,0,1,0,0,0,1,0,1,1,0,1,0,0
+2024,3901950403,2024-04-18,19263.0,,new_grad,Cloud Infrastructure Engineer (Data),Unknown,0,,https://www.linkedin.com/jobs/view/3901950403/,0,1,1,1,1,0,0,0,0,1,0,0,0
+2024,3901950404,2024-04-18,19263.0,,new_grad,Infrastructure Engineer (Data),Unknown,0,,https://www.linkedin.com/jobs/view/3901950404/,0,1,1,1,1,0,0,0,0,1,0,0,0
+2024,3901955949,2024-04-18,410992.0,,new_grad,Software Quality Assurance Tester,不提供,0,,https://www.linkedin.com/jobs/view/3901955949/,0,1,0,1,1,1,0,0,0,0,0,0,0
 2024,3901961380,2024-04-18,18617114.0,,new_grad,Machine Learning Engineer - RenderWolf.Ai,Unknown,0,,https://www.linkedin.com/jobs/view/3901961380/,0,0,0,0,1,0,0,0,0,0,0,0,1
 2024,3901965328,2024-04-18,35586401.0,,new_grad,Full Stack Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3901965328/,0,0,0,1,1,1,0,0,1,1,1,1,1
 2024,3901991739,2024-04-18,2732417.0,,intern,"Machine Learning Engineer, PhD Intern",Unknown,0,,https://www.linkedin.com/jobs/view/3901991739/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3902784899,2024-04-18,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902784899/,1,1,0,1,1,1,0,1,1,1,0,0,0
 2024,3902784900,2024-04-18,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902784900/,0,1,0,1,0,0,0,0,0,1,0,0,0
+2024,3902785704,2024-04-18,1353.0,,new_grad,ServiceNow Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902785704/,0,0,0,1,1,0,0,0,1,0,0,0,0
 2024,3902787108,2024-04-18,10592585.0,,new_grad,HVAC Controls Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902787108/,0,1,0,0,0,1,0,0,0,1,0,0,0
 2024,3902788348,2024-04-18,1353.0,,new_grad,Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902788348/,0,0,0,0,0,0,0,1,0,0,0,0,0
 2024,3902788625,2024-04-18,51701268.0,,new_grad,M365 Power-Platform SharePoint Online Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902788625/,0,1,0,1,1,1,0,1,1,0,1,0,0
+2024,3902791176,2024-04-18,51701268.0,,new_grad,Microsoft .NET Web Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902791176/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3903424873,2024-04-18,7587252.0,,new_grad,Software Application Development,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903424873/,1,0,0,0,0,1,0,0,1,1,0,0,0
 2024,3903431226,2024-04-18,11067.0,,new_grad,Oracle HCM Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903431226/,1,0,0,1,1,0,0,0,1,0,1,0,0
 2024,3903439772,2024-04-18,829701.0,,new_grad,SFT - Software Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3903439772/,0,0,0,0,1,1,0,0,0,1,0,0,0
@@ -385,17 +439,21 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3903831558,2024-04-18,2985733.0,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3903831558/,0,0,0,0,0,0,0,1,0,1,0,0,0
 2024,3903832056,2024-04-18,24440.0,,new_grad,Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3903832056/,0,1,1,0,0,1,0,0,0,0,0,0,0
 2024,3903832206,2024-04-18,3672.0,,new_grad,Full Stack Java Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903832206/,1,0,1,1,1,1,0,0,1,1,0,0,0
+2024,3903835707,2024-04-18,1742506.0,,new_grad,Jr Back End Developer - Dallas or Phoenix,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903835707/,1,1,0,0,1,1,0,0,1,1,0,0,0
 2024,3903838894,2024-04-18,5770.0,,intern,Software Engineer Intern,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903838894/,0,0,0,0,0,1,0,0,1,1,0,0,0
+2024,3903845232,2024-04-18,25040356.0,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3903845232/,1,1,1,0,1,1,0,1,1,1,1,0,0
+2024,3903870846,2024-04-18,64265083.0,,new_grad,"Frontend Engineer, Extensibility",不提供,0,,https://www.linkedin.com/jobs/view/3903870846/,0,0,0,0,0,0,0,0,0,0,0,1,0
 2024,3903876724,2024-04-18,89877420.0,,new_grad,Software Tester,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903876724/,0,1,0,1,1,1,0,0,1,0,0,0,0
 2024,3903877538,2024-04-18,89877420.0,,new_grad,Software Developer - Intermediate,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903877538/,0,1,0,1,1,1,0,1,1,0,0,0,0
 2024,3903877540,2024-04-18,89877420.0,,new_grad,Software Developer - Junior,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3903877540/,0,1,0,1,1,1,0,1,1,0,0,0,0
 2024,3903877729,2024-04-18,1480.0,Adobe,intern,2024 Intern - Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3903877729/,0,0,0,1,1,1,0,0,0,0,1,1,0
 2024,3904001276,2024-04-18,87101907.0,,new_grad,Associate Application Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904001276/,0,1,0,0,0,1,0,0,0,0,1,0,0
 2024,3904065028,2024-04-18,2152.0,,new_grad,Datawarehouse / ETL Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904065028/,0,0,0,0,1,0,0,1,0,1,1,0,0
-2024,3904412929,2024-04-18,98804258.0,,intern,Unpaid Front-end Developer Intern,Unknown,2,,https://www.linkedin.com/jobs/view/3904412929/,0,1,0,0,0,1,0,1,0,0,0,0,0
+2024,3904412929,2024-04-18,98804258.0,,intern,Unpaid Front-end Developer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3904412929/,0,1,0,0,0,1,0,1,0,0,0,0,0
+2024,3904415713,2024-04-18,1415.0,,new_grad,Full Stack Java / Angular Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904415713/,0,1,0,0,1,1,0,1,1,0,1,1,0
 2024,3904416739,2024-04-18,1415.0,,new_grad,R Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904416739/,0,0,0,0,1,1,0,0,1,0,1,0,0
 2024,3904418845,2024-04-18,29352.0,ServiceNow,new_grad,Site Reliability Engineer - Federal - 2nd Shift,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904418845/,1,1,0,1,1,1,0,0,0,1,1,0,0
-2024,3904425044,2024-04-18,1294698.0,,new_grad,Web Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904425044/,1,0,0,0,0,1,0,0,1,1,0,0,0
+2024,3904421679,2024-04-18,19022.0,,new_grad,"Software Engineer, CLM Platform",Unknown,0,,https://www.linkedin.com/jobs/view/3904421679/,0,0,0,1,0,1,0,1,0,1,0,1,0
 2024,3904917868,2024-04-18,10599040.0,,new_grad,Teamlead Frontend Engineer (M/F/D),Unknown,0,,https://www.linkedin.com/jobs/view/3904917868/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3904925555,2024-04-18,29352.0,ServiceNow,new_grad,Site Reliability Engineer - Federal,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904925555/,1,1,0,1,1,1,0,0,0,1,1,0,0
 2024,3904929128,2024-04-18,29352.0,ServiceNow,new_grad,Site Reliability Engineer - Federal - 3rd Shift,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904929128/,1,1,0,1,1,1,0,0,0,1,1,0,0
@@ -403,28 +461,37 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3904939785,2024-04-18,71904349.0,,new_grad,Software Engineer - Ada,Unknown,0,,https://www.linkedin.com/jobs/view/3904939785/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3904943402,2024-04-18,71904349.0,,new_grad,Embedded Software Engineer (Middleware),Unknown,0,,https://www.linkedin.com/jobs/view/3904943402/,0,1,1,0,0,0,0,0,0,1,0,0,0
 2024,3904944731,2024-04-18,4787.0,,new_grad,.NET Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904944731/,0,0,0,1,0,0,0,0,0,1,0,0,0
+2024,3904946054,2024-04-18,71904349.0,,new_grad,Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904946054/,0,0,0,1,1,1,0,0,0,0,0,0,0
 2024,3904946432,2024-04-18,4787.0,,new_grad,Software Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904946432/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2024,3904946435,2024-04-18,4787.0,,new_grad,.NetCore Software Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904946435/,1,1,0,1,0,1,0,0,0,0,0,0,0
 2024,3904946918,2024-04-18,6849.0,,new_grad,OnBase Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904946918/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3904947033,2024-04-18,71904349.0,,new_grad,Software Test Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904947033/,0,0,0,0,1,1,0,0,0,0,1,0,0
 2024,3904949263,2024-04-18,6849.0,,new_grad,Python Developer with AWS,Unknown,0,,https://www.linkedin.com/jobs/view/3904949263/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3904950326,2024-04-18,6849.0,,new_grad,"Dynamics 365 Developer - Lansing, MI (Hybrid)",Unknown,0,,https://www.linkedin.com/jobs/view/3904950326/,0,1,0,0,0,1,0,1,1,0,1,0,0
 2024,3904950528,2024-04-18,6849.0,,new_grad,Software Engineer .NET (Banking),Unknown,0,,https://www.linkedin.com/jobs/view/3904950528/,1,0,0,0,0,1,0,0,0,1,0,0,0
 2024,3904951018,2024-04-18,6849.0,,new_grad,Dynamics CE Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904951018/,1,0,0,0,0,1,0,1,1,1,0,0,0
+2024,3904951227,2024-04-18,6849.0,,new_grad,"Android Software Engineer, Core and Monetization",Unknown,0,,https://www.linkedin.com/jobs/view/3904951227/,1,0,0,1,0,1,1,0,0,0,1,1,0
 2024,3904951318,2024-04-18,6849.0,,new_grad,"SRE / Software Engineer (Kubernetes, AWS)",Unknown,0,,https://www.linkedin.com/jobs/view/3904951318/,0,0,1,1,1,0,0,0,0,0,0,0,0
-2024,3904951415,2024-04-18,252398.0,,new_grad,Junior C++ Developer - Derivatives Trading System,Unknown,1,,https://www.linkedin.com/jobs/view/3904951415/,0,1,1,0,1,0,0,0,0,0,1,0,0
+2024,3904951415,2024-04-18,252398.0,,new_grad,Junior C++ Developer - Derivatives Trading System,Unknown,0,,https://www.linkedin.com/jobs/view/3904951415/,0,1,1,0,1,0,0,0,0,0,1,0,0
 2024,3904952080,2024-04-18,6849.0,,new_grad,Network Engineer / Infrastructure Engineer / Systems Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904952080/,1,1,0,1,0,0,0,0,1,0,1,0,0
+2024,3904952118,2024-04-18,6849.0,,new_grad,Cloud Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3904952118/,1,1,0,1,1,1,0,1,0,1,0,0,0
 2024,3904952290,2024-04-18,6849.0,,new_grad,.Net Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904952290/,1,0,0,1,0,1,0,0,1,1,0,0,0
 2024,3904952415,2024-04-18,252398.0,,new_grad,Junior Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904952415/,0,0,1,0,0,1,0,0,1,0,0,0,0
 2024,3904953432,2024-04-18,16167895.0,,new_grad,Junior Java Developer,Unknown,1,,https://www.linkedin.com/jobs/view/3904953432/,0,1,0,0,0,1,0,1,0,1,0,0,0
 2024,3904954890,2024-04-18,1681.0,,new_grad,React Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904954890/,0,1,0,0,1,1,0,0,0,0,0,0,0
 2024,3904957371,2024-04-18,1681.0,,new_grad,Magento Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904957371/,0,0,0,0,0,0,0,0,0,0,1,0,0
+2024,3904958343,2024-04-18,1681.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904958343/,1,1,0,1,1,0,0,1,0,1,0,0,0
 2024,3904961031,2024-04-18,1681.0,,new_grad,React Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904961031/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3904981902,2024-04-18,76126558.0,,intern,Intern – Front End Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904981902/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904987173,2024-04-18,76126558.0,,intern,Intern - Front End Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904987173/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904987784,2024-04-18,327706.0,,new_grad,Junior Java Developer,不提供,0,,https://www.linkedin.com/jobs/view/3904987784/,0,1,0,1,0,1,0,0,0,0,0,0,0
 2024,3904987909,2024-04-18,1472.0,,new_grad,Motorsports Junior Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904987909/,1,1,0,0,1,1,0,0,0,1,1,0,0
 2024,3904993694,2024-04-18,5368909.0,,new_grad,Data Platform Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904993694/,0,0,0,0,1,0,0,0,0,1,0,0,0
+2024,3904995842,2024-04-18,1881.0,,new_grad,Java Full Stack Developer - Junior or Mid,Unknown,0,,https://www.linkedin.com/jobs/view/3904995842/,0,1,1,0,0,1,0,1,1,0,0,0,0
+2024,3905201339,2024-04-18,1881.0,,new_grad,Software Engineering Tools DevOps Administrator - (cloud environments - TS/SC clearance),限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905201339/,0,1,0,1,1,0,0,1,1,0,0,0,0
 2024,3905205746,2024-04-18,16246341.0,,new_grad,Service Developer,Unknown,1,,https://www.linkedin.com/jobs/view/3905205746/,0,1,0,1,0,1,0,1,1,1,0,0,0
+2024,3905207302,2024-04-18,7813.0,,new_grad,Cloud Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905207302/,1,0,0,0,0,0,0,0,1,1,1,0,0
+2024,3905240511,2024-04-18,80557058.0,,new_grad,Junior Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905240511/,0,0,0,0,1,1,0,0,1,1,0,1,0
 2024,3905259183,2024-04-18,21889.0,,intern,2024 Launch Program: Junior Software Engineer Intern,Unknown,0,Graduating in Winter 2024 or Spring 2025,https://www.linkedin.com/jobs/view/3905259183/,0,0,1,0,1,1,0,1,1,0,0,0,0
 2024,3905292920,2024-04-18,2204084.0,,new_grad,Systems or Software Engineers - 100% Remote - (SSE.R.RIC.2),Unknown,0,,https://www.linkedin.com/jobs/view/3905292920/,0,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3905295844,2024-04-18,2973906.0,,new_grad,Software Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3905295844/,1,1,0,1,1,1,0,1,1,1,0,0,0
@@ -433,20 +500,21 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3905299529,2024-04-18,4787.0,,new_grad,Front End Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905299529/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3905300909,2024-04-18,11419.0,,intern,Machine Learning Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3905300909/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905302212,2024-04-18,4787.0,,new_grad,Embedded Software Application Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905302212/,0,0,0,1,1,1,0,0,1,0,0,0,0
-2024,3905302758,2024-04-18,2272.0,,new_grad,IT Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905302758/,0,0,0,1,1,1,0,0,0,1,1,0,0
 2024,3905303025,2024-04-18,51648.0,,new_grad,Front End Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905303025/,0,0,0,0,1,1,0,0,1,0,0,0,0
 2024,3905304072,2024-04-18,54461.0,,new_grad,Software Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3905304072/,1,1,0,0,1,1,0,1,1,1,0,0,0
 2024,3905306914,2024-04-18,7251.0,,intern,2023 Internship - Software Development,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905306914/,0,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3905309366,2024-04-18,570550.0,,new_grad,Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905309366/,0,0,0,0,0,1,0,0,0,0,0,0,0
 2024,3905312247,2024-04-18,2281734.0,,new_grad,Software Development Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3905312247/,0,1,0,1,0,1,0,1,1,0,0,0,0
 2024,3905318852,2024-04-18,33246798.0,,intern,iOS Software Engineer Intern (Creative Tools) - 2024 Summer (BS/MS),Unknown,0,,https://www.linkedin.com/jobs/view/3905318852/,0,1,0,0,1,1,0,1,1,0,0,0,0
+2024,3905325991,2024-04-18,23997.0,,new_grad,Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905325991/,0,1,0,0,1,1,0,1,0,1,0,1,1
 2024,3905328996,2024-04-18,1400.0,,new_grad,"Backend & Applied ML Engineer (Eagan, MN or Frisco, TX)",Unknown,0,,https://www.linkedin.com/jobs/view/3905328996/,1,0,0,1,0,0,0,0,0,1,1,0,1
 2024,3905329260,2024-04-18,3996636.0,,new_grad,Junior Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905329260/,0,0,0,0,0,1,0,0,0,1,0,1,0
+2024,3905331671,2024-04-18,1881.0,,new_grad,Java Full Stack Developer - Junior or Mid,Unknown,0,,https://www.linkedin.com/jobs/view/3905331671/,0,1,1,0,0,1,0,1,1,0,0,0,0
 2024,3905333374,2024-04-18,11067.0,,new_grad,Core Java Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905333374/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3905333449,2024-04-18,1400.0,,new_grad,Software Engineer - New Grad,Unknown,0,,https://www.linkedin.com/jobs/view/3905333449/,0,0,0,0,0,0,0,0,0,1,1,0,0
 2024,3905333915,2024-04-18,78140238.0,,new_grad,"Junior Software Engineer, AI",Unknown,0,,https://www.linkedin.com/jobs/view/3905333915/,0,0,0,0,0,1,0,0,1,0,0,1,0
-2024,3905334463,2024-04-18,1881.0,,new_grad,Full Stack Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905334463/,1,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3905335116,2024-04-18,1614.0,,new_grad,Associate Developer - Appian Platform,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905335116/,0,1,0,0,1,1,0,1,0,1,0,0,0
+2024,3905340858,2024-04-18,19154367.0,,new_grad,Data Engineer I,Unknown,0,,https://www.linkedin.com/jobs/view/3905340858/,0,1,0,1,1,0,0,0,0,1,1,0,0
 2024,3905342276,2024-04-18,11568.0,,new_grad,ETS Engineer IV - Data Engineer (AI/ML/NLP),Unknown,0,,https://www.linkedin.com/jobs/view/3905342276/,0,0,0,0,0,1,0,0,1,1,1,0,0
 2024,3905345640,2024-04-18,5714.0,,new_grad,"Adjunct Faculty, Information Technology, Software Design and Programming",Unknown,0,,https://www.linkedin.com/jobs/view/3905345640/,0,0,1,0,0,0,0,0,0,0,1,0,0
 2024,3905360656,2024-04-18,437225.0,,intern,Software Developer Intern - Backend,Unknown,0,,https://www.linkedin.com/jobs/view/3905360656/,0,1,0,0,1,1,0,0,1,1,0,0,0
@@ -460,23 +528,28 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3905361610,2024-04-18,2915.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3905361610/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905361617,2024-04-18,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3905361617/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905363370,2024-04-18,3498.0,,new_grad,Front End Entry Level,Unknown,0,,https://www.linkedin.com/jobs/view/3905363370/,0,0,0,0,0,0,0,0,0,0,0,0,0
+2024,3905690215,2024-04-18,1663.0,,new_grad,AI Software Reliability Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905690215/,1,1,0,1,1,1,0,0,1,1,0,1,0
 2024,3905694225,2024-04-18,1614.0,,new_grad,Software Safety Engineer - Multiple Launch Rocket Systems,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905694225/,0,0,0,0,1,1,0,0,1,0,0,0,0
 2024,3797449314,2024-04-19,91080439.0,,new_grad,Cloud Platform/ Big Data Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3797449314/,0,0,0,0,1,1,0,0,0,1,0,0,0
+2024,3802602037,2024-04-19,91080439.0,,new_grad,Mobile Application Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3802602037/,0,1,0,0,0,1,0,0,0,0,1,0,0
 2024,3870389946,2024-04-19,74107090.0,,intern,Android Developer Intern (Unpaid),Unknown,0,,https://www.linkedin.com/jobs/view/3870389946/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3901980923,2024-04-19,67155308.0,,new_grad,Application Developer (UNIX/C/SQL),Unknown,0,,https://www.linkedin.com/jobs/view/3901980923/,0,1,0,0,0,1,0,1,0,1,0,0,0
 2024,3901981534,2024-04-19,90388952.0,,intern,Software Developer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3901981534/,0,1,0,0,1,1,0,0,0,0,0,0,0
+2024,3901983867,2024-04-19,96692.0,,new_grad,ServiceNow Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3901983867/,0,0,0,0,0,0,0,0,0,0,1,0,0
 2024,3901999242,2024-04-19,1497.0,,new_grad,Software Development Engineer 1,Unknown,0,,https://www.linkedin.com/jobs/view/3901999242/,0,0,1,0,0,0,0,0,0,0,0,0,0
 2024,3902308715,2024-04-19,34912254.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3902308715/,0,0,0,0,0,1,0,0,1,1,0,0,0
+2024,3902346138,2024-04-19,9562.0,,new_grad,Junior Genesys Cloud Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902346138/,0,0,0,0,1,0,0,0,0,0,0,0,0
 2024,3902351469,2024-04-19,102623703.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3902351469/,0,0,0,0,0,0,0,0,0,0,1,0,0
 2024,3902353281,2024-04-19,2604933.0,,new_grad,Junior SAP ABAP Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902353281/,0,1,0,0,1,1,0,0,0,0,1,0,0
 2024,3902353569,2024-04-19,86694680.0,,new_grad,.Net Core Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902353569/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3902363316,2024-04-19,10156547.0,,new_grad,Embedded Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902363316/,0,0,0,0,0,1,0,0,0,0,0,0,0
+2024,3902363431,2024-04-19,14546.0,,new_grad,D365 FSC - Systems Engineer / Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3902363431/,0,0,0,0,1,1,0,0,1,1,0,0,0
 2024,3902818173,2024-04-19,68257427.0,,new_grad,Junior Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902818173/,0,0,0,0,0,0,0,0,0,1,1,0,0
-2024,3902831779,2024-04-19,70095.0,,new_grad,Business Intelligence Developer I,Unknown,0,,https://www.linkedin.com/jobs/view/3902831779/,0,0,0,0,1,0,0,1,0,1,0,0,0
 2024,3902837786,2024-04-19,2872912.0,,new_grad,Azure/SQL Developer,不提供,0,,https://www.linkedin.com/jobs/view/3902837786/,0,0,0,0,0,0,0,0,0,1,0,0,0
 2024,3902840924,2024-04-19,2615835.0,,new_grad,IAM Full Stack Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3902840924/,1,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3902850255,2024-04-19,35661131.0,,new_grad,Production Engineer - Molten Salt Electrolysis,Unknown,0,,https://www.linkedin.com/jobs/view/3902850255/,0,1,0,1,1,0,0,0,0,0,1,0,0
-2024,3902863828,2024-04-19,35533147.0,,new_grad,Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3902863828/,1,0,0,0,0,1,0,0,0,1,0,0,0
+2024,3902860960,2024-04-19,1028.0,Oracle,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902860960/,0,1,1,0,1,0,0,1,1,1,1,0,0
+2024,3902863828,2024-04-19,35533147.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3902863828/,1,0,0,0,0,1,0,0,0,1,0,0,0
 2024,3902866556,2024-04-19,1028.0,Oracle,new_grad,Site Reliability Engineer - SaaS Infrastructure - Oracle Health,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3902866556/,0,0,1,1,1,1,0,0,1,0,1,0,0
 2024,3902868196,2024-04-19,2440233.0,,intern,Software Engineering Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3902868196/,0,0,0,1,0,0,0,0,0,0,0,0,0
 2024,3902876813,2024-04-19,78631.0,,new_grad,Proposal Developer - Transportation & Water,Unknown,0,,https://www.linkedin.com/jobs/view/3902876813/,0,1,1,0,0,0,0,0,0,1,1,0,0
@@ -489,28 +562,34 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3904096649,2024-04-19,164376.0,,new_grad,Angular UI Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904096649/,1,0,1,0,1,0,0,0,1,0,0,0,0
 2024,3904098193,2024-04-19,35533147.0,,intern,Data Engineer Intern (Remote but needs to be in Eastern or Central Time zone),Unknown,0,,https://www.linkedin.com/jobs/view/3904098193/,0,0,0,0,1,0,0,0,0,1,0,0,0
 2024,3904501087,2024-04-19,3163836.0,,new_grad,Junior Software Engineer - Cohort,Unknown,0,Graduation/completion date no later than May 2024,https://www.linkedin.com/jobs/view/3904501087/,0,0,0,0,0,0,0,0,0,0,0,0,0
-2024,3904507517,2024-04-19,164376.0,,new_grad,Python Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904507517/,1,1,0,0,0,0,0,0,0,1,0,0,0
 2024,3904508494,2024-04-19,24440.0,,new_grad,Python Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904508494/,0,0,0,0,1,1,0,0,0,1,0,0,0
+2024,3904509933,2024-04-19,1053.0,,new_grad,Software Application Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3904509933/,1,1,0,0,1,1,0,1,1,1,1,1,1
 2024,3904509950,2024-04-19,1053.0,,new_grad,IT Product Engineering Software Developer,Unknown,1,,https://www.linkedin.com/jobs/view/3904509950/,1,0,0,1,1,0,0,1,1,1,1,0,0
 2024,3904512166,2024-04-19,56443154.0,,new_grad,Software Engineer-Frontend,Unknown,0,,https://www.linkedin.com/jobs/view/3904512166/,0,1,0,0,0,1,0,0,0,1,0,0,0
+2024,3904512264,2024-04-19,1053.0,,new_grad,Cloud Analytics - Software Development Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3904512264/,1,0,1,0,0,0,0,1,1,1,1,0,0
 2024,3904512313,2024-04-19,4517.0,,intern,Software Quality Assurance Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3904512313/,0,0,0,0,0,1,0,1,0,0,0,0,0
+2024,3904572894,2024-04-19,1273097.0,,new_grad,Data Analytics Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3904572894/,0,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3904706401,2024-04-19,1821549.0,,new_grad,Software Engineer - Fraud,Unknown,0,,https://www.linkedin.com/jobs/view/3904706401/,1,1,1,1,1,1,0,0,1,1,1,0,0
 2024,3904706616,2024-04-19,3672.0,,intern,Software Development Intern - Summer 2024,Unknown,0,,https://www.linkedin.com/jobs/view/3904706616/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2024,3904706725,2024-04-19,9385135.0,,new_grad,Junior AI/ML Engineer- 1939207,Unknown,0,,https://www.linkedin.com/jobs/view/3904706725/,0,0,0,0,0,0,0,1,0,0,1,0,0
 2024,3904710813,2024-04-19,6575553.0,,intern,"Full Stack Software Engineer Intern, Developer Infrastructure- Offcycle",Unknown,0,Graduating December 2024,https://www.linkedin.com/jobs/view/3904710813/,1,0,0,1,1,1,0,1,0,1,1,0,0
+2024,3904717667,2024-04-19,353356.0,,new_grad,Interactive UI Developer- contract,Unknown,0,,https://www.linkedin.com/jobs/view/3904717667/,1,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3904719398,2024-04-19,1742506.0,,new_grad,Junior Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3904719398/,0,1,0,0,0,0,0,1,0,1,0,0,0
 2024,3904722200,2024-04-19,5770.0,,intern,Software Engineer Intern,Unknown,0,,https://www.linkedin.com/jobs/view/3904722200/,1,1,0,0,1,1,0,0,0,0,1,0,0
 2024,3904728440,2024-04-19,64939858.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3904728440/,0,1,0,1,0,1,0,1,1,1,1,1,0
-2024,3905380051,2024-04-19,4128.0,,new_grad,Part Time - Back End Clerk - Flexible,Unknown,1,,https://www.linkedin.com/jobs/view/3905380051/,0,0,0,0,0,0,0,1,0,0,0,0,0
+2024,3905369048,2024-04-19,1415.0,,new_grad,AWS Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905369048/,0,0,1,0,0,1,0,0,1,1,0,0,0
+2024,3905380051,2024-04-19,4128.0,,new_grad,Part Time - Back End Clerk - Flexible,Unknown,0,,https://www.linkedin.com/jobs/view/3905380051/,0,0,0,0,0,0,0,1,0,0,0,0,0
 2024,3905609410,2024-04-19,1703.0,,intern,Tech Intern - Software Engineering - Platform Development (TPX),Unknown,0,"graduation date of December 2024, Spring 2025",https://www.linkedin.com/jobs/view/3905609410/,1,1,0,0,0,1,0,0,1,0,0,0,0
 2024,3905663883,2024-04-19,3143.0,,new_grad,PT Clerk - Front End - 2415,Unknown,0,,https://www.linkedin.com/jobs/view/3905663883/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905664005,2024-04-19,1207.0,,intern,Data Engineering intern,Unknown,0,,https://www.linkedin.com/jobs/view/3905664005/,0,0,1,0,0,0,0,0,0,0,1,0,0
+2024,3905686890,2024-04-19,15191764.0,,new_grad,"Software Engineer, iOS, 7+ Years of Experience",Unknown,0,,https://www.linkedin.com/jobs/view/3905686890/,1,0,1,0,1,1,0,0,0,0,0,0,0
 2024,3905686990,2024-04-19,1614.0,,new_grad,Full Stack Software Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905686990/,0,0,0,0,0,1,0,0,0,1,0,0,0
-2024,3905802026,2024-04-19,22434.0,,new_grad,Software Engineer,Unknown,1,,https://www.linkedin.com/jobs/view/3905802026/,0,0,0,0,0,1,0,0,1,1,0,0,0
+2024,3905802026,2024-04-19,22434.0,,new_grad,Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905802026/,0,0,0,0,0,1,0,0,1,1,0,0,0
 2024,3905847870,2024-04-19,838155.0,,new_grad,NetSuite Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905847870/,0,1,0,0,1,1,0,1,0,0,0,1,0
 2024,3905855632,2024-04-19,201351.0,,new_grad,Guidewire Claims Center 10 Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905855632/,0,0,0,0,0,0,0,0,0,0,0,0,0
 2024,3905855775,2024-04-19,33238205.0,,new_grad,Entry Level Software Engineer,不提供,0,,https://www.linkedin.com/jobs/view/3905855775/,0,0,0,1,1,1,0,0,1,0,0,0,0
 2024,3905856569,2024-04-19,201351.0,,new_grad,Image Right Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905856569/,1,1,0,1,1,1,0,1,1,1,1,0,0
+2024,3905857987,2024-04-19,303647.0,,new_grad,Integrations Solutions Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905857987/,1,1,0,1,1,1,0,0,0,1,1,0,0
 2024,3905873834,2024-04-19,4787.0,,new_grad,Cyber Security Software Engineer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3905873834/,1,0,0,0,0,0,0,0,1,0,0,0,0
 2024,3905873947,2024-04-19,6849.0,,new_grad,Services Developer Level 1,Unknown,1,,https://www.linkedin.com/jobs/view/3905873947/,0,1,0,0,1,1,0,1,1,1,0,0,0
 2024,3905873960,2024-04-19,6849.0,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905873960/,0,0,0,0,0,0,0,0,0,0,0,0,1
@@ -518,11 +597,12 @@ dataset,job_id,listed,company_id,target,kind,title,sponsorship,min_years,graduat
 2024,3905874938,2024-04-19,6849.0,,new_grad,"URGENT NEED - SOA Developer @ Chicago, IL - HYBRID",Unknown,0,,https://www.linkedin.com/jobs/view/3905874938/,1,0,0,0,0,0,0,0,1,1,0,0,0
 2024,3905875669,2024-04-19,4787.0,,new_grad,Data Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3905875669/,0,1,1,1,1,0,0,0,1,1,0,0,0
 2024,3905885174,2024-04-19,6849.0,,new_grad,W2 HealthRules Developer -Remote,Unknown,0,,https://www.linkedin.com/jobs/view/3905885174/,0,0,0,0,0,0,0,0,0,0,0,0,0
-2024,3905886064,2024-04-19,6849.0,,new_grad,ETL Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3905886064/,0,0,0,0,1,0,0,1,0,1,0,0,0
 2024,3906071864,2024-04-19,7929696.0,,new_grad,Associate Restaurant Technology RPA Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3906071864/,0,1,0,1,0,1,0,0,0,0,1,0,0
 2024,3906074703,2024-04-19,7929696.0,,new_grad,Associate Restaurant Technology RPA Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3906074703/,0,1,0,1,0,1,0,0,0,0,1,0,0
 2024,3906200110,2024-04-19,,,new_grad,Junior Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3906200110/,0,1,0,0,0,1,0,0,0,1,0,1,0
 2024,3906224377,2024-04-19,4787.0,,new_grad,Ruby Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3906224377/,0,0,0,0,0,1,0,0,0,1,0,0,0
+2024,3906224390,2024-04-19,2973906.0,,new_grad,Software Developer,限美国公民 / 美国人身份 / 许可,0,,https://www.linkedin.com/jobs/view/3906224390/,1,0,0,0,0,1,0,1,1,0,0,0,0
+2024,3906227274,2024-04-19,3651935.0,,new_grad,Full Stack Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3906227274/,0,0,0,0,1,0,0,0,1,1,1,1,0
 2024,3906230311,2024-04-19,1103.0,,new_grad,Texas Southern University Full Stack Software Developer Entry Level Opportunity,Unknown,0,,https://www.linkedin.com/jobs/view/3906230311/,0,0,0,0,0,1,0,0,1,0,0,0,0
 2024,3906235346,2024-04-19,265294.0,,new_grad,Junior AI/ML Software Engineer,Unknown,0,,https://www.linkedin.com/jobs/view/3906235346/,0,0,0,0,0,1,0,1,1,0,1,0,0
 2024,3906248338,2024-04-19,18043.0,,new_grad,Technical Data Developer,Unknown,0,,https://www.linkedin.com/jobs/view/3906248338/,0,0,0,0,0,0,0,0,0,1,0,0,0

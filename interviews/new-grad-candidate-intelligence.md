@@ -48,3 +48,12 @@
 - 身份会在流程末尾起作用：有人称多家面试后因 F-1 身份被终止，或因非 STEM 学位只有一年 OPT 被取消终面（INT-NG-057、058）。
 - 有实习加硕士也可能长期没有结果：两条分别自述投递 2,000+ 和 1,700+（INT-NG-055、066）。
 - 转向 AI 的两条案例都不是应届：先在现有工程岗位里拿到 AI 生产经验，再加上线项目（INT-NG-067、068）。
+
+### 正面个例（INT-NG-069 至 071，定向补充一次）
+
+- [加拿大 Concordia 国际硕士](https://suhaasgummalam.medium.com/my-journey-to-an-offer-at-amazon-322e4640b0be)：两段小公司实习加研究项目，2025 年 1 月无 referral 申请，4 月拿到 Amazon SDE I。美国以外样本。
+- [CMU-SV 软件工程硕士](https://sv.cmu.edu/news/2026/02/17-summer-internships.html)：校方报道，Meta 实习后接受全职 offer；此前还有 Microsoft 实习，不算小公司路径。
+- [2024 届国际生](https://www.teamblind.com/post/offer-evaluation-b7dkhhnu)：自述同时有 Amazon 和 Salesforce New Grad offer，实习背景未写。
+
+仍缺：**美国国际硕士从中小公司实习进大厂全职**的可核对第一手案例。本次没有找到。
+

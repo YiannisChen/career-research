@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; OUT = ROOT / "data" / "history"
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "new_grad"), str(ROOT / "tools" / "history")]
 import build as B, analyze as A
+import level as LV
 J = B.J
 csv.field_size_limit(10 ** 8)
 ENTRY = re.compile(r"new.?grad|university grad|college grad|early.?career|entry.level|\bjunior\b|\bgraduate\b|engineer (I|1)\b|developer (I|1)\b|associate (software|member)", re.I)
@@ -23,9 +24,8 @@ def main(base):
                 t = x["title"] or ""; d = x["description"] or ""; lvl = x.get("formatted_experience_level") or ""
                 loc = x.get("location") or ""
                 if not A.SWE.search(t) or A.NOT.search(t) or len(d) < 700 or re.search(r"remote\W*(india|europe)|India\b|Canada|United Kingdom", loc): continue
-                intern = bool(re.search(r"\bintern(ship)?\b|co-?op", t, re.I)); body = J.job_text(J.clean(d))[0]; y = B.years(body)
-                entry = intern or ((bool(ENTRY.search(t)) or lvl in ("Entry level",)) and y < 2)
-                if not entry: continue
+                intern = bool(re.search(r"\bintern(ship)?\b|co-?op", t, re.I)); body = J.job_text(J.clean(d))[0]; lc, y = LV.classify(t, J.clean(d))
+                if not (intern or ((ENTRY.search(t) or lvl == "Entry level") and lc == LV.ENTRY)): continue
                 ts = x.get("original_listed_time") or x.get("listed_time") or "0"
                 day = dt.datetime.fromtimestamp(float(ts) / 1000, dt.timezone.utc).date().isoformat() if float(ts) else ""
                 co = (x.get("company_name") or "").strip()

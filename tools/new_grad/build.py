@@ -76,7 +76,7 @@ EVID = {"Amazon": "有候选人自述与 Glassdoor 记录，见 interviews/new-g
 def main():
     lab = {r["url"]: r for r in csv.DictReader(open(T / "labels.tsv"), delimiter="\t")}
     old = list(csv.DictReader(open(D / "jobs-new-grad.csv")))
-    prev = [r for r in old if not r["job_id"].startswith("JOB-NG-")]   # rows that existed before this phase
+    prev = [r for r in old if not re.match(r"JOB-NG-\d", r["job_id"])]   # JOB-NG-H* rows come from tools/history/merge_ng.py   # rows that existed before this phase
     key = lambda u: u.split("?")[0].rstrip("/") if "gh_jid" not in u else u
     have = {key(r["url"]): r for r in prev}; have_t = {(r["company"], norm(r["title"])): r for r in prev}
     out = {r["job_id"]: dict(r) for r in prev}; n = 0

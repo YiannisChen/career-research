@@ -25,3 +25,34 @@
 | NACE | 可用 | 2025、2026 实习报告页面 | 全行业数字，不是科技业专属 |
 
 SimplifyJobs 1,690 个候选链接中读到 217 个 JD。失败主要是：不支持的招聘系统 410、限流 429 357、网络未放行或连接错误约 315、岗位下架 404 216。逐条结果未提交（本机 `data/raw/`）。**样本因此偏向 Greenhouse、Ashby、Lever 用户和仍在招的岗位。**
+
+## 扩展与 QA 后的状态（2026-12-24 更新，覆盖上表中相应行）
+
+### 已解决
+
+| 来源或方法 | 结果 |
+|---|---|
+| GitHub 历史（SimplifyJobs 两仓库 listings.json 月度快照） | 2024–2027 列表回收成功 |
+| Greenhouse、Ashby、Lever、SmartRecruiters 公开 ATS 接口 | 可读历史链接中仍在线的 JD |
+| Amazon search.json、Microsoft position_details、Google 与 Apple 岗位页、Meta 页面内 JSON-LD | 仍在线的 JD 可读全文 |
+| Hugging Face 上两个 LinkedIn 数据集 | 放行文件域名 us.aws.cdn.hf.co 后，2023–2024 的 JD 正文可读（第三方抓取） |
+
+### 部分解决
+
+| 来源 | 限制 |
+|---|---|
+| Workday | 脚本访问常返回 406/429；浏览器可低频读仍在招的岗位 |
+| Blind、LeetCode 单帖 | 部分帖子抓取失败，很多没有年份 |
+| LinkedIn 帖子搜索 | 只有首屏，噪声大，没有单帖链接 |
+| 已下架的 JD | 只剩列表元数据 |
+
+### 不可用
+
+| 来源 | 原因 |
+|---|---|
+| Common Crawl | 域名已放行，索引服务返回空响应 |
+| Wayback Machine | 本环境不能添加该域名 |
+| Glassdoor、一亩三分地、Handshake | 人机验证或拦截，未绕过 |
+| Reddit | 浏览工具拒绝访问，未换途径 |
+| Oracle、Uber、Intuit、Qualcomm、Cisco、Stripe 等部分招聘域名 | 本环境不可达或持续拒绝 |
+
