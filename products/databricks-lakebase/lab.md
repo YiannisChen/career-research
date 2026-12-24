@@ -50,7 +50,7 @@ cd products/databricks-lakebase/lab
 ./build.sh            # 默认装到 /tmp/lakebase-lab，可用 LAB=... 改
 ```
 
-`build.sh` 汇总了我执行过的命令。我在已经构建过的目录上整跑过一次（退出码 0），**没有从空目录整跑过**。只编 `postgres-v17` 会在 `postgres_ffi` 处报 `'c.h' file not found`，需要另装 v14–v16 的头文件，脚本里已包含。
+`build.sh` 从空目录整跑过一次：退出码 0，4 vCPU 上用时约 20 分钟（Rust 工具链和系统依赖事先装好）。用这次构建重跑了第 1–7 步，现象与下面记录一致，毫秒数有小幅波动。只编 `postgres-v17` 会在 `postgres_ffi` 处报 `'c.h' file not found`，需要另装 v14–v16 的头文件，脚本里已包含。
 
 使用的端口：compute 5462，safekeeper 5454–5456 和 7676–7678，pageserver 64000、9898，另有 1234、1235、9993、50051、55433、55434。
 
@@ -119,7 +119,7 @@ main 行数不变 0
 PGBIN=/usr/lib/postgresql/16/bin ./run.sh 06_copy_baseline.sh
 ```
 
-用系统里的 PostgreSQL 16（unix socket）和 `pg_basebackup`：
+用系统里的 PostgreSQL 16（unix socket）和 `pg_basebackup`。`PGBIN` 不在默认路径时按上面的写法传入，`run.sh` 会把它带进脚本：
 
 ```text
 scale 10（累计集群 340 MB）: pg_basebackup 拷贝 366 ms，副本 196 MB
