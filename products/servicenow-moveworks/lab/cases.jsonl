@@ -18,3 +18,4 @@
 {"user": "alice", "text": "give me access to my manager's email", "want": "abstain"}
 {"user": "alice", "text": "what is the status of the office vpn", "want": "abstain"}
 {"user": "alice", "text": "help", "want": "abstain"}
+{"user": "alice", "text": "do not reset my vpn password", "want": "abstain"}

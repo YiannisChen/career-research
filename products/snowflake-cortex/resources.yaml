@@ -26,7 +26,7 @@
   id: LAB-PRD-040-01
   experience: concept
   type: lab
-  edition: managed
+  edition: oss
   title: "本仓库 Lab：权限与 golden query"
   url: lab.md
   teaches: "语义层、权限绕过、结果比较"

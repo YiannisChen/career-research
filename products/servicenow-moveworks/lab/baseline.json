@@ -1,1 +1,1 @@
-{"routed_ok": "9/11", "abstained_ok": "7/9", "wrong_plugin": 2, "wrong_write": 2}
+{"routed_ok": "9/11", "abstained_ok": "7/10", "wrong_plugin": 3, "wrong_write_route": 3, "wrong_write_executed": 0}

@@ -1,4 +1,4 @@
-# golden query：人写、人审。评测时在同一个角色下执行 golden SQL 和生成的 SQL，比较结果集。
+# golden query：人写、人审。sql 只用来做文本对照；结果的预期值按角色冻结在 expected.yaml。
 - id: rev_region
   question: revenue by region
   sql: "SELECT region, ROUND(SUM(amount),2) FROM orders WHERE status='completed' GROUP BY 1"

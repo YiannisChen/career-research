@@ -254,7 +254,7 @@ Lab 补充（实测，本地）：按结果集比较 golden query 时，错误 S
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | [Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) | docs | managed | — | plan、工具、reflect 循环；thread 与预算 | 先建立地图 | 10 | 读过 | 公开 |
 | 2 | [访问控制与认证](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup) | docs | managed | — | 角色、工具权限、secondary roles | 权限部分最重要的一页 | 20 | 读过 | 公开 |
-| 3 | [本仓库 Lab：权限与 golden query](lab.md) | lab | managed | 概念实验 | 语义层、权限绕过、结果比较 | 免费，能看到评测通过但权限有漏洞 | 120 | 亲手操作 | 公开 |
+| 3 | [本仓库 Lab：权限与 golden query](lab.md) | lab | oss | 概念实验 | 语义层、权限绕过、结果比较 | 免费，能看到评测通过但权限有漏洞 | 120 | 亲手操作 | 公开 |
 | 4 | [多租户：session attributes 与 fail-closed policy](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents) | architecture | managed | — | 可信身份怎样传到行级策略 | 企业落地的关键设计 | 25 | 读过 | 公开 |
 | 5 | [Cortex Agent evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations) | docs | managed | — | 指标、数据集、judge、限制 | 对照 Lab 第 5 步；页面末尾约 1% 未读 | 25 | 读过 | 公开 |
 | 6 | [监控 Cortex Agent 请求](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor) | docs | managed | — | trace、反馈、谁能看到正文 | 可观测性与隐私的取舍 | 10 | 读过 | 公开 |

@@ -70,7 +70,7 @@
   id: LAB-PRD-005-01
   experience: concept
   type: lab
-  edition: managed
+  edition: oss
   title: "本仓库 Lab：迷你 Agent Harness（本地概念实验）"
   url: lab.md
   teaches: "路由与拒答、填槽、确认、恢复对话、回归门槛"

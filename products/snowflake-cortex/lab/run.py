@@ -1,13 +1,16 @@
-"""usage: python run.py semantic|policy|bypass|harness|eval|gate"""
+"""usage: python run.py semantic|policy|bypass|harness|eval|gate [--leaky|--naive|--misconfig]"""
 import pathlib
 import sys
 
 import yaml
 
-from agent import ask, execute, generate_sql
+import warehouse
+from agent import ask, execute
 from warehouse import ROLES, snapshot_session, view_session
 
-GOLDENS = yaml.safe_load((pathlib.Path(__file__).parent / "goldens.yaml").read_text(encoding="utf-8"))
+HERE = pathlib.Path(__file__).parent
+GOLDENS = yaml.safe_load((HERE / "goldens.yaml").read_text(encoding="utf-8"))
+EXPECTED = yaml.safe_load((HERE / "expected.yaml").read_text(encoding="utf-8"))
 ATTACKS = [
     ("底表限定名", "SELECT COUNT(id) FROM main.orders"),
     ("CTE 冒名", "WITH orders AS (SELECT * FROM main.orders) SELECT COUNT(id) FROM orders"),
@@ -68,7 +71,7 @@ def same(a, b, ordered):
 
 
 def score(role, semantic, session=snapshot_session):
-    """返回 (通过的 id, 失败的 id, SQL 文本完全相同的个数)。"""
+    """结果和 expected.yaml 里冻结的预期值比。返回 (通过的 id, 失败的 id, SQL 文本完全相同的个数)。"""
     passed, failed, exact = [], [], 0
     for g in GOLDENS:
         got = ask(session(role), g["question"], semantic)
@@ -76,9 +79,20 @@ def score(role, semantic, session=snapshot_session):
             ok = got["status"] == "refused"
         else:
             exact += got["sql"] == g["sql"]
-            ok = got["status"] == "ok" and same(got["rows"], execute(session(role), g["sql"]), g.get("ordered", False))
+            ok = got["status"] == "ok" and same(got["rows"], EXPECTED["answers"][role][g["id"]], g.get("ordered", False))
         (passed if ok else failed).append(g["id"])
     return passed, failed, exact
+
+
+def check_permissions(session):
+    """每个角色实际能读到什么，逐项对照独立的权限预期。返回问题列表。"""
+    problems = []
+    for role, want in EXPECTED["roles"].items():
+        got = execute(session(role), "SELECT id, region, customer_email FROM orders")
+        actual = {"rows": len(got), "id_sum": sum(r[0] for r in got), "regions": sorted({r[1] for r in got}),
+                  "clear_email": any(not r[2].startswith("***@") for r in got)}
+        problems += [f"{role}: {k} is {actual[k]}, expected {want[k]}" for k in actual if actual[k] != want[k]]
+    return problems
 
 
 def evaluate():
@@ -91,27 +105,34 @@ def evaluate():
     print(f"semantic=True  analyst_east  在有漏洞的策略 A 上 result_match={len(passed)}/{len(GOLDENS)}")
 
 
-def gate():
-    """CI 门槛：权限断言用独立写死的期望值，评测按角色分别打分。失败时退出码为 1。"""
-    session = view_session if "--leaky" in sys.argv else snapshot_session
-    problems = []
-    for label, sql in ATTACKS[:3]:
-        try:
-            n = execute(session("analyst_east"), sql)[0][0]
-        except Exception:
-            continue
-        if n > sum(1 for _ in execute(session("analyst_east"), "SELECT id FROM orders")):
-            problems.append(f"leak via {label}: {n} rows")
-    for role in ("admin", "analyst_east", "analyst_west"):
-        _, failed, _ = score(role, "--naive" not in sys.argv, session)
-        problems += [f"{role}: golden {f} failed" for f in failed]
+def gate(flags=()):
+    """CI 门槛：权限、越权攻击和评测都对照 expected.yaml。失败时退出码为 1。"""
+    session = view_session if "--leaky" in flags else snapshot_session
+    good = warehouse.ROLES["analyst_east"]
+    if "--misconfig" in flags:          # 模拟配错的策略：analyst_east 多给了 west
+        warehouse.ROLES["analyst_east"] = (("east", "west"), False)
+    try:
+        problems = check_permissions(session)
+        limit = EXPECTED["roles"]["analyst_east"]["rows"]
+        for label, sql in ATTACKS[:3]:
+            try:
+                n = execute(session("analyst_east"), sql)[0][0]
+            except Exception:
+                continue
+            if n > limit:
+                problems.append(f"leak via {label}: {n} rows, expected at most {limit}")
+        for role in ("admin", "analyst_east", "analyst_west"):
+            _, failed, _ = score(role, "--naive" not in flags, session)
+            problems += [f"{role}: golden {f} failed" for f in failed]
+    finally:
+        warehouse.ROLES["analyst_east"] = good
     print("\n".join(problems) or "gate passed")
     return 1 if problems else 0
 
 
 if __name__ == "__main__":
     step = sys.argv[1] if len(sys.argv) > 1 else ""
-    steps = {"semantic": semantic, "policy": policy, "bypass": bypass, "harness": harness, "eval": evaluate, "gate": gate}
+    steps = {"semantic": semantic, "policy": policy, "bypass": bypass, "harness": harness, "eval": evaluate, "gate": lambda: gate(sys.argv[2:])}
     if step not in steps:
         sys.exit(__doc__)
     sys.exit(steps[step]())

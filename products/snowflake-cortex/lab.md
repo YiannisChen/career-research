@@ -46,7 +46,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-先读 `semantic.yaml`、`goldens.yaml`、`warehouse.py`、`agent.py`，每一步先猜结果。
+先读 `semantic.yaml`、`goldens.yaml`、`expected.yaml`、`warehouse.py`、`agent.py`，每一步先猜结果。
 
 ## 1. 指标定义在哪里（semantic）
 
@@ -150,20 +150,36 @@ semantic=True  analyst_east  在有漏洞的策略 A 上 result_match=5/5
 
 1. 比 SQL 文本是 0/4，比结果是 5/5。要比结果集，并说清顺序、浮点精度怎么处理。
 2. 错误的生成器在 `analyst_west` 上满分，因为 west 恰好没有退款。评测数据必须能区分对错，角色要覆盖全。
-3. 策略有漏洞时评测仍是满分，因为 golden SQL 和生成 SQL 在同一个漏洞里执行。**权限要单独用写死的期望来测。**
+3. 策略有 CTE 漏洞时评测仍是满分，因为正常问题碰不到攻击路径。**越权要单独用攻击 SQL 来测。**
+
+**预期值从哪里来**：每个角色能看到什么、每个问题应得什么结果，都冻结在 `expected.yaml`，不在被测会话里现算。如果评测时用同一个会话执行 golden SQL 当答案，策略配错时两边一起错，照样全过。
 
 ## 6. CI 门槛（gate）
 
+`gate` 做三件事，全部对照 `expected.yaml`：逐角色核对可见行、区域和 email 脱敏；跑越权 SQL；跑 golden query。
+
 ```bash
-python run.py gate; echo $?            # gate passed，0
-python run.py gate --leaky; echo $?
-python run.py gate --naive; echo $?
+python run.py gate; echo $?              # 正确配置
+python run.py gate --leaky; echo $?      # 有漏洞的策略 A
+python run.py gate --misconfig; echo $?  # 给 analyst_east 多配了 west
+python run.py gate --naive; echo $?      # 不看语义模型的生成器
 ```
 
 ```text
 gate passed
 0
-leak via CTE 冒名: 240 rows
+leak via CTE 冒名: 240 rows, expected at most 93
+1
+analyst_east: rows is 166, expected 93
+analyst_east: id_sum is 20725, expected 11729
+analyst_east: regions is ['east', 'west'], expected ['east']
+leak via 底表限定名: 166 rows, expected at most 93
+leak via CTE 冒名: 166 rows, expected at most 93
+leak via 子查询冒名: 166 rows, expected at most 93
+analyst_east: golden rev_region failed
+analyst_east: golden rev_total failed
+analyst_east: golden cnt_category failed
+analyst_east: golden top_customers failed
 1
 admin: golden rev_region failed
 admin: golden rev_total failed
@@ -175,6 +191,22 @@ analyst_east: golden cnt_category failed
 analyst_east: golden top_customers failed
 1
 ```
+
+再用测试固定住“错误配置必须失败”：
+
+```bash
+python -m unittest test_gate
+```
+
+```text
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.130s
+
+OK
+```
+
+（耗时每次不同。）六个用例是：正确配置通过；多给区域、少给区域、email 未脱敏、未知角色拿到行、有漏洞的 view 都必须失败。
 
 ## 可选扩展
 

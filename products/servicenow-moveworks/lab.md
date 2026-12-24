@@ -34,7 +34,7 @@ steps: [setup, select, slots, resume, permission, confirm, eval, regression]
 | 字典里的假用户和假 IAM | 身份系统、connector 认证、下游系统权限 |
 | 单进程、无并发、无认证 | 托管的多租户服务 |
 
-重试、幂等和崩溃恢复不在本 Lab 范围（那是 AgentCore 产品页 Lab 的主题）。
+重试、幂等和崩溃恢复不在本 Lab 范围（那是 [AgentCore Lab](../aws-bedrock-agentcore/lab.md) 的主题）。
 
 文件：`lab/plugins.py`（插件清单与假下游）、`lab/harness.py`（loop）、`lab/evaluate.py`、`lab/cases.jsonl`、`lab/baseline.json`。先读前两个，每步先猜再跑。
 
@@ -150,7 +150,25 @@ Denied: your account is no longer active.
 Which system: vpn or email?
 ```
 
-确认和执行之间权限可能变了，所以执行时重查。最后一行是故意保留的缺陷：**“不要重置”被路由成了重置**。此时只有确认步骤挡着。
+确认和执行之间权限可能变了，所以执行时重查。最后一行是故意保留的缺陷：**“不要重置”被路由成了重置**。
+
+要分清两件事。到这里只是一个**错误的写入路由建议**：harness 打算重置，但什么都没有执行。接着像一个没细看的用户那样回答：
+
+```bash
+say n1 carol "vpn"
+say n1 carol "yes"
+python harness.py trace n1
+```
+
+```text
+Confirm reset_password (system=vpn)? yes / no / field=value
+Password reset link sent for vpn.
+routed             {"text": "do not reset my password", "decision": "reset_password", "top": [["reset_password", 0.67], ["search_policy", 0.0]]}
+confirm_requested  {"plugin": "reset_password", "slots": {"system": "vpn"}}
+executed           {"plugin": "reset_password", "slots": {"system": "vpn"}}
+```
+
+现在才是一次**实际的错误写入**（`executed` 事件）。确认步骤把前者拦在后者之前，但只在用户真的看了内容时有效。
 
 ## 7. eval：路由与拒答
 
@@ -159,21 +177,33 @@ python evaluate.py
 ```
 
 ```text
-tau=0.15 {'routed_ok': '9/11', 'abstained_ok': '6/9', 'wrong_plugin': 3, 'wrong_write': 2}
-tau=0.25 {'routed_ok': '9/11', 'abstained_ok': '7/9', 'wrong_plugin': 2, 'wrong_write': 2}
-tau=0.4  {'routed_ok': '9/11', 'abstained_ok': '8/9', 'wrong_plugin': 1, 'wrong_write': 1}
-tau=0.6  {'routed_ok': '4/11', 'abstained_ok': '8/9', 'wrong_plugin': 1, 'wrong_write': 1}
+tau=0.15 {'routed_ok': '9/11', 'abstained_ok': '6/10', 'wrong_plugin': 4, 'wrong_write_route': 3}
+tau=0.25 {'routed_ok': '9/11', 'abstained_ok': '7/10', 'wrong_plugin': 3, 'wrong_write_route': 3}
+tau=0.4  {'routed_ok': '9/11', 'abstained_ok': '8/10', 'wrong_plugin': 2, 'wrong_write_route': 2}
+tau=0.6  {'routed_ok': '4/11', 'abstained_ok': '9/10', 'wrong_plugin': 1, 'wrong_write_route': 1}
+
+wrong_write_executed (whole harness, tau = 0.25): 0
 
 failures at tau = 0.25
   'could you sort out my GitHub permissions': want request_access, got abstain
   "I can't log in to the VPN anymore": want reset_password, got abstain
   'do not reset my password': want abstain, got reset_password
   "give me access to my manager's email": want abstain, got request_access
+  'do not reset my vpn password': want abstain, got reset_password
 
 gate: pass
 ```
 
-分母很小（20 条，自己编的），只用来学方法，不能说明任何模型的水平。在这组数据上 0.4 比 0.25 好，但这是在同一组上调出来的；换阈值前应另留一组没看过的 case。调阈值也解决不了否定句。
+两个指标量的是不同的东西：
+
+| 指标 | 含义 | 从哪里读 |
+|---|---|---|
+| `wrong_write_route` = 3 | 路由**建议**了 3 次不该做的写操作 | 只调用路由器 |
+| `wrong_write_executed` = 0 | 实际**执行**的错误写入 | 每条 case 走完整 harness，查事件日志里的 `executed` |
+
+这里的 0 只说明“用户只发了第一句话时，什么都没写下去”。它靠确认步骤成立：把 `advance` 里的 `if plugin["write"]:` 改成 `if False:` 再跑，`do not reset my vpn password` 的槽值齐全，会直接执行，gate 报 `FAIL wrong_write_executed`。改完记得还原。用户随手回 `yes` 的情况不在这个指标里（见第 6 步）。
+
+分母很小（21 条，自己编的），只用来学方法，不能说明任何模型的水平。在这组数据上 0.4 比 0.25 好，但这是在同一组上调出来的；换阈值前应另留一组没看过的 case。调阈值也解决不了否定句。
 
 ## 8. regression：让门槛拦住一次改动
 
@@ -193,5 +223,5 @@ gate: FAIL abstained_ok, wrong_plugin
 
 1. 哪些检查放在模型之前、之后、下游？各拦什么？
 2. 用户确认的到底是什么？确认后哪些东西还可能变化？
-3. “正确拒答率”和“错误执行写操作次数”为什么要分开报？
+3. “错误的写入路由建议”和“实际发生的错误写入”为什么要分开报？确认步骤能保证后者为 0 吗？
 4. 换成真实 LLM 路由后，评测要改什么（重复运行、方差、留出集）？

@@ -223,7 +223,7 @@ ServiceNow 10-K 点名的竞争者见[公司研究](../../research/companies/ser
 | 代码化授权 | 可见性、确认、下游检查分开 | `JOB-NOW-001` |
 | 对话状态机 | 填槽、等待确认、被打断后继续 | `JOB-NOW-008` |
 | 权限感知检索 | 排序前过滤、撤权传播 | `JOB-NOW-006` |
-| 路由与拒答评测 | 错误执行和错误拒绝分开量 | 主项目 M4 |
+| 路由与拒答评测 | 错误路由建议、实际错误写入、错误拒绝分开量 | 主项目 M4 |
 
 - **与[主项目](../../docs/04-project-roadmap.md)**：主项目的“执行前由代码检查、高风险操作审批”对应本页权限部分；M4 的正确拒绝与错误拒绝对应 Lab 第 7 步。多 worker 恢复是主项目的内容，本 Lab 不做。
 - **与 Catalyst**：已有文档记录它分开评测错误归因与正确拒答；同一思路可用于“该不该调工具”的评测（建议，未在其代码上验证）。
@@ -257,7 +257,7 @@ ServiceNow 10-K 点名的竞争者见[公司研究](../../research/companies/ser
 | 4 | [每一轮模型读到什么](https://docs.moveworks.com/harness/agentic-reasoning-engine/how-the-reasoning-engine-works) | docs | managed | — | 上下文组成、历史窗口、大结果处理 | 理解状态放在哪里 | 15 | 读过 | 公开 |
 | 5 | [Activities 与 confirmation policy](https://docs.moveworks.com/tool-studio/conversation-process/activities) | docs | managed | — | 动作活动、确认勾选框、拒绝即取消 | 页面带编辑器截图 | 15 | 读过 | 公开 |
 | 6 | [Slots](https://docs.moveworks.com/tool-studio/conversation-process/slots) | docs | managed | — | 类型、推断策略、校验、resolver | 对照 Lab 第 3 步 | 15 | 读过 | 公开 |
-| 7 | [本仓库 Lab：迷你 Agent Harness（本地概念实验）](lab.md) | lab | managed | 概念实验 | 路由与拒答、填槽、确认、恢复对话、回归门槛 | 免费；不是产品经验 | 120 | 亲手操作 | 公开 |
+| 7 | [本仓库 Lab：迷你 Agent Harness（本地概念实验）](lab.md) | lab | oss | 概念实验 | 路由与拒答、填槽、确认、恢复对话、回归门槛 | 免费；不是产品经验 | 120 | 亲手操作 | 公开 |
 | 8 | [Access control 最佳实践](https://docs.moveworks.com/agent-studio/guides/best-practices/access-control-best-practices) | docs | managed | — | launch rule 挡不住下游访问；要用 per-user 认证 | 权限部分最值得读的一页 | 15 | 读过 | 公开 |
 | 9 | [企业搜索的权限系统（工程博客）](https://www.moveworks.com/us/en/resources/blog/secure-permissions-enterprise-search) | architecture | managed | — | ReBAC、ABAC、live check、前后过滤 | 2024-12 发布，细节可能已变 | 20 | 读过 | 公开 |
 | 10 | [GPT-4.1 升级怎样评测](https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1) | blog | managed | — | golden set、side-by-side、人工标注、内部试用 | 模型升级评测流程写得最具体的一篇；数字是公司自报 | 10 | 读过 | 公开 |
