@@ -100,7 +100,9 @@ flowchart TD
 | 阶段 | 代表岗位 | 检验什么 |
 |---|---|---|
 | 2028 实习 | ServiceNow AI Engineering SWE（最匹配）、Amazon AWS Database SDE、DoorDash SWE | 基本功、后端、测试、运维意识 |
-| 2029 能力标尺 | Moveworks Agentic Systems、Notion AI、Quora ML Platform | 恢复与并发、评测、模型服务性能 |
+| 2029 能力标尺（不是投递清单） | Moveworks Agentic Systems、Notion AI、Quora ML Platform | 恢复与并发、评测、模型服务性能 |
+
+2029 实际投递的是届时开放的 SWE New Grad 岗位，现在还无法列出；标尺岗位只用来判断能力差距。
 
 岗位原文分析见[目标岗位](docs/02-target-roles.md)。这些是 2026–2027 周期的岗位，2028 周期开放后按同类替换。
 
@@ -110,7 +112,7 @@ flowchart TD
 |---|---|---|---|
 | Agent 重复执行、做到一半崩溃 | 持久化执行、幂等、恢复 | Bedrock AgentCore、ServiceNow 与 Moveworks | 没做过多 worker 恢复 |
 | 越权访问或修改数据 | 身份、授权、审批、审计 | ServiceNow、Microsoft Foundry、Notion AI | 缺少权限系统实践 |
-| 改了模型或提示词后变差 | 评测集、基线、回归门槛、追踪 | Databricks MLflow、Snowflake Cortex | 有评测经验，未进 CI |
+| 改了模型或提示词后变差 | 评测集、基线、回归门槛、追踪 | [Databricks MLflow](products/databricks-mlflow/README.md)、Snowflake Cortex | 有评测经验，未进 CI |
 | 数据层扛不住事务与规模 | 一致性、扩展、尾延迟 | Aurora DSQL、Databricks Lakebase | 理解偏浅 |
 
 所有岗位都还要过三关，也是目前最大的缺口（自述）：**限时独立编码**、**生产级后端证据**、**英文边写边讲**。分级见[技能与能力](docs/03-skills-capabilities.md)。
@@ -120,7 +122,7 @@ flowchart TD
 | 时间 | 做什么 | 拿什么证明 | 过关条件 |
 |---|---|---|---|
 | 2027-01 | 无 AI 编码基线；复盘 Catalyst | 基线记录 | 知道差多少 |
-| 2027-02 至 04 | [主项目](docs/04-project-roadmap.md)：可恢复、可审计的 Agent 执行服务 | 设计文档、故障注入报告 | 能讲清一次崩溃如何恢复 |
+| 2027-02 至 04 | [主项目](docs/04-project-roadmap.md)（候选方案）：可恢复、可审计的 Agent 执行服务 | 设计文档、故障注入报告 | 能讲清一次崩溃如何恢复 |
 | 2027-05 至 06 | 权限与评测、压测、上游 PR、英文 mock | 越权测试集、评测回归、演示 | 20 道陌生 Medium 至少 14 道在 30 分钟内完成 |
 | 2027-07 起 | 投递 2028 实习 | 一页简历，每个数字有来源 | 有面试邀请；邀请少先改简历与项目 |
 | 2028 夏 | 实习，争取转正 | 生产环境中的贡献与取舍 | 书面 return offer |

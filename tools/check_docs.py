@@ -22,7 +22,7 @@ def table(name):
 
 def broken_links():
     for p in sorted(ROOT.rglob("*.md")):
-        if ".git" in p.parts or "raw" in p.parts:
+        if {".git", ".venv", "raw"} & set(p.parts):
             continue
         for u in re.findall(r"\]\(([^)\s]+)\)", p.read_text(encoding="utf-8")):
             path = u.split("#")[0]

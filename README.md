@@ -56,6 +56,7 @@ flowchart LR
 |---|---|
 | [CAREER-THESIS.md](CAREER-THESIS.md) | 职业主线：决策逻辑 |
 | [docs/](docs/00-mentor-summary.md) | 当前结论，唯一需要持续更新的部分 |
+| [products/](products/README.md) | 产品深度页、学习资源和实操 Lab（样板：MLflow） |
 | [research/](research/README.md) | 公司、产品、面试、宏观与来源证据，以及历史快照 |
 | [data/](data/README.md) | 岗位与宏观数据表 |
 | tools/ | 数据脚本，用法见 [AGENTS.md](AGENTS.md) |
