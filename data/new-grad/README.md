@@ -5,7 +5,7 @@
 | [../jobs-new-grad.csv](../jobs-new-grad.csv) | 183 条 New Grad / Early Career 记录。原 35 条保留原编号 |
 | [level_comparison.csv](level_comparison.csv) | 三个级别的能力与技能词表出现率 |
 | [conversion_evidence.csv](conversion_evidence.csv) | 转正相关证据，区分来源类型 |
-| [candidate_evidence.csv](candidate_evidence.csv) | 54 条去标识的候选人记录 |
+| [candidate_evidence.csv](candidate_evidence.csv) | 68 条去标识的候选人记录 |
 
 ## jobs-new-grad.csv 新增字段
 

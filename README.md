@@ -8,6 +8,8 @@
 
 ## 从这里开始（Phase 3：New Grad 与实习转正，2026-12-24，待独立评审）
 
+**先读：[决策简报](career-strategy/phase-3-decision-brief.md)** · [2024–2027 历史周期回收](market-trends/2024-2027-historical-recruiting.md)
+
 1. [统一职业定位与 6 个代表岗位](career-strategy/unified-career-positioning.md)
 2. [2027–2029 时间线与情景](career-strategy/recruiting-timeline-2027-2029.md)
 3. [实习转正情报](interviews/internship-return-offer-intelligence.md) · [候选人情报](interviews/new-grad-candidate-intelligence.md)

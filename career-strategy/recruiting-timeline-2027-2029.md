@@ -6,6 +6,8 @@
 
 **能否 May 2029 毕业？** 之前的[资格判定](../market-trends/cycle-intelligence/candidate-eligibility.md)发现它能匹配更多 2028 实习；Dec 2029 多一个 2029 暑期。请 Northeastern 书面确认两条路径、以及之后能否切换。
 
+各公司写明的毕业窗口不同，按平移推断，Adobe、Scale AI、Palantir New Grad 的窗口 May 2029 能进、Dec 2029 不能，见[决策简报](phase-3-decision-brief.md)。
+
 ## 共同时间线
 
 | 时间 | 做什么 |
