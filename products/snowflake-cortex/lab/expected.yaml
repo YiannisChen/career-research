@@ -1,0 +1,25 @@
+# 独立的预期数据：人定的权限矩阵和结果，冻结在这里。评测只拿被测系统的输出和它比，
+# 不从 warehouse.py 的 ROLES 或过滤 SQL 推导。合成数据改了就要重新人工核对本文件
+#（本版本用纯 Python 在 fixture 行上按同一张权限矩阵另算一遍得出）。
+roles:
+  admin: {rows: 240, id_sum: 28920, regions: ["east", "north", "west"], clear_email: true}
+  finance: {rows: 240, id_sum: 28920, regions: ["east", "north", "west"], clear_email: false}
+  analyst_east: {rows: 93, id_sum: 11729, regions: ["east"], clear_email: false}
+  analyst_west: {rows: 73, id_sum: 8996, regions: ["west"], clear_email: false}
+  intern_unknown: {rows: 0, id_sum: 0, regions: [], clear_email: false}
+answers:
+  admin:
+    rev_region: [["east", 18188.78], ["north", 18389.68], ["west", 17004.39]]
+    rev_total: [[53582.85]]
+    cnt_category: [["hardware", 82], ["services", 72], ["software", 74]]
+    top_customers: [["user2@example.com", 3584.73], ["user29@example.com", 3333.23], ["user15@example.com", 3228.94]]
+  analyst_east:
+    rev_region: [["east", 18188.78]]
+    rev_total: [[18188.78]]
+    cnt_category: [["hardware", 25], ["services", 29], ["software", 30]]
+    top_customers: [["***@example.com", 18188.78]]
+  analyst_west:
+    rev_region: [["west", 17004.39]]
+    rev_total: [[17004.39]]
+    cnt_category: [["hardware", 34], ["services", 17], ["software", 22]]
+    top_customers: [["***@example.com", 17004.39]]

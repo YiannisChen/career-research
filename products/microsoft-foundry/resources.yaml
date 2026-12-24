@@ -1,0 +1,259 @@
+# Single source for the learning resources of PRD-019. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+- order: 1
+  type: docs
+  edition: managed
+  title: "Foundry Agent Service 总览"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+  teaches: "三类 agent、工具、身份、发布"
+  why: "先建立地图"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: docs
+  edition: managed
+  title: "Hosted agents 概念"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents
+  teaches: "per-session sandbox、生命周期、协议、计费方式"
+  why: "运行时部分最重要的一页"
+  access: open
+  minutes: 25
+  verification: read
+  checked: 2026-12-24
+- order: 3
+  id: LAB-PRD-019-01
+  experience: concept
+  type: lab
+  edition: oss
+  title: "本仓库 Lab：审批拦住了什么"
+  url: lab.md
+  teaches: "审批暂停与恢复、重放、幂等、轨迹评测"
+  why: "免费看到最容易误解的行为"
+  access: open
+  minutes: 120
+  verification: hands-on
+  checked: 2026-12-24
+- order: 4
+  type: docs
+  edition: managed
+  title: "Agent identity"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity
+  teaches: "blueprint、agent identity、delegated 与 application-only"
+  why: "权限模型的核心"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: docs
+  edition: managed
+  title: "Hosted agent 权限参考"
+  url: https://learn.microsoft.com/en-gb/azure/foundry/agents/concepts/hosted-agent-permissions
+  teaches: "部署、调用、运行时各需要什么角色；用户隔离"
+  why: "把“谁能做什么”落到角色"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: managed
+  title: "Foundry RBAC"
+  url: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry
+  teaches: "内置角色与 data plane / control plane"
+  why: "管理员视角"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: docs
+  edition: managed
+  title: "连接 MCP server（含审批）"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol
+  teaches: "require_approval、认证、超时、安全提示"
+  why: "工具与人工审批"
+  access: open
+  minutes: 25
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: oss
+  title: "Agent Framework：tool approval"
+  url: https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval
+  teaches: "approval_mode 与恢复循环"
+  why: "Lab 第 1–2 步的官方写法"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: "评测你的 agent（SDK）"
+  url: https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-agent
+  teaches: "数据集、rubric、运行与结果"
+  why: "完整评测流程"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: managed
+  title: "Agent evaluators"
+  url: https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators
+  teaches: "任务与工具类评测器、哪些仍是 preview、工具支持限制"
+  why: "知道分数能信到哪里"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: docs
+  edition: managed
+  title: "Tracing 概念"
+  url: https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept
+  teaches: "OTel span、存储、敏感数据"
+  why: "排障和隐私"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: docs
+  edition: managed
+  title: "Agent 监控面板"
+  url: https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard
+  teaches: "运营指标、持续评测、告警"
+  why: "看真实界面"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 13
+  type: docs
+  edition: managed
+  title: "Foundry IQ"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq
+  teaches: "knowledge base、agentic retrieval、权限裁剪"
+  why: "企业知识接入"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 14
+  type: docs
+  edition: managed
+  title: "Control Plane 总览"
+  url: https://learn.microsoft.com/azure/foundry/control-plane/overview
+  teaches: "fleet、成本、合规、配额"
+  why: "平台管理员视角"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 15
+  type: docs
+  edition: managed
+  title: "发布到 Teams 与 Microsoft Copilot"
+  url: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot
+  teaches: "发布范围、管理员审批"
+  why: "最终用户从哪里进来"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 16
+  type: blog
+  edition: managed
+  title: "Ignite 2026：Hosted agents"
+  url: https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/
+  teaches: "网络出口控制、长任务恢复、各项 GA / preview"
+  why: "近期变化"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 17
+  type: blog
+  edition: managed
+  title: "Ignite 2026：Agent Service 有什么新东西"
+  url: https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+  teaches: "功能与状态清单"
+  why: "产品变得快，动手前核对"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 18
+  type: blog
+  edition: managed
+  title: "客户案例：Levi Strauss"
+  url: https://microsoft.com/en/customers/story/26647-levi-strauss-and-co-microsoft-foundry/
+  teaches: "员工单一入口怎样路由到多个系统"
+  why: "真实业务流程；没有结果指标"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 19
+  type: video
+  edition: both
+  title: "Foundry Agent Service + Microsoft Agent Framework Explained（Microsoft Mechanics）"
+  url: https://www.youtube.com/watch?v=iR7_57lJOz8
+  teaches: "部署、身份与监控的演示"
+  why: "官方博客链接的视频；只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 20
+  type: video
+  edition: managed
+  title: "New Microsoft Copilot Harness（Microsoft Mechanics）"
+  url: https://www.youtube.com/watch?v=4vCbQMUVV-I
+  teaches: "Copilot harness（preview）"
+  why: "Ignite 博客链接的视频；只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 21
+  type: docs
+  edition: oss
+  title: "Agent Framework：workflow checkpoints"
+  url: https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints
+  teaches: "多步 workflow 的恢复"
+  why: "Lab 之后的下一步"
+  access: open
+  minutes: 20
+  verification: link-only
+  checked: 2026-12-24
+- order: 22
+  type: source
+  edition: oss
+  title: "microsoft/agent-framework"
+  url: https://github.com/microsoft/agent-framework
+  teaches: "审批、session、评测的实现"
+  why: "L4 入口；本页读的是 PyPI 安装包里的部分源码，没有打开仓库"
+  access: open
+  minutes: 60
+  verification: unverified
+  checked: 2026-12-24
+- order: 23
+  id: EXP-PRD-019-01
+  experience: product
+  type: trial
+  edition: managed
+  title: "Prompt agent quickstart（可选，需 Azure）"
+  url: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent
+  teaches: "用 SDK 创建、对话、删除一个 agent"
+  why: "第一次真实产品体验；未运行"
+  access: paid
+  minutes: 45
+  verification: read
+  checked: 2026-12-24

@@ -1,0 +1,270 @@
+# Single source for the learning resources of PRD-138. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+- order: 1
+  type: product
+  edition: managed
+  title: "Notion AI 产品页"
+  url: https://www.notion.com/product/ai
+  teaches: "功能清单与计划"
+  why: "先建立地图"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: docs
+  edition: managed
+  title: "Custom Agents 共享与权限"
+  url: https://www.notion.com/help/custom-agents-sharing-and-permissions
+  teaches: "Agent 自有权限与用户权限的区别"
+  why: "本产品最关键的一页"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 3
+  type: docs
+  edition: managed
+  title: "Sharing & permissions"
+  url: https://www.notion.com/help/sharing-and-permissions
+  teaches: "访问级别、继承、脱钩、行级规则"
+  why: "Lab 的背景"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 4
+  id: LAB-PRD-138-01
+  experience: concept
+  type: lab
+  edition: oss
+  title: "本仓库 Lab：撤权与过期索引"
+  url: lab.md
+  teaches: "继承权限、泄漏测试、拒答评测"
+  why: "不花钱就能看到典型泄漏路径（概念实验，不是产品体验）"
+  access: open
+  minutes: 120
+  verification: hands-on
+  checked: 2026-12-24
+- order: 5
+  type: video
+  edition: managed
+  title: "How to build a Custom Agent（Notion）"
+  url: https://www.youtube.com/watch?v=ojAvnSdsc1I
+  teaches: "创建流程的真实界面"
+  why: "官方频道；只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: managed
+  title: "Custom Agents 帮助页"
+  url: https://www.notion.com/help/custom-agents
+  teaches: "触发器、授权、Activity、版本历史"
+  why: "对照第 3 节"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: docs
+  edition: managed
+  title: "Notion Agent 的审批模式"
+  url: https://www.notion.com/help/choose-how-notion-agent-asks-for-your-approval
+  teaches: "三种模式与撤销"
+  why: "人工审批的产品化做法"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: managed
+  title: "Enterprise Search"
+  url: https://www.notion.com/help/enterprise-search
+  teaches: "提问、范围、引用"
+  why: "用户实际点什么"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: "Slack AI connector"
+  url: https://www.notion.com/help/notion-ai-connectors-for-slack
+  teaches: "身份映射、同步与删除时限"
+  why: "看真实系统公开的新鲜度承诺"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: managed
+  title: "Google Drive AI connector"
+  url: https://www.notion.com/help/notion-ai-connectors-for-google-drive
+  teaches: "安装前提、权限映射、同步时间"
+  why: "管理员视角的接入流程"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: blog
+  edition: managed
+  title: "Two years of vector search at Notion"
+  url: https://www.notion.com/blog/two-years-of-vector-search-at-notion
+  teaches: "索引管道、metadata PATCH、成本"
+  why: "工程架构的主要来源；数字为公司自报"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: blog
+  edition: managed
+  title: "Inside Notion's upgraded model router, Auto"
+  url: https://www.notion.com/blog/inside-notions-upgraded-model-router-auto
+  teaches: "Gymmy、两两比较、judge 校准"
+  why: "最具体的评测说明"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 13
+  type: blog
+  edition: managed
+  title: "How we built security into Custom Agents"
+  url: https://www.notion.com/blog/how-we-built-security-into-custom-agents
+  teaches: "默认拒绝、确认、prompt injection"
+  why: "设计动机；实现细节少"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 14
+  type: docs
+  edition: managed
+  title: "Notion 的 prompt injection 防护"
+  url: https://www.notion.com/help/how-notion-protects-against-prompt-injection-risks
+  teaches: "威胁与分层防护及其局限"
+  why: "和安全博客对照"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 15
+  type: blog
+  edition: managed
+  title: "Agents, rebuilt to do more for less"
+  url: https://www.notion.com/blog/notion-ai-more-for-less
+  teaches: "harness、长任务、computer"
+  why: "最新一代 harness 的公开描述"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 16
+  type: blog
+  edition: managed
+  title: "Latent Space：Notion 的 Token Town（访谈与转录）"
+  url: https://latent.space/p/notion/
+  teaches: "工具设计、权限、评测分层"
+  why: "工程负责人自述；只读到转录前约 100,000 字符"
+  access: open
+  minutes: 60
+  verification: read
+  checked: 2026-12-24
+- order: 17
+  type: video
+  edition: managed
+  title: "同一访谈的视频（Latent Space）"
+  url: https://www.youtube.com/watch?v=ATt7QJgt-2k
+  teaches: "同上"
+  why: "第三方频道；只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 18
+  type: blog
+  edition: managed
+  title: "Notion hosted MCP server: an inside look"
+  url: https://www.notion.com/blog/notions-hosted-mcp-server-an-inside-look
+  teaches: "面向 Agent 的工具设计与 OAuth"
+  why: "工具设计取舍的好例子（2025-07）"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 19
+  type: docs
+  edition: managed
+  title: "Notion MCP 安全实践"
+  url: https://developers.notion.com/guides/mcp/mcp-security-best-practices
+  teaches: "客户端权限、注入、管理员控制"
+  why: "MCP 权限边界"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 20
+  type: docs
+  edition: managed
+  title: "Workers 概览"
+  url: https://developers.notion.com/workers/get-started/overview.md
+  teaches: "sync、tool、webhook 与沙箱"
+  why: "开发者平台入口"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 21
+  type: docs
+  edition: managed
+  title: "Remote 的 IT help desk 案例"
+  url: https://www.notion.com/customers/remote
+  teaches: "多 Agent 的业务流程"
+  why: "流程具体；数字为公司自报"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 22
+  type: blog
+  edition: managed
+  title: "Braintrust：Notion 怎样做评测"
+  url: https://www.braintrust.dev/customers/notion
+  teaches: "回归与前沿评测、数据集例子"
+  why: "供应商客户页，细节有限"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 23
+  type: docs
+  edition: managed
+  title: "Release notes"
+  url: https://www.notion.com/releases
+  teaches: "近期变化"
+  why: "动手前先看"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 24
+  id: EXP-PRD-138-01
+  experience: product
+  type: trial
+  edition: managed
+  title: "免费工作区试 Notion AI（可选）"
+  url: https://www.notion.com/help/notion-ai-faqs
+  teaches: "Free 能试什么"
+  why: "真实产品体验；需要自己注册并接受条款，本页未运行"
+  access: free-account
+  minutes: 30
+  verification: read
+  checked: 2026-12-24

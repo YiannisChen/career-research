@@ -8,8 +8,11 @@
 | [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-174 | L3 | 已验收 |
 | [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-175 | L3 | 已验收 |
 | [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 已验收 |
-
-其余优先产品在下一阶段添加。
+| [ServiceNow AI Platform](servicenow-ai-platform/README.md) | PRD-176 | L3 | 待验收 |
+| [Moveworks（ServiceNow）](servicenow-moveworks/README.md) | PRD-005 | L2 | 待验收 |
+| [Microsoft Foundry](microsoft-foundry/README.md) | PRD-019 | L3 | 待验收 |
+| [Notion AI](notion-ai/README.md) | PRD-138 | L3 | 待验收 |
+| [Snowflake Cortex](snowflake-cortex/README.md) | PRD-040 | L3 | 待验收 |
 
 ## 学习深度
 

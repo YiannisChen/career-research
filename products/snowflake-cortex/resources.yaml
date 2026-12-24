@@ -1,0 +1,184 @@
+# Single source for the learning resources of PRD-040. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+- order: 1
+  type: docs
+  edition: managed
+  title: "Cortex Agents"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+  teaches: "plan、工具、reflect 循环；thread 与预算"
+  why: "先建立地图"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: docs
+  edition: managed
+  title: "访问控制与认证"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+  teaches: "角色、工具权限、secondary roles"
+  why: "权限部分最重要的一页"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 3
+  id: LAB-PRD-040-01
+  experience: concept
+  type: lab
+  edition: oss
+  title: "本仓库 Lab：权限与 golden query"
+  url: lab.md
+  teaches: "语义层、权限绕过、结果比较"
+  why: "免费，能看到评测通过但权限有漏洞"
+  access: open
+  minutes: 120
+  verification: hands-on
+  checked: 2026-12-24
+- order: 4
+  type: architecture
+  edition: managed
+  title: "多租户：session attributes 与 fail-closed policy"
+  url: https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents
+  teaches: "可信身份怎样传到行级策略"
+  why: "企业落地的关键设计"
+  access: open
+  minutes: 25
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: docs
+  edition: managed
+  title: "Cortex Agent evaluations"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations
+  teaches: "指标、数据集、judge、限制"
+  why: "对照 Lab 第 5 步；页面末尾约 1% 未读"
+  access: open
+  minutes: 25
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: managed
+  title: "监控 Cortex Agent 请求"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor
+  teaches: "trace、反馈、谁能看到正文"
+  why: "可观测性与隐私的取舍"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: architecture
+  edition: managed
+  title: "从“和数据对话”到可测试的 agent 规格"
+  url: https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/scoping-agentic-implementations
+  teaches: "persona、golden questions、退出条件"
+  why: "从业务问题到验收标准"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: managed
+  title: "Cortex Analyst"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+  teaches: "text-to-SQL、semantic view、限制"
+  why: "官方建议迁移到 Cortex Agents"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: managed
+  title: "Cortex Search 总览"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+  teaches: "混合检索、刷新、owner's rights"
+  why: "理解非结构化数据和它的权限边界"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: managed
+  title: "Snowflake CoWork 总览"
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork
+  teaches: "业务用户看到和能做什么"
+  why: "产品交互"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: docs
+  edition: managed
+  title: "官方指南：Cortex Agent Evaluations"
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/
+  teaches: "评测界面逐步操作"
+  why: "有真实 UI 截图"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  id: EXP-PRD-040-01
+  experience: product
+  type: trial
+  edition: managed
+  title: "官方指南：Getting Started with CoWork"
+  url: https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/
+  teaches: "semantic view、search、agent、提问的完整流程"
+  why: "有账号时照着做；本页没有运行"
+  access: free-account
+  minutes: 60
+  verification: read
+  checked: 2026-12-24
+- order: 13
+  id: EXP-PRD-040-02
+  experience: product
+  type: trial
+  edition: managed
+  title: "Trial accounts"
+  url: https://docs.snowflake.com/en/user-guide/admin-trial-account
+  teaches: "试用期限、AI 功能默认关闭、到期行为"
+  why: "注册前必读；开 AI 功能要绑信用卡"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 14
+  type: blog
+  edition: managed
+  title: "CoWork 发布新闻稿（2026-06-02）"
+  url: https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/
+  teaches: "改名与路线图"
+  why: "客户数字为公司自报"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 15
+  type: video
+  edition: managed
+  title: "Snowflake CoWork Is Here（YouTube）"
+  url: https://www.youtube.com/watch?v=4oxh6B4okqY
+  teaches: "Snowflake Developers 的 CoWork 发布介绍"
+  why: "官方频道；只核对了标题和发布者，内容未看"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 16
+  type: video
+  edition: managed
+  title: "Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）"
+  url: https://www.youtube.com/watch?v=a6SDInK-nrE
+  teaches: "Snowflake Developers 的 semantic view 演示"
+  why: "官方频道；只核对了标题和发布者，内容未看"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24

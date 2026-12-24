@@ -1,0 +1,171 @@
+# Single source for the learning resources of PRD-005. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+- order: 1
+  type: product
+  edition: managed
+  title: "Moveworks 产品页"
+  url: https://www.moveworks.com/us/en/product
+  teaches: "模块名称：AI Assistant、Enterprise Search、Tool Studio、Reasoning Engine"
+  why: "先认清现在的产品名和产品图"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: video
+  edition: managed
+  title: "Workday PTO Request Approvals（Moveworks 频道）"
+  url: https://www.youtube.com/watch?v=EigPa18rjxo
+  teaches: "按标题是请假审批场景"
+  why: "官方频道；只核对了标题和发布者，内容与发布时间未看"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 3
+  type: docs
+  edition: managed
+  title: "Agentic Reasoning Engine：reasoning loops"
+  url: https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops
+  teaches: "规划、评估、执行、用户反馈，循环上限"
+  why: "本产品 Harness 的核心"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 4
+  type: docs
+  edition: managed
+  title: "每一轮模型读到什么"
+  url: https://docs.moveworks.com/harness/agentic-reasoning-engine/how-the-reasoning-engine-works
+  teaches: "上下文组成、历史窗口、大结果处理"
+  why: "理解状态放在哪里"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 5
+  type: docs
+  edition: managed
+  title: "Activities 与 confirmation policy"
+  url: https://docs.moveworks.com/tool-studio/conversation-process/activities
+  teaches: "动作活动、确认勾选框、拒绝即取消"
+  why: "页面带编辑器截图"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: managed
+  title: "Slots"
+  url: https://docs.moveworks.com/tool-studio/conversation-process/slots
+  teaches: "类型、推断策略、校验、resolver"
+  why: "对照 Lab 第 3 步"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  id: LAB-PRD-005-01
+  experience: concept
+  type: lab
+  edition: oss
+  title: "本仓库 Lab：迷你 Agent Harness（本地概念实验）"
+  url: lab.md
+  teaches: "路由与拒答、填槽、确认、恢复对话、回归门槛"
+  why: "免费；不是产品经验"
+  access: open
+  minutes: 120
+  verification: hands-on
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: managed
+  title: "Access control 最佳实践"
+  url: https://docs.moveworks.com/agent-studio/guides/best-practices/access-control-best-practices
+  teaches: "launch rule 挡不住下游访问；要用 per-user 认证"
+  why: "权限部分最值得读的一页"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: architecture
+  edition: managed
+  title: "企业搜索的权限系统（工程博客）"
+  url: https://www.moveworks.com/us/en/resources/blog/secure-permissions-enterprise-search
+  teaches: "ReBAC、ABAC、live check、前后过滤"
+  why: "2024-12 发布，细节可能已变"
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: blog
+  edition: managed
+  title: "GPT-4.1 升级怎样评测"
+  url: https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1
+  teaches: "golden set、side-by-side、人工标注、内部试用"
+  why: "模型升级评测流程写得最具体的一篇；数字是公司自报"
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: blog
+  edition: managed
+  title: "企业 Agent 评测框架"
+  url: https://www.moveworks.com/us/en/resources/blog/how-to-evaluate-ai-agents-enterprise-production-framework
+  teaches: "六个维度、三类 grader、能力评测与回归评测"
+  why: "面试讲评测的提纲；页面没有发布日期"
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: video
+  edition: managed
+  title: "The New Era of Employee Service（Moveworks 频道）"
+  url: https://www.youtube.com/watch?v=80tDtPgThU0
+  teaches: "官方对员工服务场景的介绍"
+  why: "只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 13
+  type: video
+  edition: managed
+  title: "Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）"
+  url: https://www.youtube.com/watch?v=SSSlM_IQ8wk
+  teaches: "Microsoft 生态里的场次"
+  why: "只核对了标题和发布者；用的是旧名 Copilot"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 14
+  type: video
+  edition: managed
+  title: "Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）"
+  url: https://www.youtube.com/watch?v=S0d3xcS1RSQ
+  teaches: "按标题是产品演示"
+  why: "不能确认是官方频道；只核对了标题和发布者"
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 15
+  id: EXP-PRD-005-01
+  experience: product
+  type: trial
+  edition: managed
+  title: "Developer Instances：怎样拿到 sandbox"
+  url: https://docs.moveworks.com/platform/getting-started/best-practices/building-on-moveworks/developer-instances
+  teaches: "没有个人开发者实例，要经组织的 Moveworks 管理员"
+  why: "不要花时间找免费试用"
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
