@@ -1,3 +1,6 @@
 data/raw/
+.venv/
+mlflow.db
+mlartifacts/
 __pycache__/
 .DS_Store

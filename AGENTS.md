@@ -9,6 +9,7 @@
 | 任务 | 去哪里 |
 |---|---|
 | 回答“目标、岗位、项目、时间” | `docs/` |
+| 查某个产品、做 Lab | [products/](products/README.md)，约定见该页 |
 | 查某家公司 | `research/companies/<公司>.md` |
 | 查某个岗位 | 用 `job_id` 在 `data/jobs-*.csv` 查，再开 `url` |
 | 核对代表 JD | [复核记录](research/sources/representative-jds-2026-12-24.md) |
@@ -28,6 +29,7 @@
 ```bash
 python3 tools/check_docs.py                 # 全仓链接、docs 中的岗位编号与统计数字、冻结文件
 python3 tools/tests/test_level.py           # 岗位分级规则
+python3 tools/check_products.py             # 产品 metadata 与资源表（需要 PyYAML）
 pip install -r tools/cycle-intelligence/requirements.txt
 cd tools/cycle-intelligence && python3 check_reports.py && python3 test_cycle.py
 ```

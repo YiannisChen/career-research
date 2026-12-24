@@ -1,0 +1,213 @@
+# Single source for the learning resources of PRD-003. The table in README.md is generated:
+#   python3 tools/check_products.py --write
+# order = recommended sequence. Field values are listed in ../README.md.
+# minutes is an estimate of study time, not a measured duration; null = unknown.
+- order: 1
+  type: product
+  edition: oss
+  title: MLflow 官网
+  url: https://mlflow.org/
+  teaches: 产品包含哪些能力
+  why: 五分钟建立整体印象
+  access: open
+  minutes: 5
+  verification: read
+  checked: 2026-12-24
+- order: 2
+  type: demo
+  edition: oss
+  title: 官方 Live Demo
+  url: https://demo.mlflow.org/#/experiments/1
+  teaches: 带示例数据的 trace、评测、issue 和 prompt 界面
+  why: 不安装就能看到产品长什么样
+  access: open
+  minutes: 15
+  verification: unverified
+  checked: 2026-12-24
+- order: 3
+  type: docs
+  edition: oss
+  title: LLM 与 Agent Tracing 总览
+  url: https://mlflow.org/docs/latest/genai/tracing/
+  teaches: trace 和 span 记录什么，有哪些接入方式
+  why: 后面所有功能都建立在 trace 上
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 4
+  type: lab
+  edition: oss
+  title: 本仓库 Lab：权限申请 Agent
+  url: lab.md
+  teaches: 追踪、评测、发布门槛、存储结构、过载丢数据
+  why: 读完总览就动手，再回头读架构会快很多
+  access: open
+  minutes: 180
+  verification: hands-on
+  checked: 2026-12-24
+- order: 5
+  type: architecture
+  edition: oss
+  title: 自托管架构总览
+  url: https://mlflow.org/docs/latest/self-hosting/architecture/overview/
+  teaches: SDK、Tracking Server、Backend Store、Artifact Store 的分工
+  why: 对照 Lab 里生成的 SQLite 表看
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 6
+  type: docs
+  edition: oss
+  title: 生产环境 Tracing
+  url: https://mlflow.org/docs/latest/genai/tracing/prod-tracing/
+  teaches: 异步导出、队列、采样和轻量 SDK
+  why: 解释 Lab 第 5 步看到的现象
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 7
+  type: blog
+  edition: oss
+  title: MLflow 的 OpenTelemetry 支持
+  url: https://mlflow.org/blog/opentelemetry-tracing-support/
+  teaches: 用 OTLP 接入不依赖 MLflow SDK 的应用
+  why: 理解开放协议换来什么
+  access: open
+  minutes: 10
+  verification: read
+  checked: 2026-12-24
+- order: 8
+  type: docs
+  edition: oss
+  title: 自定义 code-based scorer
+  url: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/
+  teaches: scorer 能拿到哪些输入，返回什么
+  why: 把业务规则写成可回归的检查
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 9
+  type: docs
+  edition: oss
+  title: Evaluation Dataset
+  url: https://mlflow.org/docs/latest/genai/datasets/
+  teaches: 从线上 trace 积累测试集；需要 SQL backend
+  why: 评测质量主要取决于测试集
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 10
+  type: docs
+  edition: oss
+  title: 自动评测（线上打分）
+  url: https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/
+  teaches: LLM judge 如何对新 trace 抽样打分，哪些限制
+  why: 开源版与托管版差异最容易说错的地方
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 11
+  type: blog
+  edition: managed
+  title: coSTAR：Databricks 怎样测试自己的 Agent
+  url: https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things
+  teaches: 执行与打分分离、judge 也要校准、检查分层
+  why: 本清单里最值得精读的工程文章；结果数字是公司自报
+  access: open
+  minutes: 30
+  verification: read
+  checked: 2026-12-24
+- order: 12
+  type: video
+  edition: managed
+  title: How to Evaluate Healthcare AI Agents（Databricks Events）
+  url: https://www.youtube.com/watch?v=SmyNznsqClw
+  teaches: LLM judge 加人工反馈的评测流程
+  why: 官方活动频道的行业案例。只核对了标题和发布者，内容未看
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 13
+  type: video
+  edition: oss
+  title: MLflow 3.0, The Future of AI Agents（AAIF Live）
+  url: https://www.youtube.com/watch?v=ROlUmzOIQ6A
+  teaches: MLflow 3 面向 Agent 的定位
+  why: 只核对了标题和发布者，内容未看
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 14
+  type: video
+  edition: both
+  title: MLflow for LLM Evaluation, Tracing（Ram Vegiraju）
+  url: https://www.youtube.com/watch?v=t40lojHOry8
+  teaches: 第三方动手教程
+  why: 想看操作演示时用。只核对了标题和发布者，内容未看
+  access: open
+  minutes: null
+  verification: title-only
+  checked: 2026-12-24
+- order: 15
+  type: source
+  edition: oss
+  title: mlflow/mlflow（Apache-2.0）
+  url: https://github.com/mlflow/mlflow
+  teaches: 源码、issue 和贡献指南
+  why: L4 阅读与提 PR
+  access: open
+  minutes: 60
+  verification: read
+  checked: 2026-12-24
+- order: 16
+  type: docs
+  edition: managed
+  title: Databricks 上的 MLflow 3 GenAI 入门路径
+  url: https://docs.databricks.com/aws/en/mlflow3/genai/getting-started
+  teaches: 接入、排查、反馈、评测、监控五个阶段
+  why: 和开源流程对照，看平台多做了什么
+  access: open
+  minutes: 30
+  verification: read
+  checked: 2026-12-24
+- order: 17
+  type: docs
+  edition: managed
+  title: Trace 存入 Unity Catalog
+  url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog
+  teaches: OTel 格式的 Delta 表、权限和容量
+  why: 托管版最主要的架构差异
+  access: open
+  minutes: 15
+  verification: read
+  checked: 2026-12-24
+- order: 18
+  type: docs
+  edition: managed
+  title: 生产监控（Beta）
+  url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  teaches: 定时抽样打分、上限和费用来源
+  why: 了解线上评测的成本结构
+  access: open
+  minutes: 20
+  verification: read
+  checked: 2026-12-24
+- order: 19
+  type: trial
+  edition: managed
+  title: Databricks Free Edition
+  url: https://www.databricks.com/learn/free-edition
+  teaches: 免费体验托管版（可选）
+  why: 做完本地 Lab 后想看平台差异时再注册
+  access: free-account
+  minutes: 30
+  verification: read
+  checked: 2026-12-24
