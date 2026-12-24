@@ -1,11 +1,11 @@
 # H1–H6 证据记录
 
-只追加，不改写。原始判断见 [决策日志第 2 节](../../career-strategy/2026-12-24-us-masters-decision-journal.md)。
+只追加，不改写。原始判断见 [决策日志第 2 节](../../research/career-strategy/2026-12-24-us-masters-decision-journal.md)。
 
 ## 记录 1：2026-12-23
 
 ### H1：2027 Fall 可能是有利入场窗口
-- **支持**：新入学国际研究生 2023/24 至 2025/26 下降 36%（OD26）。Fall 2025 部分私立项目录取率上升，见[既有研究](../../market-trends/2027-us-masters-countercyclical-entry.md)。
+- **支持**：新入学国际研究生 2023/24 至 2025/26 下降 36%（OD26）。Fall 2025 部分私立项目录取率上升，见[既有研究](../../research/market-trends/2027-us-masters-countercyclical-entry.md)。
 - **反对**：较强 CS 系的硕士新生只降 10.3%（CRA-2025）。没有同一项目历年净学费数据。申请减少可能是因为学生预期就业变差。
 - **状态**：partially supported，置信度低。
 - **更新条件**：取得目标项目三年以上的录取率、奖学金和班级规模。
@@ -67,11 +67,11 @@ P1 依据是 2022 年后零增长预测优于趋势模型，且近 3 个月仍�
 | H4 | 四家 AI 基建公司 CapEx 三年增至 2.7 倍，员工 +3%。投资不等于招聘；无法区分岗位类型 | 不变 |
 | H6 | 奖学金 15% 到 25% 只改变约 $6,000 净现值；没有 co-op 使净现值减少约 $3.2 万；毕业后无美国工作为 −$13.8 万。结论依赖国内替代收入假设 | 由 not tested 改为 partially supported，置信度低到中 |
 
-新增可检验判断 P5、P6 见[归因框架](../../market-trends/cycle-intelligence/attribution-update.md)。
+新增可检验判断 P5、P6 见[归因框架](../../research/market-trends/cycle-intelligence/attribution-update.md)。
 
 ## 记录 3：2026-12-23，Phase 2
 
-以下为追加，不修改记录 1 与 2。本记录在合并前的 QA 中修正过美国地点过滤，数值已更新，见[修订记录](../../market-trends/cycle-intelligence/revision-log.md)。
+以下为追加，不修改记录 1 与 2。本记录在合并前的 QA 中修正过美国地点过滤，数值已更新，见[修订记录](../../research/market-trends/cycle-intelligence/revision-log.md)。
 
 | 假设 | 新增支持 | 新增反对 | 状态 |
 |---|---|---|---|

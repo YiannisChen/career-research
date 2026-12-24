@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/cycle-intelligence"      # git-ignored cache
 OUT = ROOT / "data/cycle-intelligence"
-CHARTS = ROOT / "market-trends/cycle-intelligence/charts"
+CHARTS = ROOT / "research/market-trends/cycle-intelligence/charts"
 
 # id: (concept, unit, freq, seasonal adj., population, transformation used, publication lag in months, storable, break notes)
 # Publication lag L means: at the end of month t the newest observation we allow is t-L.

@@ -3,7 +3,7 @@ import re, sys
 import pandas as pd
 from series import OUT, ROOT
 
-R = ROOT / "market-trends/cycle-intelligence"
+R = ROOT / "research/market-trends/cycle-intelligence"
 t = lambda n, **k: pd.read_csv(OUT / f"{n}.csv", **k)
 pct = lambda v, d=0: f"{'+' if v >= 0 else '−'}{abs(v):.{d}f}%"
 

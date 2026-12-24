@@ -1,4 +1,4 @@
-"""在 companies/*.md 的 <!-- jobs:公司名 --> 与 <!-- /jobs --> 之间写入实习岗位表，数据来自 data/jobs-intern.csv。"""
+"""在 research/companies/*.md 的 <!-- jobs:公司名 --> 与 <!-- /jobs --> 之间写入实习岗位表，数据来自 data/jobs-intern.csv。"""
 import csv, re, pathlib, collections
 J = collections.defaultdict(list)
 for r in csv.DictReader(open('data/jobs-intern.csv')): J[r['company']].append(r)
@@ -6,7 +6,7 @@ N = collections.Counter(r['company'] for f in ('data/jobs-new-grad.csv',) for r 
 E_ = collections.Counter(r['company'] for r in csv.DictReader(open('data/jobs-experienced-sample.csv')))
 c = lambda s: (s or 'Unknown').replace('|', '/').strip()
 seen = set()
-for p in sorted(pathlib.Path('companies').glob('*.md')):
+for p in sorted(pathlib.Path('research/companies').glob('*.md')):
     t = p.read_text()
     def f(m):
         ks = [k.strip() for k in m[1].split(',')]; seen.update(ks)

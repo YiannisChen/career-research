@@ -2,7 +2,7 @@
 import csv, json, re, sys, pathlib, collections
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
-GH = "https://github.com/YiannisChen/career-research/blob/claude/phase-1b-market-research/"
+GH = "https://github.com/YiannisChen/career-research/blob/main/"
 TODAY = "2026-12-22"
 load = lambda n: list(csv.DictReader(open(f"data/{n}.csv")))
 I, N, X = load("jobs-intern"), load("jobs-new-grad"), load("jobs-experienced-sample")
@@ -13,11 +13,11 @@ IDS = [c for c in IDS if c != "Cisco"] + ["Cisco"]  # 后来加入的公司排�
 CO = {c: f"CO-{i:03d}" for i, c in enumerate(IDS, 1)}
 SLUG = {"TikTok": "tiktok-bytedance", "ByteDance": "tiktok-bytedance"}
 def report(c):
-    p = f"companies/{SLUG.get(c, c.lower().replace(' ', '-'))}.md"
+    p = f"research/companies/{SLUG.get(c, c.lower().replace(' ', '-'))}.md"
     return p if pathlib.Path(p).exists() else None
 IND = dict(x.split("=") for x in """Netflix=Streaming, Ads;LinkedIn=Professional network, Ads;TikTok=Short video, Ads, Commerce;ByteDance=Consumer internet, AI, Cloud;MongoDB=Database;Datadog=Observability;Cloudflare=Network, Security, Edge compute;Rubrik=Data security;Palantir=Data and AI platform;Palo Alto Networks=Security;Stripe=Payments;Ramp=Corporate cards, Finance software;Coinbase=Crypto;Robinhood=Retail brokerage;DoorDash=Delivery marketplace;Uber=Mobility, Delivery;Pinterest=Social, Ads;Roblox=Games platform;Snap=Social, Ads, AR;Figma=Design software;Notion=Productivity software;Sierra=Customer service agents;Harvey=Legal AI;Together AI=AI cloud, Inference;Replit=AI coding platform;Waymo=Autonomous driving;Zoox=Autonomous driving;Anduril=Defense technology;Verkada=Physical security, IoT;Neuralink=Brain-computer interface;Abridge=Healthcare AI;Affirm=Consumer lending;Appian=Low-code platform;Benchling=Life science software;Block=Payments;C3 AI=Enterprise AI;Clay=Go-to-market software;Cohere=AI models;Cohesity=Data security;Crusoe=AI infrastructure;Duolingo=Education;Epic Games=Games, Engine;Expedia Group=Travel;Figure=Unknown;Gusto=Payroll;Hewlett Packard Enterprise=Servers, Networking;Hudson River Trading=Trading;Instacart=Grocery delivery;Intuit=Financial software;Lyft=Mobility;Modal=AI cloud;PayPal=Payments;Pure Storage=Storage;Qualcomm=Semiconductors;Rippling=HR and IT software;Sentry=Developer tools;Snorkel AI=AI data;Superhuman=Productivity software;Two Sigma=Trading;UiPath=Automation;Veeva=Life science software;Cisco=Networking, Security;Vercel=Developer cloud""".split(";"))
 SUB = {"LinkedIn": "Subsidiary of Microsoft", "Waymo": "Subsidiary of Alphabet", "Zoox": "Subsidiary of Amazon"}
-sec = pathlib.Path("sources/sec-financials.md").read_text().upper()
+sec = pathlib.Path("research/sources/sec-financials.md").read_text().upper()
 SECN = {"Block": "BLOCK, INC", "Instacart": "MAPLEBEAR", "Snap": "SNAP INC", "Uber": "UBER TECH", "Figma": "FIGMA", "Pure Storage": "EVERPURE"}
 def pub(c):
     if c in SUB: return SUB[c]
@@ -64,7 +64,7 @@ ws = sheet("P1B Skill Demand", ["Skill", f"Core Intern JDs (n={d['core']})", "Sh
   [[s, n, c / 100, byc.get(s, 0), rq.get(s, 0)] + [t.get(s, (0, 0))[1] for t in (SW, AI, NG, EX)] + ["tools/stats.py, 2026-12-22"] for s, n, c in d["skills_core"]], [30, 14, 12, 14, 18, 14, 14, 12, 16, 28])
 for row in ws.iter_rows(min_row=2):
     for i in (2, 4, 5, 6, 7, 8): row[i].number_format = "0%"
-t = pathlib.Path("sources/phase-1b-source-coverage.md").read_text().split("\n## "); rows = []
+t = pathlib.Path("research/sources/phase-1b-source-coverage.md").read_text().split("\n## "); rows = []
 for sec_ in t[1:]:
     title = re.sub(r"^\d+\. ", "", sec_.split("\n")[0])
     if title.startswith("主要偏差"): rows += [[title, x[1], x[2], ""] for x in re.finditer(r"\d+\. \*\*(.+?)\*\*(.*)", sec_)]; continue
