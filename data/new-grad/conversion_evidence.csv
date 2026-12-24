@@ -1,0 +1,14 @@
+id,type,company,date,statement,limit,url
+CV-01,行业调查,全行业,2026-04,"2024-25 实习班：平均 offer rate 71.8%，acceptance rate 88.3%，conversion rate 63.1%（284 家美国雇主）",不分行业；不是科技业,https://www.naceweb.org/research/reports/2026/2026-nace-internship-and-co-op-report-and-dashboard
+CV-02,行业调查,全行业,2025-08,"2024 实习班 offer rate 62%，当时为五年最低",不同年份样本不同,https://www.naceweb.org/talent-acquisition/internships/intern-offer-and-conversion-rates-fall-acceptances-rise
+CV-03,自报汇总,科技实习,2026-12,"Levels.fyi 页面称 56% 实习生拿到全职 offer",自选样本；口径与时间范围不明,https://www.levels.fyi/internships/
+CV-04,雇主官方,Datadog,2026-12,"FAQ：实习生毕业后可能加入全职；大部分全职 early career 同批是前实习生",是全职新人的来源构成，不是转正率,https://careers.datadoghq.com/early-careers/
+CV-05,雇主官方 JD,Capital One,2026-12,"实习生会被评估是否进入原团队全职",样本为 PhD 数据科学实习,https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Current-PhD---Data-Science-Internship---Summer-2027_R244287-1
+CV-06,雇主官方 JD,Veeva,2026-12,"实习表现好可进入 CDP 全职项目",咨询实习,https://jobs.lever.co/veeva/f7cea665-3f74-4f37-8e49-80e4d0805c3a
+CV-07,雇主官方 JD,Snowflake,2026-12,"实习后有全职或再次实习的通道",柏林岗位,https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8
+CV-08,雇主官方 JD,MongoDB,2026-12,"暑期结束时有可能拿到全职 offer",非工程实习,https://www.mongodb.com/careers/job/?gh_jid=8462940
+CV-09,雇主官方 JD,Stripe,2026-12,"表现好可能被考虑全职，需满足资格与招聘要求",高中实习页面引述大学实习政策,https://stripe.com/jobs/search?gh_jid=8241260
+CV-10,媒体,Amazon,2026-05,"计划 2026 年招 11,000 名软件工程实习生",没有转正数字,https://malaysia.news.yahoo.com/aws-ceo-dismisses-ai-job-090701714.html
+CV-11,媒体,Meta,2022-09,"暑期实习结束时不发 return offer，延到年底决定",周期早,https://www.inverse.com/input/culture/meta-didnt-give-its-interns-return-offers-they-vented-online
+CV-12,媒体,Meta,2023-01,"撤回少量全职 offer",人数公司未公布,https://techcrunch.com/2023/01/11/meta-rescinded-some-full-time-job-offers/
+CV-13,学校,Northeastern Khoury,2026-12,"雇主调查中 94% 表示愿意在毕业后雇用该学生（2024-25 研究生 co-op）",是意愿，不是转正率,https://www.khoury.northeastern.edu/graduate-co-ops/
