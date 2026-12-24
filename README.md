@@ -42,8 +42,9 @@ flowchart LR
 
 | 文档 | 回答的问题 |
 |---|---|
+| **[Career Thesis](CAREER-THESIS.md)**（先读） | 市场、兴趣、背景如何推出定位和路线 |
 | [导师摘要](docs/00-mentor-summary.md) | 关键判断是什么，需要导师判断什么 |
-| 1. [职业定位](docs/01-career-positioning.md) | 我是谁，为什么这样定位 |
+| 1. [职业定位](docs/01-career-positioning.md) | AI Systems 指什么，经历怎么讲 |
 | 2. [目标岗位](docs/02-target-roles.md) | 6 份真实 JD 在解决什么问题 |
 | 3. [技能与能力](docs/03-skills-capabilities.md) | 差什么，怎样证明补上了 |
 | 4. [项目路线](docs/04-project-roadmap.md) | 做什么项目，每月交付什么 |
@@ -53,6 +54,7 @@ flowchart LR
 
 | 目录 | 内容 |
 |---|---|
+| [CAREER-THESIS.md](CAREER-THESIS.md) | 职业主线：决策逻辑 |
 | [docs/](docs/00-mentor-summary.md) | 当前结论，唯一需要持续更新的部分 |
 | [research/](research/README.md) | 公司、产品、面试、宏观与来源证据，以及历史快照 |
 | [data/](data/README.md) | 岗位与宏观数据表 |
