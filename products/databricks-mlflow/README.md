@@ -14,6 +14,13 @@ target_level: L3
 labs: [lab.md]
 resources: resources.yaml
 verified_version: "3.19.0"
+official_url: https://mlflow.org/
+demo_url: https://demo.mlflow.org/#/experiments/1
+screenshots:
+  - file: images/trace-detail.png
+    caption: 写入超时后盲目重试，trace 里出现两个 grant_role
+  - file: images/evaluation-runs.png
+    caption: 同一批 8 个案例上 v1 与 v2 的评测结果
 checked: 2026-12-24
 ---
 
@@ -22,6 +29,29 @@ checked: 2026-12-24
 > Agent 出错时，最终回答可能看起来是对的。MLflow 让你看到中间每一步，把失败的案例攒成测试集，改完代码后用同一批案例证明没有变差。
 
 标注：**事实**有来源；**实测**是我在本地 3.19.0 上跑出来的；**推断**是判断。动手部分见 [Lab](lab.md)，约 3 小时。
+
+## 快速体验
+
+[官网](https://mlflow.org/) · [官方 Live Demo](https://demo.mlflow.org/#/experiments/1) · [本地 Lab](lab.md)
+
+| 顺序 | 做什么 | 时间（估计） |
+|---|---|---|
+| 1 | 看下面两张图 | 2 分钟 |
+| 2 | 打开 Live Demo，依次看 Traces、Evaluation runs、Prompts | 15 分钟 |
+| 3 | 想在本地改数据：`uvx mlflow demo`，它会启动带示例数据的 server | 5 分钟 |
+| 4 | 做 [Lab](lab.md) | 约 3 小时 |
+
+官网首页链接了这个 Live Demo。我的环境访问不了它，所以**没有亲自打开过**；`mlflow demo` 在 3.19.0 上启动成功（实测）。
+
+**Trace**：写入超时后重试，回答是 `granted`，实际写了两次。
+
+![MLflow trace 详情：permission_agent 下有一个报错的 grant_role 和一个重试成功的 grant_role，输出 writes 为 2](images/trace-detail.png)
+
+**Evaluation**：同一批案例，v1 是 0.75 和 0.625，v2 都是 1.0。
+
+![MLflow Evaluation runs 页面：v1 与 v2 两次评测的指标对比](images/evaluation-runs.png)
+
+截图来自本仓库 Lab 的本地运行（3.19.0，合成数据）。
 
 ## 1. 定位与核心功能
 
@@ -81,6 +111,7 @@ flowchart TD
 | 按 trace 采样 | 存储和打分成本下降 | 罕见故障可能正好没被采到 | [文档](https://mlflow.org/docs/latest/genai/tracing/prod-tracing/) |
 | span 内容整体存 JSON | schema 灵活，任意框架都能放 | 按内容检索和长期保留变难（推断） | 实测表结构 |
 | 执行与打分分离 | 改 scorer 不用重跑 Agent | trace 必须记全打分所需的字段 | [coSTAR](https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things) |
+| 指标只对“有分数的行”求均值 | 个别打分失败不会中断整次评测 | 4 个案例里 3 个没分数，mean 仍是 1.000；门槛只看 mean 会误放行 | 实测与源码 `genai/scorers/aggregation.py`，[gate.py](lab/gate.py) |
 | LLM judge | 能评开放回答 | 要花钱、有波动，judge 本身需要用专家样本校准 | 同上 |
 
 所以它**不能当审计日志**：采样和丢弃都是正常行为。需要“每一次写操作都有记录”时，要放在业务数据库的事务里（推断）。这正是[候选主项目](../../docs/04-project-roadmap.md)区分事件表和观测数据的原因。
@@ -154,30 +185,32 @@ API 和数据模型相同，代码可迁移（[官方 FAQ](https://learn.microso
 | 级别 | 做到什么 | 过关问题 |
 |---|---|---|
 | L1 | 读本页第 1、2 节 | MLflow 解决什么问题 |
-| L2 | 读第 3–7 节和资源 1、3、4 | 开源与托管差在哪；为什么它不是审计日志 |
+| L2 | 读第 3–7 节和资源 3、5、6 | 开源与托管差在哪；为什么它不是审计日志 |
 | L3 | 完成 [Lab](lab.md) | 为什么要读 trace 打分；丢 trace 怎么发现 |
 | L4 | 读源码，复现一个 issue 或提 PR | 导出路径在哪里可能丢数据 |
 
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 版本 | 学什么 | 为什么看 | 访问 |
-|---|---|---|---|---|---|
-| 1 | [LLM 与 Agent Tracing 总览](https://mlflow.org/docs/latest/genai/tracing/) | oss | trace 和 span 记录什么，有哪些接入方式 | 后面所有功能都建立在 trace 上 | 公开 |
-| 2 | [本仓库 Lab：权限申请 Agent](lab.md) | oss | 追踪、评测、发布门槛、存储结构、过载丢数据 | 读完总览就动手，再回头读架构会快很多 | 公开 |
-| 3 | [自托管架构总览](https://mlflow.org/docs/latest/self-hosting/architecture/overview/) | oss | SDK、Tracking Server、Backend Store、Artifact Store 的分工 | 对照 Lab 里生成的 SQLite 表看 | 公开 |
-| 4 | [生产环境 Tracing](https://mlflow.org/docs/latest/genai/tracing/prod-tracing/) | oss | 异步导出、队列、采样和轻量 SDK | 解释 Lab 第 5 步看到的现象 | 公开 |
-| 5 | [MLflow 的 OpenTelemetry 支持](https://mlflow.org/blog/opentelemetry-tracing-support/) | oss | 用 OTLP 接入不依赖 MLflow SDK 的应用 | 理解开放协议换来什么 | 公开 |
-| 6 | [自定义 code-based scorer](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/) | oss | scorer 能拿到哪些输入，返回什么 | 把业务规则写成可回归的检查 | 公开 |
-| 7 | [Evaluation Dataset](https://mlflow.org/docs/latest/genai/datasets/) | oss | 从线上 trace 积累测试集；需要 SQL backend | 评测质量主要取决于测试集 | 公开 |
-| 8 | [自动评测（线上打分）](https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/) | oss | LLM judge 如何对新 trace 抽样打分，哪些限制 | 开源版与托管版差异最容易说错的地方 | 公开 |
-| 9 | [coSTAR：Databricks 怎样测试自己的 Agent](https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things) | managed | 执行与打分分离、judge 也要校准、检查分层 | 本清单里最值得精读的工程文章；结果数字是公司自报 | 公开 |
-| 10 | [How to Evaluate Healthcare AI Agents（Databricks Events）](https://www.youtube.com/watch?v=SmyNznsqClw) | managed | LLM judge 加人工反馈的评测流程 | 官方活动频道的行业案例。只核对了标题和发布者，内容未看 | 公开 |
-| 11 | [MLflow 3.0, The Future of AI Agents（AAIF Live）](https://www.youtube.com/watch?v=ROlUmzOIQ6A) | oss | MLflow 3 面向 Agent 的定位 | 只核对了标题和发布者，内容未看 | 公开 |
-| 12 | [MLflow for LLM Evaluation, Tracing（Ram Vegiraju）](https://www.youtube.com/watch?v=t40lojHOry8) | both | 第三方动手教程 | 想看操作演示时用。只核对了标题和发布者，内容未看 | 公开 |
-| 13 | [mlflow/mlflow（Apache-2.0）](https://github.com/mlflow/mlflow) | oss | 源码、issue 和贡献指南 | L4 阅读与提 PR | 公开 |
-| 14 | [Databricks 上的 MLflow 3 GenAI 入门路径](https://docs.databricks.com/aws/en/mlflow3/genai/getting-started) | managed | 接入、排查、反馈、评测、监控五个阶段 | 和开源流程对照，看平台多做了什么 | 公开 |
-| 15 | [Trace 存入 Unity Catalog](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog) | managed | OTel 格式的 Delta 表、权限和容量 | 托管版最主要的架构差异 | 公开 |
-| 16 | [生产监控（Beta）](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring) | managed | 定时抽样打分、上限和费用来源 | 了解线上评测的成本结构 | 公开 |
-| 17 | [Databricks Free Edition](https://www.databricks.com/learn/free-edition) | managed | 免费体验托管版（可选） | 做完本地 Lab 后想看平台差异时再注册 | 免费账号 |
+| # | 资源 | 类型 | 版本 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [MLflow 官网](https://mlflow.org/) | product | oss | 产品包含哪些能力 | 五分钟建立整体印象 | 5 | 读过 | 公开 |
+| 2 | [官方 Live Demo](https://demo.mlflow.org/#/experiments/1) | demo | oss | 带示例数据的 trace、评测、issue 和 prompt 界面 | 不安装就能看到产品长什么样 | 15 | 未打开 | 公开 |
+| 3 | [LLM 与 Agent Tracing 总览](https://mlflow.org/docs/latest/genai/tracing/) | docs | oss | trace 和 span 记录什么，有哪些接入方式 | 后面所有功能都建立在 trace 上 | 20 | 读过 | 公开 |
+| 4 | [本仓库 Lab：权限申请 Agent](lab.md) | lab | oss | 追踪、评测、发布门槛、存储结构、过载丢数据 | 读完总览就动手，再回头读架构会快很多 | 180 | 亲手操作 | 公开 |
+| 5 | [自托管架构总览](https://mlflow.org/docs/latest/self-hosting/architecture/overview/) | architecture | oss | SDK、Tracking Server、Backend Store、Artifact Store 的分工 | 对照 Lab 里生成的 SQLite 表看 | 20 | 读过 | 公开 |
+| 6 | [生产环境 Tracing](https://mlflow.org/docs/latest/genai/tracing/prod-tracing/) | docs | oss | 异步导出、队列、采样和轻量 SDK | 解释 Lab 第 5 步看到的现象 | 20 | 读过 | 公开 |
+| 7 | [MLflow 的 OpenTelemetry 支持](https://mlflow.org/blog/opentelemetry-tracing-support/) | blog | oss | 用 OTLP 接入不依赖 MLflow SDK 的应用 | 理解开放协议换来什么 | 10 | 读过 | 公开 |
+| 8 | [自定义 code-based scorer](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/) | docs | oss | scorer 能拿到哪些输入，返回什么 | 把业务规则写成可回归的检查 | 20 | 读过 | 公开 |
+| 9 | [Evaluation Dataset](https://mlflow.org/docs/latest/genai/datasets/) | docs | oss | 从线上 trace 积累测试集；需要 SQL backend | 评测质量主要取决于测试集 | 15 | 读过 | 公开 |
+| 10 | [自动评测（线上打分）](https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/) | docs | oss | LLM judge 如何对新 trace 抽样打分，哪些限制 | 开源版与托管版差异最容易说错的地方 | 15 | 读过 | 公开 |
+| 11 | [coSTAR：Databricks 怎样测试自己的 Agent](https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things) | blog | managed | 执行与打分分离、judge 也要校准、检查分层 | 本清单里最值得精读的工程文章；结果数字是公司自报 | 30 | 读过 | 公开 |
+| 12 | [How to Evaluate Healthcare AI Agents（Databricks Events）](https://www.youtube.com/watch?v=SmyNznsqClw) | video | managed | LLM judge 加人工反馈的评测流程 | 官方活动频道的行业案例。只核对了标题和发布者，内容未看 | 未知 | 只看标题 | 公开 |
+| 13 | [MLflow 3.0, The Future of AI Agents（AAIF Live）](https://www.youtube.com/watch?v=ROlUmzOIQ6A) | video | oss | MLflow 3 面向 Agent 的定位 | 只核对了标题和发布者，内容未看 | 未知 | 只看标题 | 公开 |
+| 14 | [MLflow for LLM Evaluation, Tracing（Ram Vegiraju）](https://www.youtube.com/watch?v=t40lojHOry8) | video | both | 第三方动手教程 | 想看操作演示时用。只核对了标题和发布者，内容未看 | 未知 | 只看标题 | 公开 |
+| 15 | [mlflow/mlflow（Apache-2.0）](https://github.com/mlflow/mlflow) | source | oss | 源码、issue 和贡献指南 | L4 阅读与提 PR | 60 | 读过 | 公开 |
+| 16 | [Databricks 上的 MLflow 3 GenAI 入门路径](https://docs.databricks.com/aws/en/mlflow3/genai/getting-started) | docs | managed | 接入、排查、反馈、评测、监控五个阶段 | 和开源流程对照，看平台多做了什么 | 30 | 读过 | 公开 |
+| 17 | [Trace 存入 Unity Catalog](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog) | docs | managed | OTel 格式的 Delta 表、权限和容量 | 托管版最主要的架构差异 | 15 | 读过 | 公开 |
+| 18 | [生产监控（Beta）](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring) | docs | managed | 定时抽样打分、上限和费用来源 | 了解线上评测的成本结构 | 20 | 读过 | 公开 |
+| 19 | [Databricks Free Edition](https://www.databricks.com/learn/free-edition) | trial | managed | 免费体验托管版（可选） | 做完本地 Lab 后想看平台差异时再注册 | 30 | 读过 | 免费账号 |
 <!-- resources:end -->

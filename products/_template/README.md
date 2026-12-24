@@ -13,6 +13,9 @@ related_jobs: []
 target_level: L2
 labs: []
 resources: resources.yaml
+official_url: null
+demo_url: null
+screenshots: []
 checked: 2026-12-24
 ---
 
@@ -21,6 +24,15 @@ checked: 2026-12-24
 > 一段话：它解决什么问题。
 
 标注：**事实**有来源；**实测**是自己跑出来的；**推断**是判断。
+
+## 快速体验
+
+官网 · Live Demo 或 playground（没有就写明）
+
+| 顺序 | 做什么 | 时间（估计） |
+|---|---|---|
+
+真实 UI 截图，注明来源。没亲自打开过的入口要直接说明。
 
 ## 1. 定位与核心功能
 ## 2. 用户、问题与商业价值

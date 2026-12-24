@@ -17,6 +17,17 @@
 | L3 Hands-on | 用过产品或 API，完成实操 Lab |
 | L4 Engineering | 读源码、复现核心模块或向上游贡献 |
 
+## 快速体验原则
+
+每个产品页在第 1 节之前放 `## 快速体验`，让人几分钟内看到产品，让 agent 能从 front matter 直接取到入口：
+
+1. 官方产品页和官方 Live Demo 或 playground 链接；没有就写明没有。
+2. 真实 UI 截图（自己运行得到，或注明官方来源），放在 `images/`，只用合成数据；拿不到就写明原因，不用示意图冒充。
+3. 推荐的体验顺序和预计时间。
+4. 没有亲自打开过的入口要直接说明。
+
+front matter 的 `screenshots` 是 `file` 加 `caption` 的列表，可以为空 `[]`。
+
 ## 目录与 metadata 约定
 
 ```text
@@ -25,15 +36,26 @@ products/<slug>/
   resources.yaml  学习资源的唯一来源
   lab.md          实操：front matter + 步骤
   lab/            Lab 代码
+  images/         快速体验截图
 ```
 
 新产品从 [_template/](_template/README.md) 复制。字段：
 
 | 文件 | 必填字段 |
 |---|---|
-| 产品页 | `type` `id` `slug` `name` `company_id` `company` `category` `editions` `summary` `capabilities` `related_jobs` `target_level` `labs` `resources` `checked` |
+| 产品页 | `official_url` `demo_url`（没有写 `null`） `screenshots` `type` `id` `slug` `name` `company_id` `company` `category` `editions` `summary` `capabilities` `related_jobs` `target_level` `labs` `resources` `checked` |
 | Lab | `type` `id` `product_id` `title` `level` `hours` `cost` `account_required` `verified_on` `steps` |
-| 资源 | `order` `type` `edition` `title` `url` `teaches` `why` `access` `checked` |
+| 资源 | `order` `type` `edition` `title` `url` `teaches` `why` `access` `minutes` `verification` `checked` |
+
+资源字段取值：
+
+| 字段 | 取值 |
+|---|---|
+| `type` | `product` `demo` `docs` `architecture` `blog` `video` `lab` `source` `trial` |
+| `edition` | `oss` `managed` `both` |
+| `access` | `open` `free-account` `paid` |
+| `minutes` | 预计学习分钟数（估计值），未知写 `null` |
+| `verification` | `hands-on` 亲手操作过；`read` 读过页面内容；`title-only` 只核对标题与发布者；`link-only` 只确认链接可达；`unverified` 没能打开 |
 
 - `id` 沿用 Dashboard 的 `PRD-` 编号，不改不复用；Lab 为 `LAB-<产品 ID>-NN`。
 - `related_jobs` 只填 `data/jobs-*.csv` 里存在的 `job_id`；表外岗位写在正文并给链接。

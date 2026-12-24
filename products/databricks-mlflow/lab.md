@@ -9,7 +9,7 @@ cost: free
 account_required: false
 verified_version: "3.19.0"
 verified_on: 2026-12-24
-steps: [setup, trace, evaluate, storage, overload, otlp]
+steps: [setup, trace, evaluate, gate, storage, outage, overload, otlp]
 ---
 
 # Lab：追踪并评测一个权限申请 Agent
@@ -61,6 +61,16 @@ python evaluate.py v2 --gate   # 退出码 0
 | v2 | 1.000 | 1.000 | GATE PASSED |
 
 在 **Evaluation runs** 里比较两次运行。
+
+### 门槛为什么不能只看 mean
+
+MLflow 3.19.0 只对拿到分数的行求均值。scorer 抛异常、返回 `None` 或 `NaN`，或者应用本身报错，那一行就从分母里消失。实测：4 个案例只有 1 个有分数，`mean` 仍是 1.000。
+
+所以 [gate.py](lab/gate.py) 在证据缺失时一律拦截：案例数不对、缺 trace、任何一行没有有限的分数、有 scorer 或应用报错，最后才用全部案例算均值。`no_duplicate_write` 也一样：返回 `granted` 却找不到写入 span，算失败，不算“没有重复”。
+
+```bash
+python -m unittest test_gate     # 8 个测试，用临时 SQLite，不需要 server
+```
 
 **练习**：加一个案例（例如自己给自己审批高风险角色），让 v2 失败；先写期望结果，再改代码让它通过。
 
@@ -142,6 +152,7 @@ python inspect_db.py
 4. 队列满时为什么选择丢弃？什么业务不能接受？
 5. 开源版换成 Databricks 托管版，这个 Lab 的哪些部分不用改？
 6. 8 个案例的 1.000 能证明什么，不能证明什么？
+7. 哪些“没有数据”的情况会让一个天真的门槛放行？
 
 ## 清理
 
