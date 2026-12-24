@@ -2,6 +2,7 @@
 #   python3 tools/check_products.py --write
 # minutes = estimated study time; verified = ran | read | title-only
 - order: 1
+  id: RES-PRD-001-01
   type: blog
   edition: managed
   title: 从单体到 Lakebase 到 LTAP（Reynold Xin）
@@ -26,6 +27,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 4
+  id: RES-PRD-001-02
   type: paper
   edition: managed
   title: 'Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）'
@@ -37,6 +39,7 @@
   verification: read
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-001-03
   type: blog
   edition: managed
   title: Built on object storage, served from cache
@@ -48,6 +51,7 @@
   verification: read
   checked: 2026-12-24
 - order: 6
+  id: RES-PRD-001-04
   type: blog
   edition: managed
   title: 写入快 5 倍：去掉 full page writes
@@ -59,6 +63,7 @@
   verification: read
   checked: 2026-12-24
 - order: 7
+  id: RES-PRD-001-05
   type: docs
   edition: managed
   title: Branches
@@ -70,6 +75,7 @@
   verification: read
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-001-06
   type: docs
   edition: managed
   title: Point-in-time restore
@@ -81,6 +87,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-001-07
   type: docs
   edition: managed
   title: Scale to zero
@@ -92,6 +99,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-001-08
   type: docs
   edition: managed
   title: Autoscaling 默认化与 Provisioned 升级
@@ -103,6 +111,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-001-09
   type: docs
   edition: managed
   title: LTAP 总览与各能力状态
@@ -114,6 +123,7 @@
   verification: read
   checked: 2026-12-24
 - order: 12
+  id: RES-PRD-001-10
   type: docs
   edition: managed
   title: Synced tables
@@ -125,6 +135,7 @@
   verification: read
   checked: 2026-12-24
 - order: 13
+  id: RES-PRD-001-11
   type: docs
   edition: managed
   title: Agent state and memory
@@ -136,6 +147,7 @@
   verification: read
   checked: 2026-12-24
 - order: 14
+  id: RES-PRD-001-12
   type: blog
   edition: managed
   title: Ibotta 客户案例
@@ -147,6 +159,7 @@
   verification: read
   checked: 2026-12-24
 - order: 15
+  id: RES-PRD-001-13
   type: video
   edition: managed
   title: 'Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）'
@@ -158,6 +171,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 16
+  id: RES-PRD-001-14
   type: video
   edition: managed
   title: Safe AI-Driven Development with Lakebase Branches（Databricks）
@@ -169,6 +183,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 17
+  id: RES-PRD-001-15
   type: source
   edition: oss
   title: neondatabase/neon（Apache-2.0）

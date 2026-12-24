@@ -1,0 +1,133 @@
+# Capabilities (transferable across companies and products). CAP-01..07 keep the meaning used in the Dashboard.
+# kind: fundamental = CS fundamentals (long-term training) | judgment = engineering judgment (long-term) | transferable = engineering capability built through projects
+# level: 1 aware, 2 can do with help, 3 independent, 4 under pressure and can explain trade-offs. start = self-assessment, to be recalibrated by the January 2027 baseline.
+- id: CAP-01
+  name: 限时独立编码
+  kind: fundamental
+  priority: P0
+  tags: []
+  start: "1–2"
+  target: "4"
+  why: 面试先过这一关，3 个主投岗里 2 个写明数据结构与算法
+  evidence: 连续 20 道陌生 Medium，至少 14 道在 30 分钟内完成
+  practice: 不用 AI，先写可行解，隔天重写
+- id: CAP-02
+  name: 写类、测试、应对需求变化
+  kind: fundamental
+  priority: P0
+  tags: []
+  start: "1–2"
+  target: "4"
+  why: 编码面常见形式是写小类再逐步加需求（早期面经研究）
+  evidence: 45 分钟写出小类、补测试并改一次需求
+  practice: rolling counter、KV store、LRU
+- id: CAP-03
+  name: 英文边写边讲
+  kind: fundamental
+  priority: P0
+  tags: []
+  start: "2"
+  target: "4"
+  why: 所有岗位的面试都用到；JD 表格不体现，但卡住任何一轮
+  evidence: 至少 6 次英文 mock 记录
+  practice: 每题口述假设、复杂度和测试
+- id: CAP-04
+  name: 调试与核验 AI 代码
+  kind: judgment
+  priority: P0
+  tags: []
+  start: "2"
+  target: "3–4"
+  why: 3 个主投岗都涉及测试或核验 AI 输出
+  evidence: 失败记录：AI 错在哪，怎样发现
+  practice: 先预测会坏在哪里，再运行
+- id: CAP-05
+  name: 可靠后端：幂等、并发与恢复
+  kind: transferable
+  priority: P1
+  tags: [reliability, agent-runtime, distributed-systems]
+  start: "2"
+  target: "3"
+  why: 主项目的核心；T4 标尺岗位直接考，支付、工作流、调度都用得上
+  evidence: 故障注入报告，重复副作用次数为可核对的数字
+  practice: 主项目 M1–M3
+- id: CAP-06
+  name: 系统设计与取舍
+  kind: judgment
+  priority: P1
+  tags: []
+  start: "1–2"
+  target: "3"
+  why: 2029 全职与实习项目深挖都要讲清放弃了什么
+  evidence: 两页设计文档，写明放弃的方案和原因
+  practice: 每个里程碑一份
+- id: CAP-07
+  name: 评测与回归
+  kind: transferable
+  priority: P1
+  tags: [evaluation]
+  start: "2–3"
+  target: "4"
+  why: 差异点而不是门槛；Catalyst 已有基础
+  evidence: 有基线、有失败分类、期望值独立于被测系统的回归测试
+  practice: 主项目 M4
+- id: CAP-08
+  name: 授权、身份与审计
+  kind: transferable
+  priority: P1
+  tags: [authorization]
+  start: "1"
+  target: "3"
+  why: JD 表格没有单列；来自定位和产品研究，企业 Agent 要改真实记录
+  evidence: 越权测试集，包含故意配错权限时应当失败的用例
+  practice: ServiceNow 概念 Lab、PostgreSQL 行级安全、主项目 M4
+- id: CAP-09
+  name: 可观测性与排障
+  kind: transferable
+  priority: P1
+  tags: [observability, tracing]
+  start: "1"
+  target: "3"
+  why: 6 份代表 JD 全部出现监控、排障或 on-call
+  evidence: 用一条 trace 和指标定位一次注入的故障
+  practice: 主项目接入 OpenTelemetry；MLflow Lab
+- id: CAP-10
+  name: 性能、延迟与成本
+  kind: transferable
+  priority: P2
+  tags: [performance]
+  start: "1"
+  target: "2–3"
+  why: 多为加分项，入职后深化
+  evidence: 一次压测与优化前后对比，写明环境和重复次数
+  practice: 主项目 M5
+- id: CAP-11
+  name: 数据建模与事务
+  kind: fundamental
+  priority: P1
+  tags: [data-modeling]
+  start: "2"
+  target: "3"
+  why: T1、T3、T4、T5 列为基本要求
+  evidence: 解释两种隔离级别下的一次异常，并用测试复现
+  practice: PostgreSQL 事务隔离、主项目 M1
+- id: CAP-12
+  name: 操作系统、网络与分布式基础
+  kind: fundamental
+  priority: P2
+  tags: [distributed-systems]
+  start: "Unknown"
+  target: "2–3"
+  why: 长期积累；上半年只学主项目用到的部分
+  evidence: 不看资料解释超时、部分失败、锁与 fencing
+  practice: OSTEP 并发章节、MIT 6.5840 选读
+- id: CAP-13
+  name: 检索与上下文权限
+  kind: transferable
+  priority: P2
+  tags: [retrieval]
+  start: "2"
+  target: "3"
+  why: 只在投 AI 产品方向时提权重；不再给 Catalyst 增加检索功能
+  evidence: 撤权后检索结果不再泄漏的测试
+  practice: Notion AI 概念 Lab；主项目扩展

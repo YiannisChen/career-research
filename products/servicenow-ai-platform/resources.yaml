@@ -1,5 +1,6 @@
 # 字段见 ../README.md
 - order: 1
+  id: RES-PRD-176-01
   type: product
   edition: managed
   title: "AI Agents 产品页"
@@ -11,6 +12,7 @@
   verification: read
   checked: 2026-12-24
 - order: 2
+  id: RES-PRD-176-02
   type: docs
   edition: managed
   title: "Skills 与 AI Agents 的选择和 assists（社区）"
@@ -22,6 +24,7 @@
   verification: read
   checked: 2026-12-24
 - order: 3
+  id: RES-PRD-176-03
   type: architecture
   edition: managed
   title: "AI Agents 构建、运行与治理指南（社区）"
@@ -33,6 +36,7 @@
   verification: read
   checked: 2026-12-24
 - order: 4
+  id: RES-PRD-176-04
   type: docs
   edition: managed
   title: "AI Agents 与 Skill Kit 的访问控制（社区）"
@@ -44,6 +48,7 @@
   verification: read
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-176-05
   type: docs
   edition: managed
   title: "Access Control Lists（官方文档）"
@@ -68,6 +73,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 7
+  id: RES-PRD-176-06
   type: blog
   edition: managed
   title: "BodySnatcher（CVE-2025-12420），AppOmni"
@@ -79,6 +85,7 @@
   verification: read
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-176-07
   type: blog
   edition: managed
   title: "AI Agent Studio 新界面（社区，含 UI 图）"
@@ -90,6 +97,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-176-08
   type: docs
   edition: managed
   title: "Agentic Evaluations（社区，含 UI 图）"
@@ -101,6 +109,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-176-09
   type: docs
   edition: managed
   title: "Agent 评测与排错指南（社区）"
@@ -112,6 +121,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-176-10
   type: video
   edition: managed
   title: "AI Agent Travel Request Demo (Part 1)，ServiceNow Fast"
@@ -123,6 +133,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 12
+  id: RES-PRD-176-11
   type: video
   edition: managed
   title: "AI Agent Travel Request Setup (Part 2)，ServiceNow Fast"
@@ -134,6 +145,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 13
+  id: RES-PRD-176-12
   type: source
   edition: managed
   title: "ServiceNow SDK：Building AI Agents"

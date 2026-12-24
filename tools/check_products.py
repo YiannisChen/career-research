@@ -10,7 +10,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = "type id slug name company_id company category editions summary capabilities related_jobs target_level labs resources official_url demo_url screenshots checked".split()
 LAB = "type id product_id title level hours cost account_required experience runs platforms verified_platforms verified_on steps".split()
-RESOURCE = "order type edition title url teaches why access minutes verification checked".split()
+RESOURCE = "id order type edition title url teaches why access minutes verification checked".split()
 ENUMS = {
     "type": set("product demo docs architecture blog paper video lab source trial".split()),
     "edition": {"oss", "managed", "both"},
@@ -84,6 +84,7 @@ def main():
         labs = {name: front_matter(d / name) for name in meta["labs"] if (d / name).exists()}
         for r in resources:
             if r["type"] not in PROGRESS:
+                ids.append(r["id"])
                 continue
             if r.get("experience") not in EXPERIENCE or not r.get("id"):
                 invalid.append(f"{d.name}: {r['title']} needs id and experience")

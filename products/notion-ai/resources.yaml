@@ -1,6 +1,7 @@
 # Single source for the learning resources of PRD-138. The table in README.md is generated:
 #   python3 tools/check_products.py --write
 - order: 1
+  id: RES-PRD-138-01
   type: product
   edition: managed
   title: "Notion AI 产品页"
@@ -12,6 +13,7 @@
   verification: read
   checked: 2026-12-24
 - order: 2
+  id: RES-PRD-138-02
   type: docs
   edition: managed
   title: "Custom Agents 共享与权限"
@@ -23,6 +25,7 @@
   verification: read
   checked: 2026-12-24
 - order: 3
+  id: RES-PRD-138-03
   type: docs
   edition: managed
   title: "Sharing & permissions"
@@ -47,6 +50,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-138-04
   type: video
   edition: managed
   title: "How to build a Custom Agent（Notion）"
@@ -58,6 +62,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 6
+  id: RES-PRD-138-05
   type: docs
   edition: managed
   title: "Custom Agents 帮助页"
@@ -69,6 +74,7 @@
   verification: read
   checked: 2026-12-24
 - order: 7
+  id: RES-PRD-138-06
   type: docs
   edition: managed
   title: "Notion Agent 的审批模式"
@@ -80,6 +86,7 @@
   verification: read
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-138-07
   type: docs
   edition: managed
   title: "Enterprise Search"
@@ -91,6 +98,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-138-08
   type: docs
   edition: managed
   title: "Slack AI connector"
@@ -102,6 +110,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-138-09
   type: docs
   edition: managed
   title: "Google Drive AI connector"
@@ -113,6 +122,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-138-10
   type: blog
   edition: managed
   title: "Two years of vector search at Notion"
@@ -124,6 +134,7 @@
   verification: read
   checked: 2026-12-24
 - order: 12
+  id: RES-PRD-138-11
   type: blog
   edition: managed
   title: "Inside Notion's upgraded model router, Auto"
@@ -135,6 +146,7 @@
   verification: read
   checked: 2026-12-24
 - order: 13
+  id: RES-PRD-138-12
   type: blog
   edition: managed
   title: "How we built security into Custom Agents"
@@ -146,6 +158,7 @@
   verification: read
   checked: 2026-12-24
 - order: 14
+  id: RES-PRD-138-13
   type: docs
   edition: managed
   title: "Notion 的 prompt injection 防护"
@@ -157,6 +170,7 @@
   verification: read
   checked: 2026-12-24
 - order: 15
+  id: RES-PRD-138-14
   type: blog
   edition: managed
   title: "Agents, rebuilt to do more for less"
@@ -168,6 +182,7 @@
   verification: read
   checked: 2026-12-24
 - order: 16
+  id: RES-PRD-138-15
   type: blog
   edition: managed
   title: "Latent Space：Notion 的 Token Town（访谈与转录）"
@@ -179,6 +194,7 @@
   verification: read
   checked: 2026-12-24
 - order: 17
+  id: RES-PRD-138-16
   type: video
   edition: managed
   title: "同一访谈的视频（Latent Space）"
@@ -190,6 +206,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 18
+  id: RES-PRD-138-17
   type: blog
   edition: managed
   title: "Notion hosted MCP server: an inside look"
@@ -201,6 +218,7 @@
   verification: read
   checked: 2026-12-24
 - order: 19
+  id: RES-PRD-138-18
   type: docs
   edition: managed
   title: "Notion MCP 安全实践"
@@ -212,6 +230,7 @@
   verification: read
   checked: 2026-12-24
 - order: 20
+  id: RES-PRD-138-19
   type: docs
   edition: managed
   title: "Workers 概览"
@@ -223,6 +242,7 @@
   verification: read
   checked: 2026-12-24
 - order: 21
+  id: RES-PRD-138-20
   type: docs
   edition: managed
   title: "Remote 的 IT help desk 案例"
@@ -234,6 +254,7 @@
   verification: read
   checked: 2026-12-24
 - order: 22
+  id: RES-PRD-138-21
   type: blog
   edition: managed
   title: "Braintrust：Notion 怎样做评测"
@@ -245,6 +266,7 @@
   verification: read
   checked: 2026-12-24
 - order: 23
+  id: RES-PRD-138-22
   type: docs
   edition: managed
   title: "Release notes"

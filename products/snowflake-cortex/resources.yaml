@@ -1,6 +1,7 @@
 # Single source for the learning resources of PRD-040. The table in README.md is generated:
 #   python3 tools/check_products.py --write
 - order: 1
+  id: RES-PRD-040-01
   type: docs
   edition: managed
   title: "Cortex Agents"
@@ -12,6 +13,7 @@
   verification: read
   checked: 2026-12-24
 - order: 2
+  id: RES-PRD-040-02
   type: docs
   edition: managed
   title: "访问控制与认证"
@@ -36,6 +38,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 4
+  id: RES-PRD-040-03
   type: architecture
   edition: managed
   title: "多租户：session attributes 与 fail-closed policy"
@@ -47,6 +50,7 @@
   verification: read
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-040-04
   type: docs
   edition: managed
   title: "Cortex Agent evaluations"
@@ -58,6 +62,7 @@
   verification: read
   checked: 2026-12-24
 - order: 6
+  id: RES-PRD-040-05
   type: docs
   edition: managed
   title: "监控 Cortex Agent 请求"
@@ -69,6 +74,7 @@
   verification: read
   checked: 2026-12-24
 - order: 7
+  id: RES-PRD-040-06
   type: architecture
   edition: managed
   title: "从“和数据对话”到可测试的 agent 规格"
@@ -80,6 +86,7 @@
   verification: read
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-040-07
   type: docs
   edition: managed
   title: "Cortex Analyst"
@@ -91,6 +98,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-040-08
   type: docs
   edition: managed
   title: "Cortex Search 总览"
@@ -102,6 +110,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-040-09
   type: docs
   edition: managed
   title: "Snowflake CoWork 总览"
@@ -113,6 +122,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-040-10
   type: docs
   edition: managed
   title: "官方指南：Cortex Agent Evaluations"
@@ -150,6 +160,7 @@
   verification: read
   checked: 2026-12-24
 - order: 14
+  id: RES-PRD-040-11
   type: blog
   edition: managed
   title: "CoWork 发布新闻稿（2026-06-02）"
@@ -161,6 +172,7 @@
   verification: read
   checked: 2026-12-24
 - order: 15
+  id: RES-PRD-040-12
   type: video
   edition: managed
   title: "Snowflake CoWork Is Here（YouTube）"
@@ -172,6 +184,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 16
+  id: RES-PRD-040-13
   type: video
   edition: managed
   title: "Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）"

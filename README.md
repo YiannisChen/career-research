@@ -46,9 +46,11 @@ flowchart LR
 | [导师摘要](docs/00-mentor-summary.md) | 关键判断是什么，需要导师判断什么 |
 | 1. [职业定位](docs/01-career-positioning.md) | AI Systems 指什么，经历怎么讲 |
 | 2. [目标岗位](docs/02-target-roles.md) | 6 份真实 JD 在解决什么问题 |
-| 3. [技能与能力](docs/03-skills-capabilities.md) | 差什么，怎样证明补上了 |
-| 4. [项目路线](docs/04-project-roadmap.md) | 做什么项目，每月交付什么 |
-| 5. [招聘策略](docs/05-recruiting-strategy.md) | 什么时候投哪里，何时调整 |
+| 3. [能力地图](docs/03-skills-capabilities.md) | 业务问题需要什么能力，先练哪个 |
+| 4. [产品知识库](products/README.md) | 这些问题在真实产品里长什么样 |
+| 5. [项目路线](docs/04-project-roadmap.md) | 做什么项目，每月交付什么 |
+| 6. [学习路线](docs/06-learning-roadmap.md) | 每个月学什么，怎样算过关 |
+| 7. [招聘策略](docs/05-recruiting-strategy.md) | 什么时候投哪里，何时调整 |
 
 ## 仓库结构
 
@@ -56,9 +58,10 @@ flowchart LR
 |---|---|
 | [CAREER-THESIS.md](CAREER-THESIS.md) | 职业主线：决策逻辑 |
 | [docs/](docs/00-mentor-summary.md) | 当前结论，唯一需要持续更新的部分 |
-| [products/](products/README.md) | 产品深度页、学习资源和实操 Lab（样板：MLflow） |
+| [products/](products/README.md) | 产品深度页、学习资源和实操 Lab |
+| [knowledge/](knowledge/README.md) | 岗位、产品、能力、资源、项目的结构化关系与稳定 ID |
 | [research/](research/README.md) | 公司、产品、面试、宏观与来源证据，以及历史快照 |
 | [data/](data/README.md) | 岗位与宏观数据表 |
 | tools/ | 数据脚本，用法见 [AGENTS.md](AGENTS.md) |
 
-主研究已于 2026-12-24 完成。之后只在 2028 周期岗位开放或出现面试反馈时更新 `docs/`。
+主研究已于 2026-12-24 完成。之后只在 2028 周期岗位开放或出现面试反馈时更新 `docs/` 和 `knowledge/`。

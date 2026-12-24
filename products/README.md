@@ -8,11 +8,13 @@
 | [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-174 | L3 | 已验收 |
 | [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-175 | L3 | 已验收 |
 | [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 已验收 |
-| [ServiceNow AI Platform](servicenow-ai-platform/README.md) | PRD-176 | L3 | 待验收 |
-| [Moveworks（ServiceNow）](servicenow-moveworks/README.md) | PRD-005 | L2 | 待验收 |
-| [Microsoft Foundry](microsoft-foundry/README.md) | PRD-019 | L3 | 待验收 |
-| [Notion AI](notion-ai/README.md) | PRD-138 | L3 | 待验收 |
-| [Snowflake Cortex](snowflake-cortex/README.md) | PRD-040 | L3 | 待验收 |
+| [ServiceNow AI Platform](servicenow-ai-platform/README.md) | PRD-176 | L3 | 已验收 |
+| [Moveworks（ServiceNow）](servicenow-moveworks/README.md) | PRD-005 | L2 | 已验收 |
+| [Microsoft Foundry](microsoft-foundry/README.md) | PRD-019 | L3 | 已验收 |
+| [Notion AI](notion-ai/README.md) | PRD-138 | L3 | 已验收 |
+| [Snowflake Cortex](snowflake-cortex/README.md) | PRD-040 | L3 | 已验收 |
+
+每个产品学到什么程度、哪些必修，见[学习路线](../docs/06-learning-roadmap.md#产品学到什么程度)。上表的“目标深度”是页面内容做到的深度，不是每个人都要学到的深度。
 
 ## 学习深度
 
@@ -61,7 +63,8 @@ products/<slug>/
 | `edition` | `oss` `managed` `both` |
 | `access` | `open` `free-account` `paid` |
 | `minutes` | 预计学习分钟数（估计值），未知写 `null` |
-| `id` `experience` | 只有 `demo` `trial` `lab` 需要，见下节 |
+| `id` | 稳定 ID：`demo` `trial` 用 `EXP-<产品 ID>-NN`，`lab` 用 Lab 的 `LAB-` ID，其余用 `RES-<产品 ID>-NN`；不改不复用 |
+| `experience` | 只有 `demo` `trial` `lab` 需要，见下节 |
 | `verification` | `hands-on` 亲手操作过；`read` 读过页面内容；`title-only` 只核对标题与发布者；`link-only` 只确认链接可达；`unverified` 没能打开 |
 
 ### 真实产品体验与概念实验

@@ -1,0 +1,11 @@
+# Tool and framework skills: replaceable, learned in weeks. SKL-01..08 keep the meaning used in the Dashboard.
+- {id: SKL-01, name: "Python，含 asyncio", priority: P0, capabilities: [CAP-01, CAP-02, CAP-05], start: "2", when: "现在起，面试主语言"}
+- {id: SKL-02, name: "PostgreSQL、事务、索引", priority: P1, capabilities: [CAP-11, CAP-05], start: "2", when: "主项目 M1"}
+- {id: SKL-03, name: "Docker、CI、一个云平台", priority: P1, capabilities: [CAP-04, CAP-09], start: "2", when: "CI 在 M1；云部署可删减"}
+- {id: SKL-04, name: "OpenTelemetry 与 metrics", priority: P1, capabilities: [CAP-09], start: "1", when: "主项目 M2–M3"}
+- {id: SKL-09, name: "LLM API、工具调用与结构化输出", priority: P1, capabilities: [CAP-05, CAP-07], start: "Unknown", when: "主项目 M1 起"}
+- {id: SKL-10, name: "MLflow tracing 与 evaluate", priority: P2, capabilities: [CAP-07, CAP-09], start: "Unknown", when: "做 MLflow Lab 时"}
+- {id: SKL-05, name: "Java", priority: P2, capabilities: [CAP-02], start: "2", when: "保持能读能改"}
+- {id: SKL-06, name: "PyTorch 与 ML 基础", priority: P2, capabilities: [CAP-10], start: "1–2", when: "决定投 MLE 或 ML Platform 时"}
+- {id: SKL-07, name: "Go / C++", priority: P3, capabilities: [CAP-12], start: "0–1", when: "目标岗位确定后"}
+- {id: SKL-08, name: "Spark / Iceberg", priority: P3, capabilities: [CAP-11], start: "0–1", when: "冲数据团队时"}

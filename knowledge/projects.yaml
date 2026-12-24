@@ -1,0 +1,28 @@
+# One main project. Narrative and design live in docs/04-project-roadmap.md; the milestone table there is generated from here.
+- id: PRJ-01
+  name: 可恢复、可审计的 Agent 执行服务
+  role: main
+  status: candidate
+  page: docs/04-project-roadmap.md
+  problems: [PROB-01, PROB-02, PROB-03, PROB-05]
+  milestones:
+    - {id: M0, month: 2027-01, name: 基线, done: 完成无 AI 编码基线；能白板讲清 Catalyst 的 run 与事件重放, capabilities: [CAP-01, CAP-03]}
+    - {id: M1, month: 2027-02, name: 单 worker, done: 两页设计文档；业务 API、事务、测试与 CI；记录朴素重试的重复执行次数作为基线, capabilities: [CAP-11, CAP-02, CAP-06]}
+    - {id: M2, month: 2027-03, name: 多 worker, done: lease、fencing、幂等、取消与超时可用, capabilities: [CAP-05, CAP-12]}
+    - {id: M3, month: 2027-04, name: 故障报告, done: 在步骤前、中、后随机终止 worker；给出重复副作用次数、恢复时间 p50/p95、误接管次数, capabilities: [CAP-05, CAP-09, CAP-04]}
+    - {id: M4, month: 2027-05, name: 权限与评测, done: 越权测试集；成功率、正确拒绝与错误拒绝、单次成本；小样本回归进入 CI, capabilities: [CAP-07, CAP-08]}
+    - {id: M5, month: 2027-06, name: 可投递, done: 一次压测与优化前后对比；README、演示、10 分钟英文讲解, capabilities: [CAP-10, CAP-03]}
+- id: PRJ-04
+  name: 多租户配额与公平性
+  role: extension
+  status: after-enrollment
+  page: docs/04-project-roadmap.md
+  problems: [PROB-04]
+  milestones: []
+- id: PRJ-05
+  name: 权限一致的企业检索
+  role: extension
+  status: after-enrollment
+  page: docs/04-project-roadmap.md
+  problems: [PROB-02]
+  milestones: []

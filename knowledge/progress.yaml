@@ -1,0 +1,11 @@
+# The person's own progress. Only the person adds entries; agents must not mark anything as done.
+# An agent running a Lab proves that the Lab works, not that the person has learned it.
+#
+# entry:
+#   - ref: LAB-PRD-003-01        # LAB-, EXP-, RES- id, milestone (PRJ-01/M1) or CAP- id
+#     status: in-progress        # in-progress | passed
+#     level: L3                  # L1-L4, omit for CAP-
+#     experience: product        # product | walkthrough | concept, copied from the lab or resource
+#     date: 2027-01-20
+#     evidence: <link or one line: what was done without help>   # required when status is passed
+entries: []

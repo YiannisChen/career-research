@@ -1,0 +1,85 @@
+# Learning plan, 2026-12-24 to 2027-06-30. docs/06-learning-roadmap.md is generated from this file.
+# hours_per_week is an assumption to be replaced after two weeks of real logging.
+hours_per_week: 20
+split: {独立编码与 mock（含英文）: 50, 主项目（含产品学习）: 30, Catalyst 与开源: 10, 申请材料: 10}
+# Which products to study and how far. core = required; elective = pick at most one before June.
+products:
+  - {id: PRD-003, tier: core, depth: L3, month: 2027-01, why: 免费、能真实使用产品，直接进主项目 M4}
+  - {id: PRD-174, tier: core, depth: L3, month: 2027-02, why: 恢复与幂等的边界，对应 M1–M2}
+  - {id: PRD-175, tier: core, depth: L2, month: 2027-03, why: T2 团队方向；并发冲突和重试，对应 M2}
+  - {id: PRD-176, tier: core, depth: L2, month: 2027-05, why: 最匹配岗位 T3；权限与审批，对应 M4}
+  - {id: PRD-001, tier: elective, depth: L2, month: null, why: 投 Databricks 或想深入数据系统时}
+  - {id: PRD-005, tier: elective, depth: L2, month: null, why: 面试 ServiceNow Agent 方向时}
+  - {id: PRD-138, tier: elective, depth: L2, month: null, why: 投 Notion、Glean 一类产品时}
+  - {id: PRD-040, tier: elective, depth: L2, month: null, why: 投 Snowflake 或数据产品时}
+  - {id: PRD-019, tier: elective, depth: L1, month: null, why: 投 Microsoft CoreAI 时升为 L2}
+months:
+  - month: 2026-12
+    label: 12 月下旬（准备）
+    coding: 装好本地环境，决定记录方式（计时、是否一次通过）
+    systems: 读 Career Thesis 和能力地图
+    agentic: 打开 MLflow Live Demo
+    refs: [EXP-PRD-003-01]
+    project: null
+    opensource: null
+    gate: [记录表建好]
+  - month: 2027-01
+    label: 1 月：基线
+    coding: 无 AI 基线测试；数组、哈希、双指针、栈；第 1 次英文 mock
+    systems: asyncio、pytest；事务隔离入门
+    agentic: MLflow Lab（L3）；复盘 Catalyst 的 run 与事件重放
+    refs: [RES-GEN-01, RES-GEN-02, RES-GEN-03, RES-GEN-04, RES-GEN-05, LAB-PRD-003-01]
+    project: M0
+    opensource: 读 MLflow 贡献指南，本地跑通测试
+    gate: [基线记录写明题数、通过数、用时, 不看资料白板讲清一次 Catalyst run]
+  - month: 2027-02
+    label: 2 月：单 worker
+    coding: 链表、树、堆；写类题 rolling counter；1 次 mock
+    systems: 幂等 API、超时与重试；第一个 CI
+    agentic: AgentCore（L2）与概念 Lab：状态丢失和重试
+    refs: [LAB-PRD-174-01, RES-GEN-06, RES-GEN-07, RES-GEN-09, RES-GEN-17, RES-GEN-19]
+    project: M1
+    opensource: 挑 3 个可复现的 tracing 或 evaluation issue
+    gate: [设计文档写明为什么不用 Temporal, 朴素重试的重复执行次数有记录]
+  - month: 2027-03
+    label: 3 月：多 worker
+    coding: 图、BFS/DFS；LRU、KV store；1 次 mock
+    systems: lease 与 fencing；分布式基础选读；写冲突与热点
+    agentic: Aurora DSQL（L2）读冲突规则，选做 Lab 的 conflict 和 retry
+    refs: [RES-GEN-08, RES-GEN-10, RES-GEN-11, LAB-PRD-175-01]
+    project: M2
+    opensource: 复现 1 个 issue
+    gate: [不看资料解释 lease 和 fencing 各防什么, 学校书面答复 May 2029 能否毕业]
+  - month: 2027-04
+    label: 4 月：故障报告
+    coding: 动态规划、区间；1 次 mock
+    systems: 四个黄金指标、OpenTelemetry
+    agentic: 故障注入：可靠性证据
+    refs: [RES-GEN-13, RES-GEN-14]
+    project: M3
+    opensource: 在 issue 里给出复现步骤或最小修复思路
+    gate: [故障报告含分母与环境, 检查 Medium 通过率；不稳定就把项目减半]
+  - month: 2027-05
+    label: 5 月：权限与评测
+    coding: 混合限时练习；2 次英文 mock
+    systems: 行级安全、审批与审计
+    agentic: ServiceNow 概念 Lab（L2）；越权与评测进 CI；Catalyst 只修正确拒答
+    refs: [LAB-PRD-176-01, RES-GEN-15, RES-GEN-16]
+    project: M4
+    opensource: 提交 1 个 PR（能否合并不由自己决定）
+    gate: [故意配错权限时测试会失败, 期望值独立于被测系统]
+  - month: 2027-06
+    label: 6 月：可投递
+    coding: 过关测试：20 道陌生 Medium；补到累计 6 次以上英文 mock
+    systems: 一次压测与优化；系统设计框架
+    agentic: 10 分钟英文讲解主项目；按投递方向最多选 1 个选修产品
+    refs: [RES-GEN-18]
+    project: M5
+    opensource: 跟进 PR 评审
+    gate: [20 道中至少 14 道在 30 分钟内完成, 一页简历每个数字有来源, 演示和英文讲解可现场进行]
+# How a level is proven. A level counts only when the person passes it without an agent doing the work.
+verification:
+  L1: 合上资料，用 2 分钟讲清产品解决什么问题
+  L2: 合上资料回答产品页“应能回答”的问题，画出架构并指出一个取舍
+  L3: 自己重做 Lab 关键步骤，改一处条件，运行前先写下预期结果；真实产品 L3 另需亲手用过产品本身
+  L4: 不看现成实现手写一个核心模块，或向上游提交 PR 并能解释评审意见
