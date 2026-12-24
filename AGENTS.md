@@ -3,7 +3,7 @@
 ## 先读什么
 
 1. [README.md](README.md)：目标、结论、下一步。
-2. `docs/00` 到 `docs/05`：**当前结论的唯一来源。** 与其他文件冲突时以 `docs/` 为准。
+2. [CAREER-THESIS.md](CAREER-THESIS.md) 与 `docs/00` 到 `docs/05`：**当前结论的唯一来源。** Thesis 管决策逻辑，`docs/` 管执行细节；与其他文件冲突时以它们为准。
 3. [research/README.md](research/README.md)：按问题查证据。不要通读，按索引取用。
 
 | 任务 | 去哪里 |

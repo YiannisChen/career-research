@@ -1,6 +1,6 @@
 # 导师摘要
 
-阅读约 3 分钟。目标是 2028 Summer Internship 与 2029 New Grad。
+阅读约 3 分钟。完整的决策逻辑见 [Career Thesis](../CAREER-THESIS.md)。目标是 2028 Summer Internship 与 2029 New Grad。
 
 ## 结论
 

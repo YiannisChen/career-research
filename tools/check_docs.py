@@ -1,8 +1,8 @@
 """Offline checks for the documentation. Run from anywhere: python3 tools/check_docs.py
 
 1. every relative link in every Markdown file resolves
-2. every JOB- id used in README.md and docs/ exists in data/jobs-*.csv
-3. headline figures in README.md and docs/ still match the data tables
+2. every JOB- id used in README.md, CAREER-THESIS.md and docs/ exists in data/jobs-*.csv
+3. headline figures in README.md, CAREER-THESIS.md and docs/ still match the data tables
 4. the two files frozen before the results were known are unchanged
 """
 import csv, hashlib, json, re, sys
@@ -46,7 +46,7 @@ def expected():
     ai_text = sum("LLM / GenAI" in r["skills"] or "Agents / tool use" in r["skills"] for r in entry)
     yield "README.md", f"{len(entry)} 个入门级岗位中，只有 {ai_title} 个标题带 AI、ML 或 Agent，但 {ai_text} 个"
     yield "docs/00-mentor-summary.md", f"{len(entry)} 个入门级岗位中，{ai_title} 个标题带 AI、ML 或 Agent，{ai_text} 个"
-    yield "docs/01-career-positioning.md", f"{len(entry)} 个入门级岗位中只有 {ai_title} 个标题带 AI、ML 或 Agent，但 {ai_text} 个"
+    yield "CAREER-THESIS.md", f"{len(entry)} 个入门级岗位中只有 {ai_title} 个标题带 AI、ML 或 Agent，但 {ai_text} 个"
     yield "docs/02-target-roles.md", f"{len(table('jobs-intern.csv'))} 份实习和 {len(new_grad)} 条 New Grad"
 
     level = {r["item"]: list(r.values())[2:] for r in table("new-grad/level_comparison.csv") if r["kind"] == "capability"}
@@ -65,7 +65,7 @@ def expected():
 
 
 def main():
-    pages = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]}
+    pages = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in [ROOT / "README.md", ROOT / "CAREER-THESIS.md", *sorted((ROOT / "docs").glob("*.md"))]}
     figures = list(expected())
     errors = [*broken_links(), *unknown_jobs(pages)]
     errors += [f"figure not found: {page}: {text}" for page, text in figures if text not in pages[page]]
