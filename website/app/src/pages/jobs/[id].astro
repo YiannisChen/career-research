@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { companyByName, db, placement, products, teamOf } from '../../lib/data';
 import { humanize } from '../../lib/markdown';
-import { known, levelLabel, list, statusLabel, teamName } from '../../lib/labels';
+import { known, levelLabel, list, teamName } from '../../lib/labels';
 import { relationToProduct } from '../../lib/relations';
 
 export function getStaticPaths() {
@@ -17,17 +17,18 @@ const skills = [['要求', job.skills_req], ['加分', job.skills_pref], ['职�
 const facts = [['学历', job.degree_group], ['毕业时间', job.grad], ['Sponsorship', job.sponsorship], ['薪资', job.pay]] as const;
 const unknown = facts.filter(([, v]) => !known(v)).map(([k]) => k);
 ---
-<Base title={`${job.title} · ${job.company}`} section="jobs">
-  <p class="small"><a href="/jobs" data-back>← Jobs</a></p>
+<Base title={`${job.title} · ${job.company}`} section="jobs" crumbs={[{ label: 'Jobs', href: '/jobs' }, { label: job.company }]}>
+  <article class="job-detail" data-job>
   <h1>{job.title}</h1>
-  <p class="muted">{company ? <a href={`/companies/${company.slug}`}>{job.company}</a> : job.company} · {levelLabel[job.level]} · {statusLabel[job.status]}</p>
+  <p class="muted">{company ? <a href={`/companies/${company.slug}`}>{job.company}</a> : job.company} · {levelLabel[job.level]} · {known(job.cycle) ? job.cycle : '招聘季未公开'}</p>
+  <p><span class:list={['tag', { good: job.status === 'Open' }]}>{job.status === 'Open' ? '开放中' : job.status === 'Closed' ? '历史记录 · 已关闭' : '状态未知'}</span> <span class="muted small">核对于 {job.accessed}</span></p>
+  {known(job.url) && <p><a class="button primary ext" href={job.url} target="_blank" rel="noopener noreferrer">招聘原页</a></p>}
   <h2>做什么</h2>
-  {known(job.duty) && <p>{humanize(job.duty)}</p>}
+  {known(job.duty) && job.duty !== '未标注' && <p>{humanize(job.duty)}</p>}
   <ul>
     {teamName(job.team) && <li>团队：{humanize(job.team)}</li>}
     {team && <li>业务位置：{team.basis === 'pool' ? '录用后匹配团队' : segment ? segment.name : team.name}</li>}
     {known(job.loc) && <li>地点：{job.loc}</li>}
-    {known(job.cycle) && <li>招聘季：{job.cycle}</li>}
   </ul>
   <h2>要什么</h2>
   {skills.map(([label, value]) => list(value).length > 0 && <p><strong>{label}</strong>：{list(value).join('、')}</p>)}
@@ -35,13 +36,15 @@ const unknown = facts.filter(([, v]) => !known(v)).map(([k]) => k);
   <h2>资格</h2>
   <ul>{facts.map(([label, value]) => known(value) && <li>{label}：{value}</li>)}</ul>
   {unknown.length > 0 && <p class="muted small">未公开：{unknown.join('、')}</p>}
-  <h2>练这些能力的产品</h2>
-  {related.length === 0 ? <p class="muted">还没整理。</p> : (
-    <ul class="rows">{related.map((p) => {
-      const r = relationToProduct(job, p);
-      return <li><a href={`/products/${p.slug}`}>{p.name}</a> <span class="relation">{r.label}</span> <span class="muted small">{placement(p.id)?.category.name}</span></li>;
-    })}</ul>
+  {related.length > 0 && (
+    <Fragment>
+      <h2>练这些能力的产品</h2>
+      <ul class="rows">{related.map((p) => {
+        const r = relationToProduct(job, p);
+        return <li><a href={`/products/${p.slug}`}>{p.name}</a> <span class="relation">{r.label}</span> <span class="muted small">{placement(p.id)?.category.name}</span></li>;
+      })}</ul>
+    </Fragment>
   )}
-  {known(job.url) && <p><a class="ext" href={job.url} target="_blank" rel="noopener noreferrer">原 JD</a></p>}
-  <details class="source-notes"><summary>来源与说明</summary><p>核对日期：{job.accessed}。岗位会下架，以招聘网站为准。</p></details>
+  <p class="muted small">这是整理后的要点，完整 JD 以招聘原页为准。岗位会下架。</p>
+  </article>
 </Base>

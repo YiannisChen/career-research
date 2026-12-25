@@ -1,0 +1,9 @@
+---
+import { DIRECTIONS } from '../lib/learning';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="tabs" aria-label="学习方向">
+  <a href="/learning" aria-current={!current ? 'page' : undefined}>全部</a>
+  {DIRECTIONS.map((d) => <a href={`/learning/${d.id}`} aria-current={current === d.id ? 'page' : undefined}>{d.name}</a>)}
+</nav>

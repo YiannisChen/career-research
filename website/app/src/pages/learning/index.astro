@@ -1,33 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { db } from '../../lib/data';
-import { humanize, idName } from '../../lib/markdown';
-import { priorityLabel } from '../../lib/labels';
-const { index } = db();
-const caps = Object.values(index.capabilities);
-const resource = (id: string) => ({ title: idName(id).text, url: index.resources[id]?.url });
+import DirectionTabs from '../../components/DirectionTabs.astro';
+import { DIRECTIONS, labs, libraryOf } from '../../lib/learning';
+const count = (d: (typeof DIRECTIONS)[number]) => libraryOf(d).reduce((n, g) => n + g.items.length, 0);
 ---
-<Base title="Learning" section="learning">
+<Base title="Learning" section="learning" wide>
   <h1>Learning</h1>
-  <p class="muted">这是推荐顺序，可以调整。本机进度记录还没做。</p>
-  <h2>路线</h2>
-  {index.roadmap.months.map((m) => (
-    <details>
-      <summary>{m.month} · {humanize(m.label)}</summary>
-      <ul>
-        {([['编码', m.coding], ['系统', m.systems], ['Agent', m.agentic], ['项目', m.project], ['开源', m.opensource]] as const).map(([k, v]) => v && <li>{k}：{humanize(v)}</li>)}
-        {m.gate?.length ? <li>过关：{m.gate.map(humanize).join('；')}</li> : null}
-      </ul>
-      {m.refs?.length ? <p class="small">资料：{m.refs.map((id, i) => { const r = resource(id); return <Fragment>{i > 0 && '、'}{r.url?.startsWith('http') ? <a class="ext" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}</Fragment>; })}</p> : null}
-    </details>
-  ))}
-  <h2>能力地图</h2>
-  {Object.entries(priorityLabel).map(([key, label]) => caps.some((c) => c.priority === key) && (
-    <Fragment>
-      <h3>{label}</h3>
-      <ul>{caps.filter((c) => c.priority === key).map((c) => <li><a href={`/learning/capabilities/${c.id}`}>{c.name}</a><span class="muted small"> {humanize(c.why)}</span></li>)}</ul>
-    </Fragment>
-  ))}
-  <h2>产品取舍</h2>
-  <ul>{index.roadmap.products.map((r) => index.products[r.id] && <li><a href={`/products/${index.products[r.id].slug}`}>{index.products[r.id].name}</a> <span class="tag">{r.tier === 'core' ? '必修' : '选修'}</span> <span class="muted small">{humanize(r.why)}</span></li>)}</ul>
+  <p class="muted">资料库。四个方向并行，还没有定学习顺序和时间分配，等和 Mac 老师聊完再定。</p>
+  <DirectionTabs />
+  <ul class="cards two">
+    {DIRECTIONS.map((d) => (
+      <li class="card feature">
+        <h3><a class="stretched" href={`/learning/${d.id}`}>{d.name}</a></h3>
+        <p class="muted">{d.note}</p>
+        <p class="counts"><span><b>{count(d)}</b> 条资料</span>{d.id === 'projects' && <span><b>{labs().length}</b> 个 Lab</span>}</p>
+      </li>
+    ))}
+  </ul>
+  <h2 id="labs">Hands-on Lab</h2>
+  <ul class="cards">
+    {labs().map(({ lab, product }) => (
+      <li class="card">
+        <h3><a class="stretched" href={`/products/${product.slug}/lab`}>{lab.title}</a></h3>
+        <p class="muted small">{product.name} · 约 {lab.hours} 小时 · {lab.cost === 'free' ? '免费' : '收费'} · {lab.account_required ? '需要账号' : '不需要账号'}{lab.experience === 'concept' ? ' · 本地概念实验' : ''}</p>
+      </li>
+    ))}
+  </ul>
 </Base>

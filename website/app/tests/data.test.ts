@@ -3,6 +3,7 @@ import { parse } from 'csv-parse/sync';
 import { db, briefProducts, companies, products, readRepo } from '../src/lib/data';
 import { createMarkdown, humanize, resolveHref } from '../src/lib/markdown';
 import { relationToProduct } from '../src/lib/relations';
+import { linkEntities, profileOf } from '../src/lib/profile';
 import { assertChapters, validateIndex } from '../src/lib/validate';
 
 const product = (slug: string) => products().find((p) => p.slug === slug)!;
@@ -67,5 +68,21 @@ describe('text for readers', () => {
     const html = createMarkdown('README.md').render('```mermaid\nflowchart LR\n  A --> B\n```');
     expect(html).toContain('<svg');
     expect(html).not.toContain('fonts.googleapis');
+  });
+});
+
+describe('company profiles come from the reports', () => {
+  it('finds how every company makes money, its moat and its competitors', () => {
+    for (const c of companies()) {
+      const p = profileOf(c);
+      expect(p.money.length + p.payers.length + (p.lines?.rows.length ?? 0), c.slug).toBeGreaterThan(0);
+      expect(p.moat.length, c.slug).toBeGreaterThan(0);
+      expect(p.rivals.length + (p.rivalTable?.rows.length ?? 0), c.slug).toBeGreaterThan(0);
+    }
+  });
+  it('links named competitors once and leaves existing links alone', () => {
+    const html = linkEntities('<a href="x">Snowflake</a>、Snowflake、Snowflake、Databricks', 'databricks');
+    expect(html.match(/companies\/snowflake/g)).toHaveLength(1);
+    expect(html).not.toContain('companies/databricks');
   });
 });

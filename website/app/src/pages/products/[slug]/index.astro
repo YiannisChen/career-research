@@ -1,8 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import DeepProduct from '../../../components/DeepProduct.astro';
 import Overview from '../../../components/product/Overview.astro';
-import { briefProducts, db, MODULAR, products } from '../../../lib/data';
+import { briefProducts, db, products } from '../../../lib/data';
 
 export function getStaticPaths() {
   return [
@@ -14,7 +13,7 @@ const { deep, brief } = Astro.props;
 const { index } = db();
 const company = brief && index.companies[brief.segment.company_id];
 ---
-{deep ? (MODULAR.includes(deep.slug) ? <Overview product={deep} /> : <DeepProduct product={deep} />) : (
+{deep ? <Overview product={deep} /> : (
   <Base title={brief!.name} section="products">
     <p class="small muted"><a href={`/companies/${company!.slug}`}>{company!.name}</a> › <a href={`/companies/${company!.slug}/business#${brief!.segment.slug}`}>{brief!.segment.name}</a> › {brief!.category.name}</p>
     <h1>{brief!.name}</h1>

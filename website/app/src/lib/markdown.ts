@@ -10,7 +10,6 @@ const RESEARCH: Record<string, string> = {
   'docs/02-target-roles.md': 'target-roles',
   'docs/03-skills-capabilities.md': 'skills',
   'docs/04-project-roadmap.md': 'projects',
-  'docs/06-learning-roadmap.md': 'learning-roadmap',
   'docs/05-recruiting-strategy.md': 'recruiting',
   'research/market-trends/2029-new-grad-outlook.md': '2029-outlook',
   'research/market-trends/2027-us-masters-countercyclical-entry.md': '2027-entry',

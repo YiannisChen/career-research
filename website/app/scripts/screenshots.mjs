@@ -6,20 +6,10 @@ const [out, base = 'http://localhost:4322'] = process.argv.slice(2);
 if (!out) throw new Error('用法：node scripts/screenshots.mjs <输出目录> [地址]');
 
 const PAGES = [
-  ['companies', '/companies'],
-  ['companies-list', '/companies?view=list'],
-  ['amazon', '/companies/amazon'],
-  ['amazon-business', '/companies/amazon/business'],
-  ['amazon-competitors', '/companies/amazon/competitors'],
-  ['amazon-products', '/companies/amazon/products'],
-  ['amazon-resources', '/companies/amazon/resources'],
-  ['agentcore', '/products/aws-bedrock-agentcore'],
-  ['agentcore-architecture', '/products/aws-bedrock-agentcore/architecture'],
-  ['agentcore-careers', '/products/aws-bedrock-agentcore/careers'],
-  ['dsql', '/products/amazon-aurora-dsql'],
-  ['dsql-competitors', '/products/amazon-aurora-dsql/competitors'],
-  ['dsql-resources', '/products/amazon-aurora-dsql/resources'],
-  ['jobs', '/jobs'],
+  ['companies', '/companies'], ['amazon', '/companies/amazon'], ['databricks', '/companies/databricks'], ['databricks-products', '/companies/databricks/products'],
+  ['databricks-competitors', '/companies/databricks/competitors'], ['stripe', '/companies/stripe'], ['google-business', '/companies/google/business'],
+  ['agentcore', '/products/aws-bedrock-agentcore'], ['lakebase', '/products/databricks-lakebase'], ['products', '/products'], ['jobs', '/jobs'],
+  ['learning', '/learning'], ['learning-projects', '/learning/projects'], ['strategy', '/strategy'],
 ];
 
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -32,15 +22,22 @@ for (const [name, url] of PAGES) {
   await page.screenshot({ path: `${out}/${name}.png` });
 }
 await page.setViewportSize({ width: 390, height: 844 });
-for (const [name, url] of [['m-companies', '/companies'], ['m-agentcore', '/products/aws-bedrock-agentcore'], ['m-jobs', '/jobs']]) {
+for (const [name, url] of [['m-companies', '/companies'], ['m-agentcore', '/products/aws-bedrock-agentcore'], ['m-jobs', '/jobs'], ['m-strategy', '/strategy'], ['m-databricks', '/companies/databricks']]) {
   await page.goto(base + url, { waitUntil: 'networkidle' });
   await page.screenshot({ path: `${out}/${name}.png` });
 }
 await page.setViewportSize({ width: 1440, height: 900 });
 await page.emulateMedia({ colorScheme: 'dark' });
-for (const [name, url] of [['dark-amazon', '/companies/amazon'], ['dark-jobs', '/jobs']]) {
+for (const [name, url] of [['dark-amazon', '/companies/amazon'], ['dark-jobs', '/jobs'], ['dark-strategy', '/strategy']]) {
   await page.goto(base + url, { waitUntil: 'networkidle' });
   await page.screenshot({ path: `${out}/${name}.png` });
 }
+await page.emulateMedia({ colorScheme: 'light' });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(base + '/jobs', { waitUntil: 'networkidle' });
+await page.locator('[data-item]:visible a.title').first().click();
+await page.locator('dialog.drawer [data-job]').waitFor();
+await page.waitForTimeout(1200);
+await page.screenshot({ path: `${out}/jobs-preview.png` });
 console.log(errors.length ? errors : 'no console errors');
 await browser.close();

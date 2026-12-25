@@ -86,4 +86,43 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-back]').forEach((a) =>
       history.back();
     }
   }));
+// Jumping from one company, product or role to another keeps the current one open in its tab.
+// Tabs inside one entity, top navigation, breadcrumbs, sidebars and directory lists stay in place.
+const entity = (path: string) => /^\/(companies|products|compare)\/([^/]+)/.exec(path)?.slice(1, 3).join('/');
+const context = entity(location.pathname) ?? /^\/(jobs\/[^/]+|strategy|research|learning)/.exec(location.pathname)?.[1];
+if (context) {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')) {
+    if (a.closest('.crumbs, .sidenav, .tabs')) continue;
+    // A lab or reading list opened from the library is part of the same reading.
+    if (context === 'learning' && /\/(lab|resources)$/.test(a.pathname)) continue;
+    const to = entity(a.pathname);
+    if (to && to !== context) { a.target = '_blank'; a.rel = 'noopener'; }
+  }
+}
+
+// A role previews in a side panel. Modified clicks and new tabs behave as the browser normally does.
+const drawer = document.querySelector<HTMLDialogElement>('.drawer')!;
+const panel = drawer.querySelector('.drawer-body')!;
+let wanted = '';
+document.addEventListener('click', async (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/jobs/"]');
+  if (!a || a.target === '_blank' && !a.closest('main') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.closest('.drawer, .crumbs, .topbar') || !/^\/jobs\/[^/]+\/?$/.test(a.pathname)) return;
+  e.preventDefault();
+  const href = (wanted = a.pathname);
+  try {
+    const page = new DOMParser().parseFromString(await (await fetch(href)).text(), 'text/html');
+    const detail = page.querySelector('[data-job]');
+    if (!detail) throw new Error('no job');
+    if (wanted !== href) return;
+    for (const link of detail.querySelectorAll('a')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    panel.replaceChildren(document.adoptNode(detail));
+    drawer.querySelector<HTMLAnchorElement>('[data-full]')!.href = href;
+    if (!drawer.open) drawer.showModal();
+    drawer.scrollTop = 0;
+  } catch {
+    location.href = href;
+  }
+});
+drawer.addEventListener('click', (e) => { if (e.target === drawer || (e.target as Element).closest('[data-close]')) drawer.close(); });
 export {};

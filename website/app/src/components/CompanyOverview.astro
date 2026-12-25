@@ -3,8 +3,8 @@ import { db, financialsOf, jobsOf, productsOf, segmentsOf } from '../lib/data';
 import { byStatus } from '../lib/labels';
 import type { Company } from '../lib/types';
 
-interface Props { company: Company; headline: string }
-const { company, headline } = Astro.props;
+interface Props { company: Company }
+const { company } = Astro.props;
 const segments = segmentsOf(company.id);
 const deep = productsOf(company.id);
 const jobs = jobsOf(company.name).sort(byStatus);
@@ -34,7 +34,6 @@ if (money) {
   ] });
 }
 ---
-{!money && <div set:html={headline} />}
 {money && (
   <Fragment>
   <dl class="stats">
@@ -61,6 +60,7 @@ if (money) {
         <p><strong>{s.revenue_model}</strong></p>
         <p class="small">护城河：{s.moat}</p>
         <ul class="chip-links">{[...items.filter((p) => p.id), ...items.filter((p) => !p.id)].slice(0, 5).map((p) => <li><a class:list={{ deep: p.id }} href={`/products/${p.slug}`}>{p.name}</a></li>)}</ul>
+        <p class="small muted">主要对手：{s.competitors.join('、')}</p>
       </li>
     );
   })}
@@ -73,5 +73,7 @@ if (money) {
 </div>
 <div class="actions">
   <a class="button" href={`${base}/jobs`}>开放实习 {open('Intern').length} · New Grad {open('New Grad').length} →</a>
-  <a class="button" href={`${base}/report`}>完整研究报告 →</a>
+  <a class="button" href={`${base}/competitors`}>竞争对手 →</a>
+  {company.site && <a class="button ext" href={company.site} target="_blank" rel="noopener noreferrer">官方网站</a>}
+  <a class="button quiet" href={`${base}/report`}>完整研究报告</a>
 </div>

@@ -1,4 +1,4 @@
-import { db, frontMatter, placement, readRepo, roadmapTier } from './data';
+import { db, frontMatter, placement, readRepo } from './data';
 import { createMarkdown } from './markdown';
 import { picks } from './labels';
 import { relationToProduct } from './relations';
@@ -29,15 +29,14 @@ export function productContext(p: Product) {
     related: (p.related_jobs ?? []).flatMap((id) => jobById.get(id) ?? []).map((job) => ({ job, relation: relationToProduct(job, p) })),
     comparisons: Object.values(index.comparisons).filter((c) => c.source_page === p.page),
     at: placement(p.id),
-    tier: roadmapTier(p.id),
   };
 }
 
 export const moduleTabs = (slug: string, hasLab: boolean) => [
   { id: '', label: 'Overview' },
-  { id: 'architecture', label: 'Architecture & Engineering' },
-  { id: 'competitors', label: 'Competitors' },
-  { id: 'resources', label: 'Learning Resources' },
+  { id: 'architecture', label: '架构与难点' },
+  { id: 'competitors', label: '竞品与取舍' },
+  { id: 'resources', label: hasLab ? '资料与 Lab' : '资料' },
   ...(hasLab ? [{ id: 'lab', label: 'Hands-on Lab' }] : []),
-  { id: 'careers', label: 'Related Careers' },
+  { id: 'careers', label: '相关岗位' },
 ].map((t) => ({ ...t, href: t.id ? `/products/${slug}/${t.id}` : `/products/${slug}` }));

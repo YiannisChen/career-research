@@ -3,7 +3,6 @@ import type { Job, Resource } from './types';
 export const statusLabel = { Open: '开放中', Closed: '已关闭', Unknown: '状态未知' } as const;
 export const levelLabel = { Intern: '实习', 'New Grad': 'New Grad' } as const;
 export const tierLabel = { intro: '入门', advanced: '进阶', deep: '深度研究' } as const;
-export const priorityLabel: Record<string, string> = { P0: '现在练', P1: '随项目练', P2: '按方向加深', P3: '暂不投入' };
 export const typeLabel: Record<string, string> = {
   docs: '文档', product: '产品页', paper: '论文', source: '源码', video: '视频', blog: '博客',
   lab: 'Lab', trial: '试用', demo: '演示', walkthrough: '导览', architecture: '架构文章', course: '课程', book: '书', repo: '源码',

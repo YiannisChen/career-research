@@ -1,9 +1,0 @@
----
-import Base from '../../layouts/Base.astro';
-import { db } from '../../lib/data';
----
-<Base title="比较" section="companies">
-  <h1>比较</h1>
-  <p>公司并排比较还没做。现在可以看这两张产品比较表：</p>
-  <ul>{Object.values(db().index.comparisons).map((c) => <li><a href={`/compare/${c.slug}`}>{c.title}</a></li>)}</ul>
-</Base>

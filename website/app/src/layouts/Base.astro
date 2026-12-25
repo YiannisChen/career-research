@@ -20,9 +20,9 @@ const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Job
 <body>
   <header class="topbar">
     <a class="brand" href="/companies">Career Research</a>
-    {nav.map(([id, label]) => <a href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>)}
+    <nav aria-label="主导航">{nav.map(([id, label]) => <a href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>)}</nav>
     <div class="right">
-      <a href="/research" aria-current={section === 'research' ? 'page' : undefined}>Research &amp; Strategy</a>
+      <a class="secondary" href="/strategy" aria-current={section === 'strategy' ? 'page' : undefined}>Strategy</a>
       <button type="button" data-theme-toggle aria-label="切换深浅主题">◐</button>
     </div>
   </header>
@@ -45,6 +45,7 @@ const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Job
     {toc.length > 0 && <nav class="toc" aria-label="本页目录"><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
   </div>
   <dialog class="lightbox" aria-label="放大查看"><button type="button" data-close>关闭 ✕</button><div></div></dialog>
+  <dialog class="drawer" aria-label="职位预览"><div class="drawer-bar"><a class="ext small" target="_blank" rel="noopener" data-full>单独打开</a><button type="button" data-close>关闭 ✕</button></div><div class="drawer-body"></div></dialog>
   <script>import '../scripts/site'; import '../scripts/list';</script>
 </body>
 </html>

@@ -24,3 +24,16 @@
 - Amazon 增加 Competitors 标签，完整研究报告移到 `/companies/amazon/report`。
 - 公司目录支持搜索、行业筛选、卡片与列表视图；行业分类在 `knowledge/companies.yaml` 的 `industry`，财务图表数据在 `knowledge/financials.yaml`。
 - 公司图标来自 [simple-icons](https://simpleicons.org/) 和各公司官网 favicon（来源见 `app/public/assets/logos/sources.json`），视频缩略图来自 YouTube。图标与商标归各公司所有。
+
+## 2026-12-25 信息架构调整
+
+以本节为准，前文与之冲突的部分是早期设计。
+
+- 导航：Companies（默认入口）、Products、Jobs、Learning，Strategy 为次要入口。去掉了搜索和公司比较两个占位页。
+- 公司页统一为 Overview、Business、Products、Competitors、Jobs、Resources。内容在构建时从公司报告切分（`app/src/lib/profile.ts`），不另存一份。
+- 9 个产品页用同一套模块结构。
+- Jobs 点击岗位在侧边预览；Cmd/Ctrl 点击仍开新标签页。
+- Learning 是按四个方向分的资料库，不再显示按月路线和必修/选修。
+- Strategy 由 `CAREER-THESIS.md` 的章节组成，不含月度安排。
+- 公司、产品、岗位之间的跳转开新标签页；导航、同一实体内的 Tab 和列表进详情在当前页。
+- `knowledge/companies.yaml` 增加 `site`（官网）和 `blog`（只收了脚本访问返回 200 的链接）。

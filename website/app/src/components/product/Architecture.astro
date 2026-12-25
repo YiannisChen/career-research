@@ -6,10 +6,9 @@ interface Props { product: Product }
 const { product: p } = Astro.props;
 const x = productContext(p);
 const [arch, more] = x.md.split(x.chapter(4).body, 'mermaid');
-const toc = [{ id: 'diagram', label: x.title(4) }, { id: 'flow', label: x.title(3) }, { id: 'tradeoffs', label: 'Engineering Trade-offs' }];
+const toc = [{ id: 'diagram', label: x.title(4) }, { id: 'tradeoffs', label: x.title(5) }];
 ---
 <Shell product={p} module="architecture" toc={toc}>
   <section id="diagram"><h2>{x.title(4)}</h2><div set:html={arch} /><div set:html={more} /></section>
-  <section id="flow"><h2>{x.title(3)}</h2><div set:html={x.html(3)} /></section>
-  <section id="tradeoffs"><h2>Engineering Trade-offs</h2><div set:html={x.html(5)} /></section>
+  <section id="tradeoffs"><h2>{x.title(5)}</h2><div set:html={x.html(5)} /></section>
 </Shell>

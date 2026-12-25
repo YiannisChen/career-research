@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Logo from '../Logo.astro';
 import ProductNav from '../ProductNav.astro';
-import { db, GITHUB, placement, roadmapTier } from '../../lib/data';
+import { db, GITHUB, placement } from '../../lib/data';
 import { moduleTabs } from '../../lib/product';
 import type { Product } from '../../lib/types';
 
@@ -14,7 +14,6 @@ const at = placement(p.id);
 const hasLab = Object.values(index.labs).some((l) => l.product_id === p.id && l.page.endsWith('/lab.md'));
 const tabs = moduleTabs(p.slug, hasLab);
 const tab = tabs.find((t) => t.id === module)!;
-const tier = roadmapTier(p.id);
 ---
 <Base title={module ? `${p.name} · ${tab.label}` : p.name} section="products" description={p.summary} toc={toc}
   crumbs={[
@@ -27,7 +26,7 @@ const tier = roadmapTier(p.id);
   <header class="page-head">
     <Logo slug={company.slug} name={company.name} size={52} />
     <div>
-      <h1>{p.name} {tier && <span class="tag accent">{tier}</span>}</h1>
+      <h1>{p.name}</h1>
       <p>{p.summary}</p>
     </div>
   </header>

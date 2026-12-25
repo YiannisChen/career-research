@@ -16,8 +16,8 @@ const { intro, sections } = splitSections(text.replace(/^#\s+.+\n/m, ''));
 const rendered = sections.map((s) => md.render(`## ${s.title}\n\n${s.body}`));
 const toc = sections.map((s, i) => ({ id: /<h2 id="([^"]+)"/.exec(rendered[i])?.[1] ?? '', label: humanize(s.title.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')) }));
 ---
-<Base title={title} section="research" toc={toc}>
-  <nav class="sidenav" slot="side" aria-label="Research &amp; Strategy"><ResearchList current={slug} /></nav>
+<Base title={title} section="strategy" toc={toc}>
+  <nav class="sidenav" slot="side" aria-label="研究报告"><ResearchList current={slug} /></nav>
   <h1>{title}</h1>
   {slug === 'mentor-brief' && <p class="muted">约 2 分钟</p>}
   <div set:html={md.render(intro)} />

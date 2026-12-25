@@ -52,10 +52,6 @@ export const jobsOf = (companyName: string): Job[] => db().jobs.filter((j) => j.
 export const productsOf = (companyId: string): Product[] => products().filter((p) => p.company_id === companyId);
 export const teamOf = (jobId: string): Team | undefined => db().index.teams.find((t) => t.jobs.includes(jobId));
 export const companyByName = (name: string) => companies().find((c) => c.name === name);
-export const roadmapTier = (productId: string) => {
-  const t = db().index.roadmap.products.find((p) => p.id === productId)?.tier;
-  return t ? { core: '必修', elective: '选修' }[t] : undefined;
-};
 
 export interface BriefProduct { slug: string; name: string; one_liner: string; official_url?: string; competitors?: string[]; segment: Segment; category: Segment['categories'][number] }
 export const briefProducts = (): BriefProduct[] =>
@@ -78,6 +74,3 @@ export interface Financials {
 }
 export const financialsOf = (companyId: string): Financials | undefined =>
   (parseYaml(readRepo('knowledge/financials.yaml')) as Financials[]).find((f) => f.company_id === companyId);
-
-/** Products with the redesigned multi-page layout. The rest keep one page until it is approved. */
-export const MODULAR = ['aws-bedrock-agentcore', 'amazon-aurora-dsql'];

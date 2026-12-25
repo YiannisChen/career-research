@@ -1,0 +1,80 @@
+---
+import Logo from './Logo.astro';
+import { jobsOf, productsOf } from '../lib/data';
+import { createMarkdown } from '../lib/markdown';
+import { linkEntities, rivalsNamed, type Profile } from '../lib/profile';
+import type { Company } from '../lib/types';
+
+interface Props { company: Company; profile: Profile }
+const { company, profile } = Astro.props;
+const md = createMarkdown(company.report);
+const rich = (t: string) => linkEntities(md.inline(t), company.slug);
+const block = (t: string) => linkEntities(md.render(t), company.slug);
+const base = `/companies/${company.slug}`;
+const deep = productsOf(company.id);
+const rivals = rivalsNamed(company, profile);
+const jobs = jobsOf(company.name);
+const open = (level: string) => jobs.filter((j) => j.level === level && j.status === 'Open').length;
+// The core business, in whichever shape the report has it.
+const about = profile.lines ? Math.max(1, profile.lines.head.findIndex((h) => h.includes('问题'))) : 1;
+const core = profile.lines
+  ? profile.lines.rows.map((r) => ({ name: r[0], text: r[about] ?? '' }))
+  : profile.systems.map((s) => ({ name: s.name, text: s.problem || s.detail || s.difficulty }));
+const coreTab = profile.lines ? 'business' : 'products';
+---
+{(profile.money.length > 0 || profile.payers.length > 0) && (
+  <div class="cards two">
+    {profile.money.length > 0 && <div class="card"><h3>怎么赚钱</h3>{profile.money.map((t) => <div set:html={block(t)} />)}</div>}
+    {profile.payers.length > 0 && <div class="card"><h3>谁在用，谁付费</h3>{profile.payers.map((t) => <div set:html={block(t)} />)}</div>}
+  </div>
+)}
+
+{profile.metrics && (
+  <dl class="stats">
+    {profile.metrics.rows.slice(0, 4).map((r) => <div><dt set:html={rich(r[0])} /><dd class="text" set:html={rich(r[1])} /></div>)}
+  </dl>
+)}
+
+{core.length > 0 && (
+  <section>
+    <h2>{profile.lines ? '核心业务' : '产品与要解决的问题'}</h2>
+    <ul class="cards">{core.slice(0, 6).map((c) => <li class="card"><h3 set:html={rich(c.name)} /><p class="muted" set:html={rich(c.text)} /></li>)}</ul>
+    <p class="small"><a href={`${base}/${coreTab}`}>{core.length > 6 ? `全部 ${core.length} 项和工程难点 →` : '工程难点与细节 →'}</a></p>
+  </section>
+)}
+
+{profile.facts.length > 0 && (
+  <section>
+    <h2>关键事实</h2>
+    <ul class="prose">{profile.facts.slice(0, 4).map((t) => <li set:html={rich(t)} />)}</ul>
+  </section>
+)}
+
+{profile.moat.length > 0 && (
+  <section>
+    <h2>竞争优势</h2>
+    {profile.moat.map((t) => <div class="prose" set:html={block(t)} />)}
+  </section>
+)}
+
+{(rivals.length > 0 || profile.rivals.length > 0) && (
+  <section>
+    <h2>主要竞争</h2>
+    {profile.rivals.slice(0, 1).map((t) => <div class="prose" set:html={block(t)} />)}
+    {profile.rivals.length === 0 && <ul class="chip-links logos">{rivals.map((c) => <li><a href={`/companies/${c.slug}`}><Logo slug={c.slug} name={c.name} size={18} />{c.name}</a></li>)}</ul>}
+    <p class="small"><a href={`${base}/competitors`}>竞争关系与差异 →</a></p>
+  </section>
+)}
+
+{deep.length > 0 && (
+  <section>
+    <h2>可以深入的产品</h2>
+    <ul class="cards">{deep.map((p) => <li class="card feature"><h3><a class="stretched" href={`/products/${p.slug}`}>{p.name}</a></h3><p class="muted">{p.summary}</p></li>)}</ul>
+  </section>
+)}
+
+<div class="actions">
+  <a class="button" href={`${base}/jobs`}>开放实习 {open('Intern')} · New Grad {open('New Grad')} →</a>
+  {company.site && <a class="button ext" href={company.site} target="_blank" rel="noopener noreferrer">官方网站</a>}
+  <a class="button quiet" href={`${base}/report`}>完整研究报告</a>
+</div>
