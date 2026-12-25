@@ -3,6 +3,7 @@ import { parse } from 'csv-parse/sync';
 import { db, briefProducts, companies, products, readRepo } from '../src/lib/data';
 import { createMarkdown, humanize, resolveHref } from '../src/lib/markdown';
 import { relationToProduct } from '../src/lib/relations';
+import { library } from '../src/lib/library';
 import { linkEntities, profileOf } from '../src/lib/profile';
 import { assertChapters, validateIndex } from '../src/lib/validate';
 
@@ -56,6 +57,7 @@ describe('text for readers', () => {
   it('replaces internal ids with names', () => {
     expect(humanize('见 JOB-AMZN-002、CAP-05 和 PRD-175')).not.toMatch(/JOB-|CAP-|PRD-/);
     expect(humanize('Unknown')).toBe('未公开');
+    expect(humanize('Firecracker（NSDI 2020）')).toBe('Firecracker（NSDI 2020）');
   });
   it('links job ids in markdown and rewrites repository links', () => {
     const md = createMarkdown('products/aws-bedrock-agentcore/README.md');
@@ -84,5 +86,15 @@ describe('company profiles come from the reports', () => {
     const html = linkEntities('<a href="x">Snowflake</a>、Snowflake、Snowflake、Databricks', 'databricks');
     expect(html.match(/companies\/snowflake/g)).toHaveLength(1);
     expect(html).not.toContain('companies/databricks');
+  });
+});
+
+describe('learning library', () => {
+  it('has unique ids and addresses, and places every general resource', () => {
+    const { entries } = library();
+    expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
+    const text = readRepo('knowledge/library.yaml');
+    for (const id of Object.keys(db().index.resources).filter((id) => id.startsWith('RES-GEN-'))) expect(text, id).toContain(`ref: ${id}`);
   });
 });

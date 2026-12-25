@@ -195,3 +195,26 @@ h1.position { font-size:30px; margin-bottom:12px; }
 @view-transition { navigation:auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration:.12s; }
 @media (prefers-reduced-motion:reduce) { @view-transition { navigation:none; } * { transition:none !important; animation:none !important; } }
+
+/* Learning library */
+.lib-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; list-style:none; padding:0; margin:12px 0; }
+.lib { display:grid; grid-template-columns:32px minmax(0,1fr) 28px; gap:12px; align-items:start; padding:12px 14px; border:1px solid var(--line); border-radius:var(--r-l); background:var(--card); }
+.lib:hover { border-color:var(--line-strong); }
+.lib p { margin:2px 0; font-size:13px; color:var(--ink-2); line-height:1.55; }
+.lib-name { font-weight:600; font-size:14px; color:var(--ink); }
+.lib-meta { font-size:12px; color:var(--muted); }
+.lib-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:var(--r-m); background:#fff; border:1px solid var(--line); color:#16181d; font-weight:700; font-size:13px; }
+.lib-icon img { width:20px; height:20px; object-fit:contain; }
+button.star { width:28px; height:28px; padding:0; border-color:transparent; background:none; color:var(--muted); font-size:16px; }
+button.star[aria-pressed=true] { color:var(--accent); }
+.lab-card > .star { float:right; position:relative; z-index:1; }
+.chip-links img { border-radius:3px; background:#fff; }
+.chip-links a { display:inline-flex; align-items:center; gap:6px; }
+.core-row { display:grid; grid-template-columns:220px minmax(0,1fr); gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; font-weight:600; }
+.core-row .chip-links { margin:0; font-weight:400; }
+@media (max-width:699px) { .core-row { grid-template-columns:1fr; gap:6px; } .lib-grid { grid-template-columns:1fr; } }
+.shortcuts { margin:12px 0 0; }
+[data-note-form] input { font:inherit; font-size:13px; height:32px; padding:0 10px; border:1px solid var(--line-strong); border-radius:var(--r-m); background:var(--card); color:var(--ink); }
+[data-note-form] input[name=url] { flex:1 1 260px; max-width:420px; }
+button.remove { margin-left:12px; height:24px; font-size:12px; color:var(--muted); }
+.summary { font-size:17px; line-height:1.7; color:var(--ink-2); max-width:68ch; }

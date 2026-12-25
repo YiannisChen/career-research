@@ -224,7 +224,8 @@ const open = (level: Job['level']) => jobs.filter((j) => j.level === level && j.
     <Fragment>
       <div class="actions">
         {company.site && <a class="button ext" href={company.site} target="_blank" rel="noopener noreferrer">官方网站</a>}
-        {company.blog && <a class="button ext" href={company.blog} target="_blank" rel="noopener noreferrer">官方博客</a>}
+        {company.docs && <a class="button ext" href={company.docs} target="_blank" rel="noopener noreferrer">产品文档</a>}
+        {company.blog && <a class="button ext" href={company.blog} target="_blank" rel="noopener noreferrer">工程博客</a>}
       </div>
       {(['intro', 'advanced', 'deep'] as const).map((tier) => {
         const all = own.filter((r) => tierOf(r) === tier);

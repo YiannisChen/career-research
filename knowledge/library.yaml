@@ -1,0 +1,135 @@
+# The website's Learning library and Jobs shortcuts. One entry per resource; `also` lists further places it shows.
+# ref: reuse a resource already in resources.yaml, company-resources.yaml or a product (name, url, note come from there).
+# level: core (start here) | deep (go further) | reference (look things up). Not a required/elective judgment.
+# at / also: <category>/<group key>. Categories and groups are declared below, in display order.
+
+categories:
+  - id: dsa
+    name: Data Structures & Algorithms
+    note: 现在在做 LeetCode 75，用 NeetCode 理解 Pattern。练独立解题、复杂度分析、边写边讲和错题复盘。
+    groups: [{key: sets, name: 题单与练习}, {key: method, name: 讲解与方法}, {key: later, name: 后续备选}]
+  - id: python
+    name: Python & Coding
+    note: 恢复 Python 熟练度，练独立实现、读代码、调试、测试和 Review AI 写的代码。
+    groups: [{key: lang, name: Python 语言}, {key: quality, name: 测试与代码质量}, {key: tools, name: Git、Linux 与工具}, {key: web, name: Web 与数据}]
+  - id: cs
+    name: CS Fundamentals
+    note: 按知识领域组织，深度自己选。
+    groups: [{key: os, name: 操作系统与分布式系统}, {key: db, name: 数据库系统}, {key: llm, name: LLM 基础}, {key: eng, name: 工程阅读}]
+  - id: projects
+    name: Projects & AI Systems
+    note: 读优秀 Agent 项目的源码和取舍，独立复现核心模块，再试着提 Issue 和 PR。不必全部学，标记正在看的即可。
+    groups: [{key: runtime, name: Agent Runtime & Harness}, {key: orchestration, name: Orchestration & Frameworks}, {key: eval, name: Evaluation & Observability}, {key: backend, name: 可靠后端与权限}, {key: mine, name: 我的项目}]
+  - id: interview
+    name: Interview & Communication
+    note: 技术面试、Behavioral、英文表达和简历。
+    groups: [{key: tech, name: 技术面试}, {key: talk, name: 沟通与英文}, {key: apply, name: 简历与求职}]
+  - id: industry
+    name: Industry Intelligence
+    note: 新闻、深度文章和开源项目发现。
+    groups: [{key: daily, name: 每日技术新闻}, {key: ai, name: AI 与 LLM}, {key: se, name: 软件工程}]
+
+entries:
+  # Data Structures & Algorithms
+  - {id: leetcode-75, at: dsa/sets, level: core, type: practice, name: LeetCode 75, url: "https://leetcode.com/studyplan/leetcode-75/", use: 当前主线题单}
+  - {id: neetcode-roadmap, at: dsa/sets, level: core, type: practice, ref: RES-GEN-02, name: NeetCode Roadmap, use: 按 Pattern 排好的路线}
+  - {id: neetcode-practice, at: dsa/sets, level: core, type: practice, name: NeetCode Practice, url: "https://neetcode.io/practice", use: 按题单练习和看讲解}
+  - {id: dsa-patterns, at: dsa/method, level: core, type: video, name: "freeCodeCamp：DSA Patterns for LeetCode", url: "https://www.youtube.com/watch?v=Z_c4byLrNBU", use: 视频，先建立对常见 Pattern 的整体认识}
+  - {id: tih, at: dsa/method, also: [interview/tech], level: core, type: docs, ref: RES-GEN-01, name: Tech Interview Handbook}
+  - {id: top-150, at: dsa/later, level: reference, type: practice, name: Top Interview 150, url: "https://leetcode.com/studyplan/top-interview-150/", use: 做完 75 之后的备选，不和其他题库重复刷}
+
+  # Python & Coding
+  - {id: py-tutorial, at: python/lang, level: core, type: docs, name: Python Tutorial, url: "https://docs.python.org/3/tutorial/", use: 语法、集合、OOP、异常}
+  - {id: exercism, at: python/lang, level: core, type: practice, name: Exercism Python, url: "https://exercism.org/tracks/python", use: 小练习加代码反馈}
+  - {id: py-docs, at: python/lang, level: reference, type: docs, name: Python Docs, url: "https://docs.python.org/3/", use: 查语言和标准库}
+  - {id: asyncio, at: python/lang, level: deep, type: docs, ref: RES-GEN-03}
+  - {id: pytest, at: python/quality, level: core, type: docs, ref: RES-GEN-04, name: pytest, url: "https://docs.pytest.org/"}
+  - {id: gh-actions, at: python/quality, level: deep, type: docs, ref: RES-GEN-19}
+  - {id: taro-quality, at: python/quality, level: deep, type: course, name: Taro：Code Quality, url: "https://www.jointaro.com/course/level-up-your-code-quality-as-a-software-engineer/", use: 写出更好维护的代码}
+  - {id: missing-semester, at: python/tools, level: core, type: course, name: MIT Missing Semester, url: "https://missing.csail.mit.edu/2026/", use: Shell、Git、调试和命令行工具}
+  - {id: docker, at: python/tools, level: reference, type: docs, name: Docker Docs, url: "https://docs.docker.com/", use: 容器和本地环境}
+  - {id: fastapi, at: python/web, level: core, type: docs, name: FastAPI, url: "https://fastapi.tiangolo.com/", use: 用类型标注写 API}
+  - {id: postgres, at: python/web, also: [cs/db], level: reference, type: docs, name: PostgreSQL Docs, url: "https://www.postgresql.org/docs/", use: SQL、索引、事务}
+  - {id: mdn, at: python/web, level: reference, type: docs, name: MDN, url: "https://developer.mozilla.org/", use: Web 标准和 HTTP}
+  - {id: stackoverflow, at: python/web, level: reference, type: community, name: Stack Overflow, url: "https://stackoverflow.com/", use: 查具体报错}
+
+  # CS Fundamentals
+  - {id: ostep, at: cs/os, level: core, type: book, ref: RES-GEN-10, name: OSTEP}
+  - {id: mit-ds, at: cs/os, level: core, type: course, ref: RES-GEN-11, name: MIT Distributed Systems, use: 容错、复制、一致性，含 lab}
+  - {id: sd-primer, at: cs/os, also: [interview/tech], level: reference, type: repo, name: System Design Primer, url: "https://github.com/donnemartin/system-design-primer", use: 系统设计常见组件和取舍}
+  - {id: fencing, at: cs/os, level: deep, type: blog, ref: RES-GEN-08}
+  - {id: dynamo, at: cs/os, level: deep, type: paper, ref: RES-CO-002-06}
+  - {id: firecracker, at: cs/os, level: deep, type: paper, ref: RES-CO-002-08}
+  - {id: cmu-db, at: cs/db, level: core, type: course, ref: RES-GEN-12, name: CMU Database Systems}
+  - {id: pg-isolation, at: cs/db, level: core, type: docs, ref: RES-GEN-05}
+  - {id: dynamodb-paper, at: cs/db, level: deep, type: paper, ref: RES-CO-002-05}
+  - {id: aurora-paper, at: cs/db, level: deep, type: paper, ref: RES-CO-002-07}
+  - {id: dsql-research, at: cs/db, level: core, type: research, name: "Aurora DSQL：产品研究与 Lab", url: /products/amazon-aurora-dsql, use: 分布式事务、乐观并发和存储拆分}
+  - {id: lakebase-research, at: cs/db, level: core, type: research, name: "Lakebase：产品研究与 Lab", url: /products/databricks-lakebase, use: 计算存储分离的 Postgres}
+  - {id: reinvent-ddb, at: cs/db, level: deep, type: video, ref: RES-CO-002-09}
+  - {id: llm-scratch, at: cs/llm, level: core, type: book, name: "Build a Large Language Model (From Scratch)", url: "https://github.com/rasbt/LLMs-from-scratch", use: 从零实现一个 LLM}
+  - {id: zero-to-hero, at: cs/llm, level: core, type: course, name: "Karpathy：Zero to Hero", url: "https://github.com/karpathy/nn-zero-to-hero", use: 从反向传播写到 GPT}
+  - {id: pytorch, at: cs/llm, level: reference, type: docs, name: PyTorch Tutorials, url: "https://pytorch.org/tutorials/", use: 训练和推理的基本操作}
+  - {id: vllm, at: cs/llm, level: deep, type: repo, name: vLLM, url: "https://github.com/vllm-project/vllm", use: 高吞吐推理服务的实现}
+  - {id: builders, at: cs/eng, also: [industry/se], level: core, type: blog, ref: RES-CO-002-03, name: "Amazon Builders' Library", url: "https://aws.amazon.com/builders-library/"}
+  - {id: freecodecamp, at: cs/eng, level: reference, type: video, name: freeCodeCamp, url: "https://www.youtube.com/@freecodecamp", use: 长视频课程}
+  - {id: s3-story, at: cs/eng, level: deep, type: blog, ref: RES-CO-002-04}
+  - {id: reinvent-s3, at: cs/eng, level: deep, type: video, ref: RES-CO-002-10}
+
+  # Projects & AI Systems
+  - {id: mini-swe-agent, at: projects/runtime, level: core, type: repo, name: mini-SWE-agent, url: "https://github.com/SWE-agent/mini-swe-agent", use: 代码量小，适合看清 agent loop}
+  - {id: pi-agent, at: projects/runtime, level: deep, type: repo, name: Pi Agent, url: "https://github.com/earendil-works/pi", use: Agent harness 和工具调用}
+  - {id: openhands-sdk, at: projects/runtime, level: deep, type: repo, name: OpenHands SDK, url: "https://github.com/OpenHands/software-agent-sdk", use: 软件开发 agent 的运行时}
+  - {id: opencode, at: projects/runtime, level: deep, type: repo, name: OpenCode, url: "https://github.com/anomalyco/opencode", use: 终端 coding agent}
+  - {id: codex-cli, at: projects/runtime, level: deep, type: repo, name: Codex CLI, url: "https://github.com/openai/codex", use: 终端 coding agent 与沙箱}
+  - {id: agents-sdk, at: projects/orchestration, level: core, type: repo, name: OpenAI Agents SDK, url: "https://github.com/openai/openai-agents-python", use: 轻量的多 agent 框架}
+  - {id: langgraph, at: projects/orchestration, level: deep, type: repo, name: LangGraph, url: "https://github.com/langchain-ai/langgraph", use: 有状态的图式编排}
+  - {id: mcp-sdk, at: projects/orchestration, level: core, type: repo, name: MCP Python SDK, url: "https://github.com/modelcontextprotocol/python-sdk", use: 给模型接工具的协议实现}
+  - {id: anthropic-agents, at: projects/orchestration, level: core, type: blog, ref: RES-GEN-17}
+  - {id: langfuse, at: projects/eval, level: core, type: repo, name: Langfuse, url: "https://github.com/langfuse/langfuse", use: LLM trace 和评测的开源实现}
+  - {id: mlflow, at: projects/eval, level: core, type: research, name: "MLflow：产品研究与 Lab", url: /products/databricks-mlflow, use: 追踪并评测一个 Agent}
+  - {id: otel, at: projects/eval, level: core, type: docs, ref: RES-GEN-14}
+  - {id: sre-monitoring, at: projects/eval, level: deep, type: book, ref: RES-GEN-13}
+  - {id: idempotent, at: projects/backend, level: core, type: blog, ref: RES-GEN-06}
+  - {id: retries, at: projects/backend, level: core, type: blog, ref: RES-GEN-07}
+  - {id: temporal, at: projects/backend, level: deep, type: docs, ref: RES-GEN-09}
+  - {id: pg-rls, at: projects/backend, level: deep, type: docs, ref: RES-GEN-15}
+  - {id: owasp-llm, at: projects/backend, level: reference, type: docs, ref: RES-GEN-16}
+  - {id: my-github, at: projects/mine, level: core, type: repo, name: My GitHub, url: "https://github.com/YiannisChen", use: 我的代码}
+  - {id: catalyst, at: projects/mine, level: core, type: demo, name: Catalyst Live Demo, url: "https://catalyst.yiannischen.dev/", use: RAG、Agent 与评测项目}
+
+  # Interview & Communication
+  - {id: taro, at: interview/tech, level: reference, type: community, name: Taro, url: "https://www.jointaro.com/", use: 工程师职业社区和课程}
+  - {id: hello-interview, at: interview/tech, level: core, type: docs, ref: RES-GEN-18, name: System Design in a Hurry}
+  - {id: taro-communication, at: interview/talk, level: core, type: course, name: Taro：Effective Communication, url: "https://www.jointaro.com/course/effective-communication-for-engineers/", use: 工程师怎么把事情讲清楚}
+  - {id: taro-behavioral, at: interview/talk, level: core, type: course, name: Taro：Behavioral Interview, url: "https://www.jointaro.com/course/master-the-behavioral-interview-as-a-software-engineer/", use: 准备行为面试}
+  - {id: write-improve, at: interview/talk, level: core, type: practice, name: Cambridge Write & Improve, url: "https://writeandimprove.com/", use: 英文写作反馈}
+  - {id: tandem, at: interview/talk, level: core, type: community, name: Tandem, url: "https://app.tandem.net/", use: 语言交换，练口语}
+  - {id: taro-job-search, at: interview/apply, level: core, type: course, name: Taro：Job Search, url: "https://www.jointaro.com/course/ace-your-tech-interview-and-get-a-job-as-a-software-engineer/", use: 从面试到拿 offer}
+  - {id: jakes-resume, at: interview/apply, level: core, type: template, name: "Jake's Resume", url: "https://www.overleaf.com/latex/templates/jakes-resume-anonymous/cstpnrbkhndn", use: LaTeX 简历模板}
+
+  # Industry Intelligence
+  - {id: hn, at: industry/daily, level: core, type: news, name: Hacker News, url: "https://news.ycombinator.com/", use: 工程师社区的当日讨论}
+  - {id: techmeme, at: industry/daily, level: core, type: news, name: Techmeme, url: "https://www.techmeme.com/", use: 科技新闻聚合}
+  - {id: reuters-tech, at: industry/daily, level: reference, type: news, name: Reuters Technology, url: "https://www.reuters.com/technology/", use: 公司与监管新闻}
+  - {id: gh-trending, at: industry/daily, level: core, type: repo, name: GitHub Trending, url: "https://github.com/trending", use: 发现开源项目}
+  - {id: simonw, at: industry/ai, level: core, type: blog, name: Simon Willison, url: "https://simonwillison.net/", use: LLM 工具的一手试用记录}
+  - {id: latent-space, at: industry/ai, level: deep, type: blog, name: Latent Space, url: "https://www.latent.space/", use: AI 工程访谈和长文}
+  - {id: the-batch, at: industry/ai, level: core, type: news, name: The Batch, url: "https://www.deeplearning.ai/the-batch/", use: 每周 AI 摘要}
+  - {id: hf-papers, at: industry/ai, level: reference, type: paper, name: Hugging Face Papers, url: "https://huggingface.co/papers", use: 每天的热门论文}
+  - {id: openai-news, at: industry/ai, level: reference, type: news, name: OpenAI News, url: "https://openai.com/news/", use: 官方发布}
+  - {id: anthropic-eng, at: industry/ai, level: core, type: blog, name: Anthropic Engineering, url: "https://www.anthropic.com/engineering", use: Agent 和 harness 的工程文章}
+  - {id: deepmind, at: industry/ai, level: reference, type: blog, name: Google DeepMind Blog, url: "https://deepmind.google/discover/blog/", use: 研究与模型发布}
+  - {id: pragmatic, at: industry/se, level: core, type: blog, name: The Pragmatic Engineer, url: "https://newsletter.pragmaticengineer.com/", use: 行业和工程组织分析}
+  - {id: cloudflare-blog, at: industry/se, level: deep, type: blog, name: Cloudflare Blog, url: "https://blog.cloudflare.com/", use: 网络与系统的深度复盘}
+  - {id: netflix-blog, at: industry/se, level: deep, type: blog, name: Netflix TechBlog, url: "https://netflixtechblog.com/", use: 大规模服务实践}
+  - {id: uber-blog, at: industry/se, level: deep, type: blog, name: Uber Engineering, url: "https://www.uber.com/blog/engineering/", use: 大规模服务实践}
+
+jobs:
+  - {id: linkedin-jobs, name: LinkedIn, url: "https://www.linkedin.com/jobs/"}
+  - {id: simplify, name: Simplify, url: "https://simplify.jobs/"}
+  - {id: glassdoor, name: Glassdoor, url: "https://www.glassdoor.com/"}
+  - {id: indeed, name: Indeed, url: "https://www.indeed.com/"}
+  - {id: levels, name: Levels.fyi, url: "https://www.levels.fyi/"}
+  - {id: simplify-intern, name: 实习开源列表（SimplifyJobs）, url: "https://github.com/SimplifyJobs/Summer2027-Internships"}
+  - {id: simplify-newgrad, name: New Grad 开源列表（SimplifyJobs）, url: "https://github.com/SimplifyJobs/New-Grad-Positions"}

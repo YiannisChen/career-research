@@ -1,0 +1,52 @@
+---
+import LearningTabs from './LearningTabs.astro';
+import LibraryCard from './LibraryCard.astro';
+import { labs, library } from '../lib/library';
+const { categories, entries } = library();
+const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
+const core = categories.slice(0, 4);
+---
+<h1>Learning</h1>
+<div data-home>
+  <LearningTabs />
+  <div class="filters"><input type="search" data-search placeholder="搜索全部资料" aria-label="搜索全部资料" /></div>
+
+  <div data-browse>
+    <section id="continue">
+      <h2>继续学习</h2>
+      <ul class="lib-grid" data-active data-default="leetcode-75 neetcode-roadmap"></ul>
+      <p class="muted small" data-active-empty hidden>还没有标记。点资料右侧的 ☆ 加到这里。</p>
+      <p class="small muted" data-recent hidden>最近打开：<span></span></p>
+    </section>
+
+    <section id="areas">
+      <h2>分类</h2>
+      <ul class="cards">
+        {categories.map((c) => (
+          <li class="card">
+            <h3><a class="stretched" href={`/learning/${c.id}`}>{c.name}</a></h3>
+            <p class="muted small">{c.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="core">
+      <h2>核心资源</h2>
+      {core.map((c) => (
+        <div class="core-row">
+          <a href={`/learning/${c.id}`}>{c.name}</a>
+          <ul class="chip-links">{entries.filter((e) => e.cat === c.id && e.level === 'core').slice(0, 5).map((e) => (
+            <li><a href={e.url} target={e.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" data-open data-id={e.id}>{e.icon && <img src={e.icon} alt="" width="16" height="16" />}{e.name}</a></li>
+          ))}</ul>
+        </div>
+      ))}
+      <p class="small"><a href="/learning/projects#labs">{labs().length} 个产品 Hands-on Lab →</a></p>
+    </section>
+  </div>
+
+  <section data-results hidden>
+    <p class="muted small"><b data-count>0</b> 条结果</p>
+    <ul class="lib-grid" data-library>{entries.map((e) => <LibraryCard entry={e} area={nameOf(e.cat)} />)}</ul>
+  </section>
+</div>

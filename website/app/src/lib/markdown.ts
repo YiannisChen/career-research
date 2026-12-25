@@ -69,7 +69,7 @@ export function idName(id: string): { text: string; href?: string } {
 export function humanize(text: string): string {
   return text
     .replace(ID, (id) => idName(id).text)
-    .replace(/(\S{2,}) ?[（(]?\1[)）]?(?=\s|$|[，。、：；|])/g, '$1')
+    .replace(/(\S{2,})(?: ?[（(]| )\1[)）]?(?=\s|$|[，。、：；|])/g, '$1')
     .replace(/\bUnknown\b/g, '未公开');
 }
 

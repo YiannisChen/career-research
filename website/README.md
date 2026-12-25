@@ -37,3 +37,11 @@
 - Strategy 由 `CAREER-THESIS.md` 的章节组成，不含月度安排。
 - 公司、产品、岗位之间的跳转开新标签页；导航、同一实体内的 Tab 和列表进详情在当前页。
 - `knowledge/companies.yaml` 增加 `site`（官网）和 `blog`（只收了脚本访问返回 200 的链接）。
+
+## 2026-12-25 Learning Hub
+
+- 网站默认入口改为 Learning。分六类：DSA、Python & Coding、CS Fundamentals、Projects & AI Systems、Interview & Communication、Industry Intelligence。
+- 资料在 `knowledge/library.yaml`，已有资料用 `ref` 引用，不复制。深度分 Core、Deep Dive、Reference。
+- “正在学”标记、最近打开、个人链接都存在浏览器 localStorage。
+- Jobs 页顶部有招聘网站快捷入口。
+- Strategy 改读 `knowledge/strategy.yaml`，是 `CAREER-THESIS.md` 的简版，两者要一起改。

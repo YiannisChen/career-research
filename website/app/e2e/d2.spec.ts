@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 
 const PRODUCTS = ['aws-bedrock-agentcore', 'amazon-aurora-dsql', 'databricks-lakebase', 'databricks-mlflow'];
 const MODULES = ['', '/architecture', '/competitors', '/resources', '/lab', '/careers'];
-const PAGES = ['/companies', '/companies/amazon', '/companies/amazon/competitors', '/companies/databricks', '/companies/databricks/business', '/companies/stripe/resources', '/learning', '/learning/cs', '/strategy', '/jobs', ...PRODUCTS.flatMap((p) => MODULES.map((m) => `/products/${p}${m}`))];
+const PAGES = ['/companies', '/companies/amazon', '/companies/amazon/competitors', '/companies/databricks', '/companies/databricks/business', '/companies/stripe/resources', '/learning', '/learning/cs', '/learning/projects', '/learning/industry', '/strategy', '/jobs', ...PRODUCTS.flatMap((p) => MODULES.map((m) => `/products/${p}${m}`))];
 
 test('Companies → Amazon → AWS → AgentCore → official guide and competitors', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('/companies');
   await page.getByRole('link', { name: 'Amazon', exact: true }).click();
   await expect(page).toHaveURL(/companies\/amazon$/);
   const [product] = await Promise.all([context.waitForEvent('page'), page.locator('#layout ~ ul').getByRole('link', { name: 'Bedrock AgentCore' }).click()]);
@@ -44,15 +44,55 @@ test('a role previews beside the list, and a modified click is left to the brows
   await expect(page.locator('dialog.drawer')).not.toBeVisible();
 });
 
-test('Learning lists four directions, each with its own URL, and the labs', async ({ page }) => {
-  await page.goto('/learning');
-  for (const [name, id] of [['Data Structures & Algorithms', 'dsa'], ['Python & Coding', 'python'], ['CS Fundamentals', 'cs'], ['Projects & AI Systems', 'projects']]) {
-    await page.locator('.tabs a', { hasText: name }).click();
-    await expect(page).toHaveURL(new RegExp(`learning/${id}$`));
-    expect(await page.locator('[data-resource]').count()).toBeGreaterThan(0);
+test('Learning is the front page and lists six categories with their own URLs', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learning');
+  await expect(page.locator('[data-active] .lib')).toHaveCount(2);
+  for (const id of ['dsa', 'python', 'cs', 'projects', 'interview', 'industry']) {
+    await page.goto(`/learning/${id}`);
+    await expect(page.locator('.tabs a[aria-current=page]')).toHaveAttribute('href', `/learning/${id}`);
+    expect(await page.locator('[data-entry]').count()).toBeGreaterThan(3);
+    for (const a of await page.locator('[data-entry] a.lib-name[href^=http]').all()) await expect(a).toHaveAttribute('target', '_blank');
   }
-  await page.getByRole('link', { name: /^Lab：/ }).first().click();
+});
+
+test('marking a resource puts it under 继续学习 and survives a reload', async ({ page }) => {
+  await page.goto('/learning/projects');
+  await page.getByRole('button', { name: '标为正在学：mini-SWE-agent' }).click();
+  await page.locator('.lab-card .star').first().click();
+  await page.goto('/learning');
+  await expect(page.locator('[data-active] .lib')).toHaveCount(4);
+  await page.reload();
+  await expect(page.locator('[data-active]')).toContainText('mini-SWE-agent');
+  await page.locator('[data-active] .lib', { hasText: 'mini-SWE-agent' }).locator('.star').click();
+  await expect(page.locator('[data-active] .lib')).toHaveCount(3);
+});
+
+test('search and filters on the library', async ({ page }) => {
+  await page.goto('/learning');
+  await page.getByRole('searchbox', { name: '搜索全部资料' }).fill('neetcode');
+  await expect(page.locator('[data-library] [data-entry]:visible')).toHaveCount(2);
+  await page.goto('/learning/python');
+  await page.getByText('Reference', { exact: true }).first().click();
+  await expect(page).toHaveURL(/level=reference/);
+  for (const card of await page.locator('[data-entry]:visible').all()) await expect(card).toHaveAttribute('data-level', 'reference');
+  await page.getByRole('searchbox', { name: '搜索资料' }).fill('zzzz');
+  await expect(page.locator('[data-empty]')).toBeVisible();
+});
+
+test('own links stay in the browser, and labs and product research link both ways', async ({ page, context }) => {
+  await page.goto('/learning/python');
+  await page.locator('[data-note-form] [name=name]').fill('Cheat Sheet');
+  await page.locator('[data-note-form] [name=url]').fill('https://example.com/sheet');
+  await page.getByRole('button', { name: '添加' }).click();
+  await page.reload();
+  await expect(page.locator('[data-note-list]').getByRole('link', { name: 'Cheat Sheet' })).toHaveAttribute('target', '_blank');
+  await page.goto('/learning/projects');
+  await page.locator('.lab-card h3 a').first().click();
   await expect(page).toHaveURL(/\/lab$/);
+  await page.goto('/learning/projects');
+  const [product] = await Promise.all([context.waitForEvent('page'), page.locator('.lab-card').getByRole('link', { name: /产品研究/ }).first().click()]);
+  await expect(product).toHaveURL(/\/products\//);
 });
 
 test('Strategy states the conclusion on the first screen and ends with the open questions', async ({ page }) => {
@@ -163,5 +203,5 @@ test('no third-party media on first load, and no horizontal scroll on a phone', 
     await page.goto(url, { waitUntil: 'networkidle' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(360);
   }
-  expect(requests.filter((u) => /youtube|ytimg|storylane|\.gif|fonts\.g/i.test(u))).toEqual([]);
+  expect(requests.filter((u) => !u.startsWith("http://localhost") && /youtube|ytimg|storylane|\.gif|fonts\.g/i.test(u))).toEqual([]);
 });

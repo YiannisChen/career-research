@@ -1,0 +1,47 @@
+# The website's Strategy page: a short first-person version of CAREER-THESIS.md. Change them together.
+position: Software Engineer specializing in AI Systems
+summary: 我以 SWE 身份求职，专长放在 AI Systems：让带模型的系统可靠、可评测、权限正确、成本可控。目标是 2028 暑期实习和 2029 全职。
+
+background:
+  lead: 我做过的事里反复出现同一个习惯：系统没按预期反馈时，先查清真实状态，再决定下一步。
+  points:
+    - {title: 计算机科学本科, text: 算法、系统和机器学习基础。}
+    - {title: Web3 自动化与分布式基础设施, text: 批量节点运维；超时后先核对链上状态，再决定是否重试。}
+    - {title: Catalyst（个人项目）, text: RAG、Agent 和评测；做过对照实验后舍弃了复杂检索。, url: "https://catalyst.yiannischen.dev/"}
+    - {title: 企业 AI 工作流开发, text: 检索问答、会话状态、流式事件排查，证据不足时拒答。}
+  interest: 我想做 Agentic Systems 和自动化。
+
+market:
+  - claim: 软件工程值得继续投入，但初级入口变窄了
+    facts: 美国 software developer 就业预计 2024–2034 增长 15.8%；要求 2 年以内经验的软件岗广告占比从 19.3% 降到 14.1%。
+    sources:
+      - {name: BLS, url: "https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm"}
+      - {name: Fortune, url: "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/"}
+  - claim: 写代码变便宜，证明它可靠变贵
+    facts: 我收集的入门级 JD 里，提到 AI 编码工具的比例从 6% 升到 55%。所以我把工程基本功当主体。
+    sources:
+      - {name: DORA 2025, url: "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report"}
+  - claim: AI 很热，应届入口仍是通用 SWE
+    facts: 146 个入门级岗位里只有 20 个标题带 AI、ML 或 Agent，但 64 个在 JD 中提到 LLM 或 Agent。
+
+roles:
+  - {stage: 2028 实习, names: ServiceNow AI Engineering SWE、Amazon AWS Database SDE、DoorDash SWE, look: 基本功、后端、测试、运维意识}
+  - {stage: 2029 能力标尺, names: Moveworks Agentic Systems、Notion AI、Quora ML Platform, look: 恢复与并发、评测、模型服务性能}
+roles_note: 这些是 2026–2027 周期的岗位，2028 周期开放后我按同类替换。
+
+abilities:
+  - {name: 限时独立编码, why: 所有岗位的第一关，也是我现在最大的缺口。, url: /learning/dsa}
+  - {name: 生产级后端, why: 幂等、恢复、并发和可观测性。我还没有长期运行、有用户的服务经验。, url: /learning/projects}
+  - {name: 权限与评测, why: 授权与审计、评测集与回归。我有评测经验，还没接进 CI。, url: /learning/projects}
+  - {name: 英文边写边讲, why: 面试和日常协作都要用。, url: /learning/interview}
+
+next:
+  - 继续 LeetCode 75，练 Python 和英文解释。
+  - 做一个有故障证据的 Agent 后端项目。候选方向是可恢复、可审计的 Agent 执行服务。
+  - 读优秀 Agent 项目的源码，复现核心模块，再尝试提 PR。
+
+open:
+  - 市场、兴趣、背景推出这个定位，哪一步最薄弱？
+  - 故障恢复和评测只能保留一项证据时，哪个更重要？
+  - 训练时间怎么分配，独立编码该占多少？
+  - 我能否在 May 2029 毕业？2028 周期什么时候开放？

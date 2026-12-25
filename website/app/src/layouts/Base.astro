@@ -19,7 +19,7 @@ const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Job
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/companies">Career Research</a>
+    <a class="brand" href="/learning">Career Research</a>
     <nav aria-label="主导航">{nav.map(([id, label]) => <a href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>)}</nav>
     <div class="right">
       <a class="secondary" href="/strategy" aria-current={section === 'strategy' ? 'page' : undefined}>Strategy</a>
@@ -46,6 +46,6 @@ const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Job
   </div>
   <dialog class="lightbox" aria-label="放大查看"><button type="button" data-close>关闭 ✕</button><div></div></dialog>
   <dialog class="drawer" aria-label="职位预览"><div class="drawer-bar"><a class="ext small" target="_blank" rel="noopener" data-full>单独打开</a><button type="button" data-close>关闭 ✕</button></div><div class="drawer-body"></div></dialog>
-  <script>import '../scripts/site'; import '../scripts/list';</script>
+  <script>import '../scripts/site'; import '../scripts/list'; import '../scripts/learning';</script>
 </body>
 </html>

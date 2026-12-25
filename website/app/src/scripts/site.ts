@@ -89,7 +89,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-back]').forEach((a) =>
 // Jumping from one company, product or role to another keeps the current one open in its tab.
 // Tabs inside one entity, top navigation, breadcrumbs, sidebars and directory lists stay in place.
 const entity = (path: string) => /^\/(companies|products|compare)\/([^/]+)/.exec(path)?.slice(1, 3).join('/');
-const context = entity(location.pathname) ?? /^\/(jobs\/[^/]+|strategy|research|learning)/.exec(location.pathname)?.[1];
+const context = entity(location.pathname) ?? /^\/(jobs\/[^/]+|strategy|research|learning)/.exec(location.pathname)?.[1] ?? (location.pathname === '/' ? 'learning' : undefined);
 if (context) {
   for (const a of document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')) {
     if (a.closest('.crumbs, .sidenav, .tabs')) continue;

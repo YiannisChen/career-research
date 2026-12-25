@@ -1,96 +1,63 @@
 ---
-/** The argument of the Career Thesis, section by section. Text comes from CAREER-THESIS.md; month plans are left out. */
+/** A short first-person version of the Career Thesis (knowledge/strategy.yaml). Evidence stays in the reports. */
 import Base from '../../layouts/Base.astro';
-import { db, GITHUB, readRepo } from '../../lib/data';
-import { createMarkdown, humanize } from '../../lib/markdown';
-import { splitSections } from '../../lib/validate';
+import { parse } from 'yaml';
+import { GITHUB, readRepo } from '../../lib/data';
 
-const FILE = 'CAREER-THESIS.md';
-const { sections } = splitSections(readRepo(FILE));
-const body = (title: string) => {
-  const found = sections.find((s) => s.title.startsWith(title));
-  if (!found) throw new Error(`${FILE}: 找不到章节 “${title}”`);
-  return found.body;
-};
-const md = createMarkdown(FILE);
-const paragraphs = (title: string) => body(title).split(/\n\s*\n/);
-const table = (title: string) => md.render(paragraphs(title).find((b) => b.startsWith('|'))!);
-const after = (title: string) => md.render(paragraphs(title).filter((b) => !b.startsWith('|')).join('\n\n'));
-
-const position = /^>\s*\*\*(.+?)\*\*/m.exec(readRepo(FILE))?.[1] ?? '';
-const gist = paragraphs('一分钟版本');
-// Each market paragraph opens with its conclusion in bold.
-const market = paragraphs('市场给了什么').flatMap((p) => {
-  const m = /^\*\*(.+?)\*\*\s*([\s\S]*)$/.exec(p);
-  return m ? [{ claim: m[1].replace(/。$/, ''), evidence: m[2] }] : [];
-});
-const project = Object.values(db().index.projects) as { name: string; role?: string; status?: string }[];
-const main = project.find((p) => p.role === 'main');
-const unsure = paragraphs('什么情况说明我错了').find((b) => b.startsWith('还不知道'))?.replace(/^还不知道的[：:]/, '') ?? '';
+const s = parse(readRepo('knowledge/strategy.yaml'));
 const toc = [
-  { id: 'position', label: '结论' }, { id: 'me', label: '背景与兴趣' }, { id: 'market', label: '市场' },
-  { id: 'roles', label: '目标岗位' }, { id: 'gaps', label: '能力要求' }, { id: 'next', label: '项目与训练' }, { id: 'open', label: '待确定' },
+  { id: 'me', label: '我的起点' }, { id: 'market', label: '市场' }, { id: 'roles', label: '目标岗位' },
+  { id: 'gaps', label: '我要练什么' }, { id: 'next', label: '接下来' }, { id: 'open', label: '想请教的问题' },
 ];
 ---
 <Base title="Strategy" section="strategy" toc={toc}>
-  <section id="position">
-    <p class="eyebrow">Career Strategy</p>
-    <h1 class="position">{position}</h1>
-    <div set:html={md.render(gist.slice(0, 2).join('\n\n'))} />
-    <ol class="chain">
-      {toc.slice(1, 6).map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
-    </ol>
-  </section>
+  <p class="eyebrow">Career Strategy</p>
+  <h1 class="position">{s.position}</h1>
+  <p class="summary">{s.summary}</p>
+  <ol class="chain">{toc.slice(0, 5).map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
 
   <section id="me">
-    <h2>背景与兴趣</h2>
-    <div set:html={table('我的起点')} />
-    <div set:html={after('我的起点')} />
-    <details><summary>想做什么，以及为什么不只按兴趣走</summary><div set:html={md.render(body('我想做什么'))} /></details>
+    <h2>我的起点</h2>
+    <p>{s.background.lead}{s.background.interest}</p>
+    <ul class="cards two">{s.background.points.map((x: any) => (
+      <li class="card"><h3>{x.url ? <a class="ext" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> : x.title}</h3><p class="muted">{x.text}</p></li>
+    ))}</ul>
   </section>
 
   <section id="market">
-    <h2>市场与岗位研究</h2>
-    {market.map((m) => <details class="claim"><summary>{humanize(m.claim)}</summary><div set:html={md.render(m.evidence)} /></details>)}
-    <h3>定位怎么选的</h3>
-    <div set:html={table('定位')} />
-    <div set:html={after('定位')} />
+    <h2>我看到的市场</h2>
+    {s.market.map((m: any) => (
+      <Fragment>
+        <h3>{m.claim}</h3>
+        <p>{m.facts} {m.sources?.map((x: any) => <Fragment><a class="ext small" href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>{' '}</Fragment>)}</p>
+      </Fragment>
+    ))}
   </section>
 
   <section id="roles">
-    <h2>代表性目标岗位</h2>
-    <div set:html={md.render(body('目标岗位'))} />
+    <h2>目标岗位</h2>
+    <div class="table-wrap"><table><tbody>{s.roles.map((r: any) => <tr><th>{r.stage}</th><td><strong>{r.names}</strong><br /><span class="muted">看重{r.look}</span></td></tr>)}</tbody></table></div>
+    <p class="muted small">{s.roles_note}</p>
   </section>
 
   <section id="gaps">
-    <h2>能力要求</h2>
-    <div set:html={table('从业务问题到我的缺口')} />
-    <div set:html={after('从业务问题到我的缺口')} />
+    <h2>我要练什么</h2>
+    <ul class="rows">{s.abilities.map((a: any) => <li><a href={a.url}><strong>{a.name}</strong></a><br /><span class="muted">{a.why}</span></li>)}</ul>
   </section>
 
   <section id="next">
-    <h2>项目与训练方向</h2>
-    <ul>
-      <li>独立编码和英文边写边讲，见 <a href="/learning/dsa">DSA</a> 与 <a href="/learning/python">Python</a> 资料。</li>
-      {main && <li>主项目（候选）：{main.name}。用故障注入和排障记录证明后端能力。</li>}
-      <li>权限与评测，用产品 <a href="/learning/projects">Lab</a> 先练起来。</li>
-    </ul>
-    <p class="muted small">具体顺序、时间分配和项目范围还没定。</p>
+    <h2>接下来</h2>
+    <ul>{s.next.map((n: string) => <li>{n}</li>)}</ul>
   </section>
 
   <section id="open">
-    <h2>还需要确定</h2>
-    <div set:html={md.render(body('想请导师判断'))} />
-    <p>{humanize(unsure)}</p>
+    <h2>想请教的问题</h2>
+    <ol>{s.open.map((q: string) => <li>{q}</li>)}</ol>
   </section>
 
-  <section>
-    <h2>支撑材料</h2>
-    <div class="actions">
-      <a class="button" href="/research/career-thesis">完整 Career Thesis</a>
-      <a class="button" href="/research/mentor-brief">导师摘要</a>
-      <a class="button" href="/research">全部研究报告</a>
-      <a class="button ext" href={GITHUB + FILE} target="_blank" rel="noopener noreferrer">仓库原文</a>
-    </div>
-  </section>
+  <div class="actions next">
+    <a class="button" href="/research/career-thesis">完整 Career Thesis</a>
+    <a class="button" href="/research">研究报告</a>
+    <a class="button ext" href={GITHUB + 'CAREER-THESIS.md'} target="_blank" rel="noopener noreferrer">仓库原文</a>
+  </div>
 </Base>

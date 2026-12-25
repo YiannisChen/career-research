@@ -7,6 +7,7 @@
    "report": "research/companies/google.md",
    "industry": "云与大型平台",
    "site": "https://about.google/",
+   "docs": "https://cloud.google.com/docs",
    "blog": "https://research.google/blog/",
    "products": [],
    "roles": [],
@@ -20,7 +21,8 @@
    "report": "research/companies/amazon.md",
    "industry": "云与大型平台",
    "site": "https://www.aboutamazon.com/",
-   "blog": "https://www.amazon.science/blog",
+   "docs": "https://docs.aws.amazon.com/",
+   "blog": "https://aws.amazon.com/builders-library/",
    "products": [
     "PRD-175",
     "PRD-174"
@@ -54,6 +56,8 @@
    "report": "research/companies/microsoft.md",
    "industry": "云与大型平台",
    "site": "https://www.microsoft.com/",
+   "docs": "https://learn.microsoft.com/en-us/azure/",
+   "blog": "https://devblogs.microsoft.com/engineering-at-microsoft/",
    "products": [
     "PRD-019"
    ],
@@ -67,8 +71,9 @@
    "name": "Meta",
    "report": "research/companies/meta.md",
    "industry": "云与大型平台",
-   "blog": "https://engineering.fb.com/",
    "site": "https://www.meta.com/about/",
+   "docs": "https://developers.facebook.com/docs/",
+   "blog": "https://engineering.fb.com/",
    "products": [],
    "roles": [],
    "segments": [],
@@ -94,6 +99,7 @@
    "report": "research/companies/databricks.md",
    "industry": "数据与基础设施",
    "site": "https://www.databricks.com/",
+   "docs": "https://docs.databricks.com/",
    "blog": "https://www.databricks.com/blog/category/engineering",
    "products": [
     "PRD-001",
@@ -110,6 +116,7 @@
    "report": "research/companies/servicenow.md",
    "industry": "企业与生产力软件",
    "site": "https://www.servicenow.com/",
+   "docs": "https://www.servicenow.com/docs/",
    "products": [
     "PRD-176",
     "PRD-005"
@@ -127,8 +134,9 @@
    "name": "Adobe",
    "report": "research/companies/adobe.md",
    "industry": "企业与生产力软件",
-   "blog": "https://blog.developer.adobe.com/",
    "site": "https://www.adobe.com/",
+   "docs": "https://developer.adobe.com/",
+   "blog": "https://blog.developer.adobe.com/",
    "products": [],
    "roles": [],
    "segments": [],
@@ -141,6 +149,7 @@
    "report": "research/companies/salesforce.md",
    "industry": "企业与生产力软件",
    "site": "https://www.salesforce.com/",
+   "docs": "https://developer.salesforce.com/docs",
    "blog": "https://engineering.salesforce.com/",
    "products": [],
    "roles": [],
@@ -154,6 +163,8 @@
    "report": "research/companies/snowflake.md",
    "industry": "数据与基础设施",
    "site": "https://www.snowflake.com/",
+   "docs": "https://docs.snowflake.com/",
+   "blog": "https://www.snowflake.com/en/engineering-blog/",
    "products": [
     "PRD-040"
    ],
@@ -168,6 +179,7 @@
    "report": "research/companies/nvidia.md",
    "industry": "芯片与硬件",
    "site": "https://www.nvidia.com/",
+   "docs": "https://docs.nvidia.com/",
    "blog": "https://developer.nvidia.com/blog/",
    "products": [],
    "roles": [],
@@ -319,6 +331,7 @@
    "report": "research/companies/stripe.md",
    "industry": "金融科技",
    "site": "https://stripe.com/",
+   "docs": "https://docs.stripe.com/",
    "blog": "https://stripe.com/blog/engineering",
    "products": [],
    "roles": [],
@@ -370,6 +383,7 @@
    "report": "research/companies/doordash.md",
    "industry": "消费互联网",
    "site": "https://www.doordash.com/",
+   "blog": "https://careersatdoordash.com/engineering-blog/",
    "products": [],
    "roles": [
     "T1"
@@ -447,6 +461,7 @@
    "report": "research/companies/notion.md",
    "industry": "企业与生产力软件",
    "site": "https://www.notion.com/",
+   "docs": "https://developers.notion.com/",
    "blog": "https://www.notion.com/blog/topic/tech",
    "products": [
     "PRD-138"

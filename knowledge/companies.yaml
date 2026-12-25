@@ -1,18 +1,17 @@
 # Company ids follow the Dashboard Companies tab. Only companies with a research report are listed.
-# site: official home page. blog: added only when the link answered 200 to a script (checked 2026-12-25);
-# several sites block scripts, so a missing blog does not mean there is none.
-# industry: a display grouping for the website directory, not a research finding.
-- {id: CO-001, slug: google, name: Google, report: research/companies/google.md, industry: 云与大型平台, site: "https://about.google/", blog: "https://research.google/blog/"}
-- {id: CO-002, slug: amazon, name: Amazon, report: research/companies/amazon.md, industry: 云与大型平台, site: "https://www.aboutamazon.com/", blog: "https://www.amazon.science/blog"}
-- {id: CO-003, slug: microsoft, name: Microsoft, report: research/companies/microsoft.md, industry: 云与大型平台, site: "https://www.microsoft.com/"}
-- {id: CO-004, slug: meta, name: Meta, report: research/companies/meta.md, industry: 云与大型平台, blog: "https://engineering.fb.com/", site: "https://www.meta.com/about/"}
+# site, docs, blog: official pages shown on the company Resources tab. Links were opened on 2026-12-25; some sites
+# block scripts and microsoft.com subdomains did not resolve from that network. A missing field does not mean none exists.
+- {id: CO-001, slug: google, name: Google, report: research/companies/google.md, industry: 云与大型平台, site: "https://about.google/", docs: "https://cloud.google.com/docs", blog: "https://research.google/blog/"}
+- {id: CO-002, slug: amazon, name: Amazon, report: research/companies/amazon.md, industry: 云与大型平台, site: "https://www.aboutamazon.com/", docs: "https://docs.aws.amazon.com/", blog: "https://aws.amazon.com/builders-library/"}
+- {id: CO-003, slug: microsoft, name: Microsoft, report: research/companies/microsoft.md, industry: 云与大型平台, site: "https://www.microsoft.com/", docs: "https://learn.microsoft.com/en-us/azure/", blog: "https://devblogs.microsoft.com/engineering-at-microsoft/"}
+- {id: CO-004, slug: meta, name: Meta, report: research/companies/meta.md, industry: 云与大型平台, site: "https://www.meta.com/about/", docs: "https://developers.facebook.com/docs/", blog: "https://engineering.fb.com/"}
 - {id: CO-005, slug: apple, name: Apple, report: research/companies/apple.md, industry: 云与大型平台, site: "https://www.apple.com/", blog: "https://machinelearning.apple.com/"}
-- {id: CO-006, slug: databricks, name: Databricks, report: research/companies/databricks.md, industry: 数据与基础设施, site: "https://www.databricks.com/", blog: "https://www.databricks.com/blog/category/engineering"}
-- {id: CO-007, slug: servicenow, name: ServiceNow, report: research/companies/servicenow.md, industry: 企业与生产力软件, site: "https://www.servicenow.com/"}
-- {id: CO-008, slug: adobe, name: Adobe, report: research/companies/adobe.md, industry: 企业与生产力软件, blog: "https://blog.developer.adobe.com/", site: "https://www.adobe.com/"}
-- {id: CO-009, slug: salesforce, name: Salesforce, report: research/companies/salesforce.md, industry: 企业与生产力软件, site: "https://www.salesforce.com/", blog: "https://engineering.salesforce.com/"}
-- {id: CO-010, slug: snowflake, name: Snowflake, report: research/companies/snowflake.md, industry: 数据与基础设施, site: "https://www.snowflake.com/"}
-- {id: CO-011, slug: nvidia, name: NVIDIA, report: research/companies/nvidia.md, industry: 芯片与硬件, site: "https://www.nvidia.com/", blog: "https://developer.nvidia.com/blog/"}
+- {id: CO-006, slug: databricks, name: Databricks, report: research/companies/databricks.md, industry: 数据与基础设施, site: "https://www.databricks.com/", docs: "https://docs.databricks.com/", blog: "https://www.databricks.com/blog/category/engineering"}
+- {id: CO-007, slug: servicenow, name: ServiceNow, report: research/companies/servicenow.md, industry: 企业与生产力软件, site: "https://www.servicenow.com/", docs: "https://www.servicenow.com/docs/"}
+- {id: CO-008, slug: adobe, name: Adobe, report: research/companies/adobe.md, industry: 企业与生产力软件, site: "https://www.adobe.com/", docs: "https://developer.adobe.com/", blog: "https://blog.developer.adobe.com/"}
+- {id: CO-009, slug: salesforce, name: Salesforce, report: research/companies/salesforce.md, industry: 企业与生产力软件, site: "https://www.salesforce.com/", docs: "https://developer.salesforce.com/docs", blog: "https://engineering.salesforce.com/"}
+- {id: CO-010, slug: snowflake, name: Snowflake, report: research/companies/snowflake.md, industry: 数据与基础设施, site: "https://www.snowflake.com/", docs: "https://docs.snowflake.com/", blog: "https://www.snowflake.com/en/engineering-blog/"}
+- {id: CO-011, slug: nvidia, name: NVIDIA, report: research/companies/nvidia.md, industry: 芯片与硬件, site: "https://www.nvidia.com/", docs: "https://docs.nvidia.com/", blog: "https://developer.nvidia.com/blog/"}
 - {id: CO-014, slug: scale-ai, name: Scale AI, report: research/companies/scale-ai.md, industry: AI 模型与应用, site: "https://scale.com/", blog: "https://scale.com/blog"}
 - {id: CO-015, slug: glean, name: Glean, report: research/companies/glean.md, industry: AI 模型与应用, site: "https://www.glean.com/", blog: "https://www.glean.com/blog"}
 - {id: CO-016, slug: netflix, name: Netflix, report: research/companies/netflix.md, industry: 消费互联网, site: "https://www.netflix.com/"}
@@ -24,17 +23,17 @@
 - {id: CO-023, slug: rubrik, name: Rubrik, report: research/companies/rubrik.md, industry: 安全, site: "https://www.rubrik.com/"}
 - {id: CO-024, slug: palantir, name: Palantir, report: research/companies/palantir.md, industry: 企业与生产力软件, site: "https://www.palantir.com/"}
 - {id: CO-025, slug: palo-alto-networks, name: Palo Alto Networks, report: research/companies/palo-alto-networks.md, industry: 安全, site: "https://www.paloaltonetworks.com/", blog: "https://www.paloaltonetworks.com/blog/"}
-- {id: CO-026, slug: stripe, name: Stripe, report: research/companies/stripe.md, industry: 金融科技, site: "https://stripe.com/", blog: "https://stripe.com/blog/engineering"}
+- {id: CO-026, slug: stripe, name: Stripe, report: research/companies/stripe.md, industry: 金融科技, site: "https://stripe.com/", docs: "https://docs.stripe.com/", blog: "https://stripe.com/blog/engineering"}
 - {id: CO-027, slug: ramp, name: Ramp, report: research/companies/ramp.md, industry: 金融科技, site: "https://ramp.com/", blog: "https://builders.ramp.com/"}
 - {id: CO-028, slug: coinbase, name: Coinbase, report: research/companies/coinbase.md, industry: 金融科技, site: "https://www.coinbase.com/"}
 - {id: CO-029, slug: robinhood, name: Robinhood, report: research/companies/robinhood.md, industry: 金融科技, site: "https://robinhood.com/", blog: "https://newsroom.aboutrobinhood.com/"}
-- {id: CO-030, slug: doordash, name: DoorDash, report: research/companies/doordash.md, industry: 消费互联网, site: "https://www.doordash.com/"}
+- {id: CO-030, slug: doordash, name: DoorDash, report: research/companies/doordash.md, industry: 消费互联网, site: "https://www.doordash.com/", blog: "https://careersatdoordash.com/engineering-blog/"}
 - {id: CO-031, slug: uber, name: Uber, report: research/companies/uber.md, industry: 消费互联网, site: "https://www.uber.com/"}
 - {id: CO-032, slug: pinterest, name: Pinterest, report: research/companies/pinterest.md, industry: 消费互联网, site: "https://www.pinterest.com/"}
 - {id: CO-033, slug: roblox, name: Roblox, report: research/companies/roblox.md, industry: 消费互联网, site: "https://corp.roblox.com/", blog: "https://about.roblox.com/newsroom"}
 - {id: CO-034, slug: snap, name: Snap, report: research/companies/snap.md, industry: 消费互联网, site: "https://snap.com/", blog: "https://eng.snap.com/blog"}
 - {id: CO-035, slug: figma, name: Figma, report: research/companies/figma.md, industry: 企业与生产力软件, site: "https://www.figma.com/", blog: "https://www.figma.com/blog/engineering/"}
-- {id: CO-036, slug: notion, name: Notion, report: research/companies/notion.md, industry: 企业与生产力软件, site: "https://www.notion.com/", blog: "https://www.notion.com/blog/topic/tech"}
+- {id: CO-036, slug: notion, name: Notion, report: research/companies/notion.md, industry: 企业与生产力软件, site: "https://www.notion.com/", docs: "https://developers.notion.com/", blog: "https://www.notion.com/blog/topic/tech"}
 - {id: CO-037, slug: sierra, name: Sierra, report: research/companies/sierra.md, industry: AI 模型与应用, site: "https://sierra.ai/", blog: "https://sierra.ai/blog"}
 - {id: CO-038, slug: harvey, name: Harvey, report: research/companies/harvey.md, industry: AI 模型与应用, site: "https://www.harvey.ai/", blog: "https://www.harvey.ai/blog"}
 - {id: CO-039, slug: together-ai, name: Together AI, report: research/companies/together-ai.md, industry: AI 模型与应用, site: "https://www.together.ai/", blog: "https://www.together.ai/blog"}

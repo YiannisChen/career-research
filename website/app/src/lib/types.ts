@@ -1,4 +1,4 @@
-export interface Company { id: string; slug: string; name: string; industry: string; site?: string; blog?: string; report: string; products: string[]; segments: string[]; resources: string[] }
+export interface Company { id: string; slug: string; name: string; industry: string; site?: string; docs?: string; blog?: string; report: string; products: string[]; segments: string[]; resources: string[] }
 export interface EntryLink { kind: string; label: string; url: string; account?: string; note?: string }
 export interface Screenshot { file?: string; url?: string; source?: string; caption: string }
 export interface Product {

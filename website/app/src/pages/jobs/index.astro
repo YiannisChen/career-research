@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import JobRow from '../../components/JobRow.astro';
 import { db } from '../../lib/data';
+import { library } from '../../lib/library';
 import { known, teamName } from '../../lib/labels';
 import { humanize } from '../../lib/markdown';
 
@@ -27,6 +28,7 @@ const key = (s: string) => s.replace(/\s+/g, '-');
 <Base title="Jobs" section="jobs" wide>
   <h1>Jobs</h1>
   <p class="muted">实习和 New Grad 的招聘记录，用来判断要求，不代表 2028 或 2029 会开放同样的岗位。状态核对于 {asOf}。</p>
+  <ul class="chip-links logos shortcuts" aria-label="招聘网站快捷入口">{library().jobs.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.icon && <img src={s.icon} alt="" width="16" height="16" />}{s.name}</a></li>)}</ul>
   <div data-list data-size="50" data-paging="pages">
     <div class="filters">
       <input type="search" name="q" data-filter placeholder="搜索标题、公司、团队、地点或技能" aria-label="搜索岗位" />

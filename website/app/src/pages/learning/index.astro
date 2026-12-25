@@ -1,29 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import DirectionTabs from '../../components/DirectionTabs.astro';
-import { DIRECTIONS, labs, libraryOf } from '../../lib/learning';
-const count = (d: (typeof DIRECTIONS)[number]) => libraryOf(d).reduce((n, g) => n + g.items.length, 0);
+import LearningHome from '../../components/LearningHome.astro';
 ---
-<Base title="Learning" section="learning" wide>
-  <h1>Learning</h1>
-  <p class="muted">资料库。四个方向并行，还没有定学习顺序和时间分配，等和 Mac 老师聊完再定。</p>
-  <DirectionTabs />
-  <ul class="cards two">
-    {DIRECTIONS.map((d) => (
-      <li class="card feature">
-        <h3><a class="stretched" href={`/learning/${d.id}`}>{d.name}</a></h3>
-        <p class="muted">{d.note}</p>
-        <p class="counts"><span><b>{count(d)}</b> 条资料</span>{d.id === 'projects' && <span><b>{labs().length}</b> 个 Lab</span>}</p>
-      </li>
-    ))}
-  </ul>
-  <h2 id="labs">Hands-on Lab</h2>
-  <ul class="cards">
-    {labs().map(({ lab, product }) => (
-      <li class="card">
-        <h3><a class="stretched" href={`/products/${product.slug}/lab`}>{lab.title}</a></h3>
-        <p class="muted small">{product.name} · 约 {lab.hours} 小时 · {lab.cost === 'free' ? '免费' : '收费'} · {lab.account_required ? '需要账号' : '不需要账号'}{lab.experience === 'concept' ? ' · 本地概念实验' : ''}</p>
-      </li>
-    ))}
-  </ul>
-</Base>
+<Base title="Learning" section="learning" wide><LearningHome /></Base>
