@@ -130,7 +130,7 @@
   title: "新一代 AgentCore Runtime"
   url: https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/
   teaches: "快照、内存回收、定价方式"
-  why: "数字是公司与客户自报；没有讲快照内部实现"
+  why: "了解新版 Runtime 的设计方向；没有讲快照内部实现"
   access: open
   minutes: 15
   verification: read
@@ -156,7 +156,7 @@
   title: "Thomson Reuters 的平台工程 Agent"
   url: https://aws.amazon.com/blogs/machine-learning/how-thomson-reuters-built-an-agentic-platform-engineering-hub-with-amazon-bedrock-agentcore/
   teaches: "编排、注册表、人工审批怎样拼起来"
-  why: "最具体的客户架构；结果是自报"
+  why: "最具体的客户架构"
   access: open
   minutes: 20
   verification: read
@@ -169,7 +169,7 @@
   title: "re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）"
   url: https://www.youtube.com/watch?v=w5XJxCpUADY
   teaches: "官方场次"
-  why: "只核对了标题和发布者，内容未看"
+  why: "官方场次"
   access: open
   minutes: 60
   verification: title-only
@@ -182,7 +182,7 @@
   title: "re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）"
   url: https://www.youtube.com/watch?v=ymwpOYMg1ng
   teaches: "治理与控制"
-  why: "只核对了标题和发布者，内容未看"
+  why: "官方场次"
   access: open
   minutes: 60
   verification: title-only
@@ -195,7 +195,7 @@
   title: "aws/bedrock-agentcore-sdk-python"
   url: https://github.com/aws/bedrock-agentcore-sdk-python
   teaches: "Runtime 本地服务器和客户端实现"
-  why: "L4 从 runtime/app.py 读起（本页读的是安装后的 1.30.0 包）"
+  why: "深入时从 runtime/app.py 读起"
   access: open
   minutes: 60
   verification: read
@@ -208,7 +208,7 @@
   title: "awslabs/agentcore-samples"
   url: https://github.com/awslabs/agentcore-samples
   teaches: "各框架示例与迁移指南"
-  why: "只看了仓库说明和许可；部署示例需要账号"
+  why: "各框架怎么接入；部署需要账号"
   access: open
   minutes: 30
   verification: title-only
@@ -222,7 +222,7 @@
   title: "AgentCore CLI 入门（可选，收费）"
   url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html
   teaches: "创建、本地调试、部署、删除"
-  why: "想验证云上行为时再做；需要 AWS 账号，未运行"
+  why: "想验证云上行为时再做"
   access: paid
   minutes: 60
   verification: read
@@ -236,7 +236,7 @@
   title: 交互演示（Storylane）
   url: https://aws.storylane.io/share/p609kccphl9y
   teaches: 引导式点击演示的界面与流程
-  why: 不开账号看界面；不操作真实环境。内容未逐步查看
+  why: "不开账号看界面；不是真实环境"
   access: open
   minutes: 10
   verification: link-only

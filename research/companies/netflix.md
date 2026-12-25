@@ -1,12 +1,12 @@
 # Netflix
 
-调研日期 2026-12-22 ｜ CO-016 ｜ NFLX
+调研日期 2026-12-22 ｜ NFLX
 
-> 标签：[事实] 有来源，[第三方] 媒体或分析机构，[推断] 我的判断。没有链接的产品与客户描述来自岗位原文或公开产品常识，本轮未逐条核对。本页不含个人匹配度、优先级或投递建议。
+> 订阅加广告的流媒体。工程重点是推荐、播放质量和 GPU 服务效率。
 
 ## 1. 商业模式与客户
 
-- 2026 Q3 营收 $12.87B，同比 11.8%。[事实，[SEC](../sources/sec-financials.md)]
+- 2026 Q3 营收 $12.87B，同比 11.8%（[SEC](../sources/sec-financials.md)）。
 - **怎么赚钱**：会员订阅，加上带广告套餐的广告收入。
 - **谁付费**：会员为内容和体验付费；品牌为电视场景的广告位付费。推荐影响留存，播放质量影响体验，广告系统是较新的收入来源。
 
@@ -15,28 +15,28 @@
 | 系统 | 解决的问题 | 工程难点 |
 |---|---|---|
 | 推荐基础模型 | 多个独立推荐模型重复学习用户兴趣 | 用长行为序列做统一表示，再供下游使用 [[案例整理](https://www.zenml.io/llmops-database/foundation-model-for-large-scale-personalized-recommendation)] |
-| GenRec | 用 LLM 直接排序 | 线上延迟和成本；已在 10% 流量做 A/B 测试 [第三方整理，[ZenML](https://www.zenml.io/llmops-database/llm-native-recommendation-system-at-scale)] |
+| GenRec | 用 LLM 直接排序 | 线上延迟和成本；已在 10% 流量做 A/B 测试 （第三方整理，[ZenML](https://www.zenml.io/llmops-database/llm-native-recommendation-system-at-scale)） |
 | AI Platform | 从小模型到 700 亿参数的服务 | GPU 利用率、批处理、版本切换 [[MLSys 2026](https://mlsys.org/media/SponsorLightningTalks/sponsors/MLSys%202026/130-netflix-loc130.pdf)] |
 | 播放与编码 | 各种网络下保持画质 | 码率决策、CDN、设备差异 |
 | 广告平台 | 自建广告投放与衡量 | 实时竞价、频次控制、跨设备衡量 |
 
 ## 3. 壁垒与竞争
 
-- **壁垒 [推断]**：内容规模、全球会员、行为数据和实验体系。技术放大内容投入，本身不构成单独壁垒。
+- **壁垒**：内容规模、全球会员、行为数据和实验体系。技术放大内容投入，本身不构成单独壁垒。
 - **竞争**：YouTube、Disney、Amazon Prime Video，以及短视频对时间的争夺。
-- **规模差异 [推断]**：自建推荐与 CDN 需要大规模用户，小公司更适合为内容方提供工具。
+- **规模差异**：自建推荐与 CDN 需要大规模用户，小公司更适合为内容方提供工具。
 
 ## 4. 招聘与团队问题
 
 - SWE 与 ML 工程实习为 **General Hiring**，入职前匹配团队。
 - AI Platform 与 AIMS AI Foundations 实习为 **Team-Specific**，工作是训练平台、GPU 推理和 LLM 评测，要求 PhD。
 
-## 5. 能力的持久性 [推断]
+## 5. 哪些能力更耐久
 
 - **更可能保持高门槛**：在线实验与因果判断、排序系统、GPU 服务效率。
 - **更容易被自动化**：内部工具界面、常规数据管道。
 
-## 6. 未核实
+## 6. 还不清楚的
 
 GenRec 的正式上线范围；广告收入规模；本科实习录用占比。
 

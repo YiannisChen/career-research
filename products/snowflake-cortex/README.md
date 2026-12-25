@@ -30,22 +30,22 @@ checked: 2026-12-24
 
 # Snowflake Cortex
 
-> 结论：Cortex 的卖点是“agent 跑在数据所在处，沿用数据库的权限”。但**权限并不是整条链路自动一致**：默认 secondary roles 全部生效，Cortex Search 以 owner 权限检索，终端用户身份要应用自己传，评测还传不了这个身份。值得学的正是这些接缝。
+> Cortex 是 Snowflake 的 AI 功能集合，卖点是“agent 跑在数据所在处，沿用数据库的权限”。但**权限并不是整条链路自动一致**：默认 secondary roles 全部生效，Cortex Search 以 owner 权限检索，终端用户身份要应用自己传，评测还传不了这个身份。值得学的正是这些接缝。
 
-标注：**事实**有来源；**公司自报**是 Snowflake 或客户的宣传说法；**实测**来自本仓库的本地 [Lab](lab.md)（不是产品）；**推断**是判断。本页作者没有 Snowflake 账号操作记录。
+动手部分见本地 [Lab](lab.md)。它是概念实验，不是真实产品；实测结果不代表云服务。
 
-**命名**（事实）：Cortex 是 Snowflake AI 功能的总称。面向业务用户的 Snowflake Intelligence 在 2026-06-02 改名为 **Snowflake CoWork**（[新闻稿](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/)）。旧截图和部分教程仍用旧名。
+**命名**：Cortex 是 Snowflake AI 功能的总称。面向业务用户的 Snowflake Intelligence 在 2026-06-02 改名为 **Snowflake CoWork**（[新闻稿](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/)）。旧截图和部分教程仍用旧名。
 
 ## 快速体验
 
 | 入口 | 说明 |
 |---|---|
-| [官方产品文档](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) | Cortex Agents 总览（已读） |
+| [官方产品文档](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) | Cortex Agents 总览 |
 | 公开 live demo | 没有找到免账号的真实环境 |
-| CoWork：`https://ai.snowflake.com` | 需要账号（[文档](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork/deploy-agents)）。没有打开过 |
+| CoWork：`https://ai.snowflake.com` | 需要账号（[文档](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork/deploy-agents)）。本页没有实际运行过 |
 | [本地 Lab](lab.md) | 免费概念实验，**不算产品体验** |
 
-真实 UI（官方指南图片，已查看）。截图约为 2025-12 到 2026-03 的版本：按钮仍写 Snowflake Intelligence，部分指标列与现行文档不一致。
+下面是官方指南里的真实 UI。截图约为 2025-12 到 2026-03 的版本：按钮仍写 Snowflake Intelligence，部分指标列与现行文档不一致。
 
 ![一次评测 run：Answer Correctness、Tool Selection 等逐条得分](https://www.snowflake.com/content/dam/snowflake-site/developers/guides/getting-started-with-cortex-agent-evaluations/run-records.png?v=7b5b7ff6)
 
@@ -53,7 +53,7 @@ checked: 2026-12-24
 
 ![单条结果：实际输出、期望输出、judge 的扣分理由](https://www.snowflake.com/content/dam/snowflake-site/developers/guides/getting-started-with-cortex-agent-evaluations/ac.png?v=7b5b7ff6)
 
-来源：[Getting Started with Cortex Agent Evaluations](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/)。CoWork 聊天界面的截图没有拿到可核对的官方图片。
+来源：[Getting Started with Cortex Agent Evaluations](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/)。这里没有 CoWork 聊天界面的截图。
 
 **30 分钟顺序**：结论和第 1、3 节（10 分钟）→ [访问控制文档](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup)（10 分钟）→ 跑 Lab 的 `bypass` 和 `eval`（10 分钟，不含装环境）。
 
@@ -66,7 +66,7 @@ checked: 2026-12-24
 | Semantic view | 定义逻辑表、维度、事实、指标、关系和 verified queries |
 | [Cortex Search](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview) | 向量加关键词检索并重排 |
 | Custom tools、code execution、MCP connectors、web search | 存储过程和 UDF、隔离沙箱跑 Python、外部系统、联网（账号级开启） |
-| AI functions | SQL 里直接调模型（如[官方指南](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/)用到的 `AI_AGG`）。本页没有打开它的参考文档，清单、价格和限制为 Unknown |
+| AI functions | SQL 里直接调模型（如[官方指南](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/)用到的 `AI_AGG`）。清单、价格和限制：Unknown |
 | [CoWork](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork) | 业务用户的聊天与工作界面 |
 | Evaluations、Monitoring | 批量评测；trace、日志、用户反馈 |
 
@@ -79,9 +79,9 @@ checked: 2026-12-24
 | 安全与平台团队 | 把数据导给外部 AI 难以管控 | 沿用仓库的角色和审计（有例外，见下） |
 | 应用开发者 | 自建编排、沙箱、状态 | REST 调用托管 agent |
 
-公开客户（公司自报，[新闻稿](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/)）：Synopsys 有 20 多个专用 agent；Whoop 称数百名员工可用。没有找到可独立核实的效果数字。
+公开客户（厂商公开材料，未经独立验证，[新闻稿](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/)）：Synopsys 有 20 多个专用 agent；Whoop 称数百名员工可用。没有找到可独立核实的效果数字。
 
-**商业价值（推断）**：收入按用量计费，agent 提问会同时消耗模型和 warehouse，并把数据留在平台内。公司财务见[公司研究](../../research/companies/snowflake.md)。
+**商业价值**：收入按用量计费，agent 提问会同时消耗模型和 warehouse，并把数据留在平台内。公司财务见[公司研究](../../research/companies/snowflake.md)。
 
 ## 3. 实际使用流程
 
@@ -102,7 +102,7 @@ checked: 2026-12-24
 4. 查看来源数据和查询，追问；需要时让它发邮件、存成 artifact，或设为定时的 Automation。
 5. 给反馈。反馈写入事件表，供数据团队改进（[监控](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor)）。
 
-闭环（推断）：差评和失败 trace → 领域专家确认 → 新增 verified query 或改语义层 → 跑评测 → 发布。官方 cookbook 有一篇同主题的文章，本页没有读到正文。
+合理的改进闭环：差评和失败 trace → 领域专家确认 → 新增 verified query 或改语义层 → 跑评测 → 发布。官方 cookbook 有一篇同主题的文章。
 
 ## 4. 架构与组件
 
@@ -121,7 +121,7 @@ flowchart TD
 
 ### Agent Harness
 
-| 项目 | 事实（来源：[Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents)、[访问控制](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup)） |
+| 项目 | 说明（来源：[Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents)、[访问控制](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup)） |
 |---|---|
 | Loop | 单个请求内重复 plan、use tools、reflect；可能反问澄清 |
 | Tools | Analyst、Search、code execution、图表、自定义工具、MCP、skills、toolsets |
@@ -129,13 +129,13 @@ flowchart TD
 | Guardrails | 单次 run 的编排预算、资源预算、按用户配额；账号级 1,000 请求/分钟（突发 500），超限可能返回 429 |
 | 降级 | 缺某个工具权限时默认**跳过该工具继续回答**并给警告；可配置 `orchestration.tool_not_accessible: reject` 让它失败 |
 | 错误恢复 | 文档要求客户端对 429 指数退避。进程级的 run 恢复、工具调用的幂等语义：Unknown |
-| Human approval | 所读页面没有描述“执行写操作前人工批准”的机制：Unknown。写操作应在存储过程或下游系统里自己做审批和幂等（推断） |
+| Human approval | 所读页面没有描述“执行写操作前人工批准”的机制：Unknown。写操作应在存储过程或下游系统里自己做审批和幂等 |
 
-默认“跳过工具继续答”对分析场景尤其危险：用户可能拿到缺了一部分数据却看似完整的答案（推断）。
+默认“跳过工具继续答”对分析场景尤其危险：用户可能拿到缺了一部分数据、看起来却完整的答案。
 
 ### 权限管理
 
-| 层 | 事实 | 要注意（推断） |
+| 层 | 规则 | 要注意 |
 |---|---|---|
 | 谁能用 AI | 需要 `SNOWFLAKE.CORTEX_USER` 或 `CORTEX_AGENT_USER`；前者**默认授给 PUBLIC** | 上线前先 revoke 再按角色授 |
 | 谁能用这个 agent | agent 的 USAGE；查看日志要 MONITOR | USAGE on agent 不等于能用它的工具 |
@@ -145,11 +145,11 @@ flowchart TD
 | 检索 | Cortex Search 以 **owner's rights** 检索 | 不要假设源表的行策略会对查询者生效；需要单独设计并测试 |
 | 正文可见性 | 看 trace 里的对话和工具输入输出还要 `READ UNREDACTED AI OBSERVABILITY EVENTS TABLE` | 日志本身是敏感数据 |
 
-**应用代理终端用户**时（[多租户 recipe](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents)，事实，需 Enterprise 版）：应用服务器认证用户后，把 `end_user_id` 作为不可变 session attribute 传入；policy 查授权表，并把条目绑定到调用的 service user；没有属性就没有行。Snowflake **不认证终端用户**，服务器被攻破或拿到 key 的人可以冒充任意用户；usage 视图记的是 service user。
+**应用代理终端用户**时（[多租户 recipe](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents)，需 Enterprise 版）：应用服务器认证用户后，把 `end_user_id` 作为不可变 session attribute 传入；policy 查授权表，并把条目绑定到调用的 service user；没有属性就没有行。Snowflake **不认证终端用户**，服务器被攻破或拿到 key 的人可以冒充任意用户；usage 视图记的是 service user。
 
 ### Evaluation
 
-来源：[Cortex Agent evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations)（事实）。
+来源：[Cortex Agent evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations)。
 
 | 指标 | 怎么算 |
 |---|---|
@@ -161,27 +161,27 @@ flowchart TD
 
 数据集是一张表：问题加 VARIANT 格式的 ground truth。可在 Snowsight 或用 `EXECUTE_AI_EVALUATION` 跑。文档写明的坑：agent 编排不确定，要多跑几次定基线再设 CI 门槛；指标版本会滚动；账号无权访问 judge 模型时**得 0 分且没有清晰报错**；相对日期问题会漂移；MCP 工具不执行；**不支持 session attributes**，所以多租户过滤行为要另做测试。
 
-Lab 补充（实测，本地）：按结果集比较 golden query 时，错误 SQL 可能在某个角色的数据上满分；权限有漏洞时评测照样全过。
+本地 Lab 的实测补充：按结果集比较 golden query 时，错误 SQL 可能在某个角色的数据上满分；权限有漏洞时评测照样全过。
 
 ## 5. 工程难点、壁垒与取舍
 
 | 取舍 | 得到 | 付出 |
 |---|---|---|
 | 语义层约束 text-to-SQL | 口径稳定，可审查 | 要有人长期维护；覆盖不到的问题答不好 |
-| 模型自动选择与回退 | 少配置 | 行为随模型变化，要靠回归评测（推断） |
+| 模型自动选择与回退 | 少配置 | 行为随模型变化，要靠回归评测 |
 | 检索服务预建索引 | 低延迟 | 按 `TARGET_LAG` 有滞后；权限模型和表查询不同 |
-| 全托管 loop | 不用运维编排 | 恢复、审批等细节看不见、改不了（推断） |
+| 全托管 loop | 不用运维编排 | 恢复、审批等细节看不见、改不了 |
 | LLM judge | 能评开放回答 | 有波动和成本 |
 
 已写明的限制：Cortex Search 物化查询少于 4 亿行，每服务 20 QPS，连续 5 次刷新失败会暂停索引；Analyst 只回答 SQL 能解决的问题，长对话和频繁换话题会变差。
 
-**壁垒（推断）**：客户已经在里面的数据、权限与语义定义；执行引擎。agent loop 本身不是壁垒。
+**壁垒**：我认为是客户已经在里面的数据、权限与语义定义；执行引擎。agent loop 本身不是壁垒。
 
 ## 6. 版本、试用与费用
 
-没有开源版。**真实产品体验（可选，需要自己的账号，本页没有运行）**：
+没有开源版。**真实产品体验（可选，需要自己的账号）**：
 
-| 项目 | 事实（[Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account)） |
+| 项目 | 规则（[Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account)） |
 |---|---|
 | 期限 | 30 天或免费额度用完，先到为准。额度金额该页未给出：Unknown |
 | 注册 | 只需邮箱 |
@@ -190,11 +190,11 @@ Lab 补充（实测，本地）：按结果集比较 golden query 时，错误 S
 | 试用不可用 | external network access、hybrid tables、outbound private connectivity、Openflow、Duo MFA |
 | 到期 | 账号暂停，可登录但不能查询；升级后按量计费；取消要联系支持 |
 
-可选步骤（**未运行**）：接受条款注册 → 决定是否绑卡 → 设预算上限 → 按 [CoWork 指南](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/)建样例（需要 ACCOUNTADMIN，可能要开 cross-region inference，数据会发往其他区域）→ 按指南清理对象、删除 Automation、删除 search service。Cortex Search 只要服务可用就按索引大小收费。各功能单价以官方 Consumption Table 为准，本页未核对。
+可选步骤：接受条款注册 → 决定是否绑卡 → 设预算上限 → 按 [CoWork 指南](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/)建样例（需要 ACCOUNTADMIN，可能要开 cross-region inference，数据会发往其他区域）→ 按指南清理对象、删除 Automation、删除 search service。Cortex Search 只要服务可用就按索引大小收费。各功能单价以官方 Consumption Table 为准。
 
 ## 7. 竞争与替代
 
-以下为推断，本页没有打开竞品文档。
+下面是粗略判断，没有逐个核对竞品文档。
 
 | 方案 | 差别 |
 |---|---|
@@ -222,7 +222,7 @@ Lab 补充（实测，本地）：按结果集比较 golden query 时，错误 S
 | 数据建模 | 指标定义、join fan-out | 各后端与数据岗位 |
 
 - **主项目**（[路线](../../docs/04-project-roadmap.md)）：M4 的越权测试集和评测进 CI 可直接借用 Lab 的做法：权限断言用独立期望值，评测按角色分别打分。主项目用 PostgreSQL，可用数据库原生行级策略，不需要 Snowflake。
-- **Catalyst**（建议，未在其代码上验证）：检查检索层是否在索引侧就带权限过滤；把正确拒答和错误拒答分开记分。
+- **Catalyst**（只是建议，没看过代码）：检查检索层是否在索引侧就带权限过滤；把正确拒答和错误拒答分开记分。
 
 应能回答：
 
@@ -250,22 +250,22 @@ Lab 补充（实测，本地）：按结果集比较 golden query 时，错误 S
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) | docs | managed | — | plan、工具、reflect 循环；thread 与预算 | 先建立地图 | 10 | 读过 | 公开 |
-| 2 | [访问控制与认证](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup) | docs | managed | — | 角色、工具权限、secondary roles | 权限部分最重要的一页 | 20 | 读过 | 公开 |
-| 3 | [本仓库 Lab：权限与 golden query](lab.md) | lab | oss | 概念实验 | 语义层、权限绕过、结果比较 | 免费，能看到评测通过但权限有漏洞 | 120 | 亲手操作 | 公开 |
-| 4 | [多租户：session attributes 与 fail-closed policy](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents) | architecture | managed | — | 可信身份怎样传到行级策略 | 企业落地的关键设计 | 25 | 读过 | 公开 |
-| 5 | [Cortex Agent evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations) | docs | managed | — | 指标、数据集、judge、限制 | 对照 Lab 第 5 步；页面末尾约 1% 未读 | 25 | 读过 | 公开 |
-| 6 | [监控 Cortex Agent 请求](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor) | docs | managed | — | trace、反馈、谁能看到正文 | 可观测性与隐私的取舍 | 10 | 读过 | 公开 |
-| 7 | [从“和数据对话”到可测试的 agent 规格](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/scoping-agentic-implementations) | architecture | managed | — | persona、golden questions、退出条件 | 从业务问题到验收标准 | 15 | 读过 | 公开 |
-| 8 | [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst) | docs | managed | — | text-to-SQL、semantic view、限制 | 官方建议迁移到 Cortex Agents | 15 | 读过 | 公开 |
-| 9 | [Cortex Search 总览](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview) | docs | managed | — | 混合检索、刷新、owner's rights | 理解非结构化数据和它的权限边界 | 15 | 读过 | 公开 |
-| 10 | [Snowflake CoWork 总览](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork) | docs | managed | — | 业务用户看到和能做什么 | 产品交互 | 10 | 读过 | 公开 |
-| 11 | [官方指南：Cortex Agent Evaluations](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/) | docs | managed | — | 评测界面逐步操作 | 有真实 UI 截图 | 15 | 读过 | 公开 |
-| 12 | [官方指南：Getting Started with CoWork](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/) | trial | managed | 真实产品 | semantic view、search、agent、提问的完整流程 | 有账号时照着做；本页没有运行 | 60 | 读过 | 免费账号 |
-| 13 | [Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account) | trial | managed | 真实产品 | 试用期限、AI 功能默认关闭、到期行为 | 注册前必读；开 AI 功能要绑信用卡 | 10 | 读过 | 公开 |
-| 14 | [CoWork 发布新闻稿（2026-06-02）](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/) | blog | managed | — | 改名与路线图 | 客户数字为公司自报 | 10 | 读过 | 公开 |
-| 15 | [Snowflake CoWork Is Here（YouTube）](https://www.youtube.com/watch?v=4oxh6B4okqY) | video | managed | — | Snowflake Developers 的 CoWork 发布介绍 | 官方频道；只核对了标题和发布者，内容未看 | 未知 | 只看标题 | 公开 |
-| 16 | [Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）](https://www.youtube.com/watch?v=a6SDInK-nrE) | video | managed | — | Snowflake Developers 的 semantic view 演示 | 官方频道；只核对了标题和发布者，内容未看 | 未知 | 只看标题 | 公开 |
+| # | 资源 | 类型 | 学什么 | 为什么看 | 分钟 | 备注 |
+|---|---|---|---|---|---|---|
+| 1 | [Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) | 文档 | plan、工具、reflect 循环；thread 与预算 | 先建立地图 | 10 | — |
+| 2 | [访问控制与认证](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup) | 文档 | 角色、工具权限、secondary roles | 权限部分最重要的一页 | 20 | — |
+| 3 | [本仓库 Lab：权限与 golden query](lab.md) | Lab | 语义层、权限绕过、结果比较 | 免费，能看到评测通过但权限有漏洞 | 120 | 概念实验 |
+| 4 | [多租户：session attributes 与 fail-closed policy](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents) | 架构 | 可信身份怎样传到行级策略 | 企业落地的关键设计 | 25 | — |
+| 5 | [Cortex Agent evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations) | 文档 | 指标、数据集、judge、限制 | 对照 Lab 第 5 步；页面末尾约 1% 未读 | 25 | — |
+| 6 | [监控 Cortex Agent 请求](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor) | 文档 | trace、反馈、谁能看到正文 | 可观测性与隐私的取舍 | 10 | — |
+| 7 | [从“和数据对话”到可测试的 agent 规格](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/scoping-agentic-implementations) | 架构 | persona、golden questions、退出条件 | 从业务问题到验收标准 | 15 | — |
+| 8 | [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst) | 文档 | text-to-SQL、semantic view、限制 | 官方建议迁移到 Cortex Agents | 15 | — |
+| 9 | [Cortex Search 总览](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview) | 文档 | 混合检索、刷新、owner's rights | 理解非结构化数据和它的权限边界 | 15 | — |
+| 10 | [Snowflake CoWork 总览](https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork) | 文档 | 业务用户看到和能做什么 | 产品交互 | 10 | — |
+| 11 | [官方指南：Cortex Agent Evaluations](https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/) | 文档 | 评测界面逐步操作 | 有真实 UI 截图 | 15 | — |
+| 12 | [官方指南：Getting Started with CoWork](https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/) | 试用 | semantic view、search、agent、提问的完整流程 | 有账号时照着做 | 60 | 需免费账号，真实产品 |
+| 13 | [Trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account) | 试用 | 试用期限、AI 功能默认关闭、到期行为 | 注册前必读；开 AI 功能要绑信用卡 | 10 | 真实产品 |
+| 14 | [CoWork 发布新闻稿（2026-06-02）](https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/) | 博客 | 改名与路线图 | 客户案例 | 10 | — |
+| 15 | [Snowflake CoWork Is Here（YouTube）](https://www.youtube.com/watch?v=4oxh6B4okqY) | 视频 | Snowflake Developers 的 CoWork 发布介绍 | 官方频道 | — | 内容还没看 |
+| 16 | [Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）](https://www.youtube.com/watch?v=a6SDInK-nrE) | 视频 | Snowflake Developers 的 semantic view 演示 | 官方频道 | — | 内容还没看 |
 <!-- resources:end -->

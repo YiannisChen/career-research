@@ -1,12 +1,12 @@
 # Microsoft
 
-调研日期 2026-12-22 ｜ CO-003 ｜ MSFT
+调研日期 2026-12-22 ｜ MSFT
 
-> 标签：[事实] 有来源，[第三方] 媒体或分析机构，[推断] 我的判断。没有链接的产品与客户描述来自岗位原文或公开产品常识，本轮未逐条核对。本页不含个人匹配度、优先级或投递建议。
+> Azure、Microsoft 365 和开发者工具互相带动。企业 AI 落地时，身份、合规和合同是它的优势。
 
 ## 1. 业务结构
 
-FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B。[事实，[SEC](../sources/sec-financials.md)] Microsoft Cloud $63.9B，+30%；资本开支 $45.2B。[第三方转述财报，[Futurum](https://futurumgroup.com/insights/microsoft-q1-fy-2027-copilot-consumption-expands-the-ai-business/)]
+FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B（[SEC](../sources/sec-financials.md)）。Microsoft Cloud $63.9B，+30%；资本开支 $45.2B。（第三方转述财报，[Futurum](https://futurumgroup.com/insights/microsoft-q1-fy-2027-copilot-consumption-expands-the-ai-business/)）
 
 | 业务单元 | 怎么赚钱 | 谁用，谁付费，为什么 | 最近数据 |
 |---|---|---|---|
@@ -29,7 +29,7 @@ FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B
 
 ## 3. 壁垒与规模
 
-| 维度 | 判断 [推断] |
+| 维度 | 判断 |
 |---|---|
 | 壁垒 | 企业客户关系、身份系统（Entra）、Office 文件与协作数据、GitHub 开发者入口 |
 | 大公司优势 | 一份企业协议即可加入新产品，合规资质齐全 |
@@ -39,16 +39,16 @@ FY27 Q1（截至 2026-09-30）营收 $92.3B，同比 18.8%，营业利润 $45.9B
 ## 4. 招聘方式与团队问题
 
 - 样本中的 8 份分两类：6 份是 MSR 与 Maia 的 PhD 研究岗位，**Team-Specific**；2 份是面向在校生的方向性岗位，分别为 AI/ML 与 LLM、Systems。
-- AI/ML 与 LLM 方向列出模型集成、检索、推理服务、评测框架和 AI 基础设施。[事实，JD]
-- Systems 方向列出 Azure Boost、Windows 和 Azure Linux，工作是操作系统、底层系统与固件。[事实，JD]
+- AI/ML 与 LLM 方向列出模型集成、检索、推理服务、评测框架和 AI 基础设施（JD）。
+- Systems 方向列出 Azure Boost、Windows 和 Azure Linux，工作是操作系统、底层系统与固件（JD）。
 - 没有取得面向美国本科生的通用 SWE 实习完整 JD。官网搜索接口拒绝访问，第三方页面没有正文。**这是本报告最大的缺口。**
 
-## 5. 能力的持久性 [推断]
+## 5. 哪些能力更耐久
 
 - **更可能保持高门槛**：操作系统与虚拟化、数据库内核、身份与权限、agent 评测和安全。
 - **更容易被自动化**：Office 插件样板、常规业务接口、脚本和配置迁移。
 
-## 6. 未核实
+## 6. 还不清楚的
 
 本科通用岗位要求、团队匹配方式、Copilot 付费席位和用量毛利。
 

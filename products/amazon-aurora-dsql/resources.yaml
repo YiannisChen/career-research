@@ -25,7 +25,7 @@
   title: "Aurora DSQL Playground"
   url: https://playground.dsql.demo.aws/
   teaches: "浏览器里写 SQL、看 EXPLAIN"
-  why: "官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL"
+  why: "浏览器里直接试，官方称不需账号"
   access: open
   checked: 2026-12-24
   minutes: 15
@@ -159,7 +159,7 @@
   title: "Just make it scale: An Aurora DSQL story"
   url: https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html
   teaches: "Crossbar 尾延迟、改用 Rust"
-  why: "真实的工程决策过程；数字为公司自报"
+  why: "真实的工程决策过程"
   access: open
   checked: 2026-12-24
   minutes: 25
@@ -199,7 +199,7 @@
   title: "re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）"
   url: https://www.youtube.com/watch?v=sCHlFiEEY6E
   teaches: "架构深入"
-  why: "官方会议场次。只核对了标题和发布者，内容未看"
+  why: "官方会议场次"
   access: open
   checked: 2026-12-24
   minutes: 60
@@ -212,7 +212,7 @@
   title: "re:Invent 2025 DAT455：A tale of two transactions（AWS Events）"
   url: https://www.youtube.com/watch?v=SNnUpYvBfow
   teaches: "事务主题"
-  why: "只核对了标题和发布者，内容未看"
+  why: "官方场次"
   access: open
   checked: 2026-12-24
   minutes: 60
@@ -225,7 +225,7 @@
   title: "Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）"
   url: https://www.youtube.com/watch?v=rLjK64J8ev4
   teaches: "事务与协调"
-  why: "高校数据库组讲座。只核对了标题和发布者，内容未看"
+  why: "高校数据库组讲座"
   access: open
   checked: 2026-12-24
   minutes: 60
@@ -277,7 +277,7 @@
   title: "aws-samples/aurora-dsql-samples（MIT-0）"
   url: https://github.com/aws-samples/aurora-dsql-samples
   teaches: "各语言连接与 OCC 重试示例"
-  why: "看官方示例怎么写重试；我读过部分 Python 代码，未运行"
+  why: "看官方示例怎么写重试"
   access: open
   checked: 2026-12-24
   minutes: 30

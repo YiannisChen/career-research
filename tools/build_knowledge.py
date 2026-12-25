@@ -223,16 +223,16 @@ def tables(k):
     out = {
         "signals": md(["JD 要求"] + [f"{t} {k['roles'][t]['label']}" for t in tiers],
                       [[s["name"]] + [MARKS.get(s["marks"].get(t), "") for t in tiers] for s in k["signals"]]),
-        "capabilities": md(["优先级", "ID", "能力", "类型", "主投 JD", "标尺 JD", "起点", "2027-06", "可验证的证据", "怎么练"],
-                           [[f"**{c['priority']}**", c["id"], c["name"], kind[c["kind"]], jd(c, "apply"), jd(c, "benchmark"),
+        "capabilities": md(["优先级", "能力", "类型", "主投 JD", "标尺 JD", "起点", "2027-06", "可验证的证据", "怎么练"],
+                           [[f"**{c['priority']}**", c["name"], kind[c["kind"]], jd(c, "apply"), jd(c, "benchmark"),
                              c["start"], c["target"], c["evidence"], c["practice"]] for c in order]),
-        "why": md(["能力", "优先级的理由"], [[f"{c['id']} {c['name']}", c["why"]] for c in order]),
-        "map": md(["业务需要", "工程问题", "技术壁垒（推断）", "能力", "产品", "岗位", "项目"],
+        "why": md(["能力", "优先级的理由"], [[c["name"], c["why"]] for c in order]),
+        "map": md(["业务需要", "工程问题", "技术壁垒", "能力", "产品", "岗位", "项目"],
                   [[p["business"], p["engineering"], p["barrier"], "、".join(map(name, p["capabilities"])),
-                    "、".join(map(short, p["products"])), " ".join(p["roles"]), " ".join(p["milestones"])]
+                    "、".join(map(short, p["products"])), "、".join(k["roles"][t]["label"] for t in p["roles"]), " ".join(p["milestones"])]
                    for p in k["problems"].values()]),
-        "skills": md(["优先级", "ID", "技能", "服务于", "起点", "什么时候学"],
-                     [[s["priority"], s["id"], s["name"], " ".join(s["capabilities"]), s["start"], s["when"]]
+        "skills": md(["优先级", "技能", "服务于", "起点", "什么时候学"],
+                     [[s["priority"], s["name"], "、".join(map(name, s["capabilities"])), s["start"], s["when"]]
                       for s in sorted(k["skills"].values(), key=lambda s: (s["priority"], s["id"]))]),
         "milestones": md(["时间", "里程碑", "完成标准", "对应能力"],
                          [[m["month"], f"**{m['id']} {m['name']}**", m["done"], "、".join(map(name, m["capabilities"]))]

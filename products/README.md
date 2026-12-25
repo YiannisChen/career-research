@@ -2,19 +2,19 @@
 
 按产品深入。每个产品一个目录，结构固定，方便阅读和以后让网站直接读取。公司层面的研究在 [research/](../research/README.md)，这里不重复。
 
-| 产品 | ID | 目标深度 | 状态 |
-|---|---|---|---|
-| [MLflow（Databricks）](databricks-mlflow/README.md) | PRD-003 | L3 | 样板，已验收 |
-| [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | PRD-174 | L3 | 已验收 |
-| [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | PRD-175 | L3 | 已验收 |
-| [Lakebase（Databricks）](databricks-lakebase/README.md) | PRD-001 | L3 | 已验收 |
-| [ServiceNow AI Platform](servicenow-ai-platform/README.md) | PRD-176 | L3 | 已验收 |
-| [Moveworks（ServiceNow）](servicenow-moveworks/README.md) | PRD-005 | L2 | 已验收 |
-| [Microsoft Foundry](microsoft-foundry/README.md) | PRD-019 | L3 | 已验收 |
-| [Notion AI](notion-ai/README.md) | PRD-138 | L3 | 已验收 |
-| [Snowflake Cortex](snowflake-cortex/README.md) | PRD-040 | L3 | 已验收 |
+| 产品 | 能学到什么 |
+|---|---|
+| [MLflow（Databricks）](databricks-mlflow/README.md) | 追踪与评测 |
+| [Bedrock AgentCore（AWS）](aws-bedrock-agentcore/README.md) | Agent 的隔离运行与治理 |
+| [Aurora DSQL（AWS）](amazon-aurora-dsql/README.md) | 分布式事务的取舍 |
+| [Lakebase（Databricks）](databricks-lakebase/README.md) | 计算存储分离的 Postgres |
+| [ServiceNow AI Platform](servicenow-ai-platform/README.md) | 企业流程里的权限与审批 |
+| [Moveworks（ServiceNow）](servicenow-moveworks/README.md) | 长任务 Agent 运行时 |
+| [Microsoft Foundry](microsoft-foundry/README.md) | Agent 平台与评测 |
+| [Notion AI](notion-ai/README.md) | 带权限的检索 |
+| [Snowflake Cortex](snowflake-cortex/README.md) | 数据上的 Agent |
 
-每个产品学到什么程度、哪些必修，见[学习路线](../docs/06-learning-roadmap.md#产品学到什么程度)。上表的“目标深度”是页面内容做到的深度，不是每个人都要学到的深度。
+每个产品学到什么程度、哪些必修，见[学习路线](../docs/06-learning-roadmap.md#产品学到什么程度)。
 
 ## 学习深度
 

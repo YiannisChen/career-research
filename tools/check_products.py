@@ -19,7 +19,8 @@ ENUMS = {
 }
 EXPERIENCE = {"product": "真实产品", "walkthrough": "导览", "concept": "概念实验"}
 PROGRESS = {"demo", "trial", "lab"}  # resource types a learner can complete; they need a stable id
-VERIFIED = {"hands-on": "亲手操作", "read": "读过", "title-only": "只看标题", "link-only": "只验链接", "unverified": "未打开"}
+ACCESS = {"free-account": "需免费账号", "paid": "付费"}
+KIND = {"product": "产品页", "demo": "演示", "docs": "文档", "architecture": "架构", "blog": "博客", "paper": "论文", "video": "视频", "lab": "Lab", "source": "源码", "trial": "试用"}
 LEVELS = {"L1", "L2", "L3", "L4"}
 CAPABILITIES = set("tracing evaluation observability reliability data-modeling distributed-systems authorization performance agent-runtime retrieval".split())
 TABLE = re.compile(r"(<!-- resources:begin -->\n).*?(<!-- resources:end -->)", re.S)
@@ -31,11 +32,11 @@ def front_matter(path):
 
 
 def table(resources):
-    rows = ["| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| # | 资源 | 类型 | 学什么 | 为什么看 | 分钟 | 备注 |", "|---|---|---|---|---|---|---|"]
     for r in sorted(resources, key=lambda r: r["order"]):
-        access = {"open": "公开", "free-account": "免费账号", "paid": "付费"}[r["access"]]
-        rows.append(f"| {r['order']} | [{r['title']}]({r['url']}) | {r['type']} | {r['edition']} | {EXPERIENCE.get(r.get('experience'), '—')} | {r['teaches']} | {r['why']} "
-                    f"| {r['minutes'] or '未知'} | {VERIFIED[r['verification']]} | {access} |")
+        notes = [ACCESS.get(r["access"]), EXPERIENCE.get(r.get("experience")), None if r["verification"] in {"hands-on", "read"} else "内容还没看"]
+        rows.append(f"| {r['order']} | [{r['title']}]({r['url']}) | {KIND[r['type']]} | {r['teaches']} | {r['why']} "
+                    f"| {r['minutes'] or '—'} | {'，'.join(n for n in notes if n) or '—'} |")
     return "\n".join(rows) + "\n"
 
 

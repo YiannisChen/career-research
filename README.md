@@ -5,12 +5,12 @@
 
 > *English: career research for 2028 internship and 2029 new-grad recruiting in US tech. Position: software engineer specializing in AI systems — making model-driven software reliable, evaluable, permission-safe and cost-aware. Main documents are in Chinese; start with [docs/](docs/00-mentor-summary.md).*
 
-## 研究结论
+## 我的结论
 
 1. **以 SWE 身份投递。** 146 个入门级岗位中，只有 20 个标题带 AI、ML 或 Agent，但 64 个在 JD 中提到 LLM 或 Agent。
-2. **企业 AI 的难点是工程。** 目标岗位反复要求恢复、权限、评测、监控和成本控制，模型调用本身不构成壁垒。
-3. **可靠性是从实习到全职的最大台阶。** 6 份代表 JD 全都涉及监控、排障或 on-call。
-4. **2027 年 6 月底前必须可投递。** 部分公司的实习在 6–8 月就开放，早于入学。
+2. **企业 AI 的难点是工程。** 恢复、权限、评测、监控和成本控制反复出现，调用模型本身不构成壁垒。
+3. **可靠性是从实习到全职的最大台阶。** 6 份代表 JD 都涉及监控、排障或 on-call。
+4. **2027 年 6 月底前要能投递。** 部分公司的实习在 6–8 月就开放，早于入学。
 
 ```mermaid
 flowchart LR
@@ -60,9 +60,9 @@ flowchart LR
 | [docs/](docs/00-mentor-summary.md) | 当前结论，唯一需要持续更新的部分 |
 | [products/](products/README.md) | 产品深度页、学习资源和实操 Lab |
 | [knowledge/](knowledge/README.md) | 岗位、产品、能力、资源、项目的结构化关系与稳定 ID |
-| [research/](research/README.md) | 公司、产品、面试、宏观与来源证据，以及历史快照 |
+| [research/](research/README.md) | 公司、产品、面试、宏观研究和来源，以及历史快照 |
 | [data/](data/README.md) | 岗位与宏观数据表 |
-| [website/](website/README.md) | 网站的产品设计与开发计划（尚未开发） |
+| [website/](website/README.md) | 网站的产品设计与开发计划 |
 | tools/ | 数据脚本，用法见 [AGENTS.md](AGENTS.md) |
 
-主研究已于 2026-12-24 完成。之后只在 2028 周期岗位开放或出现面试反馈时更新 `docs/` 和 `knowledge/`。
+主要研究已经完成。之后只在 2028 周期岗位开放或有面试反馈时更新。

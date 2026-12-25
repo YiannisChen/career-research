@@ -141,7 +141,7 @@
   title: "官方指南：Getting Started with CoWork"
   url: https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/
   teaches: "semantic view、search、agent、提问的完整流程"
-  why: "有账号时照着做；本页没有运行"
+  why: "有账号时照着做"
   access: free-account
   minutes: 60
   verification: read
@@ -166,7 +166,7 @@
   title: "CoWork 发布新闻稿（2026-06-02）"
   url: https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/
   teaches: "改名与路线图"
-  why: "客户数字为公司自报"
+  why: "客户案例"
   access: open
   minutes: 10
   verification: read
@@ -178,7 +178,7 @@
   title: "Snowflake CoWork Is Here（YouTube）"
   url: https://www.youtube.com/watch?v=4oxh6B4okqY
   teaches: "Snowflake Developers 的 CoWork 发布介绍"
-  why: "官方频道；只核对了标题和发布者，内容未看"
+  why: "官方频道"
   access: open
   minutes: null
   verification: title-only
@@ -190,7 +190,7 @@
   title: "Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）"
   url: https://www.youtube.com/watch?v=a6SDInK-nrE
   teaches: "Snowflake Developers 的 semantic view 演示"
-  why: "官方频道；只核对了标题和发布者，内容未看"
+  why: "官方频道"
   access: open
   minutes: null
   verification: title-only

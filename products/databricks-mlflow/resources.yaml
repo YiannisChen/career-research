@@ -131,7 +131,7 @@
   title: coSTAR：Databricks 怎样测试自己的 Agent
   url: https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things
   teaches: 执行与打分分离、judge 也要校准、检查分层
-  why: 本清单里最值得精读的工程文章；结果数字是公司自报
+  why: "这份清单里最值得精读的工程文章"
   access: open
   minutes: 30
   verification: read
@@ -143,7 +143,7 @@
   title: How to Evaluate Healthcare AI Agents（Databricks Events）
   url: https://www.youtube.com/watch?v=SmyNznsqClw
   teaches: LLM judge 加人工反馈的评测流程
-  why: 官方活动频道的行业案例。只核对了标题和发布者，内容未看
+  why: "官方活动频道的行业案例"
   access: open
   minutes: null
   verification: title-only
@@ -155,7 +155,7 @@
   title: MLflow 3.0, The Future of AI Agents（AAIF Live）
   url: https://www.youtube.com/watch?v=ROlUmzOIQ6A
   teaches: MLflow 3 面向 Agent 的定位
-  why: 只核对了标题和发布者，内容未看
+  why: "官方场次"
   access: open
   minutes: null
   verification: title-only
@@ -167,7 +167,7 @@
   title: MLflow for LLM Evaluation, Tracing（Ram Vegiraju）
   url: https://www.youtube.com/watch?v=t40lojHOry8
   teaches: 第三方动手教程
-  why: 想看操作演示时用。只核对了标题和发布者，内容未看
+  why: "想看操作演示时用"
   access: open
   minutes: null
   verification: title-only

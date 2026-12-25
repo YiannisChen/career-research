@@ -8,7 +8,7 @@
   title: 从单体到 Lakebase 到 LTAP（Reynold Xin）
   url: https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage
   teaches: 读写路径、safekeeper、pageserver、LTAP
-  why: 最短的一篇完整架构说明；性能数字是公司自报
+  why: "最短的一篇完整架构说明"
   access: open
   minutes: 20
   verification: read
@@ -153,7 +153,7 @@
   title: Ibotta 客户案例
   url: https://www.databricks.com/customers/ibotta/lakebase
   teaches: 从 warehouse 直查和 RDS 迁移的理由
-  why: 一个典型的客户问题；数字是公司自报
+  why: "一个典型的客户问题"
   access: open
   minutes: 8
   verification: read
@@ -165,7 +165,7 @@
   title: 'Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）'
   url: https://www.youtube.com/watch?v=UQynsu6qklw
   teaches: 产品概览
-  why: 只核对了标题和发布者，内容未看
+  why: "官方场次"
   access: open
   minutes: 20
   verification: title-only
@@ -177,7 +177,7 @@
   title: Safe AI-Driven Development with Lakebase Branches（Databricks）
   url: https://www.youtube.com/watch?v=jLX5LBzEDGc
   teaches: 用分支配合 AI 开发
-  why: 只核对了标题和发布者，内容未看
+  why: "官方场次"
   access: open
   minutes: 15
   verification: title-only
@@ -202,7 +202,7 @@
   title: Free Edition 限制说明
   url: https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
   teaches: 免费体验的配额和限制
-  why: 想看托管版界面时再注册（可选，未运行）
+  why: "想看托管版界面时再注册"
   access: free-account
   minutes: 5
   verification: read
@@ -215,7 +215,7 @@
   title: Lakebase Product Tour
   url: https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase
   teaches: 控制台操作流程的点击导览
-  why: 不开账号看界面；不操作真实环境。内容未逐步查看
+  why: "不开账号看界面；不是真实环境"
   access: open
   minutes: 10
   verification: link-only

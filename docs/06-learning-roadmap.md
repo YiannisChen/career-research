@@ -4,7 +4,7 @@
 
 ## 时间怎么分
 
-暂按每周 40 小时估算。这是参考值，具体训练安排可按当周情况调整；记录两周实际时间后再修正。
+我暂按每周 40 小时估算，具体安排随当周情况调整；记录两周实际时间后再修正。
 
 | 事项 | 占比 | 每周约 |
 |---|---|---|
@@ -43,7 +43,7 @@
 | 6 月：可投递 | [System Design in a Hurry（Hello Interview）](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) |
 <!-- /knowledge -->
 
-产品页里的完整资源表按需取用，不要求全部看完。通用资源的说明和核对程度见 [resources.yaml](../knowledge/resources.yaml)。
+产品页里的资源按需取用，不用全部看完。
 
 ## 产品学到什么程度
 

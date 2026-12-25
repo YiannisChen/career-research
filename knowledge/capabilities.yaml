@@ -18,7 +18,7 @@
   tags: []
   start: "1–2"
   target: "4"
-  why: 编码面常见形式是写小类再逐步加需求（早期面经研究）
+  why: 编码面常见形式是写小类再逐步加需求（来自早期面经）
   evidence: 45 分钟写出小类、补测试并改一次需求
   practice: rolling counter、KV store、LRU
 - id: CAP-03
@@ -78,7 +78,7 @@
   tags: [authorization]
   start: "1"
   target: "3"
-  why: JD 表格没有单列；来自定位和产品研究，企业 Agent 要改真实记录
+  why: JD 很少单列，但企业 Agent 要改真实记录
   evidence: 越权测试集，包含故意配错权限时应当失败的用例
   practice: ServiceNow 概念 Lab、PostgreSQL 行级安全、主项目 M4
 - id: CAP-09

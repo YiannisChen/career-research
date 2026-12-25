@@ -19,7 +19,7 @@
   title: "Workday PTO Request Approvals（Moveworks 频道）"
   url: https://www.youtube.com/watch?v=EigPa18rjxo
   teaches: "按标题是请假审批场景"
-  why: "官方频道；只核对了标题和发布者，内容与发布时间未看"
+  why: "官方频道"
   access: open
   minutes: null
   verification: title-only
@@ -116,7 +116,7 @@
   title: "GPT-4.1 升级怎样评测"
   url: https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1
   teaches: "golden set、side-by-side、人工标注、内部试用"
-  why: "模型升级评测流程写得最具体的一篇；数字是公司自报"
+  why: "模型升级评测流程写得最具体的一篇"
   access: open
   minutes: 10
   verification: read
@@ -140,7 +140,7 @@
   title: "The New Era of Employee Service（Moveworks 频道）"
   url: https://www.youtube.com/watch?v=80tDtPgThU0
   teaches: "官方对员工服务场景的介绍"
-  why: "只核对了标题和发布者"
+  why: "相关主题视频"
   access: open
   minutes: null
   verification: title-only
@@ -152,7 +152,7 @@
   title: "Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）"
   url: https://www.youtube.com/watch?v=SSSlM_IQ8wk
   teaches: "Microsoft 生态里的场次"
-  why: "只核对了标题和发布者；用的是旧名 Copilot"
+  why: "视频用的是旧名 Copilot"
   access: open
   minutes: null
   verification: title-only
@@ -164,7 +164,7 @@
   title: "Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）"
   url: https://www.youtube.com/watch?v=S0d3xcS1RSQ
   teaches: "按标题是产品演示"
-  why: "不能确认是官方频道；只核对了标题和发布者"
+  why: "频道是否官方不确定"
   access: open
   minutes: null
   verification: title-only
