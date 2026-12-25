@@ -22,13 +22,16 @@
 - [ ] 数据加载有类型定义；缺失引用、重复 slug、产品章节编号缺失会让构建失败并指出文件。
 - [ ] [ia-and-flows.md](ia-and-flows.md) 列出的 URL 都能生成；`/` 显示公司列表。
 - [ ] 顶栏四项加 Research & Strategy；深浅主题。
-- [ ] 岗位页数量等于三个 CSV 的 `job_id` 去重数。
+- [ ] 岗位页数量等于实习与 New Grad 两个 CSV 去掉 `JOB-NG-H*` 后的 `job_id` 数。
+- [ ] 有自动检查：构建出的页面可见文字里没有 `PRD-`、`CO-`、`CAP-`、`SKL-`、`PROB-`、`JOB-` 编号和 `title-only`、`pool` 等原始枚举值（“来源与说明”与 URL 除外）。
 
 ### D2 Amazon 与两个产品页（样板）
 
 - [ ] 按 [amazon.md](examples/amazon.md)、[agentcore.md](examples/agentcore.md)、[aurora-dsql.md](examples/aurora-dsql.md) 实现，区块顺序和默认展开状态一致。
 - [ ] Companies → Amazon → AgentCore → 首选资料不超过 3 次点击。
-- [ ] 每个岗位与产品的关系都带依据标记；AgentCore 页没有任何岗位显示为 `JD 点名` 或 `同团队`。
+- [ ] 岗位和产品放在一起时都写明关系；AgentCore 页的岗位全部是“练到的能力相关”。
+- [ ] Amazon 首屏（1440×900）能看到业务布局、代表产品和怎么赚钱。
+- [ ] 两个产品页能直接找到官方文档、演示或 Playground、视频、架构图、竞品比较和 Lab；没有的写明。
 - [ ] 带 `#锚点` 打开折叠章节时自动展开并定位。
 - [ ] 首次加载不请求 YouTube、Storylane 或 GIF（用网络记录验证）。
 - [ ] 产品页正文与 README 一致，没有手抄副本。
@@ -41,7 +44,7 @@
 - [ ] Playwright：设筛选、滚动、进详情、返回，筛选一致且滚动误差 ≤ 50px（浏览器返回与页内按钮各测一次）。
 - [ ] 中键 / `⌘` 点击任一条目在新 Tab 打开。
 - [ ] 其余 7 个产品页、40 余个公司页按通用模板生成，无结构化数据处显示“未整理”。
-- [ ] 有经验岗位默认不显示，打开后有提示。
+- [ ] 默认只列开放中的实习与 New Grad。
 
 ### D4 搜索与比较
 
@@ -65,6 +68,7 @@
 
 ## 全程要求
 
+- 页面读起来像技术博客和学习清单；验收时本人按 [PRD.md](PRD.md) 第 5 节抽查 Amazon、两个产品页和 Mentor Brief。
 - 不改 `docs/`、`research/`、`data/` 的内容；内容问题记到 PR 描述里。
 - 不修改冻结文件。
 - 原有检查（`tools/check_docs.py`、`check_products.py`、`build_knowledge.py`）保持通过。

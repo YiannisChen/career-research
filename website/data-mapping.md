@@ -7,7 +7,7 @@
 | 来源 | 提供 |
 |---|---|
 | `knowledge/index.json` | companies、segments、teams、products（含反向链接）、labs、resources、capabilities、skills、problems、roles、signals、projects、roadmap、comparisons |
-| `data/jobs-intern.csv`、`jobs-new-grad.csv`、`jobs-experienced-sample.csv` | 全部岗位；`index.json.jobs` 只含被引用的子集，不够用 |
+| `data/jobs-intern.csv`、`jobs-new-grad.csv` | 网站展示的岗位；`index.json.jobs` 只含被引用的子集，不够用。有经验样本和历史记录不上网站 |
 | `products/<slug>/README.md`、`lab.md`、`images/` | 产品与 Lab 正文、front matter、自截图片 |
 | `research/companies/<slug>.md` | 公司报告 |
 | `docs/*.md`、`CAREER-THESIS.md`、三篇 market-trends | Research & Strategy |
@@ -32,16 +32,16 @@
 
 | 组件 | 字段 | 缺失时 |
 |---|---|---|
-| CompanyRow | `name`、`products.length`、CSV 计数 | 0 |
+| CompanyRow | `name`、报告开头引用段、`products`、CSV 计数 | 0 |
 | SegmentCard / SegmentSection | `name summary users payers value revenue_model figures moat competitors` | “未整理” |
 | CategoryMatrix | `categories[].name engineering problems capabilities products` | 空单元写“—” |
-| ProductHeader | `name id summary target_level checked`；segment 反查；`roadmap.products[id].tier depth month` | 隐藏取舍标签 |
-| VerdictCallout | README 标题下首个引用段 | 不显示 |
+| ProductHeader | `name summary`；segment 反查；`roadmap.products[id].tier` | 隐藏取舍标签 |
+| IntroCallout | README 或公司报告开头首个引用段 | 不显示 |
 | EntryLinks | `entry_links[].kind label url account note`；回退 `official_url demo_url` | — |
 | ScreenshotGallery | `screenshots[].file` 或 `url source caption` | “暂无截图”加原因（正文） |
 | MarkdownSection | README `## N.` 章节 | 构建失败（章节编号是约定） |
 | LearningPath | `resources[]` 中 `product_id` 匹配：`order tier pick title url type edition teaches why access minutes verification experience` | 无 `tier` 时按 `type` 归类：docs/product → 入门，paper/source/video → 深度，其余进阶；无 `pick` 时取 `order` 前 4 |
-| VerificationBadge | `verification`：亲手操作、读过、只看标题、只验链接、未打开 | — |
+| SourceDetails（默认收起） | `checked`、`verification`、来源链接 | 不显示 |
 | LabCard | `hours cost account_required experience verified_platforms verified_on steps` | — |
 | RelatedJobs | `related_jobs` + CSV；依据按第 4 节推出 | “没有相关岗位记录” |
 | JobRow / JobDetail | `title company level team theme loc cycle status accessed duty grad degree_group sponsorship pay skills_req skills_pref skills_resp url product` | `Unknown` |
@@ -50,20 +50,36 @@
 | CompareTable | `items[] rows[]`，`source_page` | — |
 | ProgressControl | 资源与 Lab 的 `id`、`steps` | 仅本地 |
 
-`start`、`target` 是本人自评分值。能力页默认不显示，只在 Research & Strategy 的文档中出现。
+## 4. 原始数据怎样变成页面内容
 
-## 4. 岗位与产品的依据
+| 原始数据 | 页面上 |
+|---|---|
+| `PRD-`、`CO-`、`CAP-`、`SKL-`、`PROB-`、`JOB-`、`T1`… | 换成名称；ID 只在 URL 里 |
+| `verification: title-only / link-only / unverified` | 资料旁一句“还没看过”；`hands-on`、`read` 不显示 |
+| `access: paid / free-account` | “付费”“需免费账号”；`open` 不显示 |
+| `experience: concept / walkthrough` | “本地概念实验”“导览” |
+| `tier: intro / advanced / deep` | 入门、进阶、深度研究 |
+| `priority: P0…P3` | 现在练、随项目练、按方向加深、暂不投入 |
+| `tier: core / elective`（产品） | 必修、选修 |
+| `status: Open / Closed / Unknown` | 开放中、已关闭、状态未知 |
+| `Unknown` 字段 | 合并成“未公开：…”，或整行不显示 |
+| `checked`、`accessed` | 页面级“数据截至”一处，明细进“来源与说明” |
+| `dashboard_id`、`progress`、`start`、`target` | 不显示 |
+
+能力页不显示 `start`、`target` 自评分值；它们只在 Research & Strategy 的文档正文里出现。
+
+## 5. 岗位与产品的关系
 
 按顺序判断，命中即停：
 
-1. 团队记录 `basis: named` → `JD 点名`（目前没有）。
-2. 团队记录 `basis: team`，且产品在该团队的 segment/category 内 → `同团队`。
-3. 团队记录 `basis: pool` → `通用招聘`。
-4. 仅出现在产品 `related_jobs` → `能力相关`。
+1. 团队记录 `basis: named` → “岗位描述点名了它”（目前没有）。
+2. 团队记录 `basis: team`，且产品在该团队的 segment/category 内 → “这个团队做这类产品”。
+3. 团队记录 `basis: pool` → “录用后匹配团队”。
+4. 仅出现在产品 `related_jobs` → “练到的能力相关”。
 
-非 Amazon 公司没有 `teams` 记录，岗位页显示 CSV 的 `team`、`product` 原值，产品关系一律 `能力相关`。
+非 Amazon 公司没有 `teams` 记录，岗位页显示 CSV 的 `team`、`product` 原值，产品关系一律“练到的能力相关”。
 
-## 5. 本阶段新增和调整的内容
+## 6. 本阶段新增和调整的内容
 
 | 文件 | 变化 |
 |---|---|
@@ -75,7 +91,7 @@
 | AgentCore、DSQL 的 front matter | 加 `entry_links`（含注册和控制台入口） |
 | `tools/build_knowledge.py` | 读取并校验以上内容 |
 
-## 6. 已知缺口（网站照实显示，不在开发中补写）
+## 7. 已知缺口（网站照实显示，不在开发中补写）
 
 | 缺口 | 影响 | 以后 |
 |---|---|---|
@@ -83,7 +99,7 @@
 | 其他 7 个深度产品没有 `tier`、`pick`、`entry_links` | 用回退规则 | 学到该产品时补 |
 | 类别的工程问题多数不对应 `PROB-` | 只显示文字 | 学到时再建问题 |
 | 简要产品的一句话与竞争者未逐条核对 | 标“未深入研究” | — |
-| Amazon 视频只核对过标题 | 标“内容未看” | 本人看过后改 `verification` |
+| 视频只核对过标题 | 注“还没看过” | 本人看过后改 `verification` |
 | 控制台与注册入口只确认链接可达 | 页面注明未使用 | — |
 | `aws.storylane.io` 在研究环境中打不开 | 导览内容未查看 | 本人打开确认 |
 | 岗位状态会过期 | 显示核对日期 | 2028 周期开放时更新数据 |

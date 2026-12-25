@@ -58,6 +58,8 @@ flowchart LR
 | 招聘策略 | `docs/05-recruiting-strategy.md` | 5 |
 | 宏观周期与人才供需 | `research/market-trends/` 中的 `2029-new-grad-outlook.md`、`2027-us-masters-countercyclical-entry.md`、`2024-2027-historical-recruiting.md` | 6（标注为支撑证据） |
 
+“支撑证据”页默认不出现在左侧目录顶层，放在“更多研究”下。职业策略只突出定位、目标岗位和理由。
+
 不上网站：`research/archive/`、`research/interviews/`、决策日志、评审标准、`work-authorization.md`、`research/sources/`（仅以“查看仓库中的来源”链接指向 GitHub）。
 
 ## 5. User Flows
@@ -66,7 +68,7 @@ flowchart LR
 
 1. 打开网站 → Companies 列表。
 2. 选 Amazon → Overview：一段定位、四个业务单元、岗位数。
-3. Business 标签 → AWS → “AI 与 Agent 平台”类别：工程问题和能力。
+3. 在业务布局里点 AWS → “AI 与 Agent 平台”：代表产品、工程问题和能力。
 4. 点 Bedrock AgentCore → 产品页：结论、快速体验、首选资料。
 5. 打开资料（新 Tab）或进 Lab；点“开始学”记录本地进度。
 6. 页尾“能力与岗位”→ 能力页或岗位页。
@@ -77,7 +79,7 @@ flowchart LR
 
 ### F3 从岗位反推
 
-Jobs → 筛 New Grad + Amazon → 点 `JOB-NG-018` → 看到团队（同团队依据）、所属业务、要求的技能、对应能力、练这些能力的产品和资料 → 原 JD 新 Tab 打开。
+Jobs → 筛 New Grad + Amazon → 点 AWS Database 的 New Grad 岗位 → 看到团队、所属业务、要求的技能、对应能力、练这些能力的产品和资料 → 原 JD 新 Tab 打开。
 
 ### F4 中断后继续
 

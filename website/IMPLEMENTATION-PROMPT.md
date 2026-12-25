@@ -5,8 +5,9 @@
 ```text
 你负责实现 Career Research Website（Personal Tech Industry Research & Learning Platform）。
 产品设计已经完成，请按它实现，不要重新设计，也不要重新做研究或采集招聘数据。
+网站首先是帮我学习北美科技公司业务、产品和工程的地方，其次是给导师看职业规划；重点是 2028 实习和 2029 New Grad。
 
-先读，按顺序：
+先读，按顺序（文档里的内部 ID 是给你用的，不是给页面显示的）：
 1. AGENTS.md（仓库规则）
 2. website/README.md、website/PRD.md
 3. website/ia-and-flows.md、website/pages.md
@@ -21,8 +22,10 @@
 - 一级导航只有 Companies、Products、Jobs、Learning；默认进入 Companies，无 Home。
   其余研究内容放在次级入口 Research & Strategy。不要做成 dashboard。
 - 所有公司、产品、岗位有独立 URL；链接是真实 <a>；返回列表保留筛选和滚动位置。
-- 岗位与产品的关系必须显示依据（JD 点名 / 同团队 / 能力相关 / 通用招聘）。
-  保留“公司自报、推断、Unknown、只看过标题、概念实验”这些标记。数据缺失写“未整理”或 Unknown，不要补写。
+- 页面先服务人阅读。内部 ID、验证状态、枚举值和研究过程默认不显示，按 data-mapping.md 第 4 节转成自然内容；
+  依据放在可展开的“来源与说明”。
+- 岗位和产品放在一起时用一句话写明关系，不能让“能力相关”看起来像“这个岗位做这个产品”。数据缺失照实写，不要补写。
+- 岗位只做实习和 New Grad，默认开放中的。
 - 学习进度只存浏览器 localStorage，不进仓库或构建产物。
 - 视频、GIF、第三方内容按需加载。
 - 仓库公开：不写个人敏感信息，不提交 JD 全文、密钥、node_modules、构建产物。
