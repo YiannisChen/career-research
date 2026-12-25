@@ -3,6 +3,7 @@
 # order = recommended sequence. Field values are listed in ../README.md.
 # minutes is an estimate of study time, not a measured duration; null = unknown.
 - order: 1
+  id: RES-PRD-003-01
   type: product
   edition: oss
   title: MLflow 官网
@@ -27,6 +28,7 @@
   verification: read
   checked: 2026-12-24
 - order: 3
+  id: RES-PRD-003-02
   type: docs
   edition: oss
   title: LLM 与 Agent Tracing 总览
@@ -51,6 +53,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-003-03
   type: architecture
   edition: oss
   title: 自托管架构总览
@@ -62,6 +65,7 @@
   verification: read
   checked: 2026-12-24
 - order: 6
+  id: RES-PRD-003-04
   type: docs
   edition: oss
   title: 生产环境 Tracing
@@ -73,6 +77,7 @@
   verification: read
   checked: 2026-12-24
 - order: 7
+  id: RES-PRD-003-05
   type: blog
   edition: oss
   title: MLflow 的 OpenTelemetry 支持
@@ -84,6 +89,7 @@
   verification: read
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-003-06
   type: docs
   edition: oss
   title: 自定义 code-based scorer
@@ -95,6 +101,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-003-07
   type: docs
   edition: oss
   title: Evaluation Dataset
@@ -106,6 +113,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-003-08
   type: docs
   edition: oss
   title: 自动评测（线上打分）
@@ -117,6 +125,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-003-09
   type: blog
   edition: managed
   title: coSTAR：Databricks 怎样测试自己的 Agent
@@ -128,6 +137,7 @@
   verification: read
   checked: 2026-12-24
 - order: 12
+  id: RES-PRD-003-10
   type: video
   edition: managed
   title: How to Evaluate Healthcare AI Agents（Databricks Events）
@@ -139,6 +149,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 13
+  id: RES-PRD-003-11
   type: video
   edition: oss
   title: MLflow 3.0, The Future of AI Agents（AAIF Live）
@@ -150,6 +161,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 14
+  id: RES-PRD-003-12
   type: video
   edition: both
   title: MLflow for LLM Evaluation, Tracing（Ram Vegiraju）
@@ -161,6 +173,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 15
+  id: RES-PRD-003-13
   type: source
   edition: oss
   title: mlflow/mlflow（Apache-2.0）
@@ -172,6 +185,7 @@
   verification: read
   checked: 2026-12-24
 - order: 16
+  id: RES-PRD-003-14
   type: docs
   edition: managed
   title: Databricks 上的 MLflow 3 GenAI 入门路径
@@ -183,6 +197,7 @@
   verification: read
   checked: 2026-12-24
 - order: 17
+  id: RES-PRD-003-15
   type: docs
   edition: managed
   title: Trace 存入 Unity Catalog
@@ -194,6 +209,7 @@
   verification: read
   checked: 2026-12-24
 - order: 18
+  id: RES-PRD-003-16
   type: docs
   edition: managed
   title: 生产监控（Beta）

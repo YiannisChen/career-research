@@ -1,0 +1,21 @@
+# Representative roles. Analysis lives in docs/02-target-roles.md; job facts come from data/jobs-*.csv.
+# use: apply = 2028 internship target; benchmark = 2029 capability bar, not an application list.
+roles:
+  - {tier: T1, job_id: JOB-DOORD-004, company_id: CO-030, label: DoorDash, use: apply}
+  - {tier: T2, job_id: JOB-AMZN-002, company_id: CO-002, label: Amazon, use: apply}
+  - {tier: T3, job_id: JOB-NOW-001, company_id: CO-007, label: ServiceNow, use: apply}
+  - {tier: T4, job_id: JOB-NOW-008, company_id: CO-007, label: Moveworks, use: benchmark}
+  - {tier: T5, job_id: JOB-NOTIO-001, company_id: CO-036, label: Notion, use: benchmark}
+  - {tier: T6, job_id: JOB-NG-088, company_id: null, label: Quora, use: benchmark}
+alternates: [JOB-MSFT-009, JOB-DBX-001, JOB-NG-072, JOB-SIERR-002, JOB-NOTIO-004, JOB-NG-018]
+# What the six JDs ask for. required = basic requirement, duty = in responsibilities, bonus = nice to have.
+signals:
+  - {name: 一门主语言, skill: SKL-01, marks: {T1: required, T2: required, T3: required, T4: required, T6: required}}
+  - {name: 数据结构与算法, capability: CAP-01, marks: {T1: required, T2: required, T5: required}}
+  - {name: 数据库与数据建模, capability: CAP-11, marks: {T1: required, T2: bonus, T3: required, T4: required, T5: required}}
+  - {name: 测试与 code review, capability: CAP-04, marks: {T1: required, T2: duty, T3: duty}}
+  - {name: 使用并核验 AI 编码工具, capability: CAP-04, marks: {T1: bonus, T2: required, T3: required, T5: required}}
+  - {name: 监控、排障或 on-call, capability: CAP-09, marks: {T1: bonus, T2: duty, T3: duty, T4: duty, T5: duty, T6: duty}}
+  - {name: 分布式与并发, capability: CAP-05, marks: {T2: duty, T3: bonus, T4: required, T5: required, T6: duty}}
+  - {name: 性能、延迟或成本, capability: CAP-10, marks: {T1: bonus, T3: bonus, T5: duty, T6: duty}}
+  - {name: AI 评测, capability: CAP-07, marks: {T5: duty}}

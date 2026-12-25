@@ -96,4 +96,4 @@
 | Twitch Security Platform `JOB-NG-072` | 权限与审计方向的备选 |
 | Sierra SWE, Agent `JOB-SIERR-002` | 产品相关，但全职岗位要直接服务客户，接近 FDE，选择性投 |
 
-下一步：[技能与能力](03-skills-capabilities.md)
+下一步：[能力地图](03-skills-capabilities.md)

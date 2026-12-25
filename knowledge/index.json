@@ -1,0 +1,5607 @@
+{
+ "companies": {
+  "CO-001": {
+   "id": "CO-001",
+   "slug": "google",
+   "name": "Google",
+   "report": "research/companies/google.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-002": {
+   "id": "CO-002",
+   "slug": "amazon",
+   "name": "Amazon",
+   "report": "research/companies/amazon.md",
+   "products": [
+    "PRD-175",
+    "PRD-174"
+   ],
+   "roles": [
+    "T2"
+   ]
+  },
+  "CO-003": {
+   "id": "CO-003",
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "report": "research/companies/microsoft.md",
+   "products": [
+    "PRD-019"
+   ],
+   "roles": []
+  },
+  "CO-004": {
+   "id": "CO-004",
+   "slug": "meta",
+   "name": "Meta",
+   "report": "research/companies/meta.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-005": {
+   "id": "CO-005",
+   "slug": "apple",
+   "name": "Apple",
+   "report": "research/companies/apple.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-006": {
+   "id": "CO-006",
+   "slug": "databricks",
+   "name": "Databricks",
+   "report": "research/companies/databricks.md",
+   "products": [
+    "PRD-001",
+    "PRD-003"
+   ],
+   "roles": []
+  },
+  "CO-007": {
+   "id": "CO-007",
+   "slug": "servicenow",
+   "name": "ServiceNow",
+   "report": "research/companies/servicenow.md",
+   "products": [
+    "PRD-176",
+    "PRD-005"
+   ],
+   "roles": [
+    "T3",
+    "T4"
+   ]
+  },
+  "CO-008": {
+   "id": "CO-008",
+   "slug": "adobe",
+   "name": "Adobe",
+   "report": "research/companies/adobe.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-009": {
+   "id": "CO-009",
+   "slug": "salesforce",
+   "name": "Salesforce",
+   "report": "research/companies/salesforce.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-010": {
+   "id": "CO-010",
+   "slug": "snowflake",
+   "name": "Snowflake",
+   "report": "research/companies/snowflake.md",
+   "products": [
+    "PRD-040"
+   ],
+   "roles": []
+  },
+  "CO-011": {
+   "id": "CO-011",
+   "slug": "nvidia",
+   "name": "NVIDIA",
+   "report": "research/companies/nvidia.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-014": {
+   "id": "CO-014",
+   "slug": "scale-ai",
+   "name": "Scale AI",
+   "report": "research/companies/scale-ai.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-015": {
+   "id": "CO-015",
+   "slug": "glean",
+   "name": "Glean",
+   "report": "research/companies/glean.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-016": {
+   "id": "CO-016",
+   "slug": "netflix",
+   "name": "Netflix",
+   "report": "research/companies/netflix.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-017": {
+   "id": "CO-017",
+   "slug": "linkedin",
+   "name": "LinkedIn",
+   "report": "research/companies/linkedin.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-018": {
+   "id": "CO-018",
+   "slug": "tiktok-bytedance",
+   "name": "TikTok",
+   "report": "research/companies/tiktok-bytedance.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-020": {
+   "id": "CO-020",
+   "slug": "mongodb",
+   "name": "MongoDB",
+   "report": "research/companies/mongodb.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-021": {
+   "id": "CO-021",
+   "slug": "datadog",
+   "name": "Datadog",
+   "report": "research/companies/datadog.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-022": {
+   "id": "CO-022",
+   "slug": "cloudflare",
+   "name": "Cloudflare",
+   "report": "research/companies/cloudflare.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-023": {
+   "id": "CO-023",
+   "slug": "rubrik",
+   "name": "Rubrik",
+   "report": "research/companies/rubrik.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-024": {
+   "id": "CO-024",
+   "slug": "palantir",
+   "name": "Palantir",
+   "report": "research/companies/palantir.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-025": {
+   "id": "CO-025",
+   "slug": "palo-alto-networks",
+   "name": "Palo Alto Networks",
+   "report": "research/companies/palo-alto-networks.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-026": {
+   "id": "CO-026",
+   "slug": "stripe",
+   "name": "Stripe",
+   "report": "research/companies/stripe.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-027": {
+   "id": "CO-027",
+   "slug": "ramp",
+   "name": "Ramp",
+   "report": "research/companies/ramp.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-028": {
+   "id": "CO-028",
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "report": "research/companies/coinbase.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-029": {
+   "id": "CO-029",
+   "slug": "robinhood",
+   "name": "Robinhood",
+   "report": "research/companies/robinhood.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-030": {
+   "id": "CO-030",
+   "slug": "doordash",
+   "name": "DoorDash",
+   "report": "research/companies/doordash.md",
+   "products": [],
+   "roles": [
+    "T1"
+   ]
+  },
+  "CO-031": {
+   "id": "CO-031",
+   "slug": "uber",
+   "name": "Uber",
+   "report": "research/companies/uber.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-032": {
+   "id": "CO-032",
+   "slug": "pinterest",
+   "name": "Pinterest",
+   "report": "research/companies/pinterest.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-033": {
+   "id": "CO-033",
+   "slug": "roblox",
+   "name": "Roblox",
+   "report": "research/companies/roblox.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-034": {
+   "id": "CO-034",
+   "slug": "snap",
+   "name": "Snap",
+   "report": "research/companies/snap.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-035": {
+   "id": "CO-035",
+   "slug": "figma",
+   "name": "Figma",
+   "report": "research/companies/figma.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-036": {
+   "id": "CO-036",
+   "slug": "notion",
+   "name": "Notion",
+   "report": "research/companies/notion.md",
+   "products": [
+    "PRD-138"
+   ],
+   "roles": [
+    "T5"
+   ]
+  },
+  "CO-037": {
+   "id": "CO-037",
+   "slug": "sierra",
+   "name": "Sierra",
+   "report": "research/companies/sierra.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-038": {
+   "id": "CO-038",
+   "slug": "harvey",
+   "name": "Harvey",
+   "report": "research/companies/harvey.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-039": {
+   "id": "CO-039",
+   "slug": "together-ai",
+   "name": "Together AI",
+   "report": "research/companies/together-ai.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-040": {
+   "id": "CO-040",
+   "slug": "replit",
+   "name": "Replit",
+   "report": "research/companies/replit.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-041": {
+   "id": "CO-041",
+   "slug": "waymo",
+   "name": "Waymo",
+   "report": "research/companies/waymo.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-042": {
+   "id": "CO-042",
+   "slug": "zoox",
+   "name": "Zoox",
+   "report": "research/companies/zoox.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-043": {
+   "id": "CO-043",
+   "slug": "anduril",
+   "name": "Anduril",
+   "report": "research/companies/anduril.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-044": {
+   "id": "CO-044",
+   "slug": "verkada",
+   "name": "Verkada",
+   "report": "research/companies/verkada.md",
+   "products": [],
+   "roles": []
+  },
+  "CO-045": {
+   "id": "CO-045",
+   "slug": "neuralink",
+   "name": "Neuralink",
+   "report": "research/companies/neuralink.md",
+   "products": [],
+   "roles": []
+  }
+ },
+ "products": {
+  "PRD-175": {
+   "type": "product",
+   "id": "PRD-175",
+   "slug": "amazon-aurora-dsql",
+   "name": "Amazon Aurora DSQL",
+   "company_id": "CO-002",
+   "company": "Amazon",
+   "category": [
+    "distributed-database",
+    "serverless-oltp"
+   ],
+   "editions": [
+    "aws-managed"
+   ],
+   "summary": "无服务器分布式 SQL 数据库，把执行、冲突裁决、日志和存储拆开扩展，提交时才协调",
+   "capabilities": [
+    "distributed-systems",
+    "data-modeling",
+    "reliability",
+    "performance"
+   ],
+   "related_jobs": [
+    "JOB-AMZN-002",
+    "JOB-NG-018"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://aws.amazon.com/rds/aurora/dsql/",
+   "demo_url": "https://playground.dsql.demo.aws/",
+   "screenshots": [
+    {
+     "file": "images/playground-home.png",
+     "caption": "Playground 首页：空白、Pet Clinic、Chinook 三种 workspace"
+    },
+    {
+     "url": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-single-cluster.png",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/",
+     "caption": "Console：创建单个 cluster，默认开启 deletion protection"
+    },
+    {
+     "url": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-multi-cluster.png",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/",
+     "caption": "Console：补建第二个 Region 的 cluster"
+    },
+    {
+     "url": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png",
+     "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/",
+     "caption": "Console：获取 15 分钟有效的连接 token"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/amazon-aurora-dsql/README.md",
+   "problems": [
+    "PROB-04"
+   ],
+   "resource_ids": [
+    "RES-PRD-175-01",
+    "EXP-PRD-175-01",
+    "LAB-PRD-175-01",
+    "RES-PRD-175-02",
+    "RES-PRD-175-03",
+    "RES-PRD-175-04",
+    "RES-PRD-175-05",
+    "RES-PRD-175-06",
+    "RES-PRD-175-07",
+    "RES-PRD-175-08",
+    "RES-PRD-175-09",
+    "RES-PRD-175-10",
+    "RES-PRD-175-11",
+    "RES-PRD-175-12",
+    "RES-PRD-175-13",
+    "RES-PRD-175-14",
+    "RES-PRD-175-15",
+    "RES-PRD-175-16",
+    "RES-PRD-175-17",
+    "RES-PRD-175-18",
+    "RES-PRD-175-19"
+   ],
+   "lab_ids": [
+    "LAB-PRD-175-01"
+   ]
+  },
+  "PRD-174": {
+   "type": "product",
+   "id": "PRD-174",
+   "slug": "aws-bedrock-agentcore",
+   "name": "Amazon Bedrock AgentCore",
+   "company_id": "CO-002",
+   "company": "Amazon",
+   "category": [
+    "agent-platform",
+    "serverless-runtime",
+    "agent-governance"
+   ],
+   "editions": [
+    "aws-managed",
+    "oss-sdk"
+   ],
+   "summary": "AWS 托管的 Agent 运行与治理服务：隔离地跑你的 Agent，并管住它能调用什么",
+   "capabilities": [
+    "agent-runtime",
+    "reliability",
+    "authorization",
+    "observability",
+    "evaluation",
+    "distributed-systems"
+   ],
+   "related_jobs": [
+    "JOB-AMZN-003",
+    "JOB-AMZN-002",
+    "JOB-NG-018",
+    "JOB-NOW-008"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "verified_version": "bedrock-agentcore 1.30.0",
+   "official_url": "https://aws.amazon.com/bedrock/agentcore/",
+   "demo_url": "https://aws.storylane.io/share/p609kccphl9y",
+   "screenshots": [
+    {
+     "url": "https://docs.aws.amazon.com/images/bedrock-agentcore/latest/devguide/images/tui/harness-create.gif",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html",
+     "caption": "AgentCore CLI：提交前检查 harness 的 model、memory、tools"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/images/bedrock-agentcore/latest/devguide/images/tui/project-invoke-chat.gif",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html",
+     "caption": "AgentCore CLI：调用已部署的 harness，底部有 session id"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/images/bedrock-agentcore/latest/devguide/images/tui/add-memory.gif",
+     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html",
+     "caption": "AgentCore CLI：选择 Memory 提取策略和保留天数"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/aws-bedrock-agentcore/README.md",
+   "problems": [
+    "PROB-01",
+    "PROB-05"
+   ],
+   "resource_ids": [
+    "RES-PRD-174-01",
+    "LAB-PRD-174-01",
+    "RES-PRD-174-02",
+    "RES-PRD-174-03",
+    "RES-PRD-174-04",
+    "RES-PRD-174-05",
+    "RES-PRD-174-06",
+    "RES-PRD-174-07",
+    "RES-PRD-174-08",
+    "RES-PRD-174-09",
+    "RES-PRD-174-10",
+    "RES-PRD-174-11",
+    "RES-PRD-174-12",
+    "RES-PRD-174-13",
+    "RES-PRD-174-14",
+    "RES-PRD-174-15",
+    "EXP-PRD-174-01",
+    "EXP-PRD-174-02"
+   ],
+   "lab_ids": [
+    "LAB-PRD-174-01"
+   ]
+  },
+  "PRD-001": {
+   "type": "product",
+   "id": "PRD-001",
+   "slug": "databricks-lakebase",
+   "name": "Lakebase",
+   "company_id": "CO-006",
+   "company": "Databricks",
+   "category": [
+    "serverless-postgres",
+    "oltp-database",
+    "lakehouse"
+   ],
+   "editions": [
+    "autoscaling",
+    "neon-oss"
+   ],
+   "summary": "把 Postgres 的计算和存储拆开，让数据库可以秒级分支、按需启停，并和 lakehouse 读写同一份数据",
+   "capabilities": [
+    "distributed-systems",
+    "reliability",
+    "performance",
+    "data-modeling",
+    "agent-runtime"
+   ],
+   "related_jobs": [
+    "JOB-DBX-001",
+    "JOB-DBX-004",
+    "JOB-AMZN-002",
+    "JOB-NG-018"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab-lite.md",
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://www.databricks.com/product/lakebase",
+   "demo_url": "https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase",
+   "screenshots": [
+    {
+     "url": "https://docs.databricks.com/aws/en/assets/images/branches-table-394fc94c5100ce557c0e42d5b7c83131.png",
+     "source": "https://docs.databricks.com/aws/en/oltp/projects/manage-branches",
+     "caption": "分支列表，各自有独立的 CU 范围"
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/assets/images/branch-overview-ceac706239c3263d38411d4265500a73.png",
+     "source": "https://docs.databricks.com/aws/en/oltp/projects/manage-branches",
+     "caption": "compute 已挂起，分支数据仍在"
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/assets/images/schema_diff_altered-c6f552032b50ebd2c4ca53d953fd5f07.png",
+     "source": "https://docs.databricks.com/aws/en/oltp/projects/manage-branches",
+     "caption": "两个分支的 Schema Diff"
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/assets/images/pitr-ui-e61681c390afd0054755ef34f4b65d62.png",
+     "source": "https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore",
+     "caption": "按时间点恢复"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/databricks-lakebase/README.md",
+   "problems": [
+    "PROB-04"
+   ],
+   "resource_ids": [
+    "RES-PRD-001-01",
+    "LAB-PRD-001-01",
+    "RES-PRD-001-02",
+    "RES-PRD-001-03",
+    "RES-PRD-001-04",
+    "RES-PRD-001-05",
+    "RES-PRD-001-06",
+    "RES-PRD-001-07",
+    "RES-PRD-001-08",
+    "RES-PRD-001-09",
+    "RES-PRD-001-10",
+    "RES-PRD-001-11",
+    "RES-PRD-001-12",
+    "RES-PRD-001-13",
+    "RES-PRD-001-14",
+    "RES-PRD-001-15",
+    "EXP-PRD-001-01",
+    "EXP-PRD-001-02",
+    "LAB-PRD-001-02"
+   ],
+   "lab_ids": [
+    "LAB-PRD-001-02",
+    "LAB-PRD-001-01"
+   ]
+  },
+  "PRD-003": {
+   "type": "product",
+   "id": "PRD-003",
+   "slug": "databricks-mlflow",
+   "name": "MLflow",
+   "company_id": "CO-006",
+   "company": "Databricks",
+   "category": [
+    "agent-observability",
+    "ai-evaluation",
+    "mlops"
+   ],
+   "editions": [
+    "oss",
+    "databricks-managed"
+   ],
+   "summary": "记录 Agent 每一步做了什么，并用同一批记录做评测和回归",
+   "capabilities": [
+    "tracing",
+    "evaluation",
+    "observability",
+    "reliability",
+    "data-modeling"
+   ],
+   "related_jobs": [
+    "JOB-NOW-001",
+    "JOB-NOW-008",
+    "JOB-NOTIO-001",
+    "JOB-NG-088",
+    "JOB-DBX-001"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "verified_version": "3.19.0",
+   "official_url": "https://mlflow.org/",
+   "demo_url": "https://demo.mlflow.org/#/experiments/1",
+   "screenshots": [
+    {
+     "file": "images/trace-detail.png",
+     "caption": "写入超时后盲目重试，trace 里出现两个 grant_role"
+    },
+    {
+     "file": "images/evaluation-runs.png",
+     "caption": "同一批 8 个案例上 v1 与 v2 的评测结果"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/databricks-mlflow/README.md",
+   "problems": [
+    "PROB-03",
+    "PROB-05"
+   ],
+   "resource_ids": [
+    "RES-PRD-003-01",
+    "EXP-PRD-003-01",
+    "RES-PRD-003-02",
+    "LAB-PRD-003-01",
+    "RES-PRD-003-03",
+    "RES-PRD-003-04",
+    "RES-PRD-003-05",
+    "RES-PRD-003-06",
+    "RES-PRD-003-07",
+    "RES-PRD-003-08",
+    "RES-PRD-003-09",
+    "RES-PRD-003-10",
+    "RES-PRD-003-11",
+    "RES-PRD-003-12",
+    "RES-PRD-003-13",
+    "RES-PRD-003-14",
+    "RES-PRD-003-15",
+    "RES-PRD-003-16",
+    "EXP-PRD-003-02"
+   ],
+   "lab_ids": [
+    "LAB-PRD-003-01"
+   ]
+  },
+  "PRD-019": {
+   "type": "product",
+   "id": "PRD-019",
+   "slug": "microsoft-foundry",
+   "name": "Microsoft Foundry",
+   "company_id": "CO-003",
+   "company": "Microsoft",
+   "category": [
+    "agent-platform",
+    "agent-runtime",
+    "agent-governance"
+   ],
+   "editions": [
+    "azure-managed",
+    "oss-framework"
+   ],
+   "summary": "Azure 上构建、运行、治理企业 Agent 的平台；核心是 Foundry Agent Service，开源配套是 Microsoft Agent Framework",
+   "capabilities": [
+    "agent-runtime",
+    "authorization",
+    "evaluation",
+    "observability",
+    "tracing",
+    "reliability",
+    "retrieval"
+   ],
+   "related_jobs": [
+    "JOB-MSFT-009",
+    "JOB-NG-H042",
+    "JOB-NG-H037",
+    "JOB-MSFT-007",
+    "JOB-NOW-008"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "verified_version": "agent-framework-core 1.29.0（仅本地 Lab）",
+   "official_url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+   "demo_url": null,
+   "screenshots": [
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/control-plane/media/monitoring-across-fleet/agent-monitor-overview.png",
+     "source": "https://learn.microsoft.com/azure/foundry/control-plane/monitoring-across-fleet",
+     "caption": "单个 agent 页：Playground / Details / Traces / Monitor / Evaluation / Optimize"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/media/observability/how-to-monitor-agents-dashboard/foundry-metrics-dashboard.png",
+     "source": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+     "caption": "Agent 监控面板：运行数、错误率、token、评测与红队结果"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/media/observability/agent-evaluation-results.png",
+     "source": "https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-agent",
+     "caption": "一次 agent 评测的结果行：Task Adherence 1/3"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/media/agent-store.png",
+     "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot",
+     "caption": "最终用户侧：Microsoft 365 Copilot 的 Agent Store"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/microsoft-foundry/README.md",
+   "problems": [
+    "PROB-01",
+    "PROB-02"
+   ],
+   "resource_ids": [
+    "RES-PRD-019-01",
+    "RES-PRD-019-02",
+    "LAB-PRD-019-01",
+    "RES-PRD-019-03",
+    "RES-PRD-019-04",
+    "RES-PRD-019-05",
+    "RES-PRD-019-06",
+    "RES-PRD-019-07",
+    "RES-PRD-019-08",
+    "RES-PRD-019-09",
+    "RES-PRD-019-10",
+    "RES-PRD-019-11",
+    "RES-PRD-019-12",
+    "RES-PRD-019-13",
+    "RES-PRD-019-14",
+    "RES-PRD-019-15",
+    "RES-PRD-019-16",
+    "RES-PRD-019-17",
+    "RES-PRD-019-18",
+    "RES-PRD-019-19",
+    "RES-PRD-019-20",
+    "RES-PRD-019-21",
+    "EXP-PRD-019-01"
+   ],
+   "lab_ids": [
+    "LAB-PRD-019-01"
+   ]
+  },
+  "PRD-138": {
+   "type": "product",
+   "id": "PRD-138",
+   "slug": "notion-ai",
+   "name": "Notion AI",
+   "company_id": "CO-036",
+   "company": "Notion",
+   "category": [
+    "enterprise-search",
+    "agent-platform",
+    "knowledge-work"
+   ],
+   "editions": [
+    "managed"
+   ],
+   "summary": "在团队的页面和数据库里做问答、办事和定时自动化的托管 Agent；难点是每一步都要守住权限",
+   "capabilities": [
+    "retrieval",
+    "authorization",
+    "agent-runtime",
+    "evaluation",
+    "observability",
+    "reliability"
+   ],
+   "related_jobs": [
+    "JOB-NOTIO-001",
+    "JOB-NOTIO-004",
+    "JOB-NOTIO-005",
+    "EXP-NOTIO-001",
+    "EXP-NOTIO-003"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://www.notion.com/product/ai",
+   "demo_url": null,
+   "screenshots": [
+    {
+     "url": "https://images.ctfassets.net/spoqsaf9291f/z76XojgFXzlG6y9jlxjsP/0bca4385d0c0ce481391de4577141c31/notion-ai-usage-tab.png?w=3840&q=55&fm=webp",
+     "source": "https://www.notion.com/help/track-notion-credits-usage",
+     "caption": "工作区设置里的 AI 用量页：按成员看额度用量和上限状态"
+    },
+    {
+     "url": "https://images.ctfassets.net/spoqsaf9291f/2M692lzUmDcPECP8aymuZ1/f1dbe760ec11f9bc1ce045f8eace0f79/image.png?w=3840&q=55&fm=webp",
+     "source": "https://www.notion.com/help/track-notion-credits-usage",
+     "caption": "管理员控制谁能创建 Custom Agent"
+    },
+    {
+     "url": "https://images.ctfassets.net/spoqsaf9291f/EhzKTguV9VcYMMpBVGcVA/290894bba36e2f96f313757e54ce97b8/Group_8__1_.png?w=3840&q=55&fm=webp",
+     "source": "https://www.notion.com/help/track-notion-credits-usage",
+     "caption": "单个 Custom Agent 页面：对话入口、活动记录和月度额度上限"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/notion-ai/README.md",
+   "problems": [
+    "PROB-02"
+   ],
+   "resource_ids": [
+    "RES-PRD-138-01",
+    "RES-PRD-138-02",
+    "RES-PRD-138-03",
+    "LAB-PRD-138-01",
+    "RES-PRD-138-04",
+    "RES-PRD-138-05",
+    "RES-PRD-138-06",
+    "RES-PRD-138-07",
+    "RES-PRD-138-08",
+    "RES-PRD-138-09",
+    "RES-PRD-138-10",
+    "RES-PRD-138-11",
+    "RES-PRD-138-12",
+    "RES-PRD-138-13",
+    "RES-PRD-138-14",
+    "RES-PRD-138-15",
+    "RES-PRD-138-16",
+    "RES-PRD-138-17",
+    "RES-PRD-138-18",
+    "RES-PRD-138-19",
+    "RES-PRD-138-20",
+    "RES-PRD-138-21",
+    "RES-PRD-138-22",
+    "EXP-PRD-138-01"
+   ],
+   "lab_ids": [
+    "LAB-PRD-138-01"
+   ]
+  },
+  "PRD-176": {
+   "type": "product",
+   "id": "PRD-176",
+   "slug": "servicenow-ai-platform",
+   "name": "ServiceNow AI Platform",
+   "company_id": "CO-007",
+   "company": "ServiceNow",
+   "category": [
+    "agent-platform",
+    "enterprise-workflow",
+    "agent-governance"
+   ],
+   "editions": [
+    "saas"
+   ],
+   "summary": "在企业流程与记录系统上跑 AI Agent，权限、审批和审计沿用同一平台",
+   "capabilities": [
+    "agent-runtime",
+    "authorization",
+    "evaluation",
+    "observability",
+    "reliability",
+    "data-modeling"
+   ],
+   "related_jobs": [
+    "JOB-NOW-001",
+    "JOB-NOW-002",
+    "JOB-NOW-004",
+    "JOB-NOW-005",
+    "JOB-NOW-008"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://www.servicenow.com/products/ai-agents.html",
+   "demo_url": null,
+   "screenshots": [
+    {
+     "url": "https://www.servicenow.com/community/image/serverpage/image-id/527499iF683C969FEC5B398/image-size/large?v=v2&px=999",
+     "source": "https://www.servicenow.com/community/servicenow-otto-articles/reimagined-ai-agent-studio-september-2026-release/ta-p/3591309",
+     "caption": "AI Agent Studio 首页：按历史 case 数据推荐可自动化的场景，下面是最近编辑的 agent"
+    },
+    {
+     "url": "https://www.servicenow.com/community/image/serverpage/image-id/527501iD0D2D4949A2A65D5/image-size/large?v=v2&px=999",
+     "source": "https://www.servicenow.com/community/servicenow-otto-articles/reimagined-ai-agent-studio-september-2026-release/ta-p/3591309",
+     "caption": "可视化节点图：workflow → AI agent → tools，可在节点上加子 agent 或新工具"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/servicenow-ai-platform/README.md",
+   "problems": [
+    "PROB-02"
+   ],
+   "resource_ids": [
+    "RES-PRD-176-01",
+    "RES-PRD-176-02",
+    "RES-PRD-176-03",
+    "RES-PRD-176-04",
+    "RES-PRD-176-05",
+    "LAB-PRD-176-01",
+    "RES-PRD-176-06",
+    "RES-PRD-176-07",
+    "RES-PRD-176-08",
+    "RES-PRD-176-09",
+    "RES-PRD-176-10",
+    "RES-PRD-176-11",
+    "RES-PRD-176-12",
+    "EXP-PRD-176-01"
+   ],
+   "lab_ids": [
+    "LAB-PRD-176-01"
+   ]
+  },
+  "PRD-005": {
+   "type": "product",
+   "id": "PRD-005",
+   "slug": "servicenow-moveworks",
+   "name": "Moveworks",
+   "company_id": "CO-007",
+   "company": "ServiceNow",
+   "category": [
+    "employee-assistant",
+    "enterprise-search",
+    "agent-platform"
+   ],
+   "editions": [
+    "managed"
+   ],
+   "summary": "员工在聊天里提问和办事的 AI 助手：企业搜索、跨系统插件、确认与审批",
+   "capabilities": [
+    "agent-runtime",
+    "authorization",
+    "retrieval",
+    "evaluation",
+    "observability",
+    "reliability"
+   ],
+   "related_jobs": [
+    "JOB-NOW-008",
+    "JOB-NOW-006",
+    "JOB-NOW-007",
+    "JOB-NOW-001"
+   ],
+   "target_level": "L2",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://www.moveworks.com/us/en/product",
+   "demo_url": null,
+   "screenshots": [
+    {
+     "url": "https://docs.moveworks.com/_fern-files/_img/f0b689f2cb85582fb110634eb51c873401b231f893140ed8d33c831085f4999f.webp",
+     "source": "https://docs.moveworks.com/tool-studio/conversation-process/activities",
+     "caption": "对话流程编辑器的添加菜单：Action、Content、Policy、Exit、Continue"
+    },
+    {
+     "url": "https://docs.moveworks.com/_fern-files/_img/87f09e6546c43ad95f6648b66b8abbf48b5d7d625d06baf3538eb8c1fc7f6146.webp",
+     "source": "https://docs.moveworks.com/tool-studio/conversation-process/activities",
+     "caption": "Action 节点：执行前要收集的 slot，以及从 slot 到接口参数的映射"
+    },
+    {
+     "url": "https://docs.moveworks.com/_fern-files/_img/3f6246f600b47c3c11cb56f3cc9ca5f47e7651c361c3ec8f7703fc533fe69eff.webp",
+     "source": "https://docs.moveworks.com/tool-studio/conversation-process/activities",
+     "caption": "同一节点下半部分：输出映射，以及“执行前要求用户同意”的 Confirmation Policy 勾选框"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/servicenow-moveworks/README.md",
+   "problems": [
+    "PROB-01"
+   ],
+   "resource_ids": [
+    "RES-PRD-005-01",
+    "RES-PRD-005-02",
+    "RES-PRD-005-03",
+    "RES-PRD-005-04",
+    "RES-PRD-005-05",
+    "RES-PRD-005-06",
+    "LAB-PRD-005-01",
+    "RES-PRD-005-07",
+    "RES-PRD-005-08",
+    "RES-PRD-005-09",
+    "RES-PRD-005-10",
+    "RES-PRD-005-11",
+    "RES-PRD-005-12",
+    "RES-PRD-005-13",
+    "EXP-PRD-005-01"
+   ],
+   "lab_ids": [
+    "LAB-PRD-005-01"
+   ]
+  },
+  "PRD-040": {
+   "type": "product",
+   "id": "PRD-040",
+   "slug": "snowflake-cortex",
+   "name": "Snowflake Cortex",
+   "company_id": "CO-010",
+   "company": "Snowflake",
+   "category": [
+    "data-agent",
+    "text-to-sql",
+    "enterprise-search",
+    "ai-governance"
+   ],
+   "editions": [
+    "managed"
+   ],
+   "summary": "在数据仓库的权限边界内用自然语言查数、检索文档、跑 agent",
+   "capabilities": [
+    "agent-runtime",
+    "retrieval",
+    "authorization",
+    "evaluation",
+    "observability",
+    "tracing",
+    "data-modeling"
+   ],
+   "related_jobs": [
+    "JOB-SNOW-003",
+    "JOB-SNOW-002",
+    "EXP-SNOW-010",
+    "JOB-NOTIO-001",
+    "JOB-NOW-001"
+   ],
+   "target_level": "L3",
+   "labs": [
+    "lab.md"
+   ],
+   "resources": "resources.yaml",
+   "official_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents",
+   "demo_url": null,
+   "screenshots": [
+    {
+     "url": "https://www.snowflake.com/content/dam/snowflake-site/developers/guides/getting-started-with-cortex-agent-evaluations/run-records.png?v=7b5b7ff6",
+     "source": "https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/",
+     "caption": "Snowsight：一次评测 run 的逐条得分"
+    },
+    {
+     "url": "https://www.snowflake.com/content/dam/snowflake-site/developers/guides/getting-started-with-cortex-agent-evaluations/select-metrics.png?v=7b5b7ff6",
+     "source": "https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/",
+     "caption": "Snowsight：新建评测时选择指标，右侧是数据集预览"
+    },
+    {
+     "url": "https://www.snowflake.com/content/dam/snowflake-site/developers/guides/getting-started-with-cortex-agent-evaluations/ac.png?v=7b5b7ff6",
+     "source": "https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/",
+     "caption": "Snowsight：单条 Answer Correctness 的实际输出、期望输出和 judge 解释"
+    }
+   ],
+   "checked": "2026-12-24",
+   "page": "products/snowflake-cortex/README.md",
+   "problems": [
+    "PROB-02",
+    "PROB-03"
+   ],
+   "resource_ids": [
+    "RES-PRD-040-01",
+    "RES-PRD-040-02",
+    "LAB-PRD-040-01",
+    "RES-PRD-040-03",
+    "RES-PRD-040-04",
+    "RES-PRD-040-05",
+    "RES-PRD-040-06",
+    "RES-PRD-040-07",
+    "RES-PRD-040-08",
+    "RES-PRD-040-09",
+    "RES-PRD-040-10",
+    "EXP-PRD-040-01",
+    "EXP-PRD-040-02",
+    "RES-PRD-040-11",
+    "RES-PRD-040-12",
+    "RES-PRD-040-13"
+   ],
+   "lab_ids": [
+    "LAB-PRD-040-01"
+   ]
+  }
+ },
+ "labs": {
+  "LAB-PRD-175-01": {
+   "type": "lab",
+   "id": "LAB-PRD-175-01",
+   "product_id": "PRD-175",
+   "title": "写冲突、重试、热点和 write skew",
+   "level": "L3",
+   "hours": 3,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本机 PostgreSQL 和模拟裁决器，不是 DSQL",
+   "platforms": [
+    "linux"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "adjudicator",
+    "setup",
+    "conflict",
+    "skew",
+    "retry",
+    "hotkey"
+   ],
+   "page": "products/amazon-aurora-dsql/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-174-01": {
+   "type": "lab",
+   "id": "LAB-PRD-174-01",
+   "product_id": "PRD-174",
+   "title": "Runtime 约定给了什么、没给什么",
+   "level": "L3",
+   "hours": 3,
+   "cost": "free",
+   "account_required": false,
+   "verified_version": "bedrock-agentcore 1.30.0",
+   "experience": "concept",
+   "runs": "官方开源 SDK 在本机起服务，不是 AgentCore 云服务",
+   "platforms": [
+    "linux"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "contract",
+    "state",
+    "retry",
+    "crash",
+    "background",
+    "sdk-retry"
+   ],
+   "page": "products/aws-bedrock-agentcore/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-001-02": {
+   "type": "lab",
+   "id": "LAB-PRD-001-02",
+   "product_id": "PRD-001",
+   "title": "轻量路线：用普通 PostgreSQL 理解 Lakebase 解决什么问题",
+   "level": "L3",
+   "hours": 1,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本机的普通 PostgreSQL，不是 Neon 也不是 Lakebase",
+   "platforms": [
+    "macos",
+    "linux"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_version": "PostgreSQL 16.16",
+   "verified_on": "2026-12-24",
+   "steps": [
+    "start",
+    "wal",
+    "copy",
+    "pitr",
+    "quorum",
+    "cleanup"
+   ],
+   "page": "products/databricks-lakebase/lab-lite.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-001-01": {
+   "type": "lab",
+   "id": "LAB-PRD-001-01",
+   "product_id": "PRD-001",
+   "title": "在本地跑 Neon：分支、PITR、多数派和故障",
+   "level": "L3",
+   "hours": 3,
+   "cost": "free",
+   "account_required": false,
+   "verified_version": "neon@fa504217, PostgreSQL 17.5",
+   "experience": "concept",
+   "runs": "开源 Neon，不是 Lakebase 托管服务",
+   "platforms": [
+    "linux"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "build",
+    "start",
+    "branch",
+    "pitr",
+    "quorum",
+    "pageserver",
+    "baseline",
+    "cleanup"
+   ],
+   "page": "products/databricks-lakebase/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-003-01": {
+   "type": "lab",
+   "id": "LAB-PRD-003-01",
+   "product_id": "PRD-003",
+   "title": "追踪并评测一个权限申请 Agent",
+   "level": "L3",
+   "hours": 3,
+   "cost": "free",
+   "account_required": false,
+   "verified_version": "3.19.0",
+   "experience": "product",
+   "runs": "MLflow 3.19.0 开源版",
+   "platforms": [
+    "linux"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "trace",
+    "evaluate",
+    "gate",
+    "storage",
+    "outage",
+    "overload",
+    "otlp"
+   ],
+   "page": "products/databricks-mlflow/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-019-01": {
+   "type": "lab",
+   "id": "LAB-PRD-019-01",
+   "product_id": "PRD-019",
+   "title": "人工审批拦住了什么，没拦住什么（Microsoft Agent Framework）",
+   "level": "L3",
+   "hours": 2,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "开源 Microsoft Agent Framework 加脚本化 chat client；不连接 Azure 或 Foundry",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_version": "agent-framework-core 1.29.0",
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "loop",
+    "approve",
+    "resume",
+    "tamper",
+    "crash",
+    "limit",
+    "evaluate"
+   ],
+   "page": "products/microsoft-foundry/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-138-01": {
+   "type": "lab",
+   "id": "LAB-PRD-138-01",
+   "product_id": "PRD-138",
+   "title": "权限感知检索：继承权限、撤权与过期索引、泄漏测试、答或拒答",
+   "level": "L3",
+   "hours": 2,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本地 Python 标准库写的权限感知检索；不连接 Notion",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "inherit",
+    "revoke",
+    "starve",
+    "edit",
+    "agent",
+    "eval",
+    "fuzz",
+    "extend"
+   ],
+   "page": "products/notion-ai/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-176-01": {
+   "type": "lab",
+   "id": "LAB-PRD-176-01",
+   "product_id": "PRD-176",
+   "title": "Agent 替员工改记录时，权限在哪里生效",
+   "level": "L2",
+   "hours": 2,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本地 Python 标准库与 SQLite 实现的 ACL、身份传递、审批与审计；不连接 ServiceNow",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "identity",
+    "approval",
+    "injection",
+    "permission-tests",
+    "break-it"
+   ],
+   "page": "products/servicenow-ai-platform/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-005-01": {
+   "type": "lab",
+   "id": "LAB-PRD-005-01",
+   "product_id": "PRD-005",
+   "title": "迷你 Agent Harness：选插件、填槽、确认、恢复对话、评测拒答",
+   "level": "L2",
+   "hours": 2,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本地 Python 标准库写的规则式 Agent Harness 与评测集；不连接 Moveworks，也不调用模型",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "select",
+    "slots",
+    "resume",
+    "permission",
+    "confirm",
+    "eval",
+    "regression"
+   ],
+   "page": "products/servicenow-moveworks/lab.md",
+   "verified_by": "agent"
+  },
+  "LAB-PRD-040-01": {
+   "type": "lab",
+   "id": "LAB-PRD-040-01",
+   "product_id": "PRD-040",
+   "title": "语义模型上的自然语言分析：agent 之下的权限与 golden query 评测",
+   "level": "L3",
+   "hours": 2,
+   "cost": "free",
+   "account_required": false,
+   "experience": "concept",
+   "runs": "本地 SQLite 与脚本化 SQL 生成器；不连接 Snowflake",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "verified_platforms": [
+    "linux"
+   ],
+   "verified_on": "2026-12-24",
+   "steps": [
+    "setup",
+    "semantic",
+    "policy",
+    "bypass",
+    "harness",
+    "eval",
+    "gate"
+   ],
+   "page": "products/snowflake-cortex/lab.md",
+   "verified_by": "agent"
+  }
+ },
+ "resources": {
+  "RES-PRD-175-01": {
+   "order": 1,
+   "id": "RES-PRD-175-01",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Aurora DSQL 用户指南总览",
+   "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html",
+   "teaches": "产品范围、组件、单与多 Region",
+   "why": "后面内容的地图",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "EXP-PRD-175-01": {
+   "order": 2,
+   "type": "trial",
+   "id": "EXP-PRD-175-01",
+   "experience": "product",
+   "edition": "managed",
+   "title": "Aurora DSQL Playground",
+   "url": "https://playground.dsql.demo.aws/",
+   "teaches": "浏览器里写 SQL、看 EXPLAIN",
+   "why": "官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "LAB-PRD-175-01": {
+   "order": 3,
+   "type": "lab",
+   "id": "LAB-PRD-175-01",
+   "experience": "concept",
+   "edition": "oss",
+   "title": "本仓库 Lab：冲突、重试、热点、write skew",
+   "url": "products/amazon-aurora-dsql/lab.md",
+   "teaches": "应用侧要承担的并发问题",
+   "why": "本地 PostgreSQL，不是 DSQL",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 180,
+   "verification": "hands-on",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-02": {
+   "order": 4,
+   "id": "RES-PRD-175-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Concurrency control in Aurora DSQL",
+   "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html",
+   "teaches": "OC000、OC001、FOR UPDATE、冲突矩阵",
+   "why": "写应用代码前必读",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-03": {
+   "order": 5,
+   "id": "RES-PRD-175-03",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：DSQL 开篇与目标",
+   "url": "https://brooker.co.za/blog/2024/12/03/aurora-dsql.html",
+   "teaches": "为什么做 DSQL，设计目标",
+   "why": "团队工程师的个人博客系列起点",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-04": {
+   "order": 6,
+   "id": "RES-PRD-175-04",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：Reads and Compute",
+   "url": "https://brooker.co.za/blog/2024/12/04/inside-dsql.html",
+   "teaches": "QP、τ_start、MVCC、下推",
+   "why": "读路径讲得最清楚",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-05": {
+   "order": 7,
+   "id": "RES-PRD-175-05",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：Transactions and Durability",
+   "url": "https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html",
+   "teaches": "Adjudicator、Journal、提交流程",
+   "why": "写路径核心",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-06": {
+   "order": 8,
+   "id": "RES-PRD-175-06",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：Wait! Isn't That Impossible?",
+   "url": "https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/",
+   "teaches": "witness、分区时哪边可用",
+   "why": "理解 CAP 下的取舍",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-07": {
+   "order": 9,
+   "id": "RES-PRD-175-07",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：OCC 与隔离级别",
+   "url": "https://brooker.co.za/blog/2024/12/17/occ-and-isolation",
+   "teaches": "为什么选 SI，write skew 从哪来",
+   "why": "配合 Lab 第 4 步",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-08": {
+   "order": 10,
+   "id": "RES-PRD-175-08",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：Decomposing Aurora DSQL",
+   "url": "https://brooker.co.za/blog/2025/04/17/decomposing.html",
+   "teaches": "哪些步骤需要协调",
+   "why": "把架构变成可迁移的分析框架",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-09": {
+   "order": 11,
+   "id": "RES-PRD-175-09",
+   "type": "architecture",
+   "edition": "managed",
+   "title": "DSQL components（AWS Database Blog）",
+   "url": "https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components",
+   "teaches": "QP、Adjudicator、Journal、Crossbar、Storage",
+   "why": "组件职责对照表",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 20,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-10": {
+   "order": 12,
+   "id": "RES-PRD-175-10",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Just make it scale: An Aurora DSQL story",
+   "url": "https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html",
+   "teaches": "Crossbar 尾延迟、改用 Rust",
+   "why": "真实的工程决策过程；数字为公司自报",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 25,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-11": {
+   "order": 13,
+   "id": "RES-PRD-175-11",
+   "type": "paper",
+   "edition": "managed",
+   "title": "Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）",
+   "url": "https://arxiv.org/abs/2607.13276",
+   "teaches": "完整协议、跨分片提交、评测与限制",
+   "why": "L4 主材料",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 90,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-12": {
+   "order": 14,
+   "id": "RES-PRD-175-12",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Concurrency control 实践博客（AWS）",
+   "url": "https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/",
+   "teaches": "退避、幂等、只追加模式",
+   "why": "和 Lab 第 5、6 步对照",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 15,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-13": {
+   "order": 15,
+   "id": "RES-PRD-175-13",
+   "type": "video",
+   "edition": "managed",
+   "title": "re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）",
+   "url": "https://www.youtube.com/watch?v=sCHlFiEEY6E",
+   "teaches": "架构深入",
+   "why": "官方会议场次。只核对了标题和发布者，内容未看",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 60,
+   "verification": "title-only",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-14": {
+   "order": 16,
+   "id": "RES-PRD-175-14",
+   "type": "video",
+   "edition": "managed",
+   "title": "re:Invent 2025 DAT455：A tale of two transactions（AWS Events）",
+   "url": "https://www.youtube.com/watch?v=SNnUpYvBfow",
+   "teaches": "事务主题",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 60,
+   "verification": "title-only",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-15": {
+   "order": 17,
+   "id": "RES-PRD-175-15",
+   "type": "video",
+   "edition": "managed",
+   "title": "Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）",
+   "url": "https://www.youtube.com/watch?v=rLjK64J8ev4",
+   "teaches": "事务与协调",
+   "why": "高校数据库组讲座。只核对了标题和发布者，内容未看",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 60,
+   "verification": "title-only",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-16": {
+   "order": 18,
+   "id": "RES-PRD-175-16",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Aurora DSQL Release notes",
+   "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html",
+   "teaches": "最新兼容性变化",
+   "why": "旧文章的“不支持”清单常已过时",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-17": {
+   "order": 19,
+   "id": "RES-PRD-175-17",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Cluster quotas and database limits",
+   "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html",
+   "teaches": "事务、表、连接限额",
+   "why": "设计前先查",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-18": {
+   "order": 20,
+   "id": "RES-PRD-175-18",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Aurora DSQL Pricing",
+   "url": "https://aws.amazon.com/rds/aurora/dsql/pricing/",
+   "teaches": "DPU、免费额度、多 Region 计费",
+   "why": "开账号前先看",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 10,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-175-19": {
+   "order": 21,
+   "id": "RES-PRD-175-19",
+   "type": "source",
+   "edition": "oss",
+   "title": "aws-samples/aurora-dsql-samples（MIT-0）",
+   "url": "https://github.com/aws-samples/aurora-dsql-samples",
+   "teaches": "各语言连接与 OCC 重试示例",
+   "why": "看官方示例怎么写重试；我读过部分 Python 代码，未运行",
+   "access": "open",
+   "checked": "2026-12-24",
+   "minutes": 30,
+   "verification": "read",
+   "product_id": "PRD-175"
+  },
+  "RES-PRD-174-01": {
+   "order": 1,
+   "id": "RES-PRD-174-01",
+   "type": "docs",
+   "edition": "managed",
+   "title": "AgentCore 总览",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+   "teaches": "有哪些服务，彼此怎样组合",
+   "why": "先建立地图",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "LAB-PRD-174-01": {
+   "order": 2,
+   "type": "lab",
+   "id": "LAB-PRD-174-01",
+   "experience": "concept",
+   "edition": "oss",
+   "title": "本仓库 Lab：Runtime 约定给了什么、没给什么",
+   "url": "products/aws-bedrock-agentcore/lab.md",
+   "teaches": "约定、session 状态丢失、重试、幂等、后台任务",
+   "why": "不花钱就能看到最容易误解的行为",
+   "access": "open",
+   "minutes": 180,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-02": {
+   "order": 3,
+   "id": "RES-PRD-174-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Runtime 怎样工作",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+   "teaches": "版本、endpoint、session、V1 与 V2",
+   "why": "对照第 4 节架构图",
+   "access": "open",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-03": {
+   "order": 4,
+   "id": "RES-PRD-174-03",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Session 隔离与生命周期",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
+   "teaches": "microVM、回收、session pinning",
+   "why": "本产品最核心的一页",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-04": {
+   "order": 5,
+   "id": "RES-PRD-174-04",
+   "type": "docs",
+   "edition": "managed",
+   "title": "HTTP protocol contract",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html",
+   "teaches": "/invocations、/ping、错误码",
+   "why": "Lab 实现的就是这份约定",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-05": {
+   "order": 6,
+   "id": "RES-PRD-174-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "异步与长任务",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-long-run.html",
+   "teaches": "HealthyBusy 与 8 小时上限",
+   "why": "解释 Lab 第 5 步",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-06": {
+   "order": 7,
+   "id": "RES-PRD-174-06",
+   "type": "docs",
+   "edition": "managed",
+   "title": "V2 快照启动优化",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-v2-optimize.html",
+   "teaches": "warmup hook；快照前的随机值会被复制",
+   "why": "容易踩的坑，面试也好讲",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-07": {
+   "order": 8,
+   "id": "RES-PRD-174-07",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Temporal policies",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+   "teaches": "按 session 历史授权",
+   "why": "看“提示词之外的控制”怎么写",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-08": {
+   "order": 9,
+   "id": "RES-PRD-174-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Release notes",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+   "teaches": "近期变化与工具链归档",
+   "why": "这个产品变得很快，动手前先看",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-09": {
+   "order": 10,
+   "id": "RES-PRD-174-09",
+   "type": "blog",
+   "edition": "managed",
+   "title": "新一代 AgentCore Runtime",
+   "url": "https://aws.amazon.com/blogs/machine-learning/run-agents-securely-and-efficiently-with-the-next-generation-agentcore-runtime/",
+   "teaches": "快照、内存回收、定价方式",
+   "why": "数字是公司与客户自报；没有讲快照内部实现",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-10": {
+   "order": 11,
+   "id": "RES-PRD-174-10",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Marc Brooker：Firecracker 与 AgentCore",
+   "url": "https://brooker.co.za/blog/2025/09/18/firecracker",
+   "teaches": "为什么用 microVM",
+   "why": "AWS 工程师的个人博客，解释设计动机",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-11": {
+   "order": 12,
+   "id": "RES-PRD-174-11",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Thomson Reuters 的平台工程 Agent",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-thomson-reuters-built-an-agentic-platform-engineering-hub-with-amazon-bedrock-agentcore/",
+   "teaches": "编排、注册表、人工审批怎样拼起来",
+   "why": "最具体的客户架构；结果是自报",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-12": {
+   "order": 13,
+   "id": "RES-PRD-174-12",
+   "type": "video",
+   "edition": "managed",
+   "title": "re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）",
+   "url": "https://www.youtube.com/watch?v=w5XJxCpUADY",
+   "teaches": "官方场次",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": 60,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-13": {
+   "order": 14,
+   "id": "RES-PRD-174-13",
+   "type": "video",
+   "edition": "managed",
+   "title": "re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）",
+   "url": "https://www.youtube.com/watch?v=ymwpOYMg1ng",
+   "teaches": "治理与控制",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": 60,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-14": {
+   "order": 15,
+   "id": "RES-PRD-174-14",
+   "type": "source",
+   "edition": "oss",
+   "title": "aws/bedrock-agentcore-sdk-python",
+   "url": "https://github.com/aws/bedrock-agentcore-sdk-python",
+   "teaches": "Runtime 本地服务器和客户端实现",
+   "why": "L4 从 runtime/app.py 读起（本页读的是安装后的 1.30.0 包）",
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-174-15": {
+   "order": 16,
+   "id": "RES-PRD-174-15",
+   "type": "source",
+   "edition": "both",
+   "title": "awslabs/agentcore-samples",
+   "url": "https://github.com/awslabs/agentcore-samples",
+   "teaches": "各框架示例与迁移指南",
+   "why": "只看了仓库说明和许可；部署示例需要账号",
+   "access": "open",
+   "minutes": 30,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "EXP-PRD-174-01": {
+   "order": 17,
+   "type": "trial",
+   "id": "EXP-PRD-174-01",
+   "experience": "product",
+   "edition": "managed",
+   "title": "AgentCore CLI 入门（可选，收费）",
+   "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html",
+   "teaches": "创建、本地调试、部署、删除",
+   "why": "想验证云上行为时再做；需要 AWS 账号，未运行",
+   "access": "paid",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "EXP-PRD-174-02": {
+   "order": 18,
+   "type": "demo",
+   "id": "EXP-PRD-174-02",
+   "experience": "walkthrough",
+   "edition": "managed",
+   "title": "交互演示（Storylane）",
+   "url": "https://aws.storylane.io/share/p609kccphl9y",
+   "teaches": "引导式点击演示的界面与流程",
+   "why": "不开账号看界面；不操作真实环境。内容未逐步查看",
+   "access": "open",
+   "minutes": 10,
+   "verification": "link-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-174"
+  },
+  "RES-PRD-001-01": {
+   "order": 1,
+   "id": "RES-PRD-001-01",
+   "type": "blog",
+   "edition": "managed",
+   "title": "从单体到 Lakebase 到 LTAP（Reynold Xin）",
+   "url": "https://www.databricks.com/blog/lakebase-ltap-rethinking-database-storage",
+   "teaches": "读写路径、safekeeper、pageserver、LTAP",
+   "why": "最短的一篇完整架构说明；性能数字是公司自报",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "LAB-PRD-001-01": {
+   "order": 3,
+   "type": "lab",
+   "id": "LAB-PRD-001-01",
+   "experience": "concept",
+   "edition": "oss",
+   "title": "本仓库 Lab：本地跑 Neon",
+   "url": "products/databricks-lakebase/lab.md",
+   "teaches": "分支、PITR、多数派、pageserver 故障、冷启动",
+   "why": "不要账号就能看到核心机制",
+   "access": "open",
+   "minutes": 180,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-02": {
+   "order": 4,
+   "id": "RES-PRD-001-02",
+   "type": "paper",
+   "edition": "managed",
+   "title": "Lakebase: Serverless Postgres over Open Lake Storage（PVLDB 2026）",
+   "url": "https://www.vldb.org/pvldb/vol19/p4385-pandis.pdf",
+   "teaches": "分支、GC、扩缩容、空间放大、评测",
+   "why": "取舍和限制写得比营销页清楚。我读了相关章节，不是全文",
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-03": {
+   "order": 5,
+   "id": "RES-PRD-001-03",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Built on object storage, served from cache",
+   "url": "https://www.databricks.com/blog/built-object-storage-served-cache",
+   "teaches": "三层缓存命中率、image 与 delta layer",
+   "why": "回答“数据在对象存储上为什么不慢”",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-04": {
+   "order": 6,
+   "id": "RES-PRD-001-04",
+   "type": "blog",
+   "edition": "managed",
+   "title": "写入快 5 倍：去掉 full page writes",
+   "url": "https://www.databricks.com/blog/how-lakebase-architecture-delivers-5x-faster-postgres-writes",
+   "teaches": "WAL 体积、页镜像下推到 pageserver",
+   "why": "很好的 Postgres 内核问题；注意 4 vCPU 只有 20% 提升",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-05": {
+   "order": 7,
+   "id": "RES-PRD-001-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Branches",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/branches",
+   "teaches": "父子关系、reset、过期、限制",
+   "why": "分支语义以此为准",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-06": {
+   "order": 8,
+   "id": "RES-PRD-001-06",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Point-in-time restore",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/point-in-time-restore",
+   "teaches": "恢复生成新分支、窗口与限制",
+   "why": "事故恢复时最容易想错的地方",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-07": {
+   "order": 9,
+   "id": "RES-PRD-001-07",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Scale to zero",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/scale-to-zero",
+   "teaches": "超时、唤醒、重启后丢什么",
+   "why": "写客户端重试逻辑前要看",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-08": {
+   "order": 10,
+   "id": "RES-PRD-001-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Autoscaling 默认化与 Provisioned 升级",
+   "url": "https://docs.databricks.com/aws/en/oltp/upgrade-to-autoscaling",
+   "teaches": "版本变化和差异",
+   "why": "避免引用过时的 Provisioned 资料",
+   "access": "open",
+   "minutes": 8,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-09": {
+   "order": 11,
+   "id": "RES-PRD-001-09",
+   "type": "docs",
+   "edition": "managed",
+   "title": "LTAP 总览与各能力状态",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/ltap-overview",
+   "teaches": "GA、Beta、Preview 分别是哪些",
+   "why": "LTAP 最容易被整体说成已发布",
+   "access": "open",
+   "minutes": 8,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-10": {
+   "order": 12,
+   "id": "RES-PRD-001-10",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Synced tables",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/sync-tables",
+   "teaches": "三种同步模式、吞吐和限制",
+   "why": "最常见的实际用法",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-11": {
+   "order": 13,
+   "id": "RES-PRD-001-11",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agent state and memory",
+   "url": "https://docs.databricks.com/aws/en/oltp/projects/state-management",
+   "teaches": "短期 checkpoint 与长期记忆",
+   "why": "把 Lakebase 接到 Agent 的官方入口",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-12": {
+   "order": 14,
+   "id": "RES-PRD-001-12",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Ibotta 客户案例",
+   "url": "https://www.databricks.com/customers/ibotta/lakebase",
+   "teaches": "从 warehouse 直查和 RDS 迁移的理由",
+   "why": "一个典型的客户问题；数字是公司自报",
+   "access": "open",
+   "minutes": 8,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-13": {
+   "order": 15,
+   "id": "RES-PRD-001-13",
+   "type": "video",
+   "edition": "managed",
+   "title": "Introduction to Lakebase: OLTP for Data Apps and AI Agents（Databricks）",
+   "url": "https://www.youtube.com/watch?v=UQynsu6qklw",
+   "teaches": "产品概览",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": 20,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-14": {
+   "order": 16,
+   "id": "RES-PRD-001-14",
+   "type": "video",
+   "edition": "managed",
+   "title": "Safe AI-Driven Development with Lakebase Branches（Databricks）",
+   "url": "https://www.youtube.com/watch?v=jLX5LBzEDGc",
+   "teaches": "用分支配合 AI 开发",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": 15,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-001-15": {
+   "order": 17,
+   "id": "RES-PRD-001-15",
+   "type": "source",
+   "edition": "oss",
+   "title": "neondatabase/neon（Apache-2.0）",
+   "url": "https://github.com/neondatabase/neon",
+   "teaches": "存储层源码和 docs/ 下的设计文档",
+   "why": "L4 阅读；main 在 2026 年很少更新",
+   "access": "open",
+   "minutes": 180,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "EXP-PRD-001-01": {
+   "order": 18,
+   "type": "trial",
+   "id": "EXP-PRD-001-01",
+   "experience": "product",
+   "edition": "managed",
+   "title": "Free Edition 限制说明",
+   "url": "https://docs.databricks.com/aws/en/getting-started/free-edition-limitations",
+   "teaches": "免费体验的配额和限制",
+   "why": "想看托管版界面时再注册（可选，未运行）",
+   "access": "free-account",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "EXP-PRD-001-02": {
+   "order": 19,
+   "type": "demo",
+   "id": "EXP-PRD-001-02",
+   "experience": "walkthrough",
+   "edition": "managed",
+   "title": "Lakebase Product Tour",
+   "url": "https://www.databricks.com/resources/demos/tours/appdev/databricks-lakebase",
+   "teaches": "控制台操作流程的点击导览",
+   "why": "不开账号看界面；不操作真实环境。内容未逐步查看",
+   "access": "open",
+   "minutes": 10,
+   "verification": "link-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "LAB-PRD-001-02": {
+   "order": 2,
+   "type": "lab",
+   "id": "LAB-PRD-001-02",
+   "experience": "concept",
+   "edition": "oss",
+   "title": "本仓库轻量 Lab：普通 PostgreSQL",
+   "url": "products/databricks-lakebase/lab-lite.md",
+   "teaches": "WAL、整库拷贝代价、PITR、多数派提交超时",
+   "why": "macOS 可做；先于 Neon 版",
+   "access": "open",
+   "minutes": 60,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-001"
+  },
+  "RES-PRD-003-01": {
+   "order": 1,
+   "id": "RES-PRD-003-01",
+   "type": "product",
+   "edition": "oss",
+   "title": "MLflow 官网",
+   "url": "https://mlflow.org/",
+   "teaches": "产品包含哪些能力",
+   "why": "五分钟建立整体印象",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "EXP-PRD-003-01": {
+   "order": 2,
+   "type": "demo",
+   "id": "EXP-PRD-003-01",
+   "experience": "product",
+   "edition": "oss",
+   "title": "官方 Live Demo",
+   "url": "https://demo.mlflow.org/#/experiments/1",
+   "teaches": "带示例数据的 trace、评测、issue 和 prompt 界面",
+   "why": "不安装就能看到产品长什么样",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-02": {
+   "order": 3,
+   "id": "RES-PRD-003-02",
+   "type": "docs",
+   "edition": "oss",
+   "title": "LLM 与 Agent Tracing 总览",
+   "url": "https://mlflow.org/docs/latest/genai/tracing/",
+   "teaches": "trace 和 span 记录什么，有哪些接入方式",
+   "why": "后面所有功能都建立在 trace 上",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "LAB-PRD-003-01": {
+   "order": 4,
+   "type": "lab",
+   "id": "LAB-PRD-003-01",
+   "experience": "product",
+   "edition": "oss",
+   "title": "本仓库 Lab：权限申请 Agent",
+   "url": "products/databricks-mlflow/lab.md",
+   "teaches": "追踪、评测、发布门槛、存储结构、过载丢数据",
+   "why": "读完总览就动手，再回头读架构会快很多",
+   "access": "open",
+   "minutes": 180,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-03": {
+   "order": 5,
+   "id": "RES-PRD-003-03",
+   "type": "architecture",
+   "edition": "oss",
+   "title": "自托管架构总览",
+   "url": "https://mlflow.org/docs/latest/self-hosting/architecture/overview/",
+   "teaches": "SDK、Tracking Server、Backend Store、Artifact Store 的分工",
+   "why": "对照 Lab 里生成的 SQLite 表看",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-04": {
+   "order": 6,
+   "id": "RES-PRD-003-04",
+   "type": "docs",
+   "edition": "oss",
+   "title": "生产环境 Tracing",
+   "url": "https://mlflow.org/docs/latest/genai/tracing/prod-tracing/",
+   "teaches": "异步导出、队列、采样和轻量 SDK",
+   "why": "解释 Lab 第 5 步看到的现象",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-05": {
+   "order": 7,
+   "id": "RES-PRD-003-05",
+   "type": "blog",
+   "edition": "oss",
+   "title": "MLflow 的 OpenTelemetry 支持",
+   "url": "https://mlflow.org/blog/opentelemetry-tracing-support/",
+   "teaches": "用 OTLP 接入不依赖 MLflow SDK 的应用",
+   "why": "理解开放协议换来什么",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-06": {
+   "order": 8,
+   "id": "RES-PRD-003-06",
+   "type": "docs",
+   "edition": "oss",
+   "title": "自定义 code-based scorer",
+   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/custom/",
+   "teaches": "scorer 能拿到哪些输入，返回什么",
+   "why": "把业务规则写成可回归的检查",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-07": {
+   "order": 9,
+   "id": "RES-PRD-003-07",
+   "type": "docs",
+   "edition": "oss",
+   "title": "Evaluation Dataset",
+   "url": "https://mlflow.org/docs/latest/genai/datasets/",
+   "teaches": "从线上 trace 积累测试集；需要 SQL backend",
+   "why": "评测质量主要取决于测试集",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-08": {
+   "order": 10,
+   "id": "RES-PRD-003-08",
+   "type": "docs",
+   "edition": "oss",
+   "title": "自动评测（线上打分）",
+   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/",
+   "teaches": "LLM judge 如何对新 trace 抽样打分，哪些限制",
+   "why": "开源版与托管版差异最容易说错的地方",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-09": {
+   "order": 11,
+   "id": "RES-PRD-003-09",
+   "type": "blog",
+   "edition": "managed",
+   "title": "coSTAR：Databricks 怎样测试自己的 Agent",
+   "url": "https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things",
+   "teaches": "执行与打分分离、judge 也要校准、检查分层",
+   "why": "本清单里最值得精读的工程文章；结果数字是公司自报",
+   "access": "open",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-10": {
+   "order": 12,
+   "id": "RES-PRD-003-10",
+   "type": "video",
+   "edition": "managed",
+   "title": "How to Evaluate Healthcare AI Agents（Databricks Events）",
+   "url": "https://www.youtube.com/watch?v=SmyNznsqClw",
+   "teaches": "LLM judge 加人工反馈的评测流程",
+   "why": "官方活动频道的行业案例。只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-11": {
+   "order": 13,
+   "id": "RES-PRD-003-11",
+   "type": "video",
+   "edition": "oss",
+   "title": "MLflow 3.0, The Future of AI Agents（AAIF Live）",
+   "url": "https://www.youtube.com/watch?v=ROlUmzOIQ6A",
+   "teaches": "MLflow 3 面向 Agent 的定位",
+   "why": "只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-12": {
+   "order": 14,
+   "id": "RES-PRD-003-12",
+   "type": "video",
+   "edition": "both",
+   "title": "MLflow for LLM Evaluation, Tracing（Ram Vegiraju）",
+   "url": "https://www.youtube.com/watch?v=t40lojHOry8",
+   "teaches": "第三方动手教程",
+   "why": "想看操作演示时用。只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-13": {
+   "order": 15,
+   "id": "RES-PRD-003-13",
+   "type": "source",
+   "edition": "oss",
+   "title": "mlflow/mlflow（Apache-2.0）",
+   "url": "https://github.com/mlflow/mlflow",
+   "teaches": "源码、issue 和贡献指南",
+   "why": "L4 阅读与提 PR",
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-14": {
+   "order": 16,
+   "id": "RES-PRD-003-14",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Databricks 上的 MLflow 3 GenAI 入门路径",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/getting-started",
+   "teaches": "接入、排查、反馈、评测、监控五个阶段",
+   "why": "和开源流程对照，看平台多做了什么",
+   "access": "open",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-15": {
+   "order": 17,
+   "id": "RES-PRD-003-15",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Trace 存入 Unity Catalog",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/trace-unity-catalog",
+   "teaches": "OTel 格式的 Delta 表、权限和容量",
+   "why": "托管版最主要的架构差异",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-003-16": {
+   "order": 18,
+   "id": "RES-PRD-003-16",
+   "type": "docs",
+   "edition": "managed",
+   "title": "生产监控（Beta）",
+   "url": "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring",
+   "teaches": "定时抽样打分、上限和费用来源",
+   "why": "了解线上评测的成本结构",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "EXP-PRD-003-02": {
+   "order": 19,
+   "type": "trial",
+   "id": "EXP-PRD-003-02",
+   "experience": "product",
+   "edition": "managed",
+   "title": "Databricks Free Edition",
+   "url": "https://www.databricks.com/learn/free-edition",
+   "teaches": "免费体验托管版（可选）",
+   "why": "做完本地 Lab 后想看平台差异时再注册",
+   "access": "free-account",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-003"
+  },
+  "RES-PRD-019-01": {
+   "order": 1,
+   "id": "RES-PRD-019-01",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Foundry Agent Service 总览",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+   "teaches": "三类 agent、工具、身份、发布",
+   "why": "先建立地图",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-02": {
+   "order": 2,
+   "id": "RES-PRD-019-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Hosted agents 概念",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents",
+   "teaches": "per-session sandbox、生命周期、协议、计费方式",
+   "why": "运行时部分最重要的一页",
+   "access": "open",
+   "minutes": 25,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "LAB-PRD-019-01": {
+   "order": 3,
+   "id": "LAB-PRD-019-01",
+   "experience": "concept",
+   "type": "lab",
+   "edition": "oss",
+   "title": "本仓库 Lab：审批拦住了什么",
+   "url": "products/microsoft-foundry/lab.md",
+   "teaches": "审批暂停与恢复、重放、幂等、轨迹评测",
+   "why": "免费看到最容易误解的行为",
+   "access": "open",
+   "minutes": 120,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-03": {
+   "order": 4,
+   "id": "RES-PRD-019-03",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agent identity",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity",
+   "teaches": "blueprint、agent identity、delegated 与 application-only",
+   "why": "权限模型的核心",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-04": {
+   "order": 5,
+   "id": "RES-PRD-019-04",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Hosted agent 权限参考",
+   "url": "https://learn.microsoft.com/en-gb/azure/foundry/agents/concepts/hosted-agent-permissions",
+   "teaches": "部署、调用、运行时各需要什么角色；用户隔离",
+   "why": "把“谁能做什么”落到角色",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-05": {
+   "order": 6,
+   "id": "RES-PRD-019-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Foundry RBAC",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+   "teaches": "内置角色与 data plane / control plane",
+   "why": "管理员视角",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-06": {
+   "order": 7,
+   "id": "RES-PRD-019-06",
+   "type": "docs",
+   "edition": "managed",
+   "title": "连接 MCP server（含审批）",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol",
+   "teaches": "require_approval、认证、超时、安全提示",
+   "why": "工具与人工审批",
+   "access": "open",
+   "minutes": 25,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-07": {
+   "order": 8,
+   "id": "RES-PRD-019-07",
+   "type": "docs",
+   "edition": "oss",
+   "title": "Agent Framework：tool approval",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval",
+   "teaches": "approval_mode 与恢复循环",
+   "why": "Lab 第 1–2 步的官方写法",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-08": {
+   "order": 9,
+   "id": "RES-PRD-019-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "评测你的 agent（SDK）",
+   "url": "https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-agent",
+   "teaches": "数据集、rubric、运行与结果",
+   "why": "完整评测流程",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-09": {
+   "order": 10,
+   "id": "RES-PRD-019-09",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agent evaluators",
+   "url": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+   "teaches": "任务与工具类评测器、哪些仍是 preview、工具支持限制",
+   "why": "知道分数能信到哪里",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-10": {
+   "order": 11,
+   "id": "RES-PRD-019-10",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Tracing 概念",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept",
+   "teaches": "OTel span、存储、敏感数据",
+   "why": "排障和隐私",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-11": {
+   "order": 12,
+   "id": "RES-PRD-019-11",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agent 监控面板",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+   "teaches": "运营指标、持续评测、告警",
+   "why": "看真实界面",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-12": {
+   "order": 13,
+   "id": "RES-PRD-019-12",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Foundry IQ",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq",
+   "teaches": "knowledge base、agentic retrieval、权限裁剪",
+   "why": "企业知识接入",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-13": {
+   "order": 14,
+   "id": "RES-PRD-019-13",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Control Plane 总览",
+   "url": "https://learn.microsoft.com/azure/foundry/control-plane/overview",
+   "teaches": "fleet、成本、合规、配额",
+   "why": "平台管理员视角",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-14": {
+   "order": 15,
+   "id": "RES-PRD-019-14",
+   "type": "docs",
+   "edition": "managed",
+   "title": "发布到 Teams 与 Microsoft Copilot",
+   "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot",
+   "teaches": "发布范围、管理员审批",
+   "why": "最终用户从哪里进来",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-15": {
+   "order": 16,
+   "id": "RES-PRD-019-15",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Ignite 2026：Hosted agents",
+   "url": "https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/",
+   "teaches": "网络出口控制、长任务恢复、各项 GA / preview",
+   "why": "近期变化",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-16": {
+   "order": 17,
+   "id": "RES-PRD-019-16",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Ignite 2026：Agent Service 有什么新东西",
+   "url": "https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/",
+   "teaches": "功能与状态清单",
+   "why": "产品变得快，动手前核对",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-17": {
+   "order": 18,
+   "id": "RES-PRD-019-17",
+   "type": "blog",
+   "edition": "managed",
+   "title": "客户案例：Levi Strauss",
+   "url": "https://microsoft.com/en/customers/story/26647-levi-strauss-and-co-microsoft-foundry/",
+   "teaches": "员工单一入口怎样路由到多个系统",
+   "why": "真实业务流程；没有结果指标",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-18": {
+   "order": 19,
+   "id": "RES-PRD-019-18",
+   "type": "video",
+   "edition": "both",
+   "title": "Foundry Agent Service + Microsoft Agent Framework Explained（Microsoft Mechanics）",
+   "url": "https://www.youtube.com/watch?v=iR7_57lJOz8",
+   "teaches": "部署、身份与监控的演示",
+   "why": "官方博客链接的视频；只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-19": {
+   "order": 20,
+   "id": "RES-PRD-019-19",
+   "type": "video",
+   "edition": "managed",
+   "title": "New Microsoft Copilot Harness（Microsoft Mechanics）",
+   "url": "https://www.youtube.com/watch?v=4vCbQMUVV-I",
+   "teaches": "Copilot harness（preview）",
+   "why": "Ignite 博客链接的视频；只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-20": {
+   "order": 21,
+   "id": "RES-PRD-019-20",
+   "type": "docs",
+   "edition": "oss",
+   "title": "Agent Framework：workflow checkpoints",
+   "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints",
+   "teaches": "多步 workflow 的恢复",
+   "why": "Lab 之后的下一步",
+   "access": "open",
+   "minutes": 20,
+   "verification": "link-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-019-21": {
+   "order": 22,
+   "id": "RES-PRD-019-21",
+   "type": "source",
+   "edition": "oss",
+   "title": "microsoft/agent-framework",
+   "url": "https://github.com/microsoft/agent-framework",
+   "teaches": "审批、session、评测的实现",
+   "why": "L4 入口；本页读的是 PyPI 安装包里的部分源码，没有打开仓库",
+   "access": "open",
+   "minutes": 60,
+   "verification": "unverified",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "EXP-PRD-019-01": {
+   "order": 23,
+   "id": "EXP-PRD-019-01",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "Prompt agent quickstart（可选，需 Azure）",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent",
+   "teaches": "用 SDK 创建、对话、删除一个 agent",
+   "why": "第一次真实产品体验；未运行",
+   "access": "paid",
+   "minutes": 45,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-019"
+  },
+  "RES-PRD-138-01": {
+   "order": 1,
+   "id": "RES-PRD-138-01",
+   "type": "product",
+   "edition": "managed",
+   "title": "Notion AI 产品页",
+   "url": "https://www.notion.com/product/ai",
+   "teaches": "功能清单与计划",
+   "why": "先建立地图",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-02": {
+   "order": 2,
+   "id": "RES-PRD-138-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Custom Agents 共享与权限",
+   "url": "https://www.notion.com/help/custom-agents-sharing-and-permissions",
+   "teaches": "Agent 自有权限与用户权限的区别",
+   "why": "本产品最关键的一页",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-03": {
+   "order": 3,
+   "id": "RES-PRD-138-03",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Sharing & permissions",
+   "url": "https://www.notion.com/help/sharing-and-permissions",
+   "teaches": "访问级别、继承、脱钩、行级规则",
+   "why": "Lab 的背景",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "LAB-PRD-138-01": {
+   "order": 4,
+   "id": "LAB-PRD-138-01",
+   "experience": "concept",
+   "type": "lab",
+   "edition": "oss",
+   "title": "本仓库 Lab：撤权与过期索引",
+   "url": "products/notion-ai/lab.md",
+   "teaches": "继承权限、泄漏测试、拒答评测",
+   "why": "不花钱就能看到典型泄漏路径（概念实验，不是产品体验）",
+   "access": "open",
+   "minutes": 120,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-04": {
+   "order": 5,
+   "id": "RES-PRD-138-04",
+   "type": "video",
+   "edition": "managed",
+   "title": "How to build a Custom Agent（Notion）",
+   "url": "https://www.youtube.com/watch?v=ojAvnSdsc1I",
+   "teaches": "创建流程的真实界面",
+   "why": "官方频道；只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-05": {
+   "order": 6,
+   "id": "RES-PRD-138-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Custom Agents 帮助页",
+   "url": "https://www.notion.com/help/custom-agents",
+   "teaches": "触发器、授权、Activity、版本历史",
+   "why": "对照第 3 节",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-06": {
+   "order": 7,
+   "id": "RES-PRD-138-06",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Notion Agent 的审批模式",
+   "url": "https://www.notion.com/help/choose-how-notion-agent-asks-for-your-approval",
+   "teaches": "三种模式与撤销",
+   "why": "人工审批的产品化做法",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-07": {
+   "order": 8,
+   "id": "RES-PRD-138-07",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Enterprise Search",
+   "url": "https://www.notion.com/help/enterprise-search",
+   "teaches": "提问、范围、引用",
+   "why": "用户实际点什么",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-08": {
+   "order": 9,
+   "id": "RES-PRD-138-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Slack AI connector",
+   "url": "https://www.notion.com/help/notion-ai-connectors-for-slack",
+   "teaches": "身份映射、同步与删除时限",
+   "why": "看真实系统公开的新鲜度承诺",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-09": {
+   "order": 10,
+   "id": "RES-PRD-138-09",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Google Drive AI connector",
+   "url": "https://www.notion.com/help/notion-ai-connectors-for-google-drive",
+   "teaches": "安装前提、权限映射、同步时间",
+   "why": "管理员视角的接入流程",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-10": {
+   "order": 11,
+   "id": "RES-PRD-138-10",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Two years of vector search at Notion",
+   "url": "https://www.notion.com/blog/two-years-of-vector-search-at-notion",
+   "teaches": "索引管道、metadata PATCH、成本",
+   "why": "工程架构的主要来源；数字为公司自报",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-11": {
+   "order": 12,
+   "id": "RES-PRD-138-11",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Inside Notion's upgraded model router, Auto",
+   "url": "https://www.notion.com/blog/inside-notions-upgraded-model-router-auto",
+   "teaches": "Gymmy、两两比较、judge 校准",
+   "why": "最具体的评测说明",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-12": {
+   "order": 13,
+   "id": "RES-PRD-138-12",
+   "type": "blog",
+   "edition": "managed",
+   "title": "How we built security into Custom Agents",
+   "url": "https://www.notion.com/blog/how-we-built-security-into-custom-agents",
+   "teaches": "默认拒绝、确认、prompt injection",
+   "why": "设计动机；实现细节少",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-13": {
+   "order": 14,
+   "id": "RES-PRD-138-13",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Notion 的 prompt injection 防护",
+   "url": "https://www.notion.com/help/how-notion-protects-against-prompt-injection-risks",
+   "teaches": "威胁与分层防护及其局限",
+   "why": "和安全博客对照",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-14": {
+   "order": 15,
+   "id": "RES-PRD-138-14",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Agents, rebuilt to do more for less",
+   "url": "https://www.notion.com/blog/notion-ai-more-for-less",
+   "teaches": "harness、长任务、computer",
+   "why": "最新一代 harness 的公开描述",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-15": {
+   "order": 16,
+   "id": "RES-PRD-138-15",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Latent Space：Notion 的 Token Town（访谈与转录）",
+   "url": "https://latent.space/p/notion/",
+   "teaches": "工具设计、权限、评测分层",
+   "why": "工程负责人自述；只读到转录前约 100,000 字符",
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-16": {
+   "order": 17,
+   "id": "RES-PRD-138-16",
+   "type": "video",
+   "edition": "managed",
+   "title": "同一访谈的视频（Latent Space）",
+   "url": "https://www.youtube.com/watch?v=ATt7QJgt-2k",
+   "teaches": "同上",
+   "why": "第三方频道；只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-17": {
+   "order": 18,
+   "id": "RES-PRD-138-17",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Notion hosted MCP server: an inside look",
+   "url": "https://www.notion.com/blog/notions-hosted-mcp-server-an-inside-look",
+   "teaches": "面向 Agent 的工具设计与 OAuth",
+   "why": "工具设计取舍的好例子（2025-07）",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-18": {
+   "order": 19,
+   "id": "RES-PRD-138-18",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Notion MCP 安全实践",
+   "url": "https://developers.notion.com/guides/mcp/mcp-security-best-practices",
+   "teaches": "客户端权限、注入、管理员控制",
+   "why": "MCP 权限边界",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-19": {
+   "order": 20,
+   "id": "RES-PRD-138-19",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Workers 概览",
+   "url": "https://developers.notion.com/workers/get-started/overview.md",
+   "teaches": "sync、tool、webhook 与沙箱",
+   "why": "开发者平台入口",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-20": {
+   "order": 21,
+   "id": "RES-PRD-138-20",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Remote 的 IT help desk 案例",
+   "url": "https://www.notion.com/customers/remote",
+   "teaches": "多 Agent 的业务流程",
+   "why": "流程具体；数字为公司自报",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-21": {
+   "order": 22,
+   "id": "RES-PRD-138-21",
+   "type": "blog",
+   "edition": "managed",
+   "title": "Braintrust：Notion 怎样做评测",
+   "url": "https://www.braintrust.dev/customers/notion",
+   "teaches": "回归与前沿评测、数据集例子",
+   "why": "供应商客户页，细节有限",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-138-22": {
+   "order": 23,
+   "id": "RES-PRD-138-22",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Release notes",
+   "url": "https://www.notion.com/releases",
+   "teaches": "近期变化",
+   "why": "动手前先看",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "EXP-PRD-138-01": {
+   "order": 24,
+   "id": "EXP-PRD-138-01",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "免费工作区试 Notion AI（可选）",
+   "url": "https://www.notion.com/help/notion-ai-faqs",
+   "teaches": "Free 能试什么",
+   "why": "真实产品体验；需要自己注册并接受条款，本页未运行",
+   "access": "free-account",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-138"
+  },
+  "RES-PRD-176-01": {
+   "order": 1,
+   "id": "RES-PRD-176-01",
+   "type": "product",
+   "edition": "managed",
+   "title": "AI Agents 产品页",
+   "url": "https://www.servicenow.com/products/ai-agents.html",
+   "teaches": "产品叫法与自报结果",
+   "why": "先看官方怎样描述",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-02": {
+   "order": 2,
+   "id": "RES-PRD-176-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Skills 与 AI Agents 的选择和 assists（社区）",
+   "url": "https://www.servicenow.com/community/servicenow-ai-platform-articles/now-assist-skills-vs-ai-agents-when-to-use-which-and-what-it/ta-p/3609686",
+   "teaches": "能力分层与按动作计费",
+   "why": "弄清什么时候不该用 Agent",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-03": {
+   "order": 3,
+   "id": "RES-PRD-176-03",
+   "type": "architecture",
+   "edition": "managed",
+   "title": "AI Agents 构建、运行与治理指南（社区）",
+   "url": "https://www.servicenow.com/community/servicenow-otto-articles/servicenow-ai-agents-build-operations-amp-governance-guide/ta-p/3569932",
+   "teaches": "planner、工具、记忆、触发器、上限、排错",
+   "why": "Harness 部分的主要来源",
+   "access": "open",
+   "minutes": 40,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-04": {
+   "order": 4,
+   "id": "RES-PRD-176-04",
+   "type": "docs",
+   "edition": "managed",
+   "title": "AI Agents 与 Skill Kit 的访问控制（社区）",
+   "url": "https://www.servicenow.com/community/servicenow-otto-articles/latest-access-control-security-enhancements-for-ai-agents-and/ta-p/3374036",
+   "teaches": "run-as、role masking、tool ACL",
+   "why": "身份传递最直接的一页",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-05": {
+   "order": 5,
+   "id": "RES-PRD-176-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Access Control Lists（官方文档）",
+   "url": "https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html",
+   "teaches": "表与字段 ACL 的求值顺序",
+   "why": "权限底座，PDI 上可练",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "LAB-PRD-176-01": {
+   "order": 6,
+   "id": "LAB-PRD-176-01",
+   "experience": "concept",
+   "type": "lab",
+   "edition": "oss",
+   "title": "本仓库概念 Lab：权限在哪里生效",
+   "url": "products/servicenow-ai-platform/lab.md",
+   "teaches": "ACL、身份、审批、审计、越权用例",
+   "why": "不需要账号；不是产品体验",
+   "access": "open",
+   "minutes": 120,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-06": {
+   "order": 7,
+   "id": "RES-PRD-176-06",
+   "type": "blog",
+   "edition": "managed",
+   "title": "BodySnatcher（CVE-2025-12420），AppOmni",
+   "url": "https://appomni.com/ao-labs/bodysnatcher-agentic-ai-security-vulnerability-in-servicenow/",
+   "teaches": "身份认证缺陷怎样让 Agent 被冒用",
+   "why": "解释为什么审批挡不住身份冒用；第三方安全研究",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-07": {
+   "order": 8,
+   "id": "RES-PRD-176-07",
+   "type": "blog",
+   "edition": "managed",
+   "title": "AI Agent Studio 新界面（社区，含 UI 图）",
+   "url": "https://www.servicenow.com/community/servicenow-otto-articles/reimagined-ai-agent-studio-september-2026-release/ta-p/3591309",
+   "teaches": "当前构建界面的样子",
+   "why": "PDI 打不开时看真实 UI；图片本身本页未查看",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-08": {
+   "order": 9,
+   "id": "RES-PRD-176-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agentic Evaluations（社区，含 UI 图）",
+   "url": "https://www.servicenow.com/community/servicenow-otto-articles/deploy-ai-agents-with-confidence-using-agentic-evaluations/ta-p/3428937",
+   "teaches": "三个指标、数据集、流程",
+   "why": "Evaluation 的主要来源；图片本身本页未查看",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-09": {
+   "order": 10,
+   "id": "RES-PRD-176-09",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agent 评测与排错指南（社区）",
+   "url": "https://www.servicenow.com/community/ceg-ai-coe-articles/a-field-guide-to-evaluating-analyzing-and-debugging-ai-agents-on/ta-p/3545229",
+   "teaches": "从低分定位到执行记录",
+   "why": "评测之后怎么办",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-10": {
+   "order": 11,
+   "id": "RES-PRD-176-10",
+   "type": "video",
+   "edition": "managed",
+   "title": "AI Agent Travel Request Demo (Part 1)，ServiceNow Fast",
+   "url": "https://www.youtube.com/watch?v=qRHL19az3Iw",
+   "teaches": "请求加审批的 Agent 运行效果",
+   "why": "ServiceNow 社区文章链接的视频；频道是否官方未核实，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-11": {
+   "order": 12,
+   "id": "RES-PRD-176-11",
+   "type": "video",
+   "edition": "managed",
+   "title": "AI Agent Travel Request Setup (Part 2)，ServiceNow Fast",
+   "url": "https://www.youtube.com/watch?v=amhMQ0jBjIk",
+   "teaches": "在 Studio 里配置同一例子",
+   "why": "同上；基于较旧版本，界面可能不同",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-176-12": {
+   "order": 13,
+   "id": "RES-PRD-176-12",
+   "type": "source",
+   "edition": "managed",
+   "title": "ServiceNow SDK：Building AI Agents",
+   "url": "https://servicenow.github.io/sdk/guides/building-ai-agents-guide",
+   "teaches": "用代码定义 ACL、run-as、工具、版本",
+   "why": "看清配置项的真实结构；部署需要实例",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "EXP-PRD-176-01": {
+   "order": 14,
+   "id": "EXP-PRD-176-01",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "Personal Developer Instance（可选）",
+   "url": "https://www.servicenow.com/docs/r/application-development/understanding_pdis.html",
+   "teaches": "平台表、ACL、审批；不含 AI Agent",
+   "why": "唯一免费的真实产品入口",
+   "access": "free-account",
+   "minutes": 90,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-176"
+  },
+  "RES-PRD-005-01": {
+   "order": 1,
+   "id": "RES-PRD-005-01",
+   "type": "product",
+   "edition": "managed",
+   "title": "Moveworks 产品页",
+   "url": "https://www.moveworks.com/us/en/product",
+   "teaches": "模块名称：AI Assistant、Enterprise Search、Tool Studio、Reasoning Engine",
+   "why": "先认清现在的产品名和产品图",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-02": {
+   "order": 2,
+   "id": "RES-PRD-005-02",
+   "type": "video",
+   "edition": "managed",
+   "title": "Workday PTO Request Approvals（Moveworks 频道）",
+   "url": "https://www.youtube.com/watch?v=EigPa18rjxo",
+   "teaches": "按标题是请假审批场景",
+   "why": "官方频道；只核对了标题和发布者，内容与发布时间未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-03": {
+   "order": 3,
+   "id": "RES-PRD-005-03",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Agentic Reasoning Engine：reasoning loops",
+   "url": "https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops",
+   "teaches": "规划、评估、执行、用户反馈，循环上限",
+   "why": "本产品 Harness 的核心",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-04": {
+   "order": 4,
+   "id": "RES-PRD-005-04",
+   "type": "docs",
+   "edition": "managed",
+   "title": "每一轮模型读到什么",
+   "url": "https://docs.moveworks.com/harness/agentic-reasoning-engine/how-the-reasoning-engine-works",
+   "teaches": "上下文组成、历史窗口、大结果处理",
+   "why": "理解状态放在哪里",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-05": {
+   "order": 5,
+   "id": "RES-PRD-005-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Activities 与 confirmation policy",
+   "url": "https://docs.moveworks.com/tool-studio/conversation-process/activities",
+   "teaches": "动作活动、确认勾选框、拒绝即取消",
+   "why": "页面带编辑器截图",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-06": {
+   "order": 6,
+   "id": "RES-PRD-005-06",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Slots",
+   "url": "https://docs.moveworks.com/tool-studio/conversation-process/slots",
+   "teaches": "类型、推断策略、校验、resolver",
+   "why": "对照 Lab 第 3 步",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "LAB-PRD-005-01": {
+   "order": 7,
+   "id": "LAB-PRD-005-01",
+   "experience": "concept",
+   "type": "lab",
+   "edition": "oss",
+   "title": "本仓库 Lab：迷你 Agent Harness（本地概念实验）",
+   "url": "products/servicenow-moveworks/lab.md",
+   "teaches": "路由与拒答、填槽、确认、恢复对话、回归门槛",
+   "why": "免费；不是产品经验",
+   "access": "open",
+   "minutes": 120,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-07": {
+   "order": 8,
+   "id": "RES-PRD-005-07",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Access control 最佳实践",
+   "url": "https://docs.moveworks.com/agent-studio/guides/best-practices/access-control-best-practices",
+   "teaches": "launch rule 挡不住下游访问；要用 per-user 认证",
+   "why": "权限部分最值得读的一页",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-08": {
+   "order": 9,
+   "id": "RES-PRD-005-08",
+   "type": "architecture",
+   "edition": "managed",
+   "title": "企业搜索的权限系统（工程博客）",
+   "url": "https://www.moveworks.com/us/en/resources/blog/secure-permissions-enterprise-search",
+   "teaches": "ReBAC、ABAC、live check、前后过滤",
+   "why": "2024-12 发布，细节可能已变",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-09": {
+   "order": 10,
+   "id": "RES-PRD-005-09",
+   "type": "blog",
+   "edition": "managed",
+   "title": "GPT-4.1 升级怎样评测",
+   "url": "https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1",
+   "teaches": "golden set、side-by-side、人工标注、内部试用",
+   "why": "模型升级评测流程写得最具体的一篇；数字是公司自报",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-10": {
+   "order": 11,
+   "id": "RES-PRD-005-10",
+   "type": "blog",
+   "edition": "managed",
+   "title": "企业 Agent 评测框架",
+   "url": "https://www.moveworks.com/us/en/resources/blog/how-to-evaluate-ai-agents-enterprise-production-framework",
+   "teaches": "六个维度、三类 grader、能力评测与回归评测",
+   "why": "面试讲评测的提纲；页面没有发布日期",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-11": {
+   "order": 12,
+   "id": "RES-PRD-005-11",
+   "type": "video",
+   "edition": "managed",
+   "title": "The New Era of Employee Service（Moveworks 频道）",
+   "url": "https://www.youtube.com/watch?v=80tDtPgThU0",
+   "teaches": "官方对员工服务场景的介绍",
+   "why": "只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-12": {
+   "order": 13,
+   "id": "RES-PRD-005-12",
+   "type": "video",
+   "edition": "managed",
+   "title": "Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）",
+   "url": "https://www.youtube.com/watch?v=SSSlM_IQ8wk",
+   "teaches": "Microsoft 生态里的场次",
+   "why": "只核对了标题和发布者；用的是旧名 Copilot",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-005-13": {
+   "order": 14,
+   "id": "RES-PRD-005-13",
+   "type": "video",
+   "edition": "managed",
+   "title": "Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）",
+   "url": "https://www.youtube.com/watch?v=S0d3xcS1RSQ",
+   "teaches": "按标题是产品演示",
+   "why": "不能确认是官方频道；只核对了标题和发布者",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "EXP-PRD-005-01": {
+   "order": 15,
+   "id": "EXP-PRD-005-01",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "Developer Instances：怎样拿到 sandbox",
+   "url": "https://docs.moveworks.com/platform/getting-started/best-practices/building-on-moveworks/developer-instances",
+   "teaches": "没有个人开发者实例，要经组织的 Moveworks 管理员",
+   "why": "不要花时间找免费试用",
+   "access": "open",
+   "minutes": 5,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-005"
+  },
+  "RES-PRD-040-01": {
+   "order": 1,
+   "id": "RES-PRD-040-01",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Cortex Agents",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents",
+   "teaches": "plan、工具、reflect 循环；thread 与预算",
+   "why": "先建立地图",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-02": {
+   "order": 2,
+   "id": "RES-PRD-040-02",
+   "type": "docs",
+   "edition": "managed",
+   "title": "访问控制与认证",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup",
+   "teaches": "角色、工具权限、secondary roles",
+   "why": "权限部分最重要的一页",
+   "access": "open",
+   "minutes": 20,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "LAB-PRD-040-01": {
+   "order": 3,
+   "id": "LAB-PRD-040-01",
+   "experience": "concept",
+   "type": "lab",
+   "edition": "oss",
+   "title": "本仓库 Lab：权限与 golden query",
+   "url": "products/snowflake-cortex/lab.md",
+   "teaches": "语义层、权限绕过、结果比较",
+   "why": "免费，能看到评测通过但权限有漏洞",
+   "access": "open",
+   "minutes": 120,
+   "verification": "hands-on",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-03": {
+   "order": 4,
+   "id": "RES-PRD-040-03",
+   "type": "architecture",
+   "edition": "managed",
+   "title": "多租户：session attributes 与 fail-closed policy",
+   "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/multi-tenant-agents",
+   "teaches": "可信身份怎样传到行级策略",
+   "why": "企业落地的关键设计",
+   "access": "open",
+   "minutes": 25,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-04": {
+   "order": 5,
+   "id": "RES-PRD-040-04",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Cortex Agent evaluations",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations",
+   "teaches": "指标、数据集、judge、限制",
+   "why": "对照 Lab 第 5 步；页面末尾约 1% 未读",
+   "access": "open",
+   "minutes": 25,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-05": {
+   "order": 6,
+   "id": "RES-PRD-040-05",
+   "type": "docs",
+   "edition": "managed",
+   "title": "监控 Cortex Agent 请求",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor",
+   "teaches": "trace、反馈、谁能看到正文",
+   "why": "可观测性与隐私的取舍",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-06": {
+   "order": 7,
+   "id": "RES-PRD-040-06",
+   "type": "architecture",
+   "edition": "managed",
+   "title": "从“和数据对话”到可测试的 agent 规格",
+   "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/scoping-agentic-implementations",
+   "teaches": "persona、golden questions、退出条件",
+   "why": "从业务问题到验收标准",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-07": {
+   "order": 8,
+   "id": "RES-PRD-040-07",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Cortex Analyst",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+   "teaches": "text-to-SQL、semantic view、限制",
+   "why": "官方建议迁移到 Cortex Agents",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-08": {
+   "order": 9,
+   "id": "RES-PRD-040-08",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Cortex Search 总览",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+   "teaches": "混合检索、刷新、owner's rights",
+   "why": "理解非结构化数据和它的权限边界",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-09": {
+   "order": 10,
+   "id": "RES-PRD-040-09",
+   "type": "docs",
+   "edition": "managed",
+   "title": "Snowflake CoWork 总览",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork",
+   "teaches": "业务用户看到和能做什么",
+   "why": "产品交互",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-10": {
+   "order": 11,
+   "id": "RES-PRD-040-10",
+   "type": "docs",
+   "edition": "managed",
+   "title": "官方指南：Cortex Agent Evaluations",
+   "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agent-evaluations/",
+   "teaches": "评测界面逐步操作",
+   "why": "有真实 UI 截图",
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "EXP-PRD-040-01": {
+   "order": 12,
+   "id": "EXP-PRD-040-01",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "官方指南：Getting Started with CoWork",
+   "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-cowork/",
+   "teaches": "semantic view、search、agent、提问的完整流程",
+   "why": "有账号时照着做；本页没有运行",
+   "access": "free-account",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "EXP-PRD-040-02": {
+   "order": 13,
+   "id": "EXP-PRD-040-02",
+   "experience": "product",
+   "type": "trial",
+   "edition": "managed",
+   "title": "Trial accounts",
+   "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account",
+   "teaches": "试用期限、AI 功能默认关闭、到期行为",
+   "why": "注册前必读；开 AI 功能要绑信用卡",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-11": {
+   "order": 14,
+   "id": "RES-PRD-040-11",
+   "type": "blog",
+   "edition": "managed",
+   "title": "CoWork 发布新闻稿（2026-06-02）",
+   "url": "https://www.snowflake.com/en/news/press-releases/snowflake-cowork-powers-the-agentic-enterprise-as-the-personal-agent-for-knowledge-workers-to-work-smarter/",
+   "teaches": "改名与路线图",
+   "why": "客户数字为公司自报",
+   "access": "open",
+   "minutes": 10,
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-12": {
+   "order": 15,
+   "id": "RES-PRD-040-12",
+   "type": "video",
+   "edition": "managed",
+   "title": "Snowflake CoWork Is Here（YouTube）",
+   "url": "https://www.youtube.com/watch?v=4oxh6B4okqY",
+   "teaches": "Snowflake Developers 的 CoWork 发布介绍",
+   "why": "官方频道；只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-PRD-040-13": {
+   "order": 16,
+   "id": "RES-PRD-040-13",
+   "type": "video",
+   "edition": "managed",
+   "title": "Unlock Your BI Business Logic in 6 Minutes: Semantic Views Demo（YouTube）",
+   "url": "https://www.youtube.com/watch?v=a6SDInK-nrE",
+   "teaches": "Snowflake Developers 的 semantic view 演示",
+   "why": "官方频道；只核对了标题和发布者，内容未看",
+   "access": "open",
+   "minutes": null,
+   "verification": "title-only",
+   "checked": "2026-12-24",
+   "product_id": "PRD-040"
+  },
+  "RES-GEN-01": {
+   "id": "RES-GEN-01",
+   "type": "docs",
+   "title": "Tech Interview Handbook：编码面试准备",
+   "url": "https://www.techinterviewhandbook.org/coding-interview-prep/",
+   "teaches": "面试怎样评分、按主题排优先级、mock",
+   "capabilities": [
+    "CAP-01",
+    "CAP-03"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-02": {
+   "id": "RES-GEN-02",
+   "type": "docs",
+   "title": "NeetCode roadmap",
+   "url": "https://neetcode.io/roadmap",
+   "teaches": "按主题组织的算法题",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "access": "open",
+   "verification": "link-only",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-03": {
+   "id": "RES-GEN-03",
+   "type": "docs",
+   "title": "Python asyncio 文档",
+   "url": "https://docs.python.org/3/library/asyncio.html",
+   "teaches": "协程、任务、同步原语、队列",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-04": {
+   "id": "RES-GEN-04",
+   "type": "docs",
+   "title": "pytest 入门",
+   "url": "https://docs.pytest.org/en/stable/getting-started.html",
+   "teaches": "断言、异常测试、fixture",
+   "capabilities": [
+    "CAP-02",
+    "CAP-04"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-05": {
+   "id": "RES-GEN-05",
+   "type": "docs",
+   "title": "PostgreSQL 事务隔离",
+   "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+   "teaches": "隔离级别与会出现的异常",
+   "capabilities": [
+    "CAP-11"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-06": {
+   "id": "RES-GEN-06",
+   "type": "blog",
+   "title": "AWS Builders' Library：让重试安全的幂等 API",
+   "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+   "teaches": "客户端请求 ID、重复请求怎样回应",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-07": {
+   "id": "RES-GEN-07",
+   "type": "blog",
+   "title": "AWS Builders' Library：超时、重试与 jitter",
+   "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+   "teaches": "超时取值、退避、重试放大",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-08": {
+   "id": "RES-GEN-08",
+   "type": "blog",
+   "title": "Martin Kleppmann：分布式锁与 fencing token",
+   "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+   "teaches": "lease 过期后为什么需要 fencing",
+   "capabilities": [
+    "CAP-05",
+    "CAP-12"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-09": {
+   "id": "RES-GEN-09",
+   "type": "docs",
+   "title": "Temporal：Activity 与幂等",
+   "url": "https://docs.temporal.io/activity-definition",
+   "teaches": "执行成功但未上报时会重试",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-10": {
+   "id": "RES-GEN-10",
+   "type": "docs",
+   "title": "Operating Systems: Three Easy Pieces",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "teaches": "虚拟化、并发、持久化，PDF 免费",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-11": {
+   "id": "RES-GEN-11",
+   "type": "docs",
+   "title": "MIT 6.5840 Distributed Systems",
+   "url": "https://pdos.csail.mit.edu/6.824/",
+   "teaches": "容错、复制、一致性，含 lab（上半年只选读）",
+   "capabilities": [
+    "CAP-12",
+    "CAP-05"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-12": {
+   "id": "RES-GEN-12",
+   "type": "docs",
+   "title": "CMU 15-445 Database Systems",
+   "url": "https://15445.courses.cs.cmu.edu/",
+   "teaches": "存储、索引、事务、恢复、查询处理",
+   "capabilities": [
+    "CAP-11"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-13": {
+   "id": "RES-GEN-13",
+   "type": "docs",
+   "title": "Google SRE Book：监控分布式系统",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "teaches": "四个黄金指标、只为可处理的问题告警",
+   "capabilities": [
+    "CAP-09"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-14": {
+   "id": "RES-GEN-14",
+   "type": "docs",
+   "title": "OpenTelemetry Python 入门",
+   "url": "https://opentelemetry.io/docs/languages/python/getting-started/",
+   "teaches": "自动与手动埋点、导出 trace",
+   "capabilities": [
+    "CAP-09"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-15": {
+   "id": "RES-GEN-15",
+   "type": "docs",
+   "title": "PostgreSQL 行级安全",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "teaches": "默认拒绝的策略，以及谁会绕过它",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-16": {
+   "id": "RES-GEN-16",
+   "type": "docs",
+   "title": "OWASP LLM Top 10",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "teaches": "prompt injection、过度代理权限等风险清单",
+   "capabilities": [
+    "CAP-08",
+    "CAP-07"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-17": {
+   "id": "RES-GEN-17",
+   "type": "blog",
+   "title": "Anthropic：Building effective agents",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "teaches": "workflow 与 agent 的区别，何时不需要 agent",
+   "capabilities": [
+    "CAP-06",
+    "CAP-05"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-18": {
+   "id": "RES-GEN-18",
+   "type": "docs",
+   "title": "System Design in a Hurry（Hello Interview）",
+   "url": "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",
+   "teaches": "系统设计面试的框架与常见组件，部分内容付费",
+   "capabilities": [
+    "CAP-06"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  },
+  "RES-GEN-19": {
+   "id": "RES-GEN-19",
+   "type": "docs",
+   "title": "GitHub Actions 快速开始",
+   "url": "https://docs.github.com/en/actions/writing-workflows/quickstart",
+   "teaches": "第一个 CI workflow",
+   "capabilities": [
+    "CAP-04"
+   ],
+   "access": "open",
+   "verification": "read",
+   "checked": "2026-12-24",
+   "product_id": null
+  }
+ },
+ "capabilities": {
+  "CAP-01": {
+   "id": "CAP-01",
+   "name": "限时独立编码",
+   "kind": "fundamental",
+   "priority": "P0",
+   "tags": [],
+   "start": "1–2",
+   "target": "4",
+   "why": "面试先过这一关，3 个主投岗里 2 个写明数据结构与算法",
+   "evidence": "连续 20 道陌生 Medium，至少 14 道在 30 分钟内完成",
+   "practice": "不用 AI，先写可行解，隔天重写",
+   "skills": [
+    "SKL-01"
+   ],
+   "problems": [],
+   "products": [],
+   "roles": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "milestones": [
+    "M0"
+   ],
+   "resources": [
+    "RES-GEN-01",
+    "RES-GEN-02"
+   ]
+  },
+  "CAP-02": {
+   "id": "CAP-02",
+   "name": "写类、测试、应对需求变化",
+   "kind": "fundamental",
+   "priority": "P0",
+   "tags": [],
+   "start": "1–2",
+   "target": "4",
+   "why": "编码面常见形式是写小类再逐步加需求（早期面经研究）",
+   "evidence": "45 分钟写出小类、补测试并改一次需求",
+   "practice": "rolling counter、KV store、LRU",
+   "skills": [
+    "SKL-01",
+    "SKL-05"
+   ],
+   "problems": [],
+   "products": [],
+   "roles": [],
+   "milestones": [
+    "M1"
+   ],
+   "resources": [
+    "RES-GEN-04"
+   ]
+  },
+  "CAP-03": {
+   "id": "CAP-03",
+   "name": "英文边写边讲",
+   "kind": "fundamental",
+   "priority": "P0",
+   "tags": [],
+   "start": "2",
+   "target": "4",
+   "why": "所有岗位的面试都用到；JD 表格不体现，但卡住任何一轮",
+   "evidence": "至少 6 次英文 mock 记录",
+   "practice": "每题口述假设、复杂度和测试",
+   "skills": [],
+   "problems": [],
+   "products": [],
+   "roles": [],
+   "milestones": [
+    "M0",
+    "M5"
+   ],
+   "resources": [
+    "RES-GEN-01"
+   ]
+  },
+  "CAP-04": {
+   "id": "CAP-04",
+   "name": "调试与核验 AI 代码",
+   "kind": "judgment",
+   "priority": "P0",
+   "tags": [],
+   "start": "2",
+   "target": "3–4",
+   "why": "3 个主投岗都涉及测试或核验 AI 输出",
+   "evidence": "失败记录：AI 错在哪，怎样发现",
+   "practice": "先预测会坏在哪里，再运行",
+   "skills": [
+    "SKL-03"
+   ],
+   "problems": [
+    "PROB-03"
+   ],
+   "products": [],
+   "roles": [
+    "T1",
+    "T2",
+    "T3",
+    "T5"
+   ],
+   "milestones": [
+    "M3"
+   ],
+   "resources": [
+    "RES-GEN-04",
+    "RES-GEN-19"
+   ]
+  },
+  "CAP-05": {
+   "id": "CAP-05",
+   "name": "可靠后端：幂等、并发与恢复",
+   "kind": "transferable",
+   "priority": "P1",
+   "tags": [
+    "reliability",
+    "agent-runtime",
+    "distributed-systems"
+   ],
+   "start": "2",
+   "target": "3",
+   "why": "主项目的核心；T4 标尺岗位直接考，支付、工作流、调度都用得上",
+   "evidence": "故障注入报告，重复副作用次数为可核对的数字",
+   "practice": "主项目 M1–M3",
+   "skills": [
+    "SKL-01",
+    "SKL-02",
+    "SKL-09"
+   ],
+   "problems": [
+    "PROB-01"
+   ],
+   "products": [
+    "PRD-175",
+    "PRD-174",
+    "PRD-001",
+    "PRD-003",
+    "PRD-019",
+    "PRD-138",
+    "PRD-176",
+    "PRD-005",
+    "PRD-040"
+   ],
+   "roles": [
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "milestones": [
+    "M2",
+    "M3"
+   ],
+   "resources": [
+    "RES-GEN-03",
+    "RES-GEN-06",
+    "RES-GEN-07",
+    "RES-GEN-08",
+    "RES-GEN-09",
+    "RES-GEN-11",
+    "RES-GEN-17"
+   ]
+  },
+  "CAP-06": {
+   "id": "CAP-06",
+   "name": "系统设计与取舍",
+   "kind": "judgment",
+   "priority": "P1",
+   "tags": [],
+   "start": "1–2",
+   "target": "3",
+   "why": "2029 全职与实习项目深挖都要讲清放弃了什么",
+   "evidence": "两页设计文档，写明放弃的方案和原因",
+   "practice": "每个里程碑一份",
+   "skills": [],
+   "problems": [],
+   "products": [],
+   "roles": [],
+   "milestones": [
+    "M1"
+   ],
+   "resources": [
+    "RES-GEN-17",
+    "RES-GEN-18"
+   ]
+  },
+  "CAP-07": {
+   "id": "CAP-07",
+   "name": "评测与回归",
+   "kind": "transferable",
+   "priority": "P1",
+   "tags": [
+    "evaluation"
+   ],
+   "start": "2–3",
+   "target": "4",
+   "why": "差异点而不是门槛；Catalyst 已有基础",
+   "evidence": "有基线、有失败分类、期望值独立于被测系统的回归测试",
+   "practice": "主项目 M4",
+   "skills": [
+    "SKL-09",
+    "SKL-10"
+   ],
+   "problems": [
+    "PROB-03"
+   ],
+   "products": [
+    "PRD-174",
+    "PRD-003",
+    "PRD-019",
+    "PRD-138",
+    "PRD-176",
+    "PRD-005",
+    "PRD-040"
+   ],
+   "roles": [
+    "T5"
+   ],
+   "milestones": [
+    "M4"
+   ],
+   "resources": [
+    "RES-GEN-16"
+   ]
+  },
+  "CAP-08": {
+   "id": "CAP-08",
+   "name": "授权、身份与审计",
+   "kind": "transferable",
+   "priority": "P1",
+   "tags": [
+    "authorization"
+   ],
+   "start": "1",
+   "target": "3",
+   "why": "JD 表格没有单列；来自定位和产品研究，企业 Agent 要改真实记录",
+   "evidence": "越权测试集，包含故意配错权限时应当失败的用例",
+   "practice": "ServiceNow 概念 Lab、PostgreSQL 行级安全、主项目 M4",
+   "skills": [],
+   "problems": [
+    "PROB-02"
+   ],
+   "products": [
+    "PRD-174",
+    "PRD-019",
+    "PRD-138",
+    "PRD-176",
+    "PRD-005",
+    "PRD-040"
+   ],
+   "roles": [],
+   "milestones": [
+    "M4"
+   ],
+   "resources": [
+    "RES-GEN-15",
+    "RES-GEN-16"
+   ]
+  },
+  "CAP-09": {
+   "id": "CAP-09",
+   "name": "可观测性与排障",
+   "kind": "transferable",
+   "priority": "P1",
+   "tags": [
+    "observability",
+    "tracing"
+   ],
+   "start": "1",
+   "target": "3",
+   "why": "6 份代表 JD 全部出现监控、排障或 on-call",
+   "evidence": "用一条 trace 和指标定位一次注入的故障",
+   "practice": "主项目接入 OpenTelemetry；MLflow Lab",
+   "skills": [
+    "SKL-03",
+    "SKL-04",
+    "SKL-10"
+   ],
+   "problems": [
+    "PROB-01",
+    "PROB-05"
+   ],
+   "products": [
+    "PRD-174",
+    "PRD-003",
+    "PRD-019",
+    "PRD-138",
+    "PRD-176",
+    "PRD-005",
+    "PRD-040"
+   ],
+   "roles": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "milestones": [
+    "M3"
+   ],
+   "resources": [
+    "RES-GEN-13",
+    "RES-GEN-14"
+   ]
+  },
+  "CAP-10": {
+   "id": "CAP-10",
+   "name": "性能、延迟与成本",
+   "kind": "transferable",
+   "priority": "P2",
+   "tags": [
+    "performance"
+   ],
+   "start": "1",
+   "target": "2–3",
+   "why": "多为加分项，入职后深化",
+   "evidence": "一次压测与优化前后对比，写明环境和重复次数",
+   "practice": "主项目 M5",
+   "skills": [
+    "SKL-06"
+   ],
+   "problems": [
+    "PROB-04",
+    "PROB-05"
+   ],
+   "products": [
+    "PRD-175",
+    "PRD-001"
+   ],
+   "roles": [
+    "T1",
+    "T3",
+    "T5",
+    "T6"
+   ],
+   "milestones": [
+    "M5"
+   ],
+   "resources": [
+    "RES-GEN-07"
+   ]
+  },
+  "CAP-11": {
+   "id": "CAP-11",
+   "name": "数据建模与事务",
+   "kind": "fundamental",
+   "priority": "P1",
+   "tags": [
+    "data-modeling"
+   ],
+   "start": "2",
+   "target": "3",
+   "why": "T1、T3、T4、T5 列为基本要求",
+   "evidence": "解释两种隔离级别下的一次异常，并用测试复现",
+   "practice": "PostgreSQL 事务隔离、主项目 M1",
+   "skills": [
+    "SKL-02",
+    "SKL-08"
+   ],
+   "problems": [
+    "PROB-04"
+   ],
+   "products": [
+    "PRD-175",
+    "PRD-001",
+    "PRD-003",
+    "PRD-176",
+    "PRD-040"
+   ],
+   "roles": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "milestones": [
+    "M1"
+   ],
+   "resources": [
+    "RES-GEN-05",
+    "RES-GEN-12"
+   ]
+  },
+  "CAP-12": {
+   "id": "CAP-12",
+   "name": "操作系统、网络与分布式基础",
+   "kind": "fundamental",
+   "priority": "P2",
+   "tags": [
+    "distributed-systems"
+   ],
+   "start": "Unknown",
+   "target": "2–3",
+   "why": "长期积累；上半年只学主项目用到的部分",
+   "evidence": "不看资料解释超时、部分失败、锁与 fencing",
+   "practice": "OSTEP 并发章节、MIT 6.5840 选读",
+   "skills": [
+    "SKL-07"
+   ],
+   "problems": [
+    "PROB-01",
+    "PROB-04"
+   ],
+   "products": [
+    "PRD-175",
+    "PRD-174",
+    "PRD-001"
+   ],
+   "roles": [],
+   "milestones": [
+    "M2"
+   ],
+   "resources": [
+    "RES-GEN-08",
+    "RES-GEN-10",
+    "RES-GEN-11"
+   ]
+  },
+  "CAP-13": {
+   "id": "CAP-13",
+   "name": "检索与上下文权限",
+   "kind": "transferable",
+   "priority": "P2",
+   "tags": [
+    "retrieval"
+   ],
+   "start": "2",
+   "target": "3",
+   "why": "只在投 AI 产品方向时提权重；不再给 Catalyst 增加检索功能",
+   "evidence": "撤权后检索结果不再泄漏的测试",
+   "practice": "Notion AI 概念 Lab；主项目扩展",
+   "skills": [],
+   "problems": [
+    "PROB-02"
+   ],
+   "products": [
+    "PRD-019",
+    "PRD-138",
+    "PRD-005",
+    "PRD-040"
+   ],
+   "roles": [],
+   "milestones": [],
+   "resources": []
+  }
+ },
+ "skills": {
+  "SKL-01": {
+   "id": "SKL-01",
+   "name": "Python，含 asyncio",
+   "priority": "P0",
+   "capabilities": [
+    "CAP-01",
+    "CAP-02",
+    "CAP-05"
+   ],
+   "start": "2",
+   "when": "现在起，面试主语言"
+  },
+  "SKL-02": {
+   "id": "SKL-02",
+   "name": "PostgreSQL、事务、索引",
+   "priority": "P1",
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "start": "2",
+   "when": "主项目 M1"
+  },
+  "SKL-03": {
+   "id": "SKL-03",
+   "name": "Docker、CI、一个云平台",
+   "priority": "P1",
+   "capabilities": [
+    "CAP-04",
+    "CAP-09"
+   ],
+   "start": "2",
+   "when": "CI 在 M1；云部署可删减"
+  },
+  "SKL-04": {
+   "id": "SKL-04",
+   "name": "OpenTelemetry 与 metrics",
+   "priority": "P1",
+   "capabilities": [
+    "CAP-09"
+   ],
+   "start": "1",
+   "when": "主项目 M2–M3"
+  },
+  "SKL-09": {
+   "id": "SKL-09",
+   "name": "LLM API、工具调用与结构化输出",
+   "priority": "P1",
+   "capabilities": [
+    "CAP-05",
+    "CAP-07"
+   ],
+   "start": "Unknown",
+   "when": "主项目 M1 起"
+  },
+  "SKL-10": {
+   "id": "SKL-10",
+   "name": "MLflow tracing 与 evaluate",
+   "priority": "P2",
+   "capabilities": [
+    "CAP-07",
+    "CAP-09"
+   ],
+   "start": "Unknown",
+   "when": "做 MLflow Lab 时"
+  },
+  "SKL-05": {
+   "id": "SKL-05",
+   "name": "Java",
+   "priority": "P2",
+   "capabilities": [
+    "CAP-02"
+   ],
+   "start": "2",
+   "when": "保持能读能改"
+  },
+  "SKL-06": {
+   "id": "SKL-06",
+   "name": "PyTorch 与 ML 基础",
+   "priority": "P2",
+   "capabilities": [
+    "CAP-10"
+   ],
+   "start": "1–2",
+   "when": "决定投 MLE 或 ML Platform 时"
+  },
+  "SKL-07": {
+   "id": "SKL-07",
+   "name": "Go / C++",
+   "priority": "P3",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "start": "0–1",
+   "when": "目标岗位确定后"
+  },
+  "SKL-08": {
+   "id": "SKL-08",
+   "name": "Spark / Iceberg",
+   "priority": "P3",
+   "capabilities": [
+    "CAP-11"
+   ],
+   "start": "0–1",
+   "when": "冲数据团队时"
+  }
+ },
+ "problems": {
+  "PROB-01": {
+   "id": "PROB-01",
+   "business": "Agent 不能重复办事，也不能做到一半丢掉",
+   "engineering": "持久化执行、幂等、超时后核对、崩溃恢复",
+   "barrier": "副作用发生了但结果没存下来时，没有通用答案",
+   "capabilities": [
+    "CAP-05",
+    "CAP-09",
+    "CAP-12"
+   ],
+   "products": [
+    "PRD-174",
+    "PRD-019",
+    "PRD-005"
+   ],
+   "roles": [
+    "T4",
+    "T1"
+   ],
+   "milestones": [
+    "M1",
+    "M2",
+    "M3"
+   ]
+  },
+  "PROB-02": {
+   "id": "PROB-02",
+   "business": "Agent 不能越权读改数据",
+   "engineering": "身份传递、授权、审批、审计",
+   "barrier": "权限要沿用企业已有的数据和组织模型",
+   "capabilities": [
+    "CAP-08",
+    "CAP-13"
+   ],
+   "products": [
+    "PRD-176",
+    "PRD-138",
+    "PRD-019",
+    "PRD-040"
+   ],
+   "roles": [
+    "T3",
+    "T5"
+   ],
+   "milestones": [
+    "M4"
+   ]
+  },
+  "PROB-03": {
+   "id": "PROB-03",
+   "business": "改了模型、提示词或代码后不能悄悄变差",
+   "engineering": "评测集、基线、发布门槛、失败分类",
+   "barrier": "能代表真实失败的测试集和可信的期望值要长期积累",
+   "capabilities": [
+    "CAP-07",
+    "CAP-04"
+   ],
+   "products": [
+    "PRD-003",
+    "PRD-040"
+   ],
+   "roles": [
+    "T5",
+    "T3"
+   ],
+   "milestones": [
+    "M4"
+   ]
+  },
+  "PROB-04": {
+   "id": "PROB-04",
+   "business": "数据层要扛得住事务与规模",
+   "engineering": "一致性、冲突处理、扩展、尾延迟",
+   "barrier": "长期运维积累的故障经验和数据库内核能力",
+   "capabilities": [
+    "CAP-11",
+    "CAP-12",
+    "CAP-10"
+   ],
+   "products": [
+    "PRD-175",
+    "PRD-001"
+   ],
+   "roles": [
+    "T2",
+    "T1"
+   ],
+   "milestones": [
+    "M1",
+    "M5"
+   ]
+  },
+  "PROB-05": {
+   "id": "PROB-05",
+   "business": "出错要查得清，花费要算得清",
+   "engineering": "追踪、指标、成本归因、告警",
+   "barrier": "跨异步边界把一次执行串起来，并控制记录量",
+   "capabilities": [
+    "CAP-09",
+    "CAP-10"
+   ],
+   "products": [
+    "PRD-003",
+    "PRD-174"
+   ],
+   "roles": [
+    "T2",
+    "T4",
+    "T6"
+   ],
+   "milestones": [
+    "M3",
+    "M5"
+   ]
+  }
+ },
+ "roles": {
+  "T1": {
+   "tier": "T1",
+   "job_id": "JOB-DOORD-004",
+   "company_id": "CO-030",
+   "label": "DoorDash",
+   "use": "apply"
+  },
+  "T2": {
+   "tier": "T2",
+   "job_id": "JOB-AMZN-002",
+   "company_id": "CO-002",
+   "label": "Amazon",
+   "use": "apply"
+  },
+  "T3": {
+   "tier": "T3",
+   "job_id": "JOB-NOW-001",
+   "company_id": "CO-007",
+   "label": "ServiceNow",
+   "use": "apply"
+  },
+  "T4": {
+   "tier": "T4",
+   "job_id": "JOB-NOW-008",
+   "company_id": "CO-007",
+   "label": "Moveworks",
+   "use": "benchmark"
+  },
+  "T5": {
+   "tier": "T5",
+   "job_id": "JOB-NOTIO-001",
+   "company_id": "CO-036",
+   "label": "Notion",
+   "use": "benchmark"
+  },
+  "T6": {
+   "tier": "T6",
+   "job_id": "JOB-NG-088",
+   "company_id": null,
+   "label": "Quora",
+   "use": "benchmark"
+  }
+ },
+ "projects": {
+  "PRJ-01": {
+   "id": "PRJ-01",
+   "name": "可恢复、可审计的 Agent 执行服务",
+   "role": "main",
+   "status": "candidate",
+   "page": "docs/04-project-roadmap.md",
+   "problems": [
+    "PROB-01",
+    "PROB-02",
+    "PROB-03",
+    "PROB-05"
+   ],
+   "milestones": [
+    {
+     "id": "M0",
+     "month": "2027-01",
+     "name": "基线",
+     "done": "完成无 AI 编码基线；能白板讲清 Catalyst 的 run 与事件重放",
+     "capabilities": [
+      "CAP-01",
+      "CAP-03"
+     ]
+    },
+    {
+     "id": "M1",
+     "month": "2027-02",
+     "name": "单 worker",
+     "done": "两页设计文档；业务 API、事务、测试与 CI；记录朴素重试的重复执行次数作为基线",
+     "capabilities": [
+      "CAP-11",
+      "CAP-02",
+      "CAP-06"
+     ]
+    },
+    {
+     "id": "M2",
+     "month": "2027-03",
+     "name": "多 worker",
+     "done": "lease、fencing、幂等、取消与超时可用",
+     "capabilities": [
+      "CAP-05",
+      "CAP-12"
+     ]
+    },
+    {
+     "id": "M3",
+     "month": "2027-04",
+     "name": "故障报告",
+     "done": "在步骤前、中、后随机终止 worker；给出重复副作用次数、恢复时间 p50/p95、误接管次数",
+     "capabilities": [
+      "CAP-05",
+      "CAP-09",
+      "CAP-04"
+     ]
+    },
+    {
+     "id": "M4",
+     "month": "2027-05",
+     "name": "权限与评测",
+     "done": "越权测试集；成功率、正确拒绝与错误拒绝、单次成本；小样本回归进入 CI",
+     "capabilities": [
+      "CAP-07",
+      "CAP-08"
+     ]
+    },
+    {
+     "id": "M5",
+     "month": "2027-06",
+     "name": "可投递",
+     "done": "一次压测与优化前后对比；README、演示、10 分钟英文讲解",
+     "capabilities": [
+      "CAP-10",
+      "CAP-03"
+     ]
+    }
+   ]
+  },
+  "PRJ-04": {
+   "id": "PRJ-04",
+   "name": "多租户配额与公平性",
+   "role": "extension",
+   "status": "after-enrollment",
+   "page": "docs/04-project-roadmap.md",
+   "problems": [
+    "PROB-04"
+   ],
+   "milestones": []
+  },
+  "PRJ-05": {
+   "id": "PRJ-05",
+   "name": "权限一致的企业检索",
+   "role": "extension",
+   "status": "after-enrollment",
+   "page": "docs/04-project-roadmap.md",
+   "problems": [
+    "PROB-02"
+   ],
+   "milestones": []
+  }
+ },
+ "roadmap": {
+  "hours_per_week": 40,
+  "split": {
+   "独立编码与 mock（含英文）": 50,
+   "主项目（含产品学习）": 30,
+   "Catalyst 与开源": 10,
+   "申请材料": 10
+  },
+  "products": [
+   {
+    "id": "PRD-003",
+    "tier": "core",
+    "depth": "L3",
+    "month": "2027-01",
+    "why": "免费、能真实使用产品，直接进主项目 M4"
+   },
+   {
+    "id": "PRD-174",
+    "tier": "core",
+    "depth": "L3",
+    "month": "2027-02",
+    "why": "恢复与幂等的边界，对应 M1–M2"
+   },
+   {
+    "id": "PRD-175",
+    "tier": "core",
+    "depth": "L2",
+    "month": "2027-03",
+    "why": "T2 团队方向；并发冲突和重试，对应 M2"
+   },
+   {
+    "id": "PRD-176",
+    "tier": "core",
+    "depth": "L2",
+    "month": "2027-05",
+    "why": "最匹配岗位 T3；权限与审批，对应 M4"
+   },
+   {
+    "id": "PRD-001",
+    "tier": "elective",
+    "depth": "L2",
+    "month": null,
+    "why": "投 Databricks 或想深入数据系统时"
+   },
+   {
+    "id": "PRD-005",
+    "tier": "elective",
+    "depth": "L2",
+    "month": null,
+    "why": "面试 ServiceNow Agent 方向时"
+   },
+   {
+    "id": "PRD-138",
+    "tier": "elective",
+    "depth": "L2",
+    "month": null,
+    "why": "投 Notion、Glean 一类产品时"
+   },
+   {
+    "id": "PRD-040",
+    "tier": "elective",
+    "depth": "L2",
+    "month": null,
+    "why": "投 Snowflake 或数据产品时"
+   },
+   {
+    "id": "PRD-019",
+    "tier": "elective",
+    "depth": "L1",
+    "month": null,
+    "why": "投 Microsoft CoreAI 时升为 L2"
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-12",
+    "label": "12 月下旬（准备）",
+    "coding": "装好本地环境，决定记录方式（计时、是否一次通过）",
+    "systems": "读 Career Thesis 和能力地图",
+    "agentic": "打开 MLflow Live Demo",
+    "refs": [
+     "EXP-PRD-003-01"
+    ],
+    "project": null,
+    "opensource": null,
+    "gate": [
+     "记录表建好"
+    ]
+   },
+   {
+    "month": "2027-01",
+    "label": "1 月：基线",
+    "coding": "无 AI 基线测试；数组、哈希、双指针、栈；第 1 次英文 mock",
+    "systems": "asyncio、pytest；事务隔离入门",
+    "agentic": "MLflow Lab（L3）；复盘 Catalyst 的 run 与事件重放",
+    "refs": [
+     "RES-GEN-01",
+     "RES-GEN-02",
+     "RES-GEN-03",
+     "RES-GEN-04",
+     "RES-GEN-05",
+     "LAB-PRD-003-01"
+    ],
+    "project": "M0",
+    "opensource": "读 MLflow 贡献指南，本地跑通测试",
+    "gate": [
+     "基线记录写明题数、通过数、用时",
+     "不看资料白板讲清一次 Catalyst run"
+    ]
+   },
+   {
+    "month": "2027-02",
+    "label": "2 月：单 worker",
+    "coding": "链表、树、堆；写类题 rolling counter；1 次 mock",
+    "systems": "幂等 API、超时与重试；第一个 CI",
+    "agentic": "AgentCore（L2）与概念 Lab：状态丢失和重试",
+    "refs": [
+     "LAB-PRD-174-01",
+     "RES-GEN-06",
+     "RES-GEN-07",
+     "RES-GEN-09",
+     "RES-GEN-17",
+     "RES-GEN-19"
+    ],
+    "project": "M1",
+    "opensource": "挑 3 个可复现的 tracing 或 evaluation issue",
+    "gate": [
+     "设计文档写明为什么不用 Temporal",
+     "朴素重试的重复执行次数有记录"
+    ]
+   },
+   {
+    "month": "2027-03",
+    "label": "3 月：多 worker",
+    "coding": "图、BFS/DFS；LRU、KV store；1 次 mock",
+    "systems": "lease 与 fencing；分布式基础选读；写冲突与热点",
+    "agentic": "Aurora DSQL（L2）读冲突规则，选做 Lab 的 conflict 和 retry",
+    "refs": [
+     "RES-GEN-08",
+     "RES-GEN-10",
+     "RES-GEN-11",
+     "LAB-PRD-175-01"
+    ],
+    "project": "M2",
+    "opensource": "复现 1 个 issue",
+    "gate": [
+     "不看资料解释 lease 和 fencing 各防什么",
+     "学校书面答复 May 2029 能否毕业"
+    ]
+   },
+   {
+    "month": "2027-04",
+    "label": "4 月：故障报告",
+    "coding": "动态规划、区间；1 次 mock",
+    "systems": "四个黄金指标、OpenTelemetry",
+    "agentic": "故障注入：可靠性证据",
+    "refs": [
+     "RES-GEN-13",
+     "RES-GEN-14"
+    ],
+    "project": "M3",
+    "opensource": "在 issue 里给出复现步骤或最小修复思路",
+    "gate": [
+     "故障报告含分母与环境",
+     "检查 Medium 通过率；不稳定就把项目减半"
+    ]
+   },
+   {
+    "month": "2027-05",
+    "label": "5 月：权限与评测",
+    "coding": "混合限时练习；2 次英文 mock",
+    "systems": "行级安全、审批与审计",
+    "agentic": "ServiceNow 概念 Lab（L2）；越权与评测进 CI；Catalyst 只修正确拒答",
+    "refs": [
+     "LAB-PRD-176-01",
+     "RES-GEN-15",
+     "RES-GEN-16"
+    ],
+    "project": "M4",
+    "opensource": "提交 1 个 PR（能否合并不由自己决定）",
+    "gate": [
+     "故意配错权限时测试会失败",
+     "期望值独立于被测系统"
+    ]
+   },
+   {
+    "month": "2027-06",
+    "label": "6 月：可投递",
+    "coding": "过关测试：20 道陌生 Medium；补到累计 6 次以上英文 mock",
+    "systems": "一次压测与优化；系统设计框架",
+    "agentic": "10 分钟英文讲解主项目；按投递方向最多选 1 个选修产品",
+    "refs": [
+     "RES-GEN-18"
+    ],
+    "project": "M5",
+    "opensource": "跟进 PR 评审",
+    "gate": [
+     "20 道中至少 14 道在 30 分钟内完成",
+     "一页简历每个数字有来源",
+     "演示和英文讲解可现场进行"
+    ]
+   }
+  ],
+  "verification": {
+   "L1": "合上资料，用 2 分钟讲清产品解决什么问题",
+   "L2": "合上资料回答产品页“应能回答”的问题，画出架构并指出一个取舍",
+   "L3": "自己重做 Lab 关键步骤，改一处条件，运行前先写下预期结果；真实产品 L3 另需亲手用过产品本身",
+   "L4": "不看现成实现手写一个核心模块，或向上游提交 PR 并能解释评审意见"
+  }
+ },
+ "progress": [],
+ "signals": [
+  {
+   "name": "一门主语言",
+   "skill": "SKL-01",
+   "marks": {
+    "T1": "required",
+    "T2": "required",
+    "T3": "required",
+    "T4": "required",
+    "T6": "required"
+   }
+  },
+  {
+   "name": "数据结构与算法",
+   "capability": "CAP-01",
+   "marks": {
+    "T1": "required",
+    "T2": "required",
+    "T5": "required"
+   }
+  },
+  {
+   "name": "数据库与数据建模",
+   "capability": "CAP-11",
+   "marks": {
+    "T1": "required",
+    "T2": "bonus",
+    "T3": "required",
+    "T4": "required",
+    "T5": "required"
+   }
+  },
+  {
+   "name": "测试与 code review",
+   "capability": "CAP-04",
+   "marks": {
+    "T1": "required",
+    "T2": "duty",
+    "T3": "duty"
+   }
+  },
+  {
+   "name": "使用并核验 AI 编码工具",
+   "capability": "CAP-04",
+   "marks": {
+    "T1": "bonus",
+    "T2": "required",
+    "T3": "required",
+    "T5": "required"
+   }
+  },
+  {
+   "name": "监控、排障或 on-call",
+   "capability": "CAP-09",
+   "marks": {
+    "T1": "bonus",
+    "T2": "duty",
+    "T3": "duty",
+    "T4": "duty",
+    "T5": "duty",
+    "T6": "duty"
+   }
+  },
+  {
+   "name": "分布式与并发",
+   "capability": "CAP-05",
+   "marks": {
+    "T2": "duty",
+    "T3": "bonus",
+    "T4": "required",
+    "T5": "required",
+    "T6": "duty"
+   }
+  },
+  {
+   "name": "性能、延迟或成本",
+   "capability": "CAP-10",
+   "marks": {
+    "T1": "bonus",
+    "T3": "bonus",
+    "T5": "duty",
+    "T6": "duty"
+   }
+  },
+  {
+   "name": "AI 评测",
+   "capability": "CAP-07",
+   "marks": {
+    "T5": "duty"
+   }
+  }
+ ],
+ "jobs": {
+  "EXP-NOTIO-001": {
+   "job_id": "EXP-NOTIO-001",
+   "company": "Notion",
+   "title": "Software Engineer, Developer Platform",
+   "url": "https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a",
+   "status": "Open"
+  },
+  "EXP-NOTIO-003": {
+   "job_id": "EXP-NOTIO-003",
+   "company": "Notion",
+   "title": "Software Engineer, AI Product Security",
+   "url": "https://jobs.ashbyhq.com/notion/def3f337-5593-491c-b34d-e0b53f2a5cac",
+   "status": "Open"
+  },
+  "EXP-SNOW-010": {
+   "job_id": "EXP-SNOW-010",
+   "company": "Snowflake",
+   "title": "Staff Software Engineer, Cortex AI Search Infrastructure",
+   "url": "https://jobs.ashbyhq.com/snowflake/a1f1779b-464c-48f6-a664-56314825c8ac",
+   "status": "Open"
+  },
+  "JOB-AMZN-002": {
+   "job_id": "JOB-AMZN-002",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern, AWS Database - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10565667/software-development-engineer-intern-aws-database-2027-us",
+   "status": "Open"
+  },
+  "JOB-AMZN-003": {
+   "job_id": "JOB-AMZN-003",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern - Summer 2027 (USA)",
+   "url": "https://www.amazon.jobs/en/jobs/10552937/software-development-engineer-intern-summer-2027-usa",
+   "status": "Open"
+  },
+  "JOB-DBX-001": {
+   "job_id": "JOB-DBX-001",
+   "company": "Databricks",
+   "title": "Software Engineering Intern (2027)",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002",
+   "status": "Open"
+  },
+  "JOB-DBX-004": {
+   "job_id": "JOB-DBX-004",
+   "company": "Databricks",
+   "title": "Software Engineer - New Grad, Distributed Data Systems (2027 Start)",
+   "url": "https://jobs.generalcatalyst.com/companies/neon-2-fafc7050-f6c0-4a38-9c9c-e8dc0b61e31c/jobs/98243816-software-engineer-new-grad-distributed-data-systems-2027-start",
+   "status": "Closed"
+  },
+  "JOB-DOORD-004": {
+   "job_id": "JOB-DOORD-004",
+   "company": "DoorDash",
+   "title": "Software Engineer, Intern (Summer 2027) - US",
+   "url": "https://job-boards.greenhouse.io/doordashusa/jobs/8171041",
+   "status": "Open"
+  },
+  "JOB-MSFT-007": {
+   "job_id": "JOB-MSFT-007",
+   "company": "Microsoft",
+   "title": "Software Engineer: AI/ML & LLM Intern Opportunities for University Students, Redmond",
+   "url": "https://jobs.anitab.org/companies/microsoft-2/jobs/88576189-software-engineer-ai-ml-llm-intern-opportunities-for-university-students-redmond",
+   "status": "Closed"
+  },
+  "JOB-MSFT-009": {
+   "job_id": "JOB-MSFT-009",
+   "company": "Microsoft",
+   "title": "Software Engineer: Intern Opportunities for University Students, CoreAI",
+   "url": "https://www.linkedin.com/jobs/view/4499277279/",
+   "status": "Open"
+  },
+  "JOB-NG-018": {
+   "job_id": "JOB-NG-018",
+   "company": "Amazon",
+   "title": "Software Development Engineer (Database) Early Career- 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10593902/software-development-engineer-database-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-072": {
+   "job_id": "JOB-NG-072",
+   "company": "Twitch",
+   "title": "Software Dev Engineer I - Security Platform",
+   "url": "https://job-boards.greenhouse.io/twitch/jobs/8931345002",
+   "status": "Open"
+  },
+  "JOB-NG-088": {
+   "job_id": "JOB-NG-088",
+   "company": "Quora",
+   "title": "Software Engineer New Grad, Machine Learning Platform - Quora (Remote)",
+   "url": "https://jobs.ashbyhq.com/quora/cf34f80e-fe5c-454d-bc9a-4c59993ffda0/application?embed=true",
+   "status": "Open"
+  },
+  "JOB-NG-H037": {
+   "job_id": "JOB-NG-H037",
+   "company": "Microsoft",
+   "title": "Software Engineer II, Foundry Agents - CoreAI",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556863227",
+   "status": "Unknown"
+  },
+  "JOB-NG-H042": {
+   "job_id": "JOB-NG-H042",
+   "company": "Microsoft",
+   "title": "Software Engineering, CoreAI",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393557114914",
+   "status": "Unknown"
+  },
+  "JOB-NOTIO-001": {
+   "job_id": "JOB-NOTIO-001",
+   "company": "Notion",
+   "title": "Software Engineer, Early Career (AI)",
+   "url": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+   "status": "Open"
+  },
+  "JOB-NOTIO-004": {
+   "job_id": "JOB-NOTIO-004",
+   "company": "Notion",
+   "title": "Software Engineer Intern (Summer 2027)",
+   "url": "https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c",
+   "status": "Open"
+  },
+  "JOB-NOTIO-005": {
+   "job_id": "JOB-NOTIO-005",
+   "company": "Notion",
+   "title": "Software Engineering Intern, Full Stack (Summer 2027)",
+   "url": "https://jobs.ashbyhq.com/notion/43ffba97-b64a-4c6a-ac13-c803253c9413",
+   "status": "Open"
+  },
+  "JOB-NOW-001": {
+   "job_id": "JOB-NOW-001",
+   "company": "ServiceNow",
+   "title": "AI Engineering - Software Engineer Internships - Summer 2027 (Masters)",
+   "url": "https://careers.servicenow.com/jobs/jbr0002226/ai-engineering-software-engineer-internships-summer-2027-masters/",
+   "status": "Open"
+  },
+  "JOB-NOW-002": {
+   "job_id": "JOB-NOW-002",
+   "company": "ServiceNow",
+   "title": "AI Engineering - Assoc Software Engineer Internships - Summer 2027 (Bachelors)",
+   "url": "https://careers.servicenow.com/jobs/jbr0002194/ai-engineering-assoc-software-engineer-internships-summer-2027-bachelors/",
+   "status": "Open"
+  },
+  "JOB-NOW-004": {
+   "job_id": "JOB-NOW-004",
+   "company": "ServiceNow",
+   "title": "Security Software Engineer Intern",
+   "url": "https://careers.servicenow.com/jobs/jbr0002605/security-software-engineer-intern/",
+   "status": "Open"
+  },
+  "JOB-NOW-005": {
+   "job_id": "JOB-NOW-005",
+   "company": "ServiceNow",
+   "title": "AI Security Engineer Intern",
+   "url": "https://careers.servicenow.com/jobs/jbr0001816/ai-security-engineer-intern/",
+   "status": "Open"
+  },
+  "JOB-NOW-006": {
+   "job_id": "JOB-NOW-006",
+   "company": "ServiceNow",
+   "title": "Software Engineer Graduate, AI/ML (Moveworks)",
+   "url": "https://careers.servicenow.com/jobs/744000157900224/software-engineer-graduate-aiml-moveworks/",
+   "status": "Closed"
+  },
+  "JOB-NOW-007": {
+   "job_id": "JOB-NOW-007",
+   "company": "ServiceNow",
+   "title": "Software Engineer, Core Infrastructure (Moveworks, New Grad)",
+   "url": "https://careers.servicenow.com/jobs/744000153279380/software-engineer-core-infrastructure-moveworks-new-grad/",
+   "status": "Closed"
+  },
+  "JOB-NOW-008": {
+   "job_id": "JOB-NOW-008",
+   "company": "ServiceNow",
+   "title": "Software Engineer, Agentic Systems (Moveworks)",
+   "url": "https://careers.servicenow.com/jobs/jbr0002793/software-engineer-agentic-systems-moveworks/",
+   "status": "Open"
+  },
+  "JOB-SIERR-002": {
+   "job_id": "JOB-SIERR-002",
+   "company": "Sierra",
+   "title": "Software Engineer Intern, Agent (Summer 2027)",
+   "url": "https://jobs.ashbyhq.com/Sierra/34b31b67-268c-4270-b48f-72e59064c96e",
+   "status": "Open"
+  },
+  "JOB-SNOW-002": {
+   "job_id": "JOB-SNOW-002",
+   "company": "Snowflake",
+   "title": "Software Engineer Intern (Core Engineering)",
+   "url": "https://builtin.com/job/software-engineer-intern-core-engineering/8180075",
+   "status": "Closed"
+  },
+  "JOB-SNOW-003": {
+   "job_id": "JOB-SNOW-003",
+   "company": "Snowflake",
+   "title": "Software Engineer Intern (AI / ML) - Spring 2027",
+   "url": "https://peerlist.io/company/snowflake/careers/software-engineer-intern-ai--ml--spring-2027/jobhok8apb6maadeligl7gpabeek88",
+   "status": "Closed"
+  }
+ }
+}

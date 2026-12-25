@@ -108,14 +108,14 @@ flowchart TD
 
 ## 6. 业务问题 → 工程问题 → 能力缺口
 
-| 企业担心什么 | 工程问题 | 相关产品（后续阶段深入） | 我现在的差距 |
+| 企业担心什么 | 工程问题 | 相关产品 | 我现在的差距 |
 |---|---|---|---|
-| Agent 重复执行、做到一半崩溃 | 持久化执行、幂等、恢复 | [Bedrock AgentCore](products/aws-bedrock-agentcore/README.md)、ServiceNow 与 Moveworks | 没做过多 worker 恢复 |
-| 越权访问或修改数据 | 身份、授权、审批、审计 | ServiceNow、Microsoft Foundry、Notion AI | 缺少权限系统实践 |
-| 改了模型或提示词后变差 | 评测集、基线、回归门槛、追踪 | [Databricks MLflow](products/databricks-mlflow/README.md)、Snowflake Cortex | 有评测经验，未进 CI |
+| Agent 重复执行、做到一半崩溃 | 持久化执行、幂等、恢复 | [Bedrock AgentCore](products/aws-bedrock-agentcore/README.md)、[ServiceNow](products/servicenow-ai-platform/README.md) 与 [Moveworks](products/servicenow-moveworks/README.md) | 没做过多 worker 恢复 |
+| 越权访问或修改数据 | 身份、授权、审批、审计 | [ServiceNow](products/servicenow-ai-platform/README.md)、[Microsoft Foundry](products/microsoft-foundry/README.md)、[Notion AI](products/notion-ai/README.md) | 缺少权限系统实践 |
+| 改了模型或提示词后变差 | 评测集、基线、回归门槛、追踪 | [Databricks MLflow](products/databricks-mlflow/README.md)、[Snowflake Cortex](products/snowflake-cortex/README.md) | 有评测经验，未进 CI |
 | 数据层扛不住事务与规模 | 一致性、扩展、尾延迟 | [Aurora DSQL](products/amazon-aurora-dsql/README.md)、[Databricks Lakebase](products/databricks-lakebase/README.md) | 理解偏浅 |
 
-所有岗位都还要过三关，也是目前最大的缺口（自述）：**限时独立编码**、**生产级后端证据**、**英文边写边讲**。分级见[技能与能力](docs/03-skills-capabilities.md)。
+所有岗位都还要过三关，也是目前最大的缺口（自述）：**限时独立编码**、**生产级后端证据**、**英文边写边讲**。分级见[能力地图](docs/03-skills-capabilities.md)。
 
 ## 7. 路线：项目与学习 → 能力证明 → 实习 → 全职
 
@@ -130,7 +130,7 @@ flowchart TD
 
 时间按 May 2029 毕业准备，需学校确认；若为 Dec 2029，全职批次后移，见[招聘策略](docs/05-recruiting-strategy.md)。
 
-时间分配（2027 上半年）：独立编码与 mock 50%，主项目 30%，Catalyst 与开源 10%，申请材料 10%。
+月度安排见[学习路线](docs/06-learning-roadmap.md)。时间分配（2027 上半年）：独立编码与 mock 50%，主项目 30%，Catalyst 与开源 10%，申请材料 10%。
 
 ## 8. 什么情况说明这条主线错了
 

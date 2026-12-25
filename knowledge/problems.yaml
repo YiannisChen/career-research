@@ -1,0 +1,42 @@
+# The spine of the capability map: business need -> engineering problem -> technical barrier -> capabilities, products, roles, milestones.
+# barrier is Claude's inference from the product pages, not a vendor statement.
+- id: PROB-01
+  business: Agent 不能重复办事，也不能做到一半丢掉
+  engineering: 持久化执行、幂等、超时后核对、崩溃恢复
+  barrier: 副作用发生了但结果没存下来时，没有通用答案
+  capabilities: [CAP-05, CAP-09, CAP-12]
+  products: [PRD-174, PRD-019, PRD-005]
+  roles: [T4, T1]
+  milestones: [M1, M2, M3]
+- id: PROB-02
+  business: Agent 不能越权读改数据
+  engineering: 身份传递、授权、审批、审计
+  barrier: 权限要沿用企业已有的数据和组织模型
+  capabilities: [CAP-08, CAP-13]
+  products: [PRD-176, PRD-138, PRD-019, PRD-040]
+  roles: [T3, T5]
+  milestones: [M4]
+- id: PROB-03
+  business: 改了模型、提示词或代码后不能悄悄变差
+  engineering: 评测集、基线、发布门槛、失败分类
+  barrier: 能代表真实失败的测试集和可信的期望值要长期积累
+  capabilities: [CAP-07, CAP-04]
+  products: [PRD-003, PRD-040]
+  roles: [T5, T3]
+  milestones: [M4]
+- id: PROB-04
+  business: 数据层要扛得住事务与规模
+  engineering: 一致性、冲突处理、扩展、尾延迟
+  barrier: 长期运维积累的故障经验和数据库内核能力
+  capabilities: [CAP-11, CAP-12, CAP-10]
+  products: [PRD-175, PRD-001]
+  roles: [T2, T1]
+  milestones: [M1, M5]
+- id: PROB-05
+  business: 出错要查得清，花费要算得清
+  engineering: 追踪、指标、成本归因、告警
+  barrier: 跨异步边界把一次执行串起来，并控制记录量
+  capabilities: [CAP-09, CAP-10]
+  products: [PRD-003, PRD-174]
+  roles: [T2, T4, T6]
+  milestones: [M3, M5]

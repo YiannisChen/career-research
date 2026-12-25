@@ -1,6 +1,7 @@
 # Single source for the learning resources of PRD-005. The table in README.md is generated:
 #   python3 tools/check_products.py --write
 - order: 1
+  id: RES-PRD-005-01
   type: product
   edition: managed
   title: "Moveworks 产品页"
@@ -12,6 +13,7 @@
   verification: read
   checked: 2026-12-24
 - order: 2
+  id: RES-PRD-005-02
   type: video
   edition: managed
   title: "Workday PTO Request Approvals（Moveworks 频道）"
@@ -23,6 +25,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 3
+  id: RES-PRD-005-03
   type: docs
   edition: managed
   title: "Agentic Reasoning Engine：reasoning loops"
@@ -34,6 +37,7 @@
   verification: read
   checked: 2026-12-24
 - order: 4
+  id: RES-PRD-005-04
   type: docs
   edition: managed
   title: "每一轮模型读到什么"
@@ -45,6 +49,7 @@
   verification: read
   checked: 2026-12-24
 - order: 5
+  id: RES-PRD-005-05
   type: docs
   edition: managed
   title: "Activities 与 confirmation policy"
@@ -56,6 +61,7 @@
   verification: read
   checked: 2026-12-24
 - order: 6
+  id: RES-PRD-005-06
   type: docs
   edition: managed
   title: "Slots"
@@ -80,6 +86,7 @@
   verification: hands-on
   checked: 2026-12-24
 - order: 8
+  id: RES-PRD-005-07
   type: docs
   edition: managed
   title: "Access control 最佳实践"
@@ -91,6 +98,7 @@
   verification: read
   checked: 2026-12-24
 - order: 9
+  id: RES-PRD-005-08
   type: architecture
   edition: managed
   title: "企业搜索的权限系统（工程博客）"
@@ -102,6 +110,7 @@
   verification: read
   checked: 2026-12-24
 - order: 10
+  id: RES-PRD-005-09
   type: blog
   edition: managed
   title: "GPT-4.1 升级怎样评测"
@@ -113,6 +122,7 @@
   verification: read
   checked: 2026-12-24
 - order: 11
+  id: RES-PRD-005-10
   type: blog
   edition: managed
   title: "企业 Agent 评测框架"
@@ -124,6 +134,7 @@
   verification: read
   checked: 2026-12-24
 - order: 12
+  id: RES-PRD-005-11
   type: video
   edition: managed
   title: "The New Era of Employee Service（Moveworks 频道）"
@@ -135,6 +146,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 13
+  id: RES-PRD-005-12
   type: video
   edition: managed
   title: "Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）"
@@ -146,6 +158,7 @@
   verification: title-only
   checked: 2026-12-24
 - order: 14
+  id: RES-PRD-005-13
   type: video
   edition: managed
   title: "Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）"
