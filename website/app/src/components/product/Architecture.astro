@@ -1,0 +1,14 @@
+---
+import Shell from './Shell.astro';
+import { productContext } from '../../lib/product';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+const [arch, more] = x.md.split(x.chapter(4).body, 'mermaid');
+const toc = [{ id: 'diagram', label: x.title(4) }, { id: 'tradeoffs', label: x.title(5) }];
+---
+<Shell product={p} module="architecture" toc={toc}>
+  <section id="diagram"><h2>{x.title(4)}</h2><div set:html={arch} /><div set:html={more} /></section>
+  <section id="tradeoffs"><h2>{x.title(5)}</h2><div set:html={x.html(5)} /></section>
+</Shell>

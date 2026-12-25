@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db } from '../../lib/data';
+import { humanize } from '../../lib/markdown';
+
+export function getStaticPaths() {
+  return Object.values(db().index.comparisons).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const { index } = db();
+const source = Object.values(index.products).find((p) => p.page === c.source_page);
+---
+<Base title={`比较：${c.title}`} section="products" wide>
+  <h1>{c.title}</h1>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th>{c.items.map((i) => <th>{i.product ? <a href={`/products/${index.products[i.product].slug}`}>{i.name}</a> : i.name}</th>)}</tr></thead>
+    <tbody>{c.rows.map((r) => <tr><th>{r.dimension}</th>{r.cells.map((cell) => <td>{humanize(cell)}</td>)}</tr>)}</tbody>
+  </table></div>
+  {source && <p class="small">依据见 <a href={`/products/${source.slug}#competitors`}>{source.name} 的竞品一节</a>。</p>}
+</Base>

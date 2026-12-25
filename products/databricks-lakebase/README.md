@@ -216,7 +216,7 @@ flowchart TD
 | 数据层性能 | 缓存层级、冷启动、尾延迟 | T2、T6 |
 | 数据库基本功 | MVCC、PITR、schema 迁移 | T1、`JOB-DBX-001` |
 
-**与[主项目](../../docs/04-project-roadmap.md)**：主项目用 PostgreSQL 保存 run、step、event。Lab 第 5、6 步给出一个应直接放进 M3 故障报告的场景：`COMMIT` 超时，客户端不知道成败。第 5 步里它后来提交了，第 6 步里同样的超时却没有写入。所以重试前必须用幂等键查真实状态，不能从超时本身推断。这和[定位](../../CAREER-THESIS.md)里“超时后先核对链上状态”是同一个故事。
+**与[主项目](../../docs/04-project-roadmap.md)**：主项目用 PostgreSQL 保存 run、step、event。Lab 第 5、6 步给出一个应直接放进 M3 故障报告的场景：`COMMIT` 超时，客户端不知道成败。第 5 步里它后来提交了，第 6 步里同样的超时却没有写入。所以重试前必须用幂等键查真实状态，不能从超时本身推断。
 
 **与 Catalyst**（只是建议，没有在 Catalyst 代码上验证）：用数据库分支给每轮评测一个相同的起点数据，跑完丢弃；先用本地 `CREATE DATABASE ... TEMPLATE` 就够，不必为此接入 Lakebase。
 

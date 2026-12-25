@@ -1,0 +1,9 @@
+---
+import type { Table } from '../lib/profile';
+interface Props { table: Table; render: (text: string) => string }
+const { table, render } = Astro.props;
+---
+<div class="table-wrap" tabindex="0"><table>
+  <thead><tr>{table.head.map((h) => <th set:html={render(h)} />)}</tr></thead>
+  <tbody>{table.rows.map((r) => <tr>{r.map((c, i) => <td class={i === 0 ? 'lead-cell' : undefined} set:html={render(c)} />)}</tr>)}</tbody>
+</table></div>

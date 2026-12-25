@@ -1,0 +1,15 @@
+# Reported figures the website draws as charts. Same numbers as research/companies/<slug>.md section 1,
+# from the company's own earnings release. Amounts in US$ billions.
+- company_id: CO-002
+  period: 2026 Q3
+  source: https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report
+  checked: 2026-12-25
+  revenue: 201.9
+  revenue_growth: 12
+  operating_income: 28.1
+  capex_note: 约 $220B
+  lines:
+    - {name: AWS, segment: aws, revenue: 46.0, growth: 39, operating_income: 17.8}
+    - {name: 北美零售, segment: stores, revenue: 112.9, growth: 6}
+    - {name: 国际零售, segment: stores, revenue: 43.1, growth: 5}
+  note: 广告收入 $19.6B（+11%）包含在北美与国际两个分部内。

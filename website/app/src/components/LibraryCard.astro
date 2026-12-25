@@ -1,0 +1,16 @@
+---
+import Star from './Star.astro';
+import { LEVELS, TYPES, type Entry } from '../lib/library';
+interface Props { entry: Entry; area?: string }
+const { entry: e, area } = Astro.props;
+const external = e.url.startsWith('http');
+---
+<li class="lib" data-entry data-id={e.id} data-level={e.level} data-type={e.type} data-text={[e.name, e.use, TYPES[e.type], area].join(' ').toLowerCase()}>
+  <span class="lib-icon">{e.icon ? <img src={e.icon} alt="" width="20" height="20" loading="lazy" /> : e.name[0]}</span>
+  <div>
+    <a class:list={['lib-name', { ext: external }]} href={e.url} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} data-open>{e.name}</a>
+    {e.use && <p>{e.use}</p>}
+    <span class="lib-meta">{[TYPES[e.type], LEVELS[e.level], area].filter(Boolean).join(' · ')}</span>
+  </div>
+  <Star id={e.id} name={e.name} />
+</li>

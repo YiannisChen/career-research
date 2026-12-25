@@ -18,6 +18,15 @@ def manual():
     L = lambda s: [x.strip() for x in s.split(";") if x.strip()]
     for r in csv.DictReader(open(T / "manual.tsv"), delimiter="\t"):
         yield dict(r, posted_src="page", hiring=HIRE[r["hiring"]], theme=THEME[r["theme"]], skills=L(r["skills"]), skills_req=L(r["skills_req"]), skills_pref=L(r["skills_pref"]))
+def keep_added(path, ids):
+    """Stop instead of dropping rows that were added by hand (tools/add_job.py) since the last snapshot."""
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            lost = [r["job_id"] for r in csv.DictReader(f) if r["job_id"] not in ids and r["accessed"] > TODAY]
+        if lost:
+            raise SystemExit(f"{path.name}: rerunning would drop {', '.join(lost)}; merge them first")
+
+
 def main():
     J = json.loads((RAW / "jobs_full.json").read_text()); A = {(a["company"], a["ext_id"], a["title"]): a for a in csv.DictReader(open(T / "annotations.tsv"), delimiter="\t")}
     out, seen, miss, n = [], set(), [], collections.Counter()
@@ -48,6 +57,7 @@ def main():
         o["id_type"] = "第三方平台 ID" if "mirror" in o["src"] and "official or" not in o["src"] or "linkedin.com" in o["url"] else "企业或官方招聘系统 ID"
     H = ["job_id", "company", "level", "title", "ext_id", "loc", "posted", "posted_src", "cycle", "hiring", "team", "theme", "duty", "role", "audience", "grad", "sponsorship", "pay", "skills_req", "skills_pref", "skills", "status", "src", "url", "accessed", "degree_group", "season", "id_type", "skills_resp", "skills_company"]
     for lvl, f in (("Intern", "jobs-intern.csv"), ("New Grad", "jobs-new-grad.csv"), ("Experienced", "jobs-experienced-sample.csv")):
+        keep_added(D / f, {o["job_id"] for o in out})
         with open(D / f, "w", newline="") as h:
             w = csv.writer(h); w.writerow(H); L = [o for o in out if o["level"] == lvl]
             for o in L: w.writerow(["; ".join(o[k]) or "Unknown" if isinstance(o.get(k), list) else (TODAY if k == "accessed" else (o.get(k) or "Unknown")) for k in H])

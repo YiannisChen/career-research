@@ -1,0 +1,76 @@
+---
+import Shell from './Shell.astro';
+import { productContext } from '../../lib/product';
+import { media } from '../../lib/markdown';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+const [features, featuresMore] = x.md.split(x.chapter(1).body, 'table');
+const [value, valueMore] = x.md.split(x.chapter(2).body, 'table');
+
+const quick = x.named('快速体验')?.body.split(/\n\s*\n/) ?? [];
+const route = quick.find((b) => b.startsWith('**30 分钟顺序**'));
+const opening = quick[0] && !/^[*\-|]/.test(quick[0]) ? quick[0] : '';
+const rest = quick.filter((b) => b !== route && b !== opening).join('\n\n');
+const shot = p.screenshots?.[0];
+const shotSrc = shot?.file ? `/media/${p.slug}/${shot.file}` : shot?.url;
+
+// The three ways in that matter most: try it, read it, build with it.
+// A real playground leads; a click-through walkthrough never outranks the documentation.
+const main = ['playground', 'docs', 'walkthrough', 'demo', 'official'].flatMap((kind) => x.links.find((l) => l.kind === kind) ?? []).slice(0, 3);
+const others = x.links.filter((l) => !main.includes(l));
+const noLiveDemo = !x.links.some((l) => l.kind === 'playground' || l.kind === 'demo');
+const video = x.videos[0];
+const toc = [{ id: 'what', label: '是什么' }, { id: 'value', label: '解决什么问题' }, { id: 'try', label: '怎么用' }, ...(valueMore.trim() ? [{ id: 'cases', label: '业务场景' }] : []), { id: 'pricing', label: x.title(6) }];
+const needs = (l: (typeof x.links)[number]) => (l.account === 'aws' ? '需要 AWS 账号' : l.kind === 'playground' ? '免账号' : /按量计费/.test(l.note ?? '') ? '按量计费' : '');
+---
+<Shell product={p} module="" toc={toc}>
+  <div class="actions lead-actions">
+    {main.map((l, i) => <a class:list={['button', 'ext', { primary: i === 0 }]} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}{needs(l) && <small>{needs(l)}</small>}</a>)}
+    {x.lab && <a class="button" href={`/products/${p.slug}/lab`}>本地 Lab<small>{x.lab.hours} 小时{x.lab.cost === 'free' ? ' · 免费' : ''}</small></a>}
+    {video && <a class="button" href={`/products/${p.slug}/resources#videos`}>视频<small>{x.videos.length} 个</small></a>}
+  </div>
+
+  <section id="what">
+    <h2>是什么</h2>
+    <div set:html={x.md.render(x.lead)} />
+    <div set:html={features} />
+    {featuresMore.trim() && <details><summary>更多功能与近期变化</summary><div set:html={featuresMore} /></details>}
+  </section>
+
+  <section id="value">
+    <h2>解决什么问题</h2>
+    <div set:html={value} />
+  </section>
+
+  <section id="try">
+    <h2>怎么用</h2>
+    <div set:html={x.html(3)} />
+    <h3>自己试一遍</h3>
+    {shot && shotSrc && <figure><div set:html={media(shotSrc, shot.caption)} /><figcaption class="muted small">{shot.caption}{shot.source && <Fragment> · <a class="ext" href={shot.source} target="_blank" rel="noopener noreferrer">来源</a></Fragment>}</figcaption></figure>}
+    {opening && <div set:html={x.md.render(opening)} />}
+    {route && <div set:html={x.md.render(route)} />}
+    <ul class="small">
+      {x.links.filter((l) => l.note).map((l) => <li><a class="ext" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>：{l.note}</li>)}
+      {others.filter((l) => !l.note).map((l) => <li><a class="ext" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
+    </ul>
+    {x.lab && x.lab.experience === 'concept' && <p class="note">本地 Lab 不是托管产品：{x.lab.runs}。</p>}
+    {noLiveDemo && <p class="note">这个产品没有免账号的在线 demo。</p>}
+    {rest && <details><summary>更多截图与说明</summary><div set:html={x.md.render(rest)} /></details>}
+  </section>
+
+  {valueMore.trim() && (
+    <section id="cases">
+      <h2>真实业务场景</h2>
+      <div set:html={valueMore} />
+    </section>
+  )}
+
+  <details id="pricing"><summary>{x.title(6)}</summary><div set:html={x.html(6)} /></details>
+
+  <div class="cards two next">
+    <a class="card" href={`/products/${p.slug}/architecture`}><strong>架构与难点 →</strong><p class="muted">架构图和工程取舍</p></a>
+    <a class="card" href={`/products/${p.slug}/competitors`}><strong>竞品与取舍 →</strong><p class="muted">换一个方案会得到什么、失去什么</p></a>
+  </div>
+</Shell>

@@ -1,0 +1,30 @@
+---
+import Shell from './Shell.astro';
+import ResourceItem from '../ResourceItem.astro';
+import VideoCard from '../VideoCard.astro';
+import { productContext } from '../../lib/product';
+import { tierLabel, tierOf } from '../../lib/labels';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+const depth = x.named('学习深度');
+const toc = [{ id: 'picks', label: '首选资料' }, { id: 'videos', label: '视频' }, { id: 'all', label: '全部资料' }];
+---
+<Shell product={p} module="resources" toc={toc}>
+  <section id="picks"><h2>首选资料</h2><ol class="rows" data-picks>{x.primary.map((r) => <ResourceItem resource={r} />)}</ol></section>
+  <section id="videos">
+    <h2>视频</h2>
+    {x.videos.length > 0
+      ? <Fragment><ul class="videos">{x.videos.map((r) => <VideoCard resource={r} />)}</ul><p class="muted small">点击缩略图后才连接 YouTube。</p></Fragment>
+      : <p class="muted">还没有整理视频。</p>}
+  </section>
+  <section id="all">
+    <h2>全部资料</h2>
+    {(['intro', 'advanced', 'deep'] as const).map((t) => {
+      const items = x.resources.filter((r) => tierOf(r) === t);
+      return items.length > 0 && <details><summary>{tierLabel[t]}（{items.length}）</summary><ul class="rows">{items.map((r) => <ResourceItem resource={r} />)}</ul></details>;
+    })}
+    {depth && <details id="depth"><summary>学到什么程度</summary><div set:html={x.md.render(depth.body)} /></details>}
+  </section>
+</Shell>

@@ -29,7 +29,7 @@
 - 学习进度只存浏览器 localStorage，不进仓库或构建产物。
 - 视频、GIF、第三方内容按需加载。
 - 仓库公开：不写个人敏感信息，不提交 JD 全文、密钥、node_modules、构建产物。
-- 不修改 DNS，不部署服务器，不注册账号，不创建付费资源。目标域名 career-research.yannischen.dev 只用于配置 site URL。
+- 不修改 DNS，不部署服务器，不注册账号，不创建付费资源。目标域名 career-research.yiannischen.dev 只用于配置 site URL。
 
 工作方式：
 - 按 development-plan.md 的 D1–D6 分阶段，每阶段一个 PR，附验收清单逐项结果和截图，不自动 merge。

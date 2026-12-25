@@ -3,6 +3,7 @@ type: product
 id: PRD-174
 slug: aws-bedrock-agentcore
 name: Amazon Bedrock AgentCore
+aliases: [AgentCore]
 company_id: CO-002
 company: Amazon
 category: [agent-platform, serverless-runtime, agent-governance]

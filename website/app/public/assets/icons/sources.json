@@ -1,0 +1,254 @@
+{
+ "15445.courses.cs.cmu.edu": {
+  "file": "15445.courses.cs.cmu.edu.png",
+  "source": "https://www.google.com/s2/favicons?domain=15445.courses.cs.cmu.edu&sz=128"
+ },
+ "allthingsdistributed.com": {
+  "file": "allthingsdistributed.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.allthingsdistributed.com&sz=128"
+ },
+ "amazon.science": {
+  "file": "amazon.science.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.amazon.science&sz=128"
+ },
+ "anthropic.com": {
+  "file": "anthropic.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.anthropic.com&sz=128"
+ },
+ "aws.amazon.com": {
+  "file": "aws.amazon.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=128"
+ },
+ "blog.cloudflare.com": {
+  "file": "blog.cloudflare.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=blog.cloudflare.com&sz=128"
+ },
+ "builder.aws.com": {
+  "file": "builder.aws.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=builder.aws.com&sz=128"
+ },
+ "deeplearning.ai": {
+  "file": "deeplearning.ai.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.deeplearning.ai&sz=128"
+ },
+ "deepmind.google": {
+  "file": "deepmind.google.png",
+  "source": "https://www.google.com/s2/favicons?domain=deepmind.google&sz=128"
+ },
+ "developer.mozilla.org": {
+  "file": "developer.mozilla.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=128"
+ },
+ "docs.docker.com": {
+  "file": "docs.docker.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=docs.docker.com&sz=128"
+ },
+ "docs.github.com": {
+  "file": "docs.github.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=docs.github.com&sz=128"
+ },
+ "docs.pytest.org": {
+  "file": "docs.pytest.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=docs.pytest.org&sz=128"
+ },
+ "docs.python.org": {
+  "file": "docs.python.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=docs.python.org&sz=128"
+ },
+ "docs.temporal.io": {
+  "file": "docs.temporal.io.png",
+  "source": "https://www.google.com/s2/favicons?domain=docs.temporal.io&sz=128"
+ },
+ "exercism.org": {
+  "file": "exercism.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=exercism.org&sz=128"
+ },
+ "fastapi.tiangolo.com": {
+  "file": "fastapi.tiangolo.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=fastapi.tiangolo.com&sz=128"
+ },
+ "genai.owasp.org": {
+  "file": "genai.owasp.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=genai.owasp.org&sz=128"
+ },
+ "gh-anomalyco": {
+  "file": "gh-anomalyco.png",
+  "source": "https://github.com/anomalyco.png?size=96"
+ },
+ "gh-donnemartin": {
+  "file": "gh-donnemartin.png",
+  "source": "https://github.com/donnemartin.png?size=96"
+ },
+ "gh-earendil-works": {
+  "file": "gh-earendil-works.png",
+  "source": "https://github.com/earendil-works.png?size=96"
+ },
+ "gh-karpathy": {
+  "file": "gh-karpathy.jpg",
+  "source": "https://github.com/karpathy.png?size=96"
+ },
+ "gh-langchain-ai": {
+  "file": "gh-langchain-ai.png",
+  "source": "https://github.com/langchain-ai.png?size=96"
+ },
+ "gh-langfuse": {
+  "file": "gh-langfuse.png",
+  "source": "https://github.com/langfuse.png?size=96"
+ },
+ "gh-modelcontextprotocol": {
+  "file": "gh-modelcontextprotocol.png",
+  "source": "https://github.com/modelcontextprotocol.png?size=96"
+ },
+ "gh-openai": {
+  "file": "gh-openai.png",
+  "source": "https://github.com/openai.png?size=96"
+ },
+ "gh-openhands": {
+  "file": "gh-openhands.png",
+  "source": "https://github.com/OpenHands.png?size=96"
+ },
+ "gh-rasbt": {
+  "file": "gh-rasbt.jpg",
+  "source": "https://github.com/rasbt.png?size=96"
+ },
+ "gh-simplifyjobs": {
+  "file": "gh-simplifyjobs.png",
+  "source": "https://github.com/SimplifyJobs.png?size=96"
+ },
+ "gh-swe-agent": {
+  "file": "gh-swe-agent.png",
+  "source": "https://github.com/SWE-agent.png?size=96"
+ },
+ "gh-vllm-project": {
+  "file": "gh-vllm-project.png",
+  "source": "https://github.com/vllm-project.png?size=96"
+ },
+ "gh-yiannischen": {
+  "file": "gh-yiannischen.jpg",
+  "source": "https://github.com/YiannisChen.png?size=96"
+ },
+ "glassdoor.com": {
+  "file": "glassdoor.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.glassdoor.com&sz=128"
+ },
+ "hellointerview.com": {
+  "file": "hellointerview.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.hellointerview.com&sz=128"
+ },
+ "huggingface.co": {
+  "file": "huggingface.co.png",
+  "source": "https://www.google.com/s2/favicons?domain=huggingface.co&sz=128"
+ },
+ "indeed.com": {
+  "file": "indeed.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.indeed.com&sz=128"
+ },
+ "jointaro.com": {
+  "file": "jointaro.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.jointaro.com&sz=128"
+ },
+ "latent.space": {
+  "file": "latent.space.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.latent.space&sz=128"
+ },
+ "leetcode.com": {
+  "file": "leetcode.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=leetcode.com&sz=128"
+ },
+ "levels.fyi": {
+  "file": "levels.fyi.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.levels.fyi&sz=128"
+ },
+ "linkedin.com": {
+  "file": "linkedin.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.linkedin.com&sz=128"
+ },
+ "missing.csail.mit.edu": {
+  "file": "missing.csail.mit.edu.png",
+  "source": "https://www.google.com/s2/favicons?domain=missing.csail.mit.edu&sz=128"
+ },
+ "neetcode.io": {
+  "file": "neetcode.io.png",
+  "source": "https://www.google.com/s2/favicons?domain=neetcode.io&sz=128"
+ },
+ "netflixtechblog.com": {
+  "file": "netflixtechblog.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=netflixtechblog.com&sz=128"
+ },
+ "news.ycombinator.com": {
+  "file": "news.ycombinator.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=news.ycombinator.com&sz=128"
+ },
+ "newsletter.pragmaticengineer.com": {
+  "file": "newsletter.pragmaticengineer.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=newsletter.pragmaticengineer.com&sz=128"
+ },
+ "openai.com": {
+  "file": "openai.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=openai.com&sz=128"
+ },
+ "opentelemetry.io": {
+  "file": "opentelemetry.io.png",
+  "source": "https://www.google.com/s2/favicons?domain=opentelemetry.io&sz=128"
+ },
+ "overleaf.com": {
+  "file": "overleaf.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.overleaf.com&sz=128"
+ },
+ "pages.cs.wisc.edu": {
+  "file": "pages.cs.wisc.edu.png",
+  "source": "https://www.google.com/s2/favicons?domain=pages.cs.wisc.edu&sz=128"
+ },
+ "pdos.csail.mit.edu": {
+  "file": "pdos.csail.mit.edu.png",
+  "source": "https://www.google.com/s2/favicons?domain=pdos.csail.mit.edu&sz=128"
+ },
+ "postgresql.org": {
+  "file": "postgresql.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.postgresql.org&sz=128"
+ },
+ "pytorch.org": {
+  "file": "pytorch.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=pytorch.org&sz=128"
+ },
+ "reuters.com": {
+  "file": "reuters.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.reuters.com&sz=128"
+ },
+ "simonwillison.net": {
+  "file": "simonwillison.net.png",
+  "source": "https://www.google.com/s2/favicons?domain=simonwillison.net&sz=128"
+ },
+ "simplify.jobs": {
+  "file": "simplify.jobs.png",
+  "source": "https://www.google.com/s2/favicons?domain=simplify.jobs&sz=128"
+ },
+ "stackoverflow.com": {
+  "file": "stackoverflow.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=128"
+ },
+ "techinterviewhandbook.org": {
+  "file": "techinterviewhandbook.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.techinterviewhandbook.org&sz=128"
+ },
+ "techmeme.com": {
+  "file": "techmeme.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.techmeme.com&sz=128"
+ },
+ "uber.com": {
+  "file": "uber.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.uber.com&sz=128"
+ },
+ "usenix.org": {
+  "file": "usenix.org.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.usenix.org&sz=128"
+ },
+ "writeandimprove.com": {
+  "file": "writeandimprove.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=writeandimprove.com&sz=128"
+ },
+ "youtube.com": {
+  "file": "youtube.com.png",
+  "source": "https://www.google.com/s2/favicons?domain=www.youtube.com&sz=128"
+ }
+}

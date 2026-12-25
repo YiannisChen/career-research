@@ -1,0 +1,11 @@
+---
+import { logo } from '../lib/brand';
+interface Props { slug: string; name: string; size?: number }
+const { slug, name, size = 36 } = Astro.props;
+const mark = logo(slug, name);
+---
+<span class="logo" style={`--size:${size}px`} aria-hidden="true">
+  {mark.kind === 'img' && <img src={mark.src} alt="" width={size} height={size} loading="lazy" />}
+  {mark.kind === 'svg' && <svg viewBox="0 0 24 24" fill={`#${mark.hex}`}><path d={mark.path} /></svg>}
+  {mark.kind === 'letter' && <span>{mark.letter}</span>}
+</span>

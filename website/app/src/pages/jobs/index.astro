@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import JobRow from '../../components/JobRow.astro';
+import { db } from '../../lib/data';
+import { library } from '../../lib/library';
+import { known, teamName } from '../../lib/labels';
+import { humanize } from '../../lib/markdown';
+
+const ROLES: [string, string, string[]][] = [
+  ['swe', 'SWE', ['General SWE']],
+  ['backend', 'Backend', ['Backend SWE']],
+  ['ai-app', 'AI Application', ['AI Engineer / Applied AI']],
+  ['ai-infra', 'AI Infra / Data', ['AI Infra / Systems', 'Infra / Data SWE']],
+  ['ml', 'MLE / Research', ['MLE', 'Research / Applied Science', 'Data Science']],
+  ['other', '其他工程', ['Security SWE', 'Frontend / Mobile SWE', 'Embedded / Robotics SWE']],
+];
+const roleOf = (role: string, theme: string) =>
+  role === 'General SWE' && theme === '产品全栈与后端' ? 'swe backend' : ROLES.find(([, , r]) => r.includes(role))?.[0] ?? 'other';
+const rank = (role: string) => { const i = ROLES.findIndex(([, , r]) => r.includes(role)); return i < 0 ? ROLES.length : i; };
+
+const jobs = [...db().jobs].sort((a, b) =>
+  Number(a.status !== 'Open') - Number(b.status !== 'Open') || rank(a.role) - rank(b.role) || a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
+const companies = [...new Set(jobs.map((j) => j.company))].sort((a, b) => a.localeCompare(b));
+const cycles = [...new Set(jobs.map((j) => j.cycle).filter(known))].sort().reverse();
+const asOf = jobs.map((j) => j.accessed).filter(known).sort().pop();
+const key = (s: string) => s.replace(/\s+/g, '-');
+---
+<Base title="Jobs" section="jobs" wide>
+  <h1>Jobs</h1>
+  <p class="muted">实习和 New Grad 的招聘记录，用来判断要求，不代表 2028 或 2029 会开放同样的岗位。状态核对于 {asOf}。</p>
+  <ul class="chip-links logos shortcuts" aria-label="招聘网站快捷入口">{library().jobs.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.icon && <img src={s.icon} alt="" width="16" height="16" />}{s.name}</a></li>)}</ul>
+  <div data-list data-size="50" data-paging="pages">
+    <div class="filters">
+      <input type="search" name="q" data-filter placeholder="搜索标题、公司、团队、地点或技能" aria-label="搜索岗位" />
+      <select name="company" data-filter aria-label="公司"><option value="">全部公司</option>{companies.map((c) => <option value={key(c)}>{c}</option>)}</select>
+      <select name="cycle" data-filter aria-label="招聘季"><option value="">全部招聘季</option>{cycles.map((c) => <option value={key(c)}>{c}</option>)}<option value="Unknown">未公开</option></select>
+      <span class="chips" role="group" aria-label="级别">
+        {[['', '全部'], ['intern', '实习'], ['ng', 'New Grad']].map(([v, label]) => <label><input type="radio" name="level" value={v} data-filter checked={v === ''} /><span>{label}</span></label>)}
+      </span>
+      <span class="chips" role="group" aria-label="状态">
+        {[['open', '开放中'], ['past', '历史记录'], ['all', '全部']].map(([v, label]) => <label><input type="radio" name="status" value={v} data-filter data-default="open" checked={v === 'open'} /><span>{label}</span></label>)}
+      </span>
+    </div>
+    <div class="chips" role="group" aria-label="方向">
+      {[['', '全部方向'], ...ROLES].map(([v, label]) => <label><input type="radio" name="role" value={v as string} data-filter checked={v === ''} /><span>{label}</span></label>)}
+    </div>
+    <div class="result-bar"><span><b data-count>{jobs.length}</b> 条记录 · SWE、Backend、AI 岗位排在前面</span><button type="button" data-reset>清除筛选</button></div>
+    <ul class="job-rows">
+      {jobs.map((j) => (
+        <JobRow job={j} data-item="" data-company={key(j.company)} data-cycle={known(j.cycle) ? key(j.cycle) : 'Unknown'}
+          data-level={j.level === 'Intern' ? 'intern' : 'ng'} data-status={j.status === 'Open' ? 'open' : 'past'} data-role={roleOf(j.role, j.theme)}
+          data-text={[j.title, j.company, teamName(j.team), j.loc, humanize(j.duty ?? ''), j.skills_req, j.skills_pref, j.skills_resp].join(' ').toLowerCase()} />
+      ))}
+    </ul>
+    <p data-empty hidden class="muted">没有符合条件的记录。</p>
+    <div class="pager" data-pager></div>
+  </div>
+</Base>

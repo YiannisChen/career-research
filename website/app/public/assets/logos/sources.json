@@ -1,0 +1,74 @@
+{
+ "amazon": {
+  "file": "amazon.ico",
+  "source": "https://www.amazon.com/favicon.ico"
+ },
+ "adobe": {
+  "file": "adobe.png",
+  "source": "https://www.adobe.com/apple-touch-icon.png"
+ },
+ "salesforce": {
+  "file": "salesforce.ico",
+  "source": "https://www.salesforce.com/c2/public/app/favicon.ico"
+ },
+ "scale-ai": {
+  "file": "scale-ai.png",
+  "source": "https://scale.com/static/global/favicon/v3/apple-touch-icon.png"
+ },
+ "glean": {
+  "file": "glean.png",
+  "source": "https://cdn.prod.website-files.com/6127a84dfe068e153ef20572/67189bfac8da27b3a70ddd93_256%20x%20256%20Glean%20Favicon.png"
+ },
+ "linkedin": {
+  "file": "linkedin.ico",
+  "source": "https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca"
+ },
+ "ramp": {
+  "file": "ramp.png",
+  "source": "https://ramp.com/apple-touch-icon.png"
+ },
+ "sierra": {
+  "file": "sierra.png",
+  "source": "https://sierra.ai/apple-icon.png"
+ },
+ "harvey": {
+  "file": "harvey.png",
+  "source": "https://www.harvey.ai/icons/brand-favicon.png"
+ },
+ "together-ai": {
+  "file": "together-ai.png",
+  "source": "https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/69a59cff65ed0f267dd2fbe8_touchicon.png"
+ },
+ "waymo": {
+  "file": "waymo.png",
+  "source": "https://waymo.com/favicon.png"
+ },
+ "zoox": {
+  "file": "zoox.png",
+  "source": "https://zoox.com/common/favicons/apple-touch-icon.png"
+ },
+ "anduril": {
+  "file": "anduril.png",
+  "source": "https://www.anduril.com/assets/favicon/apple-touch-icon.xxx1TpF2gg.png"
+ },
+ "verkada": {
+  "file": "verkada.png",
+  "source": "https://www.verkada.com/apple-icon.png?apple-icon.0ndfu63g65zkm.png"
+ },
+ "neuralink": {
+  "file": "neuralink.png",
+  "source": "https://neuralink.com/favicon.png"
+ },
+ "microsoft": {
+  "file": "microsoft.png",
+  "source": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128"
+ },
+ "servicenow": {
+  "file": "servicenow.png",
+  "source": "https://www.google.com/s2/favicons?domain=servicenow.com&sz=128"
+ },
+ "rubrik": {
+  "file": "rubrik.png",
+  "source": "https://www.google.com/s2/favicons?domain=rubrik.com&sz=128"
+ }
+}

@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Overview from '../../../components/product/Overview.astro';
+import { briefProducts, db, products } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return [
+    ...products().map((p) => ({ params: { slug: p.slug }, props: { deep: p, brief: undefined } })),
+    ...briefProducts().map((b) => ({ params: { slug: b.slug }, props: { deep: undefined, brief: b } })),
+  ];
+}
+const { deep, brief } = Astro.props;
+const { index } = db();
+const company = brief && index.companies[brief.segment.company_id];
+---
+{deep ? <Overview product={deep} /> : (
+  <Base title={brief!.name} section="products">
+    <p class="small muted"><a href={`/companies/${company!.slug}`}>{company!.name}</a> › <a href={`/companies/${company!.slug}/business#${brief!.segment.slug}`}>{brief!.segment.name}</a> › {brief!.category.name}</p>
+    <h1>{brief!.name}</h1>
+    <p>{brief!.one_liner}</p>
+    <p class="muted">尚未深入研究。</p>
+    <div class="table-wrap"><table><tbody>
+      <tr><th>工程问题</th><td>{brief!.category.engineering}</td></tr>
+      <tr><th>能力</th><td>{brief!.category.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}</td></tr>
+      <tr><th>竞争者</th><td>{brief!.competitors?.join('、') ?? '还没整理'}</td></tr>
+    </tbody></table></div>
+    {brief!.official_url && <p><a class="ext" href={brief!.official_url} target="_blank" rel="noopener noreferrer">官网</a></p>}
+  </Base>
+)}

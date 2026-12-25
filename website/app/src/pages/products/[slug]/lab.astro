@@ -1,0 +1,25 @@
+---
+import Shell from '../../../components/product/Shell.astro';
+import { db, frontMatter, GITHUB, products, readRepo } from '../../../lib/data';
+import { createMarkdown } from '../../../lib/markdown';
+
+export function getStaticPaths() {
+  const labs = Object.values(db().index.labs);
+  return products().flatMap((p) => {
+    const lab = labs.find((l) => l.product_id === p.id && l.page.endsWith('/lab.md'));
+    return lab ? [{ params: { slug: p.slug }, props: { p, lab } }] : [];
+  });
+}
+const { p, lab } = Astro.props;
+const body = frontMatter(readRepo(lab.page)).body.replace(/^\s*# .*\n/, '');
+const html = createMarkdown(lab.page).render(body);
+const code = GITHUB + lab.page.replace(/lab\.md$/, 'lab');
+const facts = `约 ${lab.hours} 小时 · ${lab.cost === 'free' ? '免费' : '收费'} · ${lab.account_required ? '需要账号' : '不需要账号'} · 已在 ${lab.verified_platforms?.join('、') ?? '未记录'} 上验证`;
+---
+<Shell product={p} module="lab">
+  <h2>{lab.title}</h2>
+  <p class="muted">{facts}</p>
+  {lab.experience === 'concept' && <p class="note">这是本地复现工程问题，不等于用过产品。{lab.runs}。</p>}
+  <div set:html={html} />
+  <p class="small"><a class="ext" href={code} target="_blank" rel="noopener noreferrer">代码在仓库中</a></p>
+</Shell>

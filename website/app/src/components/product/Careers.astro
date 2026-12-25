@@ -1,0 +1,28 @@
+---
+import Shell from './Shell.astro';
+import JobRow from '../JobRow.astro';
+import { productContext } from '../../lib/product';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+const toc = [{ id: 'jobs', label: '相关岗位' }, { id: 'skills', label: '能力与面试' }, { id: 'team', label: x.title(8) }];
+---
+<Shell product={p} module="careers" toc={toc}>
+  <section id="jobs">
+    <h2>相关岗位</h2>
+    {x.related.length === 0 ? <p>没有相关岗位记录。</p> : (
+      <Fragment>
+        {!x.related.some((r) => r.relation.kind === 'named') && <p class="muted">没有发现点名 {p.name} 的实习或应届岗位。</p>}
+        <ul class="job-rows">{x.related.map((r) => <JobRow job={r.job} relation={r.relation} />)}</ul>
+      </Fragment>
+    )}
+  </section>
+  <section id="skills">
+    <h2>能力与面试</h2>
+    <ul class="chip-links">{x.caps.map((c) => <li><a href={`/learning/capabilities/${c.id}`}>{c.name}</a></li>)}</ul>
+    <div set:html={x.html(9)} />
+  </section>
+  <section id="team"><h2>{x.title(8)}</h2><div set:html={x.html(8)} /></section>
+  <details id="ideas"><summary>{x.title(10)}</summary><div set:html={x.html(10)} /></details>
+</Shell>

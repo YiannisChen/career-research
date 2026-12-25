@@ -1,0 +1,263 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobRow from '../../../components/JobRow.astro';
+import CompanyOverview from '../../../components/CompanyOverview.astro';
+import CompanyProfile from '../../../components/CompanyProfile.astro';
+import RichTable from '../../../components/RichTable.astro';
+import Logo from '../../../components/Logo.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import ResourceItem from '../../../components/ResourceItem.astro';
+import { companies, db, jobsOf, productsOf, segmentsOf } from '../../../lib/data';
+import { createMarkdown, humanize } from '../../../lib/markdown';
+import { byStatus, picks, tierLabel, tierOf } from '../../../lib/labels';
+import { linkEntities, profileOf, rivalsNamed } from '../../../lib/profile';
+import { splitSections } from '../../../lib/validate';
+import { readRepo, GITHUB } from '../../../lib/data';
+import type { Company, Job, Resource } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return companies().flatMap((c) =>
+    ['', 'business', 'products', 'competitors', 'jobs', 'resources', 'report'].map((tab) => ({ params: { company: c.slug, tab: tab || undefined }, props: { company: c, tab } })));
+}
+const { company, tab } = Astro.props as { company: Company; tab: string };
+const { index } = db();
+const segments = segmentsOf(company.id);
+const deep = productsOf(company.id);
+const jobs = jobsOf(company.name).sort(byStatus);
+const base = `/companies/${company.slug}`;
+const profile = profileOf(company);
+
+const md = createMarkdown(company.report);
+const rich = (text: string) => linkEntities(md.inline(text), company.slug);
+const lead = humanize(profile.lead);
+const body = splitSections(readRepo(company.report)).sections.filter((s) => !s.title.includes('岗位样本'));
+
+const teams = index.teams.filter((t) => t.company_id === company.id && t.basis !== 'unknown');
+const groups = teams.map((t) => {
+  const own = jobs.filter((j) => t.jobs.includes(j.job_id));
+  const segment = segments.find((s) => s.slug === t.segment);
+  const category = segment?.categories.find((c) => c.slug === t.category);
+  const where = t.basis === 'pool' ? '录用后匹配团队' : segment ? [segment.name, category?.name].filter(Boolean).join(' · ') : '其他';
+  const rank = t.basis === 'pool' ? 100 : segment ? segment.order : 50;
+  return { name: t.name, where, rank, own };
+}).filter((g) => g.own.length).sort((a, b) => a.rank - b.rank);
+const grouped = new Set(groups.flatMap((g) => g.own.map((j) => j.job_id)));
+
+const own = Object.values(index.resources).filter((r) => r.company_id === company.id);
+const picked = picks(own);
+const productPicks = deep.map((p) => ({ p, items: picks(Object.values(index.resources).filter((r) => r.product_id === p.id).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) }));
+const comparisons = Object.values(index.comparisons);
+const rivals = rivalsNamed(company, profile);
+const titles: Record<string, string> = { '': 'Overview', business: 'Business', products: 'Products', competitors: 'Competitors', jobs: 'Jobs', resources: 'Resources' };
+const current = tab === 'report' ? '研究报告' : titles[tab];
+const open = (level: Job['level']) => jobs.filter((j) => j.level === level && j.status === 'Open').length;
+---
+<Base title={tab ? `${company.name} · ${current}` : company.name} section="companies" wide description={lead}
+  crumbs={[{ label: 'Companies', href: '/companies' }, ...(tab ? [{ label: company.name, href: base }, { label: current }] : [{ label: company.name }])]}>
+  <header class="page-head">
+    <Logo slug={company.slug} name={company.name} size={52} />
+    <div><h1>{company.name} <span class="tag">{company.industry}</span></h1><p>{lead}</p></div>
+  </header>
+  <nav class="tabs" aria-label="公司页标签">
+    {Object.entries(titles).map(([id, label]) => <a href={id ? `${base}/${id}` : base} aria-current={id === tab ? 'page' : undefined}>{label}{id === 'jobs' && <span class="count">{open('Intern') + open('New Grad')}</span>}</a>)}
+  </nav>
+
+  {tab === '' && (segments.length > 0 ? <CompanyOverview company={company} /> : <CompanyProfile company={company} profile={profile} />)}
+
+  {tab === 'report' && body.map((s) => <div class="prose" set:html={md.render(`## ${s.title}\n\n${s.body}`)} />)}
+  {tab === 'report' && <p class="small">报告里的岗位样本见 <a href={`${base}/jobs`}>Jobs</a>。</p>}
+
+  {tab === 'business' && segments.length === 0 && (
+    <Fragment>
+      {(profile.money.length > 0 || profile.payers.length > 0) && (
+        <div class="cards two">
+          {profile.money.length > 0 && <div class="card"><h3>怎么赚钱</h3>{profile.money.map((t) => <p set:html={md.render(t)} />)}</div>}
+          {profile.payers.length > 0 && <div class="card"><h3>谁在用，谁付费</h3>{profile.payers.map((t) => <div set:html={md.render(t)} />)}</div>}
+        </div>
+      )}
+      {profile.facts.length > 0 && <Fragment><h2>经营数据</h2><ul class="prose">{profile.facts.map((t) => <li set:html={rich(t)} />)}</ul></Fragment>}
+      {profile.metrics && <Fragment><h2>经营数据</h2><RichTable table={profile.metrics} render={rich} /></Fragment>}
+      {profile.lines && <Fragment><h2>业务与客户</h2><RichTable table={profile.lines} render={rich} /></Fragment>}
+      {profile.systems.length > 0 && (
+        <Fragment>
+          <h2>产品与工程需求</h2>
+          <RichTable render={rich} table={profile.systems.some((s) => s.problem)
+            ? { head: ['产品或系统', '要解决的问题', '工程难点'], rows: profile.systems.map((s) => [s.name, s.problem, s.difficulty]) }
+            : { head: ['层', '代表产品', '工程难点'], rows: profile.systems.map((s) => [s.name, s.detail, s.difficulty]) }} />
+        </Fragment>
+      )}
+      {profile.hard.length > 0 && <Fragment><h2>核心工程难点</h2><ol class="prose">{profile.hard.map((t) => <li set:html={rich(t)} />)}</ol></Fragment>}
+      {profile.notes.map((n) => <details><summary>{n.label}</summary><div class="prose" set:html={md.render(n.text)} /></details>)}
+      {profile.durable && <details><summary>哪些能力更耐久</summary><div class="prose" set:html={md.render(profile.durable)} /></details>}
+    </Fragment>
+  )}
+
+  {tab === 'business' && segments.map((s) => (
+    <section>
+      <h2 id={s.slug}>{s.name}<a class="anchor" href={`#${s.slug}`}>#</a></h2>
+      <p>{s.summary}</p>
+      <div class="table-wrap"><table><tbody>
+        <tr><th>客户</th><td>{s.users}</td></tr><tr><th>付费者</th><td>{s.payers}</td></tr>
+        <tr><th>价值</th><td>{s.value}</td></tr><tr><th>商业模式</th><td>{s.revenue_model}</td></tr>
+        <tr><th>护城河</th><td>{s.moat}</td></tr><tr><th>主要对手</th><td set:html={linkEntities(s.competitors.join('、'), company.slug)} /></tr>
+      </tbody></table></div>
+      <ul>{s.figures.map((f) => <li>{f.text} <a class="ext small" href={f.source} target="_blank" rel="noopener noreferrer">来源</a><span class="muted small">（核对于 {String(f.checked).slice(0, 10)}）</span></li>)}</ul>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类别</th><th>工程问题</th><th>能力</th><th>产品</th></tr></thead>
+        <tbody>{s.categories.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td>{c.problems.length ? (
+              <details><summary>{c.engineering}</summary>{c.problems.map((id) => <p class="small"><strong>业务场景</strong>：{index.problems[id].business}<br /><strong>难点</strong>：{index.problems[id].barrier}</p>)}</details>
+            ) : c.engineering}</td>
+            <td>{c.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}{c.capabilities.length === 0 && '—'}</td>
+            <td>{c.products.map((p, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${p.slug}`}>{p.id ? <strong>{p.name}</strong> : p.name}</a></Fragment>)}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+  ))}
+
+  {tab === 'products' && (
+    <Fragment>
+      {deep.length > 0 && (
+        <ul class="cards">{deep.map((p) => <li class="card feature"><h3><a class="stretched" href={`/products/${p.slug}`}>{p.name}</a></h3><p>{p.summary}</p><p class="muted small">产品详解、架构、资料与 Lab</p></li>)}</ul>
+      )}
+      {segments.map((s) => (
+        <section>
+          <h2 id={s.slug}>{s.name}</h2>
+          {s.categories.map((c) => (
+            <Fragment>
+              <h3>{c.name}</h3>
+              <ul class="cards">{c.products.map((p) => {
+                const page = p.id ? index.products[p.id] : undefined;
+                return (
+                  <li class="card">
+                    <h3><a class="stretched" href={`/products/${p.slug}`}>{p.name}</a> {page && <span class="tag accent">详解</span>}</h3>
+                    <p class="muted">{page?.summary ?? p.one_liner}</p>
+                  </li>
+                );
+              })}</ul>
+            </Fragment>
+          ))}
+        </section>
+      ))}
+      {segments.length === 0 && profile.systems.length > 0 && (
+        <Fragment>
+          {deep.length > 0 && <h2>产品线</h2>}
+          <ul class="cards">{profile.systems.map((s) => (
+            <li class="card">
+              <h3 set:html={rich(s.name)} />
+              {s.detail && <p set:html={rich(s.detail)} />}
+              {s.problem && <p set:html={rich(s.problem)} />}
+              {s.difficulty && <p class="muted small">工程难点：<span set:html={rich(s.difficulty)} /></p>}
+            </li>
+          ))}</ul>
+        </Fragment>
+      )}
+      {segments.length === 0 && profile.systems.length === 0 && profile.lines && <RichTable table={profile.lines} render={rich} />}
+      {deep.length === 0 && segments.length === 0 && profile.systems.length === 0 && !profile.lines && <p>研究里还没有按产品拆分这家公司。</p>}
+    </Fragment>
+  )}
+
+  {tab === 'competitors' && (
+    <Fragment>
+      {rivals.length > 0 && (
+        <ul class="chip-links logos">{rivals.map((c) => <li><a href={`/companies/${c.slug}`}><Logo slug={c.slug} name={c.name} size={18} />{c.name}</a></li>)}</ul>
+      )}
+      {segments.length === 0 && (
+        <Fragment>
+          {profile.rivals.map((t) => <div class="prose" set:html={linkEntities(md.render(t), company.slug)} />)}
+          {profile.rivalTable && <RichTable table={profile.rivalTable} render={rich} />}
+          {profile.notes.filter((n) => /规模|独立|大公司|创业/.test(n.label)).map((n) => <div class="prose"><h3>{n.label}</h3><div set:html={linkEntities(md.render(n.text), company.slug)} /></div>)}
+          {!profile.rivals.length && !profile.rivalTable && <p>研究里还没有整理竞争对手。</p>}
+        </Fragment>
+      )}
+      {segments.map((s) => (
+        <section id={s.slug}>
+          <h2>{s.name}</h2>
+          <p>整体对手：<span set:html={linkEntities(s.competitors.join('、'), company.slug)} /></p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>类别</th><th>{company.name} 产品</th><th>主要竞品</th></tr></thead>
+            <tbody>{s.categories.flatMap((c) => c.products.map((p) => {
+              const page = p.id ? index.products[p.id] : undefined;
+              return (
+                <tr><td>{c.name}</td><td><a href={`/products/${p.slug}`}>{p.name}</a></td>
+                  <td>{p.competitors ? <span set:html={linkEntities(p.competitors.join('、'), company.slug)} /> : page ? <a href={`/products/${p.slug}/competitors`}>见竞品分析 →</a> : '还没整理'}</td></tr>
+              );
+            }))}</tbody>
+          </table></div>
+        </section>
+      ))}
+      {comparisons.filter((x) => deep.some((p) => p.page === x.source_page)).map((x) => <p><a class="button" href={`/compare/${x.slug}`}>对比表：{x.title} →</a></p>)}
+    </Fragment>
+  )}
+
+  {tab === 'jobs' && (
+    <Fragment>
+      {jobs.length === 0 && <p>收集到的数据里没有这家公司的实习或 New Grad 岗位。</p>}
+      {jobs.length > 0 && <p class="muted small">点岗位在右侧预览。开放状态以核对日为准，历史记录只用来看要求。</p>}
+      {teams.length > 0 && !teams.some((t) => t.basis === 'named') && <p class="muted small">这些岗位描述都没有点名某个产品，进组后具体做什么要问团队。</p>}
+      {groups.map((g) => (
+        <section>
+          <h2>{g.name}</h2>
+          <p class="muted small">{g.where} · 实习 {g.own.filter((j) => j.level === 'Intern').length} / New Grad {g.own.filter((j) => j.level === 'New Grad').length}（含已关闭）</p>
+          <ul class="job-rows">{g.own.filter((j) => j.status === 'Open').map((j) => <JobRow job={j} />)}</ul>
+          {g.own.some((j) => j.status !== 'Open') && <details><summary>历史记录（{g.own.filter((j) => j.status !== 'Open').length}）</summary><ul class="job-rows">{g.own.filter((j) => j.status !== 'Open').map((j) => <JobRow job={j} />)}</ul></details>}
+        </section>
+      ))}
+      {(['Intern', 'New Grad'] as const).map((level) => {
+        const rest = jobs.filter((j) => j.level === level && !grouped.has(j.job_id));
+        const closed = rest.filter((j) => j.status !== 'Open');
+        return rest.length > 0 && (
+          <section>
+            <h2>{level === 'Intern' ? '实习' : 'New Grad'}</h2>
+            <ul class="job-rows">{rest.filter((j) => j.status === 'Open').map((j) => <JobRow job={j} />)}</ul>
+            {closed.length > 0 && <details open={closed.length === rest.length}><summary>历史记录（{closed.length}）</summary><ul class="job-rows">{closed.map((j) => <JobRow job={j} />)}</ul></details>}
+          </section>
+        );
+      })}
+    </Fragment>
+  )}
+
+  {tab === 'resources' && (
+    <Fragment>
+      <div class="actions">
+        {company.site && <a class="button ext" href={company.site} target="_blank" rel="noopener noreferrer">官方网站</a>}
+        {company.docs && <a class="button ext" href={company.docs} target="_blank" rel="noopener noreferrer">产品文档</a>}
+        {company.blog && <a class="button ext" href={company.blog} target="_blank" rel="noopener noreferrer">工程博客</a>}
+      </div>
+      {(['intro', 'advanced', 'deep'] as const).map((tier) => {
+        const all = own.filter((r) => tierOf(r) === tier);
+        const shown = all.filter((r) => picked.includes(r));
+        const more = all.filter((r) => !picked.includes(r));
+        return all.length > 0 && (
+          <section>
+            <h2 id={tier}>{tierLabel[tier]}</h2>
+            <ul class="rows">{shown.filter((r) => r.type !== 'video').map((r) => <ResourceItem resource={r} />)}</ul>
+            {shown.some((r) => r.type === 'video') && <ul class="videos">{shown.filter((r) => r.type === 'video').map((r) => <VideoCard resource={r} />)}</ul>}
+            {more.length > 0 && <details><summary>更多（{more.length}）</summary><ul class="rows">{more.map((r) => <ResourceItem resource={r} />)}</ul></details>}
+          </section>
+        );
+      })}
+      {productPicks.map(({ p, items }: { p: (typeof deep)[number]; items: Resource[] }) => (
+        <section>
+          <h2><a href={`/products/${p.slug}/resources`}>{p.name}</a></h2>
+          <ul class="rows">{items.map((r) => <ResourceItem resource={r} />)}</ul>
+        </section>
+      ))}
+      {profile.sources.length > 0 && (
+        <details open={own.length === 0 && deep.length === 0}>
+          <summary>研究引用的来源（{profile.sources.length}）</summary>
+          <ul class="rows compact">{profile.sources.map((s) => <li><a class="ext" href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span class="muted small">{new URL(s.url).hostname.replace(/^www\./, '')}</span></li>)}</ul>
+        </details>
+      )}
+    </Fragment>
+  )}
+
+  <details class="source-notes">
+    <summary>来源与说明</summary>
+    {profile.researched && <p>公司研究日期：{profile.researched}。岗位数据只统计我收集到的岗位。</p>}
+    <p><a href={`${base}/report`}>完整研究报告</a> · <a class="ext" href={GITHUB + company.report} target="_blank" rel="noopener noreferrer">仓库原文</a></p>
+  </details>
+</Base>

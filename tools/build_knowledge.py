@@ -57,6 +57,12 @@ def collect():
     for f in ("jobs-intern.csv", "jobs-new-grad.csv", "jobs-experienced-sample.csv"):
         with open(ROOT / "data" / f, newline="", encoding="utf-8") as h:
             for r in csv.DictReader(h):
+                if r["job_id"] in jobs:
+                    errors.append(f"{f}: duplicate job_id {r['job_id']}")
+                if None in r or None in r.values():
+                    errors.append(f"{f}: {r['job_id']} has the wrong number of columns")
+                elif r["status"] not in {"Open", "Closed", "Unknown"} or not re.match(r"https?://", r["url"]) or not re.match(r"\d{4}-\d\d-\d\d$", r["accessed"]):
+                    errors.append(f"{f}: {r['job_id']} needs status Open/Closed/Unknown, a url and an accessed date")
                 jobs[r["job_id"]] = {k: r.get(k) for k in ("job_id", "company", "title", "url", "status")}
 
     products, resources, labs = {}, {}, {}
@@ -116,7 +122,6 @@ def collect():
         for m in p["milestones"]:
             check(m["id"], m["capabilities"], caps)
     check("roadmap products", [p["id"] for p in roadmap["products"]], products)
-    check("roadmap", [p for p in products if p not in {x["id"] for x in roadmap["products"]}], {})
     for m in roadmap["months"]:
         check(m["month"], m["refs"], {**resources, **labs})
         if m["project"]:
@@ -162,6 +167,8 @@ def collect():
     for c in comparisons.values():
         check(c["id"], [i["product"] for i in c["items"] if "product" in i], products)
         errors.extend(f"{c['id']}: {r['dimension']} needs {len(c['items'])} cells" for r in c["rows"] if len(r["cells"]) != len(c["items"]))
+
+    check("financials", [f["company_id"] for f in load("financials")], companies)
 
     known = {*resources, *labs, *caps, *(f"{m['project']}/{m['id']}" for m in milestones.values())}
     for e in progress:

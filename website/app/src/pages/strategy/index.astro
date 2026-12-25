@@ -1,0 +1,67 @@
+---
+/** A short first-person version of the Career Thesis (knowledge/strategy.yaml). Evidence stays in the reports. */
+import Base from '../../layouts/Base.astro';
+import { parse } from 'yaml';
+import { GITHUB, publish, readRepo } from '../../lib/data';
+import { researchPages } from '../../lib/markdown';
+
+const s = parse(readRepo('knowledge/strategy.yaml'));
+const hidden = new Set(publish().strategy_hidden);
+const show = (id: string) => !hidden.has(id);
+const thesis = researchPages.some((p) => p.slug === 'career-thesis');
+const toc = [
+  { id: 'me', label: '我的起点' }, { id: 'market', label: '市场' }, { id: 'roles', label: '目标岗位' },
+  { id: 'gaps', label: '我要练什么' }, { id: 'next', label: '接下来' }, { id: 'open', label: '想请教的问题' },
+].filter((t) => show(t.id === 'me' ? 'background' : t.id));
+---
+<Base title="Strategy" section="strategy" toc={toc}>
+  <p class="eyebrow">Career Strategy</p>
+  <h1 class="position">{s.position}</h1>
+  <p class="summary">{s.summary}</p>
+  <ol class="chain">{toc.filter((t) => t.id !== 'open').map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+
+  {show('background') && <section id="me">
+    <h2>我的起点</h2>
+    <p>{s.background.lead}{s.background.interest}</p>
+    <ul class="cards two">{s.background.points.map((x: any) => (
+      <li class="card"><h3>{x.url ? <a class="ext" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> : x.title}</h3><p class="muted">{x.text}</p></li>
+    ))}</ul>
+  </section>}
+
+  <section id="market">
+    <h2>我看到的市场</h2>
+    {s.market.map((m: any) => (
+      <Fragment>
+        <h3>{m.claim}</h3>
+        <p>{m.facts} {m.sources?.map((x: any) => <Fragment><a class="ext small" href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>{' '}</Fragment>)}</p>
+      </Fragment>
+    ))}
+  </section>
+
+  <section id="roles">
+    <h2>目标岗位</h2>
+    <div class="table-wrap"><table><tbody>{s.roles.map((r: any) => <tr><th>{r.stage}</th><td><strong>{r.names}</strong><br /><span class="muted">看重{r.look}</span></td></tr>)}</tbody></table></div>
+    <p class="muted small">{s.roles_note}</p>
+  </section>
+
+  <section id="gaps">
+    <h2>我要练什么</h2>
+    <ul class="rows">{s.abilities.map((a: any) => <li><a href={a.url}><strong>{a.name}</strong></a><br /><span class="muted">{a.why}</span></li>)}</ul>
+  </section>
+
+  <section id="next">
+    <h2>接下来</h2>
+    <ul>{s.next.map((n: string) => <li>{n}</li>)}</ul>
+  </section>
+
+  {show('open') && <section id="open">
+    <h2>想请教的问题</h2>
+    <ol>{s.open.map((q: string) => <li>{q}</li>)}</ol>
+  </section>}
+
+  <div class="actions next">
+    {thesis && <a class="button" href="/research/career-thesis">完整 Career Thesis</a>}
+    <a class="button" href="/research">研究报告</a>
+    {thesis && <a class="button ext" href={GITHUB + 'CAREER-THESIS.md'} target="_blank" rel="noopener noreferrer">仓库原文</a>}
+  </div>
+</Base>

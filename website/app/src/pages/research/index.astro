@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchList from '../../components/ResearchList.astro';
+---
+<Base title="研究报告" section="strategy" crumbs={[{ label: 'Strategy', href: '/strategy' }, { label: '研究报告' }]}>
+  <h1>研究报告</h1>
+  <p class="muted">结论先看 <a href="/strategy">Strategy</a>。这里是支撑它的完整文档。</p>
+  <ResearchList />
+</Base>

@@ -1,0 +1,5 @@
+---
+interface Props { id: string; name: string }
+const { id, name } = Astro.props;
+---
+<button type="button" class="star" data-star={id} aria-pressed="false" aria-label={`标为正在学：${name}`} title="标为正在学">☆</button>

@@ -17,6 +17,40 @@
 | 核对代表 JD | [复核记录](research/sources/representative-jds-2026-12-24.md) |
 | 查宏观数字的来源 | `data/cycle-intelligence/source_manifest.csv` |
 
+## 更新内容（网站随内容自动生成）
+
+架构只有三层：仓库里的内容（Markdown、CSV、YAML）→ `tools/build_knowledge.py` 生成 `knowledge/index.json` → `website/app/` 在构建时读取。没有数据库，内容只改一处，不在前端代码里写内容。
+
+改完一律运行：
+
+```bash
+sh tools/verify.sh          # 重新生成、检查引用和链接、构建网站（需要 Python + PyYAML、Node 22.12+）
+sh tools/verify.sh --e2e    # 再跑浏览器测试，改了页面或脚本时用
+```
+
+| 要改什么 | 改哪里 | 要点 |
+|---|---|---|
+| 新增公司 | `knowledge/companies.yaml` 加一行，写 `research/companies/<slug>.md` | 报告照现有公司的四节结构写：要有“怎么赚钱”“谁用，谁付费”“壁垒”“竞争”，测试会查。`industry` 用现有值；`aliases` 是报告里会提到的别名 |
+| 公司官网、文档、博客、财务图 | `companies.yaml` 的 `site` `docs` `blog`；`knowledge/financials.yaml` | 财务数字与报告第 1 节一致，两处一起改 |
+| 公司图标 | `website/app/public/assets/logos/` 和其中的 `sources.json` | 不放也行，显示首字母 |
+| 新增深度产品 | 复制 `products/_template/`，约定见 [products/](products/README.md) | ID 不与现有重复；`aliases` 写简称。不需要写进 `roadmap.yaml` |
+| 业务线和简要产品 | `knowledge/segments.yaml`、`teams.yaml` | 有团队表的公司（如 Amazon），新岗位要归入某个团队 |
+| 新增岗位 | `python3 tools/add_job.py level=intern company=... title=... url=...` | 下架就把 CSV 里的 `status` 改为 `Closed`。`role` 沿用现有取值。不要为增量更新重跑快照脚本 |
+| 学习资源、分类、快捷入口 | `knowledge/library.yaml` | 删掉一行即删除。`id` 不改（浏览器标记按它记录）。已有资料用 `ref` 引用 |
+| 学习计划 | `knowledge/learning-plan.yaml` | `current` 是默认的“继续学习”，`focus` 是分类的当前重点 |
+| 学习进度 | `knowledge/progress.yaml`（本人填）和浏览器 localStorage | agent 不代填 |
+| Strategy | `CAREER-THESIS.md` 和简版 `knowledge/strategy.yaml` | 两处一起改；简版里的百分比必须能在 Thesis 找到 |
+
+新增一个研究长文页面是唯一常见的要改代码的情况：在 `website/app/src/lib/markdown.ts` 的 `RESEARCH` 加一行。
+
+公司与产品研究：先读同类的一篇现有报告，照它的结构和来源写法写，再运行校验。招聘页和链接会过期，写明查看日期。
+
+CI（`.github/workflows/check.yml`）在 PR 和 main 上运行 `verify.sh --ci --e2e`，不部署。以后自动部署时，在它后面加一个只在 main 上运行、发布 `website/app/dist/` 的 job（现在用本机脚本发布，见下节）。
+
+## 部署
+
+`sh tools/deploy.sh` 发布，`sh tools/deploy.sh rollback` 回滚。网络、Cloudflare 设置和公开范围见 [deploy/README.md](deploy/README.md)。不要让任何东西监听服务器的 443；服务器地址不写进仓库。个人文档是否上网站由 `knowledge/publish.yaml` 决定，agent 不得自行放开。
+
 ## 规则
 
 - 正文用中文，技术术语保留英文。区分事实、第三方、自述与推断；没有来源写 `Unknown`。
@@ -25,10 +59,11 @@
 - `research/archive/` 是历史快照，不更新、不当作现行建议引用。
 - 不修改这两份事前冻结的文件：[决策日志](research/career-strategy/2026-12-24-us-masters-decision-journal.md)、[评审标准](research/market-trends/cycle-intelligence-benchmark.md)。
 - `knowledge/progress.yaml` 只由本人填写；agent 不得把任何 Lab 或能力标为本人已掌握。
+- `docs/` 里的统计数字描述 2026-12-24 快照；之后新增的岗位只进网站，不改这些数字。
 - 带 `<!-- knowledge:... -->` 标记的表格是生成的，改 `knowledge/*.yaml` 而不是改表。
 - ID 前缀：`CO-` 公司，`PRD-` 产品，`JOB-` 岗位，`CAP-`/`SKL-` 能力与技能，`INT-` 面试记录，`PRJ-` 项目，`PROB-` 业务问题，`RES-`/`EXP-`/`LAB-` 资源、体验、实验。`docs/` 中 T1–T6 是代表岗位，M0–M5 是项目里程碑。
 
-## 检查（不联网，改动后运行）
+## 单项检查（`verify.sh` 已包含前四项）
 
 ```bash
 python3 tools/check_docs.py                 # 全仓链接、docs 中的岗位编号与统计数字、冻结文件

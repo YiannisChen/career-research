@@ -1,0 +1,52 @@
+---
+import { library } from '../lib/library';
+import '../styles/global.css';
+interface Props { title: string; section?: string; wide?: boolean; canonical?: string; description?: string; toc?: { id: string; label: string }[]; crumbs?: { label: string; href?: string }[] }
+const { title, section, wide, canonical, description, toc = [], crumbs = [] } = Astro.props;
+const url = new URL(canonical ?? Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Jobs'], ['learning', 'Learning']];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title} · Career Research</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="data:," />
+  <script is:inline>const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body data-plan={section === 'learning' ? JSON.stringify(library().plan.current) : undefined}>
+  <header class="topbar">
+    <a class="brand" href="/learning">Career Research</a>
+    <nav aria-label="主导航">{nav.map(([id, label]) => <a href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="right">
+      <a class="secondary" href="/strategy" aria-current={section === 'strategy' ? 'page' : undefined}>Strategy</a>
+      <button type="button" data-theme-toggle aria-label="切换深浅主题">◐</button>
+    </div>
+  </header>
+  <div class:list={['shell', { wide }]}>
+    <slot name="side" />
+    <main>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="面包屑">
+          {crumbs.map((c) => c.href ? <a href={c.href} data-back>{c.label}</a> : <span aria-current="page">{c.label}</span>)}
+        </nav>
+      )}
+      {toc.length > 0 && (
+        <select class="toc-select" data-toc-select aria-label="本页目录">
+          <option value="">本页目录</option>
+          {toc.map((t) => <option value={t.id}>{t.label}</option>)}
+        </select>
+      )}
+      <slot />
+    </main>
+    {toc.length > 0 && <nav class="toc" aria-label="本页目录"><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
+  </div>
+  <dialog class="lightbox" aria-label="放大查看"><button type="button" data-close>关闭 ✕</button><div></div></dialog>
+  <dialog class="drawer" aria-label="职位预览"><div class="drawer-bar"><a class="ext small" target="_blank" rel="noopener" data-full>单独打开</a><button type="button" data-close>关闭 ✕</button></div><div class="drawer-body"></div></dialog>
+  <script>import '../scripts/site'; import '../scripts/list'; import '../scripts/learning';</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+import { library } from '../lib/library';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="tabs" aria-label="学习分类">
+  <a href="/learning" aria-current={!current ? 'page' : undefined}>首页</a>
+  {library().categories.map((c) => <a href={`/learning/${c.id}`} aria-current={current === c.id ? 'page' : undefined}>{c.name}</a>)}
+</nav>
