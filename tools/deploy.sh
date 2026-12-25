@@ -53,7 +53,10 @@ case "${1:-deploy}" in
     release="$(date -u +%Y%m%d-%H%M%S)-$sha"
     before=$(live)
     on "mkdir -p $base/releases/$release"
-    rsync -az --chmod=D755,F644 website/app/dist/ "$DEPLOY_HOST:$base/releases/$release/"
+    # tar over ssh: the rsync shipped with macOS lacks the options a plain upload needs
+    if ! COPYFILE_DISABLE=1 tar -C website/app/dist --no-xattrs -czf - . | on "tar -xzf - -C $base/releases/$release && chown -R root:root $base/releases/$release && chmod -R u=rwX,go=rX $base/releases/$release"; then
+      on "rm -rf -- $base/releases/$release"; echo "upload failed; the live site is unchanged"; exit 1
+    fi
     switch "$release"
     if ! smoke; then
       [ -n "$before" ] && switch "$before" && echo "switched back to $before"
