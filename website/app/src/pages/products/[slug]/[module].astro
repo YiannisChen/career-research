@@ -1,0 +1,16 @@
+---
+import Architecture from '../../../components/product/Architecture.astro';
+import Competitors from '../../../components/product/Competitors.astro';
+import Resources from '../../../components/product/Resources.astro';
+import Careers from '../../../components/product/Careers.astro';
+import { MODULAR, products } from '../../../lib/data';
+
+const MODULES = { architecture: Architecture, competitors: Competitors, resources: Resources, careers: Careers };
+export function getStaticPaths() {
+  return products().filter((p) => MODULAR.includes(p.slug)).flatMap((p) =>
+    ['architecture', 'competitors', 'resources', 'careers'].map((module) => ({ params: { slug: p.slug, module }, props: { p } })));
+}
+const { p } = Astro.props;
+const Module = MODULES[Astro.params.module as keyof typeof MODULES];
+---
+<Module product={p} />

@@ -2,22 +2,15 @@
 import type { Resource } from '../lib/types';
 import { resourceNotes, tierLabel, tierOf, typeLabel } from '../lib/labels';
 import { siteUrl, humanize } from '../lib/markdown';
-interface Props { resource: Resource; video?: boolean }
-const { resource: r, video } = Astro.props;
+interface Props { resource: Resource }
+const { resource: r } = Astro.props;
 // Non-http URLs in the knowledge layer are paths from the repository root.
 const href = r.url.startsWith('http') ? r.url : siteUrl(r.url);
 const external = href.startsWith('http');
-const youtube = video ? /(?:v=|youtu\.be\/)([\w-]{11})/.exec(r.url)?.[1] : undefined;
 const meta = [tierLabel[tierOf(r)], typeLabel[r.type], r.minutes ? `约 ${r.minutes} 分钟` : '', ...resourceNotes(r)].filter(Boolean).join(' · ');
 ---
 <li data-resource>
   <a href={href} class={external ? 'ext' : undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{humanize(r.title)}</a>
   <span class="muted small"> {meta}</span>
   {r.teaches && <div class="small">{humanize(r.teaches)}{r.why && r.why !== r.teaches && <span class="muted">。{humanize(r.why)}</span>}</div>}
-  {youtube && (
-    <span class="media-slot" data-media="youtube" data-src={youtube} data-alt={r.title}>
-      <button type="button">▶ 在本页播放</button>
-      <span class="media-caption">点击后才连接 YouTube</span>
-    </span>
-  )}
 </li>

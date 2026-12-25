@@ -1,4 +1,4 @@
-export interface Company { id: string; slug: string; name: string; report: string; products: string[]; segments: string[]; resources: string[] }
+export interface Company { id: string; slug: string; name: string; industry: string; report: string; products: string[]; segments: string[]; resources: string[] }
 export interface EntryLink { kind: string; label: string; url: string; account?: string; note?: string }
 export interface Screenshot { file?: string; url?: string; source?: string; caption: string }
 export interface Product {
@@ -44,5 +44,5 @@ export interface Index {
 export interface Job {
   job_id: string; company: string; level: 'Intern' | 'New Grad'; title: string; team: string; loc: string; cycle: string;
   status: 'Open' | 'Closed' | 'Unknown'; accessed: string; duty: string; grad: string; degree_group: string; sponsorship: string;
-  pay: string; skills_req: string; skills_pref: string; skills_resp: string; theme: string; hiring: string; url: string; product?: string;
+  pay: string; skills_req: string; skills_pref: string; skills_resp: string; theme: string; role: string; hiring: string; url: string; product?: string;
 }

@@ -1,17 +1,24 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import JobCard from '../../../components/JobCard.astro';
+import JobRow from '../../../components/JobRow.astro';
+import CompanyOverview from '../../../components/CompanyOverview.astro';
+import Logo from '../../../components/Logo.astro';
+import VideoCard from '../../../components/VideoCard.astro';
 import ResourceItem from '../../../components/ResourceItem.astro';
-import { companies, db, jobsOf, productsOf, readRepo, reportLead, segmentsOf } from '../../../lib/data';
+import { companies, db, jobsOf, MODULAR, productsOf, readRepo, reportLead, segmentsOf } from '../../../lib/data';
 import { createMarkdown, humanize, siteUrl } from '../../../lib/markdown';
 import { byStatus, picks, tierLabel, tierOf } from '../../../lib/labels';
 import { splitSections } from '../../../lib/validate';
 import type { Company, Job, Resource } from '../../../lib/types';
 
 export function getStaticPaths() {
-  return companies().flatMap((c) => ['', 'business', 'products', 'jobs', 'resources'].map((tab) => ({
-    params: { company: c.slug, tab: tab || undefined }, props: { company: c, tab },
-  })));
+  return companies().flatMap((c) => {
+    // Competitors and a separate report page exist once a company's business layout is curated.
+    const tabs = segmentsOf(c.id).length
+      ? ['', 'business', 'products', 'competitors', 'jobs', 'resources', 'report']
+      : ['', 'business', 'products', 'jobs', 'resources'];
+    return tabs.map((tab) => ({ params: { company: c.slug, tab: tab || undefined }, props: { company: c, tab } }));
+  });
 }
 const { company, tab } = Astro.props as { company: Company; tab: string };
 const { index } = db();
@@ -40,57 +47,45 @@ const groups = teams.map((t) => {
 }).filter((g) => g.own.length).sort((a, b) => a.rank - b.rank);
 const grouped = new Set(groups.flatMap((g) => g.own.map((j) => j.job_id)));
 
-const startJob = open('Intern').find((j) => teams.some((t) => t.basis === 'team' && t.jobs.includes(j.job_id) &&
-  segments.some((s) => s.slug === t.segment && s.categories.some((c) => c.slug === t.category && c.products.some((p) => p.id)))));
-
 const own = Object.values(index.resources).filter((r) => r.company_id === company.id);
 const resources: Resource[] = own.length ? own : deep.flatMap((p) => Object.values(index.resources).filter((r) => r.product_id === p.id && r.pick));
 const picked = new Set(own.length ? picks(own).map((r) => r.id) : resources.map((r) => r.id));
 const comparisons = Object.values(index.comparisons);
-const titles: Record<string, string> = { '': 'Overview', business: 'Business', products: 'Products', jobs: 'Jobs', resources: 'Resources' };
+const titles: Record<string, string> = { '': 'Overview', business: 'Business', products: 'Products', ...(segments.length ? { competitors: 'Competitors' } : {}), jobs: 'Jobs', resources: 'Resources' };
+const current = tab === 'report' ? '研究报告' : titles[tab];
 ---
-<Base title={tab ? `${company.name} · ${titles[tab]}` : company.name} section="companies" wide description={lead}>
-  <p class="small"><a href="/companies" data-back>← Companies</a></p>
-  <h1>{company.name}</h1>
-  <p class="muted">{lead}</p>
+<Base title={tab ? `${company.name} · ${current}` : company.name} section="companies" wide description={lead}
+  crumbs={[{ label: 'Companies', href: '/companies' }, ...(tab ? [{ label: company.name, href: base }, { label: current }] : [{ label: company.name }])]}>
+  <header class="page-head">
+    <Logo slug={company.slug} name={company.name} size={56} />
+    <div><h1>{company.name} <span class="tag">{company.industry}</span></h1><p>{lead}</p></div>
+  </header>
   <nav class="tabs" aria-label="公司页标签">
     {Object.entries(titles).map(([id, label]) => <a href={id ? `${base}/${id}` : base} aria-current={id === tab ? 'page' : undefined}>{label}</a>)}
   </nav>
 
-  {tab === '' && segments.length > 0 && (
-    <Fragment>
-      <div set:html={md.render(headline)} />
-      <h2 id="layout">业务布局</h2>
-      <ul class="cards four">
-        {segments.map((s) => {
-          const items = s.categories.flatMap((c) => c.products);
+  {tab === '' && segments.length > 0 && <CompanyOverview company={company} headline={md.render(headline)} />}
+
+  {tab === 'report' && body.map((s) => <div set:html={md.render(`## ${s.title}\n\n${s.body}`)} />)}
+  {tab === 'report' && <p class="small">报告里的岗位样本见 <a href={`${base}/jobs`}>Jobs</a>。</p>}
+
+  {tab === 'competitors' && segments.map((s) => (
+    <section id={s.slug}>
+      <h2>{s.name}</h2>
+      <p>整体对手：{s.competitors.map((c) => <Fragment><span class="tag">{c}</span> </Fragment>)}</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>类别</th><th>Amazon 产品</th><th>主要竞品</th></tr></thead>
+        <tbody>{s.categories.flatMap((c) => c.products.map((p) => {
+          const page = p.id ? index.products[p.id] : undefined;
           return (
-            <li class="card">
-              <h3><a href={`${base}/business#${s.slug}`}>{s.name}</a></h3>
-              <p>{s.revenue_model}</p>
-              {s.figures[0] && <p class="muted small">{s.figures[0].text}</p>}
-              <p class="small">{[...items.filter((p) => p.id), ...items.filter((p) => !p.id)].slice(0, 4).map((p, i) => (
-                <Fragment>{i > 0 && ' · '}{p.id ? <a href={`/products/${p.slug}`}><strong>{p.name}</strong></a> : <a href={`/products/${p.slug}`}>{p.name}</a>}</Fragment>
-              ))}</p>
-            </li>
+            <tr><td>{c.name}</td><td><a href={`/products/${p.slug}`}>{p.name}</a></td>
+              <td>{p.competitors?.join('、') ?? (page ? <a href={`/products/${p.slug}/competitors`}>见竞品分析 →</a> : '还没整理')}</td></tr>
           );
-        })}
-      </ul>
-      <h2 id="moat">护城河</h2>
-      <ul>{segments.map((s) => <li><strong>{s.name}</strong>：{s.moat}</li>)}</ul>
-      <h2 id="start">从这里开始</h2>
-      <ul>
-        {deep.map((p) => <li><a href={`/products/${p.slug}`}>{p.name}</a><span class="muted small"> {p.summary}</span></li>)}
-        {startJob && <li><a href={`/jobs/${startJob.job_id}`}>{startJob.title}</a><span class="muted small"> 实习岗位</span></li>}
-      </ul>
-      <p><a href={`${base}/jobs`}>开放实习 {open('Intern').length} · 开放 New Grad {open('New Grad').length}</a></p>
-      <details>
-        <summary>完整研究报告</summary>
-        {body.map((s) => <div set:html={md.render(`## ${s.title}\n\n${s.body}`)} />)}
-        <p class="small">报告里的岗位样本见 <a href={`${base}/jobs`}>Jobs</a>。</p>
-      </details>
-    </Fragment>
-  )}
+        }))}</tbody>
+      </table></div>
+      <div class="actions">{comparisons.filter((x) => s.categories.some((c) => c.products.some((p) => p.id && index.products[p.id].page === x.source_page))).map((x) => <a class="button" href={`/compare/${x.slug}`}>对比表：{x.title} →</a>)}</div>
+    </section>
+  ))}
 
   {tab === '' && segments.length === 0 && (
     <Fragment>
@@ -163,8 +158,8 @@ const titles: Record<string, string> = { '': 'Overview', business: 'Business', p
         <section>
           <h2>{g.name}</h2>
           <p class="muted small">{g.where} · 实习 {g.own.filter((j) => j.level === 'Intern').length} / New Grad {g.own.filter((j) => j.level === 'New Grad').length}（含已关闭）</p>
-          <ul class="cards">{g.own.filter((j) => j.status === 'Open').map((j) => <JobCard job={j} />)}</ul>
-          {g.own.some((j) => j.status !== 'Open') && <details><summary>已关闭或状态未知（{g.own.filter((j) => j.status !== 'Open').length}）</summary><ul class="cards">{g.own.filter((j) => j.status !== 'Open').map((j) => <JobCard job={j} />)}</ul></details>}
+          <ul class="job-rows">{g.own.filter((j) => j.status === 'Open').map((j) => <JobRow job={j} />)}</ul>
+          {g.own.some((j) => j.status !== 'Open') && <details><summary>已关闭或状态未知（{g.own.filter((j) => j.status !== 'Open').length}）</summary><ul class="job-rows">{g.own.filter((j) => j.status !== 'Open').map((j) => <JobRow job={j} />)}</ul></details>}
         </section>
       ))}
       {(['Intern', 'New Grad'] as const).map((level) => {
@@ -173,8 +168,8 @@ const titles: Record<string, string> = { '': 'Overview', business: 'Business', p
         return rest.length > 0 && (
           <section>
             <h2>{level === 'Intern' ? '实习' : 'New Grad'}</h2>
-            <ul class="cards">{rest.filter((j) => j.status === 'Open').map((j) => <JobCard job={j} />)}</ul>
-            {closed.length > 0 && <details><summary>已关闭或状态未知（{closed.length}）</summary><ul class="cards">{closed.map((j) => <JobCard job={j} />)}</ul></details>}
+            <ul class="job-rows">{rest.filter((j) => j.status === 'Open').map((j) => <JobRow job={j} />)}</ul>
+            {closed.length > 0 && <details><summary>已关闭或状态未知（{closed.length}）</summary><ul class="job-rows">{closed.map((j) => <JobRow job={j} />)}</ul></details>}
           </section>
         );
       })}
@@ -190,12 +185,13 @@ const titles: Record<string, string> = { '': 'Overview', business: 'Business', p
         return all.length > 0 && (
           <section>
             <h2 id={tier}>{tierLabel[tier]}</h2>
-            <ul class="rows">{all.filter((r) => picked.has(r.id)).map((r) => <ResourceItem resource={r} video={r.type === 'video'} />)}</ul>
-            {more.length > 0 && <details><summary>更多（{more.length}）</summary><ul class="rows">{more.map((r) => <ResourceItem resource={r} video={r.type === 'video'} />)}</ul></details>}
+            <ul class="rows">{all.filter((r) => picked.has(r.id) && r.type !== 'video').map((r) => <ResourceItem resource={r} />)}</ul>
+            {all.some((r) => picked.has(r.id) && r.type === 'video') && <ul class="videos">{all.filter((r) => picked.has(r.id) && r.type === 'video').map((r) => <VideoCard resource={r} />)}</ul>}
+            {more.length > 0 && <details><summary>更多（{more.length}）</summary><ul class="rows">{more.map((r) => <ResourceItem resource={r} />)}</ul></details>}
           </section>
         );
       })}
-      {deep.length > 0 && <p>产品资料见：{deep.map((p, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${p.slug}#learn`}>{p.name}</a></Fragment>)}</p>}
+      {deep.length > 0 && <p>产品资料见：{deep.map((p, i) => <Fragment>{i > 0 && '、'}<a href={MODULAR.includes(p.slug) ? `/products/${p.slug}/resources` : `/products/${p.slug}#learn`}>{p.name}</a></Fragment>)}</p>}
     </Fragment>
   )}
 

@@ -15,3 +15,12 @@
 | [IMPLEMENTATION-PROMPT.md](IMPLEMENTATION-PROMPT.md) | 交给独立 Claude Code 开发 session 的提示词 |
 
 研究结论仍以 [docs/](../docs/00-mentor-summary.md) 为准，网站只读取它们，不另写一份。
+
+## 2026-12-24 改版（参考页）
+
+按本人 review 后的要求改版，先做 Companies、Amazon、AgentCore、Aurora DSQL、Jobs 五组参考页，看过后再铺到其余页面。与上面设计文档不同处以这里为准：
+
+- 产品页拆成独立 URL 的模块：Overview、`/architecture`、`/competitors`、`/resources`、`/lab`、`/careers`（`src/lib/data.ts` 的 `MODULAR` 列出已启用的产品）。
+- Amazon 增加 Competitors 标签，完整研究报告移到 `/companies/amazon/report`。
+- 公司目录支持搜索、行业筛选、卡片与列表视图；行业分类在 `knowledge/companies.yaml` 的 `industry`，财务图表数据在 `knowledge/financials.yaml`。
+- 公司图标来自 [simple-icons](https://simpleicons.org/) 和各公司官网 favicon（来源见 `app/public/assets/logos/sources.json`），视频缩略图来自 YouTube。图标与商标归各公司所有。

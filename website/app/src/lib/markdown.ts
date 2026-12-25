@@ -93,15 +93,13 @@ export function mermaid(source: string): string {
   // The library links a web font; drop it so pages make no third-party requests.
   const svg = renderMermaidSVG(source, { bg: 'var(--page)', fg: 'var(--ink)', transparent: true })
     .replace(/@import url\([^)]*\);/g, '');
-  // Never shrink below 80% of natural size; wider diagrams scroll instead.
-  const width = Number(/<svg[^>]*\bwidth="([\d.]+)"/.exec(svg)?.[1] ?? 0);
-  return `<figure class="diagram" tabindex="0" title="点击放大或缩小">${svg.replace('<svg ', `<svg data-fit="${Math.round(width * 0.8)}" `).replace(/style="/, `style="min-width:${Math.round(width * 0.8)}px;`)}</figure><p class="muted small diagram-hint">点击图片放大。</p>`;
+  return `<figure class="diagram zoomable" tabindex="0" role="button" aria-label="放大架构图">${svg}<figcaption>点击放大</figcaption></figure>`;
 }
 
 export function media(src: string, alt: string): string {
   if (/\.gif($|\?)/i.test(src))
     return `<span class="media-slot" data-media="gif" data-src="${esc(src)}" data-alt="${esc(alt)}"><button type="button">▶ 播放录屏</button><span class="media-caption">${esc(alt)}</span></span>`;
-  return `<a class="shot" href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="1600" height="900"></a>`;
+  return `<a class="shot zoomable" href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="1600" height="900"></a>`;
 }
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');

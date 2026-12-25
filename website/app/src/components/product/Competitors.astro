@@ -1,0 +1,22 @@
+---
+import Shell from './Shell.astro';
+import { productContext } from '../../lib/product';
+import { humanize } from '../../lib/markdown';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+---
+<Shell product={p} module="competitors">
+  {x.comparisons.map((c) => (
+    <section id="table">
+      <h2>{c.title}：并排比较</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th>{c.items.map((i) => <th>{i.product ? <a href={`/products/${x.index.products[i.product].slug}`}>{i.name}</a> : i.name}</th>)}</tr></thead>
+        <tbody>{c.rows.map((r) => <tr><th>{r.dimension}</th>{r.cells.map((cell) => <td>{humanize(cell)}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="small"><a href={`/compare/${c.slug}`}>单独打开这张表</a></p>
+    </section>
+  ))}
+  <section id="analysis"><h2>{x.title(7)}</h2><div set:html={x.html(7)} /></section>
+</Shell>

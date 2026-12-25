@@ -70,3 +70,14 @@ export function placement(productId: string) {
 }
 
 export const reportLead = (file: string): string => /^>\s*(.+)$/m.exec(readRepo(file))?.[1] ?? '';
+
+export interface Financials {
+  company_id: string; period: string; source: string; checked: string; revenue: number; revenue_growth: number;
+  operating_income: number; capex_note?: string; note?: string;
+  lines: { name: string; segment: string; revenue: number; growth: number; operating_income?: number }[];
+}
+export const financialsOf = (companyId: string): Financials | undefined =>
+  (parseYaml(readRepo('knowledge/financials.yaml')) as Financials[]).find((f) => f.company_id === companyId);
+
+/** Products with the redesigned multi-page layout. The rest keep one page until it is approved. */
+export const MODULAR = ['aws-bedrock-agentcore', 'amazon-aurora-dsql'];

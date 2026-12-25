@@ -1,0 +1,65 @@
+---
+import Shell from './Shell.astro';
+import { productContext } from '../../lib/product';
+import { media } from '../../lib/markdown';
+import type { Product } from '../../lib/types';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const x = productContext(p);
+const [features, featuresMore] = x.md.split(x.chapter(1).body, 'table');
+const [value, valueMore] = x.md.split(x.chapter(2).body, 'table');
+
+const quick = x.named('快速体验')?.body.split(/\n\s*\n/) ?? [];
+const route = quick.find((b) => b.startsWith('**30 分钟顺序**'));
+const opening = quick[0] && !/^[*\-|]/.test(quick[0]) ? quick[0] : '';
+const rest = quick.filter((b) => b !== route && b !== opening).join('\n\n');
+const shot = p.screenshots?.[0];
+const shotSrc = shot?.file ? `/media/${p.slug}/${shot.file}` : shot?.url;
+
+// The three ways in that matter most: try it, read it, build with it.
+// A real playground leads; a click-through walkthrough never outranks the documentation.
+const main = ['playground', 'docs', 'walkthrough', 'demo', 'official'].flatMap((kind) => x.links.find((l) => l.kind === kind) ?? []).slice(0, 3);
+const others = x.links.filter((l) => !main.includes(l));
+const noLiveDemo = !x.links.some((l) => l.kind === 'playground' || l.kind === 'demo');
+const video = x.videos[0];
+---
+<Shell product={p} module="">
+  <div set:html={x.md.render(x.lead)} />
+
+  <section id="try">
+    <h2>快速体验</h2>
+    <div class="actions">
+      {main.map((l, i) => <a class:list={['button', 'ext', { primary: i === 0 }]} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+      {x.lab && <a class="button" href={`/products/${p.slug}/lab`}>本地 Lab · {x.lab.hours} 小时{x.lab.cost === 'free' ? ' · 免费' : ''}</a>}
+      {video && <a class="button" href={`/products/${p.slug}/resources#videos`}>视频 {x.videos.length} 个</a>}
+    </div>
+    {opening && <div class="muted small" set:html={x.md.render(opening)} />}
+    <p class="small">{others.map((l, i) => <Fragment>{i > 0 && ' · '}<a class="ext" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></Fragment>)}</p>
+    <details>
+      <summary>入口说明{noLiveDemo ? '（没有免账号的 live demo）' : ''}</summary>
+      <ul class="small">{x.links.filter((l) => l.note).map((l) => <li>{l.label}：{l.note}</li>)}</ul>
+    </details>
+    {shot && shotSrc && <figure><div set:html={media(shotSrc, shot.caption)} /><figcaption class="muted small">{shot.caption}{shot.source && <Fragment> · <a class="ext" href={shot.source} target="_blank" rel="noopener noreferrer">来源</a></Fragment>}</figcaption></figure>}
+    {route && <div set:html={x.md.render(route)} />}
+    {rest && <details><summary>更多截图与说明</summary><div set:html={x.md.render(rest)} /></details>}
+  </section>
+
+  <section id="what">
+    <h2>能做什么</h2>
+    <div set:html={features} />
+    {featuresMore.trim() && <details><summary>更多说明与近期变化</summary><div set:html={featuresMore} /></details>}
+  </section>
+
+  <section id="value">
+    <h2>给谁用，解决什么</h2>
+    <div set:html={value} />
+    {valueMore.trim() && <details><summary>客户案例与商业价值</summary><div set:html={valueMore} /></details>}
+  </section>
+
+  <details id="pricing"><summary>{x.title(6)}</summary><div set:html={x.html(6)} /></details>
+
+  <div class="cards two next">
+    <a class="card" href={`/products/${p.slug}/architecture`}><strong>怎么实现的 →</strong><p class="muted">架构图、使用流程和工程取舍</p></a>
+    <a class="card" href={`/products/${p.slug}/resources`}><strong>怎么学 →</strong><p class="muted">{x.primary.length} 条首选资料和 {x.videos.length} 个视频</p></a>
+  </div>
+</Shell>

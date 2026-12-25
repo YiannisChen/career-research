@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductNav from './ProductNav.astro';
-import JobCard from './JobCard.astro';
+import JobRow from './JobRow.astro';
 import ResourceItem from './ResourceItem.astro';
 import Entries from './Entries.astro';
+import VideoCard from './VideoCard.astro';
 import { db, frontMatter, GITHUB, placement, readRepo, roadmapTier } from '../lib/data';
 import { createMarkdown, media } from '../lib/markdown';
 import { picks, tierLabel, tierOf } from '../lib/labels';
@@ -110,7 +111,7 @@ const toc = [
   <h3>首选资料</h3>
   <ol class="rows" data-picks>{primary.map((r) => <ResourceItem resource={r} />)}</ol>
   {videos.length > 0
-    ? <Fragment><h3>视频</h3><ul class="rows">{videos.map((r) => <ResourceItem resource={r} video />)}</ul></Fragment>
+    ? <Fragment><h3>视频</h3><ul class="videos">{videos.map((r) => <VideoCard resource={r} />)}</ul></Fragment>
     : <p class="muted small">还没有整理视频。</p>}
   <h3>Hands-on Lab</h3>
   {lab
@@ -130,7 +131,7 @@ const toc = [
   {related.length === 0 ? <p>没有相关岗位记录。</p> : (
     <Fragment>
       {!related.some((r) => r.relation.kind === 'named') && <p class="muted">没有发现点名 {p.name} 的实习或应届岗位。</p>}
-      <ul class="cards">{related.map((r) => <JobCard job={r.job} relation={r.relation} />)}</ul>
+      <ul class="job-rows">{related.map((r) => <JobRow job={r.job} relation={r.relation} />)}</ul>
     </Fragment>
   )}
 

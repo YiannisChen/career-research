@@ -1,13 +1,13 @@
 ---
-import { products } from '../lib/data';
+import Logo from './Logo.astro';
+import { db, products } from '../lib/data';
 interface Props { current: string }
 const groups = Map.groupBy(products(), (p) => p.company);
 ---
 <nav class="sidenav" slot="side" aria-label="产品">
-  <p><a href="/products" data-back>← Products</a></p>
   {[...groups].map(([company, items]) => (
     <Fragment>
-      <p class="muted">{company}</p>
+      <p class="muted"><Logo slug={db().index.companies[items[0].company_id].slug} name={company} size={18} />{company}</p>
       <ul>{items.map((p) => <li><a href={`/products/${p.slug}`} aria-current={p.slug === Astro.props.current ? 'page' : undefined}>{p.name}</a></li>)}</ul>
     </Fragment>
   ))}

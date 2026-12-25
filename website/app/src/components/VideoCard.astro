@@ -1,0 +1,21 @@
+---
+import type { Resource } from '../lib/types';
+import { videos } from '../lib/brand';
+import { resourceNotes } from '../lib/labels';
+import { humanize } from '../lib/markdown';
+interface Props { resource: Resource }
+const { resource: r } = Astro.props;
+const id = /(?:v=|youtu\.be\/)([\w-]{11})/.exec(r.url)?.[1];
+const info = id ? videos()[id] : undefined;
+const length = info?.seconds ? `${Math.round(info.seconds / 60)} 分钟` : r.minutes ? `约 ${r.minutes} 分钟` : '';
+---
+<li class="video" data-resource>
+  {id && (
+    <span class="frame" data-media="youtube" data-src={id} data-alt={r.title}>
+      {info?.thumb && <img src={`/assets/thumbs/${info.thumb}`} alt="" loading="lazy" width="320" height="180" />}
+      <button type="button" aria-label={`播放：${r.title}`}><span>▶</span></button>
+    </span>
+  )}
+  <h3><a class="ext" href={r.url} target="_blank" rel="noopener noreferrer">{humanize(r.title)}</a></h3>
+  <div class="muted small">{[info?.publisher, length, ...resourceNotes(r)].filter(Boolean).join(' · ')}</div>
+</li>

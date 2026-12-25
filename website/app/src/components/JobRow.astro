@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import type { Job } from '../lib/types';
+import { known, levelLabel, teamName } from '../lib/labels';
+import { companyByName } from '../lib/data';
+import { humanize } from '../lib/markdown';
+interface Props { job: Job; relation?: { label: string; note?: string }; [key: `data-${string}`]: string | undefined }
+const { job, relation, ...data } = Astro.props;
+const company = companyByName(job.company);
+const places = job.loc.split(';').map((s) => s.trim()).filter(Boolean);
+const where = places.length > 3 ? `${places.slice(0, 2).join('; ')} 等 ${places.length} 地` : job.loc;
+const state = { Open: '开放中', Closed: '历史记录 · 已关闭', Unknown: '状态未知' }[job.status];
+---
+<li {...data}>
+  <Logo slug={company?.slug ?? ''} name={job.company} />
+  <div>
+    <a class="title" href={`/jobs/${job.job_id}`}>{job.title}</a>
+    <div class="meta" title={job.loc}>{[job.company, teamName(job.team) && humanize(job.team), where].filter((v) => v && known(v)).join(' · ')}</div>
+    {known(job.duty) && job.duty !== '未标注' && <div class="meta">{humanize(job.duty)}</div>}
+    {relation && <div><span class="relation">{relation.label}</span>{relation.note && <span class="meta">（{relation.note}）</span>}</div>}
+  </div>
+  <div class="side">
+    <span class="tag accent">{levelLabel[job.level]}</span>
+    <span class="meta">{known(job.cycle) ? job.cycle : '招聘季未公开'}</span>
+    <span class:list={['meta', { muted: job.status !== 'Open' }]}>{state}</span>
+  </div>
+</li>

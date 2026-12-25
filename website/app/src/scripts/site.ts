@@ -20,9 +20,22 @@ reveal();
 
 addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));
 
-const zoom = (el: Element) => el.classList.toggle('zoom');
-document.addEventListener('click', (e) => { const d = (e.target as Element).closest('.diagram'); if (d) zoom(d); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as Element).matches('.diagram')) zoom(e.target as Element); });
+// Diagrams and screenshots open in a dialog; Esc or a click closes it.
+const box = document.querySelector<HTMLDialogElement>('.lightbox')!;
+const enlarge = (el: Element) => {
+  const source = el.querySelector('svg, img')!.cloneNode(true) as HTMLElement | SVGElement;
+  source.removeAttribute('loading');
+  box.querySelector('div')!.replaceChildren(source);
+  box.showModal();
+};
+document.addEventListener('click', (e) => {
+  const el = (e.target as Element).closest('.zoomable');
+  if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  enlarge(el);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.target as Element).matches('.diagram')) enlarge(e.target as Element); });
+box.addEventListener('click', (e) => { if (e.target === box || (e.target as Element).closest('[data-close]')) box.close(); });
 
 // Third-party media is created only after a click.
 document.addEventListener('click', (event) => {
@@ -44,7 +57,8 @@ document.addEventListener('click', (event) => {
     img.onerror = () => { img.replaceWith(Object.assign(document.createElement('a'), { href: src, textContent: `图片加载失败：${alt}` })); };
     el = img;
   }
-  slot.querySelector('button')!.replaceWith(el);
+  if (slot.classList.contains('frame')) slot.replaceChildren(el);
+  else slot.querySelector('button')!.replaceWith(el);
 });
 
 // Highlight the current section in the right-hand table of contents.
@@ -72,3 +86,4 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-back]').forEach((a) =>
       history.back();
     }
   }));
+export {};
