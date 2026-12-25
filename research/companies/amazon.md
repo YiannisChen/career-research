@@ -1,12 +1,12 @@
 # Amazon / AWS
 
-调研日期 2026-12-22 ｜ CO-002 ｜ AMZN
+调研日期 2026-12-22 ｜ AMZN
 
-> 标签：[事实] 有来源，[第三方] 媒体或分析机构，[推断] 我的判断。没有链接的产品与客户描述来自岗位原文或公开产品常识，本轮未逐条核对。本页不含个人匹配度、优先级或投递建议。
+> 零售和广告带来现金流，利润主要靠 AWS。适合学分布式数据库、Serverless、Agent 平台和自研芯片。
 
-## 1. 业务结构：利润和人才需求不在同一处
+## 1. 业务布局：收入在零售，利润在 AWS
 
-2026 Q3 总营收 $201.9B，同比 12%；营业利润 $28.1B，其中 AWS 贡献 $17.8B。[事实，[公司财报](https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report)]
+2026 Q3 总营收 $201.9B，同比 12%；营业利润 $28.1B，其中 AWS 贡献 $17.8B（[公司财报](https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report)）。
 
 | 业务单元 | 怎么赚钱 | 谁用，谁付费，为什么 | 最近数据 |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 | AWS | 按算力、存储、请求和预留容量收费 | 开发者使用，企业 IT 与业务部门付费，换取弹性、可靠性和少维护 | $46.0B，+39% |
 | 设备与 Leo | 硬件、订阅、连接服务 | 家庭、偏远地区和企业网络 | 早期投入 |
 
-全年资本开支约 $220B，主要投向 AI 基础设施。[事实，同上] 这解释了为什么芯片、编译器、数据中心网络和数据库方向的岗位写得最具体。[推断]
+全年资本开支约 $220B，主要投向 AI 基础设施（同上）。所以芯片、编译器、数据中心网络和数据库方向的岗位写得最具体。
 
 ## 2. AWS 产品层拆解
 
@@ -29,15 +29,15 @@
 
 ### Aurora DSQL：值得精读的架构
 
-- 拆成查询处理器、裁决器（adjudicator）、日志、交叉分发（crossbar）和存储五个部分，各自扩展。[事实，[AWS](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components)]
-- 执行期间不加锁，提交时由裁决器检查冲突。代价是冲突高的负载需要应用重试。[事实前半句；后半句为推断]
-- 团队先用 JVM，后来把数据面和控制面都改成 Rust，原因是尾延迟和垃圾回收。[事实，[All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html)]
+- 拆成查询处理器、裁决器（adjudicator）、日志、交叉分发（crossbar）和存储五个部分，各自扩展（[AWS](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components)）。
+- 执行期间不加锁，提交时由裁决器检查冲突。代价是冲突高的负载需要应用重试。
+- 团队先用 JVM，后来把数据面和控制面都改成 Rust，原因是尾延迟和垃圾回收（[All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html)）。
 
 它展示了数据库团队真正处理的问题：把一致性检查、持久化和读取分开后，怎样证明整体仍然正确。
 
-## 3. 壁垒与规模
+## 3. 护城河与规模
 
-| 维度 | 判断 [推断] |
+| 维度 | 判断 |
 |---|---|
 | 壁垒 | 零售靠履约网络和卖家生态；AWS 靠规模、服务广度、客户数据引力和运维经验；自研芯片带来成本优势 |
 | 大公司优势 | 自有负载可以先用自己的芯片和数据库，资本开支远超创业公司 |
@@ -52,17 +52,17 @@
 | 按方向 | AWS Database、ML 与 Automated Reasoning、嵌入式、前端、安全、数据工程 | 方向确定，具体团队后定 |
 | Team-Specific | Annapurna Labs、Leo、Robotics、Twitch、AGI、Dedicated Cloud、Frontier AI & Robotics | JD 直接写明产品和技术栈 |
 
-- SDE 实习 JD 明确写出：核验 AI 生成的代码、有使用 AI 开发工具的经历、参与 on-call。[事实]
-- Annapurna 实习写明 MLIR、LLVM、ML runtime、驱动和分布式训练推理。这是样本里最靠近硬件的 SDE 实习。[事实]
-- 通用 SDE 实习的毕业窗口为 2027 年 10 月到 2029 年 9 月。[事实，2027 周期 JD]
+- SDE 实习 JD 明确写出：核验 AI 生成的代码、有使用 AI 开发工具的经历、参与 on-call。
+- Annapurna 实习写明 MLIR、LLVM、ML runtime、驱动和分布式训练推理。这是样本里最靠近硬件的 SDE 实习。
+- 通用 SDE 实习的毕业窗口为 2027 年 10 月到 2029 年 9 月（2027 周期 JD）。
 - Dedicated Cloud 需要公民身份与安全许可，和其他 SDE 岗位不能合并看待。
 
-## 5. 能力的持久性 [推断]
+## 5. 哪些能力更耐久
 
 - **更可能保持高门槛**：一致性与故障恢复；编译器和加速器性能；大规模服务的容量与 on-call 判断；多租户隔离。
 - **更容易被自动化**：常规 CRUD 服务、内部报表、测试样板、简单迁移。JD 已把核验 AI 代码写成职责，说明产出代码的速度不再稀缺，判断对错更重要。
 
-## 6. 未核实
+## 6. 还不清楚的
 
 各团队实习名额、Fall 声明专长对匹配的实际影响、Trainium 外部客户的真实迁移成本。
 

@@ -5,7 +5,7 @@
   edition: managed
   title: "AI Agents 产品页"
   url: https://www.servicenow.com/products/ai-agents.html
-  teaches: "产品叫法与自报结果"
+  teaches: "产品叫法与官方公布的结果"
   why: "先看官方怎样描述"
   access: open
   minutes: 5
@@ -91,7 +91,7 @@
   title: "AI Agent Studio 新界面（社区，含 UI 图）"
   url: https://www.servicenow.com/community/servicenow-otto-articles/reimagined-ai-agent-studio-september-2026-release/ta-p/3591309
   teaches: "当前构建界面的样子"
-  why: "PDI 打不开时看真实 UI；图片本身本页未查看"
+  why: "没有账号时看真实 UI"
   access: open
   minutes: 10
   verification: read
@@ -103,7 +103,7 @@
   title: "Agentic Evaluations（社区，含 UI 图）"
   url: https://www.servicenow.com/community/servicenow-otto-articles/deploy-ai-agents-with-confidence-using-agentic-evaluations/ta-p/3428937
   teaches: "三个指标、数据集、流程"
-  why: "Evaluation 的主要来源；图片本身本页未查看"
+  why: "Evaluation 的主要来源"
   access: open
   minutes: 15
   verification: read
@@ -127,7 +127,7 @@
   title: "AI Agent Travel Request Demo (Part 1)，ServiceNow Fast"
   url: https://www.youtube.com/watch?v=qRHL19az3Iw
   teaches: "请求加审批的 Agent 运行效果"
-  why: "ServiceNow 社区文章链接的视频；频道是否官方未核实，内容未看"
+  why: "ServiceNow 社区文章链接的视频"
   access: open
   minutes: null
   verification: title-only

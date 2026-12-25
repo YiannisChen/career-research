@@ -30,20 +30,20 @@ checked: 2026-12-24
 
 # Notion AI
 
-> 结论：Notion AI 的价值在“知识和权限本来就在这里”。同一产品里有两种权限语义：**Notion Agent 以提问者身份行动，Custom Agent 以它自己被授予的权限行动**，后者可能把触发者打不开的内容说给对方听。最值得练的工程题是：权限变了，检索索引、缓存和 Agent 多快、多完整地跟上。
+> Notion AI 在团队的页面和数据库里做问答、办事和自动化，价值在“知识和权限本来就在这里”。它有两种权限语义：**Notion Agent 以提问者身份行动，Custom Agent 以它自己被授予的权限行动**，后者可能把触发者打不开的内容说给对方听。最值得练的工程题：权限变了，检索索引、缓存和 Agent 多快、多完整地跟上。
 
-标注：**事实**有来源；**公司自报**是 Notion 或客户的宣传数字；**实测**是本仓库 Lab 跑出来的（不是 Notion）；**推断**是判断。动手部分见 [Lab](lab.md)，约 2 小时，不需要账号。
+动手部分见 [Lab](lab.md)，约 2 小时，不需要账号。它是本地概念实验，不是 Notion 本身。
 
 ## 快速体验
 
 | 入口 | 说明 |
 |---|---|
 | [产品页](https://www.notion.com/product/ai) | 功能清单；页面上是循环播放的视频和动图，没有可交互 demo |
-| 公开 live demo / playground | 无（在读过的页面里没有找到免注册环境） |
-| Notion 工作区 | 需要账号；Free 只有少量 AI 试用（见下）。本页没有注册，也没有运行 |
+| 公开 live demo / playground | 没有找到免注册环境 |
+| Notion 工作区 | 需要账号；Free 只有少量 AI 试用（见下）。本页没有实际运行过 Notion |
 | [本地 Lab](lab.md) | 免费，只用 Python 标准库，是概念实验 |
 
-以下是官方帮助页里的真实产品界面（演示数据），已在浏览器里查看过。
+以下是官方帮助页里的产品界面（演示数据）。
 
 ![工作区设置里的 AI 用量页：按成员看额度用量和上限状态](https://images.ctfassets.net/spoqsaf9291f/z76XojgFXzlG6y9jlxjsP/0bca4385d0c0ce481391de4577141c31/notion-ai-usage-tab.png?w=3840&q=55&fm=webp)
 
@@ -59,28 +59,28 @@ checked: 2026-12-24
 
 其他看界面的官方来源：
 
-| 看什么 | 来源 | 本页核对到什么程度 |
+| 看什么 | 来源 | 备注 |
 |---|---|---|
-| 创建 Custom Agent 的全过程 | [官方视频 How to build a Custom Agent](https://www.youtube.com/watch?v=ojAvnSdsc1I) | 只核对标题与发布者 |
-| 搜索范围与模型菜单 | [Enterprise Search 帮助页](https://www.notion.com/help/enterprise-search) | 读过正文；截图未能查看 |
+| 创建 Custom Agent 的全过程 | [官方视频 How to build a Custom Agent](https://www.youtube.com/watch?v=ojAvnSdsc1I) | 官方视频，内容没看过 |
+| 搜索范围与模型菜单 | [Enterprise Search 帮助页](https://www.notion.com/help/enterprise-search) | 看正文即可 |
 
-**30 分钟顺序**：读结论和第 3 节（10 分钟）→ 看 Custom Agent 视频（5 分钟，时长未核对）→ 读 [Custom Agent 权限页](https://www.notion.com/help/custom-agents-sharing-and-permissions)（5 分钟）→ 跑 Lab 的第 3、6 步（10 分钟）。
+**30 分钟顺序**：读结论和第 3 节（10 分钟）→ 看 Custom Agent 视频（5 分钟，实际时长未知）→ 读 [Custom Agent 权限页](https://www.notion.com/help/custom-agents-sharing-and-permissions)（5 分钟）→ 跑 Lab 的第 3、6 步（10 分钟）。
 
-### 免费工作区今天能试什么（可选，需要自己的账号，本页未运行）
+### 免费工作区今天能试什么（可选，需要自己的账号）
 
-这条是“真实产品体验”，和本地 Lab 分开记录。
+这是真实产品体验，和本地 Lab 分开记录。
 
 - **账号与条款**：注册 Notion 账号并接受其条款。用单独的测试工作区和合成内容，不放个人或公司资料。
 - **费用**：Free 计划 $0。[定价页](https://www.notion.com/pricing)把 AI 标为有限试用；[AI FAQ](https://www.notion.com/help/notion-ai-faqs) 写 Free 和 Plus 用户只有有限次数的赠送 AI 回复。**次数、有效期：Unknown**。
 - **试不到**（需要 Business 或 Enterprise）：[Custom Agents](https://www.notion.com/help/custom-agents)、[Enterprise Search](https://www.notion.com/help/enterprise-search)、[AI connectors](https://www.notion.com/help/notion-ai-connectors-for-slack)、[Workers](https://www.notion.com/help/understand-pricing-for-workers)。
-- **建议步骤**（约 30 分钟，未运行，界面可能不同）：
+- **建议步骤**（约 30 分钟，界面可能不同）：
   1. 建 3 个合成页面，其中一个父页面带子页面。
   2. 让 AI 回答只写在子页面里的事实，看有没有引用、点引用到哪里。
   3. 问一个任何页面都没写的问题，记录它拒答还是编造。
   4. 让它改一个页面，看审批提示和 page history。
   5. 记录用掉几次赠送额度。
 - **能得出什么**：单用户的交互观感。测不了跨用户权限和撤权（需要多个身份，且高级功能要付费）。
-- **Notion MCP**：用自己的 AI 客户端连接工作区是另一条路（[说明](https://www.notion.com/help/notion-mcp)）；客户端能访问你能访问的全部内容，只连测试工作区。Free 计划的具体限制未核实。
+- **Notion MCP**：用自己的 AI 客户端连接工作区是另一条路（[说明](https://www.notion.com/help/notion-mcp)）；客户端能访问你能访问的全部内容，只连测试工作区。Free 计划的具体限制：Unknown。
 
 ## 1. 定位与核心功能
 
@@ -93,9 +93,9 @@ checked: 2026-12-24
 | Notetaker（会议纪要） | 转写会议，生成摘要和行动项 | 页面信息不完全一致，逐档可用范围：Unknown |
 | Developer Platform | MCP、Workers（沙箱里的自定义代码）、API、Agent SDK | Workers、Agent SDK 为 beta，Business、Enterprise |
 
-来源：[产品页](https://www.notion.com/product/ai)、各帮助页、[release notes](https://www.notion.com/releases)（事实）。
+来源：[产品页](https://www.notion.com/product/ai)、各帮助页、[release notes](https://www.notion.com/releases)。
 
-**2026 年下半年的变化**（[release notes](https://www.notion.com/releases)，事实）：9 月出现 skills 库、sub-agent、Agent SDK（public beta）；10 月 Notion Agent 重做（自带 computer 和浏览器、“Review for me”审批模式、长任务）、模型路由 Auto、新的 credits 计费；12 月 Notion Notetaker 与 Custom Blocks（beta）。产品变得很快，引用前先看日期。
+**2026 年下半年的变化**（[release notes](https://www.notion.com/releases)）：9 月出现 skills 库、sub-agent、Agent SDK（public beta）；10 月 Notion Agent 重做（自带 computer 和浏览器、“Review for me”审批模式、长任务）、模型路由 Auto、新的 credits 计费；12 月 Notion Notetaker 与 Custom Blocks（beta）。产品变得很快，引用前先看日期。
 
 ## 2. 用户、问题与商业价值
 
@@ -106,7 +106,7 @@ checked: 2026-12-24
 | 管理员与安全团队 | AI 可能越权、外泄、花超预算 | 权限不放大、可审计、可限额 |
 | 开发者 | 业务系统不在 Notion 里 | 受控的工具与数据接入 |
 
-**真实业务流程：IT help desk**（[Remote 客户案例](https://www.notion.com/customers/remote)，页面日期 2026-12-21；流程与数字均为公司自报）
+**真实业务流程：IT help desk**（[Remote 客户案例](https://www.notion.com/customers/remote)，页面日期 2026-12-21；流程和数字来自厂商与客户公开材料，本页的同类数字都未经独立验证）
 
 ```mermaid
 flowchart LR
@@ -117,9 +117,9 @@ flowchart LR
   C --> F["经验写回知识库"]
 ```
 
-自报结果：约四分之一的已解决 IT ticket 由 AI 端到端处理；合并工具每年省 50 万美元以上。基线和口径没有公开。
+客户案例称：约四分之一的已解决 IT ticket 由 AI 端到端处理；合并工具每年省 50 万美元以上。基线和口径没有公开。
 
-**商业模式**：按席位订阅加 AI credits。页面标价 Plus $10、Business $20 每席位每月（年付有折扣；标价对应哪种计费周期未核实），Business 每席每月含 1,500 Standard 和 500 Select credits（[定价页](https://www.notion.com/pricing)）。1 credit = $0.01（[Workers 定价页](https://www.notion.com/help/understand-pricing-for-workers)）。
+**商业模式**：按席位订阅加 AI credits。页面标价 Plus $10、Business $20 每席位每月（年付有折扣；标价对应哪种计费周期：Unknown），Business 每席每月含 1,500 Standard 和 500 Select credits（[定价页](https://www.notion.com/pricing)）。1 credit = $0.01（[Workers 定价页](https://www.notion.com/help/understand-pricing-for-workers)）。
 
 ## 3. 实际使用流程（用户看到什么、点什么）
 
@@ -170,11 +170,11 @@ flowchart TD
 
 这是根据公开资料画的示意（推断其连接方式），不是官方架构图。
 
-**向量检索**（[工程博客，2026-02](https://www.notion.com/blog/two-years-of-vector-search-at-notion)，公司自报）：2023 年上线时分离线批量与在线 Kafka 两条写入路径；2024 年底迁到 turbopuffer；2025 年起每个 span 存文本和 metadata 两个 hash，**只改权限时不重算 embedding，只给向量库打 PATCH**。博客称两年规模增长 10 倍、成本下降约 90%。查询时怎样做授权，文中没有写：Unknown。
+**向量检索**（[工程博客，2026-02](https://www.notion.com/blog/two-years-of-vector-search-at-notion)）：2023 年上线时分离线批量与在线 Kafka 两条写入路径；2024 年底迁到 turbopuffer；2025 年起每个 span 存文本和 metadata 两个 hash，**只改权限时不重算 embedding，只给向量库打 PATCH**。博客称两年规模增长 10 倍、成本下降约 90%。查询时怎样做授权，文中没有写：Unknown。
 
 ### 权限管理
 
-| 规则 | 内容 | 来源（事实） |
+| 规则 | 内容 | 来源 |
 |---|---|---|
 | 页面级别 | Full access、Can edit、Can edit content（数据库）、Can comment、Can view | [sharing](https://www.notion.com/help/sharing-and-permissions) |
 | 继承 | 子页面默认跟父页面；单独改过就脱钩，不再接收父页面变更 | 同上 |
@@ -184,16 +184,16 @@ flowchart TD
 | Custom Agent | 默认什么都没有；只访问显式授予的内容；**回答用它自己的权限，可能露出触发者打不开的页面**；能编辑 Agent 的人能看所有用户与它的对话 | 同上 |
 | MCP | 客户端拿到连接者的全部权限；Enterprise 可限定允许的客户端 | [MCP 安全实践](https://developers.notion.com/guides/mcp/mcp-security-best-practices) |
 
-**connectors 的新鲜度**（帮助页，事实）：
+**connectors 的新鲜度**（帮助页）：
 
 | 来源 | 权限怎么映射 | 滞后 |
 |---|---|---|
 | [Slack](https://www.notion.com/help/notion-ai-connectors-for-slack) | Slack 用户映射到 Notion 用户；guest 不能用 | 新消息最长约 3 小时（量大更久）；编辑删除近实时；停用用户约 30 分钟；断开后立即不可搜，数据一天内删除 |
-| [Google Drive](https://www.notion.com/help/notion-ai-connectors-for-google-drive) | 沿用文件与 shared drive 的分享设置 | 首次约 36 小时，新内容约每小时；**撤销单个文件权限多久生效：所读页面未写，Unknown** |
+| [Google Drive](https://www.notion.com/help/notion-ai-connectors-for-google-drive) | 沿用文件与 shared drive 的分享设置 | 首次约 36 小时，新内容约每小时；**撤销单个文件权限多久生效：Unknown** |
 
 ### Agent Harness
 
-来源：[2026-10 的重做公告](https://www.notion.com/blog/notion-ai-more-for-less)（公司自报）和 [Latent Space 对 Simon Last、Sarah Sachs 的访谈](https://latent.space/p/notion/)（自述，早于 10 月重做；只读到转录的前约 100,000 字符）。
+来源：[2026-10 的重做公告](https://www.notion.com/blog/notion-ai-more-for-less)和 [Latent Space 对 Simon Last、Sarah Sachs 的访谈](https://latent.space/p/notion/)（早于 10 月重做）。
 
 | 方面 | 做法 |
 |---|---|
@@ -214,35 +214,35 @@ flowchart TD
 | 三类集合 | CI 里的回归测试；上线质量评测（约 80–90% 通过线）；故意难的前沿评测（目标通过率约 30%） | [访谈](https://latent.space/p/notion/) |
 | 模拟环境 | Gymmy：在隔离沙箱里跑 Notion 的应用代码、数据库和搜索，每次从同一份工作区快照开始 | [Auto 路由博客](https://www.notion.com/blog/inside-notions-upgraded-model-router-auto) |
 | 打分 | 先用多模型两两比较加 Elo，再校准单个 LLM judge 使排名一致；两者一致率超过 80%，judge 分数与用户赞踩正相关 | 同上 |
-| 回归例子 | 收集“没用提问者语言回答”的失败样本，用 LLM judge 守住 | [Braintrust 客户页](https://www.braintrust.dev/customers/notion)（供应商与客户自述） |
+| 回归例子 | 收集“没用提问者语言回答”的失败样本，用 LLM judge 守住 | [Braintrust 客户页](https://www.braintrust.dev/customers/notion)（供应商客户页） |
 
-公开材料给了“约 90% 前沿质量、约 90% 更低成本”（公司自报），没有给样本量、置信区间和 judge 型号。**权限泄漏怎样评测：所读资料没有说明**，这是 Lab 要补的部分。
+公开材料称“约 90% 前沿质量、约 90% 更低成本”，没有给样本量、置信区间和 judge 型号。**权限泄漏怎样评测，公开资料没有说明**，这是 Lab 要补的部分。
 
 ## 5. 工程难点、壁垒与取舍
 
 | 取舍 | 得到 | 付出 |
 |---|---|---|
 | Agent 用自己的权限 | 无人值守也能跑，权限范围固定可查 | 触发者可能看到无权内容；要靠 owner 把范围配小 |
-| 索引里存权限 metadata | 查询快，能预过滤 | 撤权到生效之间有窗口；继承变更要扩散到所有子页面（推断，Lab 第 3 步） |
-| 只改 metadata 时不重算 embedding | 权限变更便宜 | 索引有两条更新路径，要分别保证不丢（推断） |
+| 索引里存权限 metadata | 查询快，能预过滤 | 撤权到生效之间有窗口；继承变更大概要扩散到所有子页面（Lab 第 3 步） |
+| 只改 metadata 时不重算 embedding | 权限变更便宜 | 索引有两条更新路径，要分别保证不丢 |
 | Review for me 为默认 | 少打断，能跑长任务 | 安全取决于另一个模型的判断，官方也提示会漏 |
 | Auto 路由 | 成本低，新模型接入快 | 同一任务可能换模型，行为一致性要靠评测 |
-| 成百工具 + 按需展开 | 能力广，提示词短 | 找错工具成为新的失败类型（推断） |
+| 成百工具 + 按需展开 | 能力广，提示词短 | 找错工具成为新的失败类型 |
 
-**壁垒（推断）**：团队已经把知识和权限结构放在里面；页面、数据库、权限、日志是一套模型，Agent 的状态和审计可以直接复用。模型本身不是壁垒：产品支持多家模型。
+**壁垒**：我认为是团队已经把知识和权限结构放在里面；页面、数据库、权限、日志是一套模型，Agent 的状态和审计可以直接复用。模型本身不是壁垒：产品支持多家模型。
 
 ## 6. 版本、试用与费用
 
-- 托管 SaaS，没有开源版或自部署版。开源的是周边：API SDK、本地版 MCP server、Workers 模板等（本页未逐个核对）。
+- 托管 SaaS，没有开源版或自部署版。开源的是周边：API SDK、本地版 MCP server、Workers 模板等。
 - Free 与 Plus：AI 仅试用。Business：含 credits，有 Custom Agents、Enterprise Search、connectors。Enterprise：另有 SAML / SCIM、audit log、DLP / SIEM、LLM 供应商零数据保留等（[定价页](https://www.notion.com/pricing)）。
 - Custom Agent 默认花 **owner** 的 Select credits，即使别人在用；用完且没有共享 credits 就暂停；可设单个 Agent 和成员上限（[说明](https://www.notion.com/help/how-ai-credits-work-for-custom-agents)）。
 - 数据：Notion 称客户数据不用于训练模型（[隐私做法](https://www.notion.com/en-gb/help/enterprise-search-security-and-privacy-practices)）。
-- 会议纪要：默认音频转写后删除、transcript 保留期以帮助页为准（所读版本写 1 天，Enterprise 可配置）；录音前要取得参会者同意；放在共享数据库里的纪要可能继承数据库权限（[说明](https://www.notion.com/help/ai-meeting-notes-security-and-privacy)）。
-- Business 试用：注册和试用条款需自己确认；本页没有开启任何试用。到期与扣费规则未核实。
+- 会议纪要：默认音频转写后删除、transcript 保留期以帮助页为准（帮助页写 1 天，Enterprise 可配置）；录音前要取得参会者同意；放在共享数据库里的纪要可能继承数据库权限（[说明](https://www.notion.com/help/ai-meeting-notes-security-and-privacy)）。
+- Business 试用：注册和试用条款需自己确认，到期与扣费规则：Unknown。
 
 ## 7. 竞争与替代
 
-公司研究列出的对手：Microsoft Loop 与 Copilot、Google Workspace、Confluence、Coda、Glean（[notion.md](../../research/companies/notion.md)）。本页没有逐个读它们的文档，以下是推断：
+公司研究列出的对手：Microsoft Loop 与 Copilot、Google Workspace、Confluence、Coda、Glean（[notion.md](../../research/companies/notion.md)）。下面是粗略判断，没有逐个读它们的文档：
 
 | 类型 | 相对 Notion 的强弱 |
 |---|---|
@@ -261,7 +261,7 @@ flowchart TD
 | `EXP-NOTIO-001` Developer Platform | 有经验岗位，只看方向 |
 | `EXP-NOTIO-003` AI Product Security | 有经验岗位，只看方向 |
 
-岗位信息来自仓库已有数据，本页没有重新打开招聘页。公司研究见 [notion.md](../../research/companies/notion.md)。
+岗位信息来自仓库已有数据。公司研究见 [notion.md](../../research/companies/notion.md)。
 
 ## 9. 可迁移能力、与目标岗位和主项目的关系
 
@@ -274,7 +274,7 @@ flowchart TD
 
 **与[主项目](../../docs/04-project-roadmap.md)**：主项目的 M4（越权测试集、正确拒绝与错误拒绝）直接对应；“权限一致的企业检索：撤权后答案中不再出现”是路线图里列出的入学后扩展之一，本 Lab 是它的小样。
 
-**与 Catalyst**（按 docs 的描述，未看其代码）：Catalyst 的重点是评测归因与正确拒答。可以把“拒答”和“无权”分成两类标签来评测。
+**与 Catalyst**（按 docs 的描述，没看过代码）：Catalyst 的重点是评测归因与正确拒答。可以把“拒答”和“无权”分成两类标签来评测。
 
 应能回答的面试问题：
 
@@ -302,30 +302,30 @@ flowchart TD
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [Notion AI 产品页](https://www.notion.com/product/ai) | product | managed | — | 功能清单与计划 | 先建立地图 | 5 | 读过 | 公开 |
-| 2 | [Custom Agents 共享与权限](https://www.notion.com/help/custom-agents-sharing-and-permissions) | docs | managed | — | Agent 自有权限与用户权限的区别 | 本产品最关键的一页 | 10 | 读过 | 公开 |
-| 3 | [Sharing & permissions](https://www.notion.com/help/sharing-and-permissions) | docs | managed | — | 访问级别、继承、脱钩、行级规则 | Lab 的背景 | 15 | 读过 | 公开 |
-| 4 | [本仓库 Lab：撤权与过期索引](lab.md) | lab | oss | 概念实验 | 继承权限、泄漏测试、拒答评测 | 不花钱就能看到典型泄漏路径（概念实验，不是产品体验） | 120 | 亲手操作 | 公开 |
-| 5 | [How to build a Custom Agent（Notion）](https://www.youtube.com/watch?v=ojAvnSdsc1I) | video | managed | — | 创建流程的真实界面 | 官方频道；只核对了标题和发布者 | 未知 | 只看标题 | 公开 |
-| 6 | [Custom Agents 帮助页](https://www.notion.com/help/custom-agents) | docs | managed | — | 触发器、授权、Activity、版本历史 | 对照第 3 节 | 15 | 读过 | 公开 |
-| 7 | [Notion Agent 的审批模式](https://www.notion.com/help/choose-how-notion-agent-asks-for-your-approval) | docs | managed | — | 三种模式与撤销 | 人工审批的产品化做法 | 5 | 读过 | 公开 |
-| 8 | [Enterprise Search](https://www.notion.com/help/enterprise-search) | docs | managed | — | 提问、范围、引用 | 用户实际点什么 | 5 | 读过 | 公开 |
-| 9 | [Slack AI connector](https://www.notion.com/help/notion-ai-connectors-for-slack) | docs | managed | — | 身份映射、同步与删除时限 | 看真实系统公开的新鲜度承诺 | 10 | 读过 | 公开 |
-| 10 | [Google Drive AI connector](https://www.notion.com/help/notion-ai-connectors-for-google-drive) | docs | managed | — | 安装前提、权限映射、同步时间 | 管理员视角的接入流程 | 10 | 读过 | 公开 |
-| 11 | [Two years of vector search at Notion](https://www.notion.com/blog/two-years-of-vector-search-at-notion) | blog | managed | — | 索引管道、metadata PATCH、成本 | 工程架构的主要来源；数字为公司自报 | 20 | 读过 | 公开 |
-| 12 | [Inside Notion's upgraded model router, Auto](https://www.notion.com/blog/inside-notions-upgraded-model-router-auto) | blog | managed | — | Gymmy、两两比较、judge 校准 | 最具体的评测说明 | 15 | 读过 | 公开 |
-| 13 | [How we built security into Custom Agents](https://www.notion.com/blog/how-we-built-security-into-custom-agents) | blog | managed | — | 默认拒绝、确认、prompt injection | 设计动机；实现细节少 | 5 | 读过 | 公开 |
-| 14 | [Notion 的 prompt injection 防护](https://www.notion.com/help/how-notion-protects-against-prompt-injection-risks) | docs | managed | — | 威胁与分层防护及其局限 | 和安全博客对照 | 10 | 读过 | 公开 |
-| 15 | [Agents, rebuilt to do more for less](https://www.notion.com/blog/notion-ai-more-for-less) | blog | managed | — | harness、长任务、computer | 最新一代 harness 的公开描述 | 10 | 读过 | 公开 |
-| 16 | [Latent Space：Notion 的 Token Town（访谈与转录）](https://latent.space/p/notion/) | blog | managed | — | 工具设计、权限、评测分层 | 工程负责人自述；只读到转录前约 100,000 字符 | 60 | 读过 | 公开 |
-| 17 | [同一访谈的视频（Latent Space）](https://www.youtube.com/watch?v=ATt7QJgt-2k) | video | managed | — | 同上 | 第三方频道；只核对了标题和发布者 | 未知 | 只看标题 | 公开 |
-| 18 | [Notion hosted MCP server: an inside look](https://www.notion.com/blog/notions-hosted-mcp-server-an-inside-look) | blog | managed | — | 面向 Agent 的工具设计与 OAuth | 工具设计取舍的好例子（2025-07） | 10 | 读过 | 公开 |
-| 19 | [Notion MCP 安全实践](https://developers.notion.com/guides/mcp/mcp-security-best-practices) | docs | managed | — | 客户端权限、注入、管理员控制 | MCP 权限边界 | 10 | 读过 | 公开 |
-| 20 | [Workers 概览](https://developers.notion.com/workers/get-started/overview.md) | docs | managed | — | sync、tool、webhook 与沙箱 | 开发者平台入口 | 10 | 读过 | 公开 |
-| 21 | [Remote 的 IT help desk 案例](https://www.notion.com/customers/remote) | docs | managed | — | 多 Agent 的业务流程 | 流程具体；数字为公司自报 | 10 | 读过 | 公开 |
-| 22 | [Braintrust：Notion 怎样做评测](https://www.braintrust.dev/customers/notion) | blog | managed | — | 回归与前沿评测、数据集例子 | 供应商客户页，细节有限 | 5 | 读过 | 公开 |
-| 23 | [Release notes](https://www.notion.com/releases) | docs | managed | — | 近期变化 | 动手前先看 | 10 | 读过 | 公开 |
-| 24 | [免费工作区试 Notion AI（可选）](https://www.notion.com/help/notion-ai-faqs) | trial | managed | 真实产品 | Free 能试什么 | 真实产品体验；需要自己注册并接受条款，本页未运行 | 30 | 读过 | 免费账号 |
+| # | 资源 | 类型 | 学什么 | 为什么看 | 分钟 | 备注 |
+|---|---|---|---|---|---|---|
+| 1 | [Notion AI 产品页](https://www.notion.com/product/ai) | 产品页 | 功能清单与计划 | 先建立地图 | 5 | — |
+| 2 | [Custom Agents 共享与权限](https://www.notion.com/help/custom-agents-sharing-and-permissions) | 文档 | Agent 自有权限与用户权限的区别 | 本产品最关键的一页 | 10 | — |
+| 3 | [Sharing & permissions](https://www.notion.com/help/sharing-and-permissions) | 文档 | 访问级别、继承、脱钩、行级规则 | Lab 的背景 | 15 | — |
+| 4 | [本仓库 Lab：撤权与过期索引](lab.md) | Lab | 继承权限、泄漏测试、拒答评测 | 不花钱就能看到典型泄漏路径（概念实验，不是产品体验） | 120 | 概念实验 |
+| 5 | [How to build a Custom Agent（Notion）](https://www.youtube.com/watch?v=ojAvnSdsc1I) | 视频 | 创建流程的真实界面 | 官方频道 | — | 内容还没看 |
+| 6 | [Custom Agents 帮助页](https://www.notion.com/help/custom-agents) | 文档 | 触发器、授权、Activity、版本历史 | 对照第 3 节 | 15 | — |
+| 7 | [Notion Agent 的审批模式](https://www.notion.com/help/choose-how-notion-agent-asks-for-your-approval) | 文档 | 三种模式与撤销 | 人工审批的产品化做法 | 5 | — |
+| 8 | [Enterprise Search](https://www.notion.com/help/enterprise-search) | 文档 | 提问、范围、引用 | 用户实际点什么 | 5 | — |
+| 9 | [Slack AI connector](https://www.notion.com/help/notion-ai-connectors-for-slack) | 文档 | 身份映射、同步与删除时限 | 看真实系统公开的新鲜度承诺 | 10 | — |
+| 10 | [Google Drive AI connector](https://www.notion.com/help/notion-ai-connectors-for-google-drive) | 文档 | 安装前提、权限映射、同步时间 | 管理员视角的接入流程 | 10 | — |
+| 11 | [Two years of vector search at Notion](https://www.notion.com/blog/two-years-of-vector-search-at-notion) | 博客 | 索引管道、metadata PATCH、成本 | 工程架构的主要来源 | 20 | — |
+| 12 | [Inside Notion's upgraded model router, Auto](https://www.notion.com/blog/inside-notions-upgraded-model-router-auto) | 博客 | Gymmy、两两比较、judge 校准 | 最具体的评测说明 | 15 | — |
+| 13 | [How we built security into Custom Agents](https://www.notion.com/blog/how-we-built-security-into-custom-agents) | 博客 | 默认拒绝、确认、prompt injection | 设计动机；实现细节少 | 5 | — |
+| 14 | [Notion 的 prompt injection 防护](https://www.notion.com/help/how-notion-protects-against-prompt-injection-risks) | 文档 | 威胁与分层防护及其局限 | 和安全博客对照 | 10 | — |
+| 15 | [Agents, rebuilt to do more for less](https://www.notion.com/blog/notion-ai-more-for-less) | 博客 | harness、长任务、computer | 最新一代 harness 的公开描述 | 10 | — |
+| 16 | [Latent Space：Notion 的 Token Town（访谈与转录）](https://latent.space/p/notion/) | 博客 | 工具设计、权限、评测分层 | 工程负责人自述；只读到转录前约 100,000 字符 | 60 | — |
+| 17 | [同一访谈的视频（Latent Space）](https://www.youtube.com/watch?v=ATt7QJgt-2k) | 视频 | 同上 | 第三方频道的讲解 | — | 内容还没看 |
+| 18 | [Notion hosted MCP server: an inside look](https://www.notion.com/blog/notions-hosted-mcp-server-an-inside-look) | 博客 | 面向 Agent 的工具设计与 OAuth | 工具设计取舍的好例子（2025-07） | 10 | — |
+| 19 | [Notion MCP 安全实践](https://developers.notion.com/guides/mcp/mcp-security-best-practices) | 文档 | 客户端权限、注入、管理员控制 | MCP 权限边界 | 10 | — |
+| 20 | [Workers 概览](https://developers.notion.com/workers/get-started/overview.md) | 文档 | sync、tool、webhook 与沙箱 | 开发者平台入口 | 10 | — |
+| 21 | [Remote 的 IT help desk 案例](https://www.notion.com/customers/remote) | 文档 | 多 Agent 的业务流程 | 流程写得具体 | 10 | — |
+| 22 | [Braintrust：Notion 怎样做评测](https://www.braintrust.dev/customers/notion) | 博客 | 回归与前沿评测、数据集例子 | 供应商客户页，细节有限 | 5 | — |
+| 23 | [Release notes](https://www.notion.com/releases) | 文档 | 近期变化 | 动手前先看 | 10 | — |
+| 24 | [免费工作区试 Notion AI（可选）](https://www.notion.com/help/notion-ai-faqs) | 试用 | Free 能试什么 | 真实产品体验；需要自己注册并接受条款 | 30 | 需免费账号，真实产品 |
 <!-- resources:end -->

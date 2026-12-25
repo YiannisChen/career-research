@@ -1,0 +1,132 @@
+# Company -> business segment -> product category -> product -> engineering problem -> capability -> job.
+# Only Amazon is curated (the sample). Companies without an entry here show "业务结构未整理".
+# figures: facts with a source. moat / competitors: inference, not verified item by item.
+# products[].id points at a deep page in products/; entries without id have only an official link.
+# teams[].basis: named = the JD names this product; team = the JD names this team or organisation;
+#   pool = general hiring, team matched later. No Amazon JD in the sample names a single product.
+- id: SEG-CO-002-03
+  company_id: CO-002
+  dashboard_id: PRD-017
+  slug: aws
+  order: 1
+  name: AWS 云服务
+  summary: 按用量出租算力、存储、数据库和 AI 平台
+  users: 开发者与运维团队
+  payers: 企业 IT 与业务部门
+  value: 换取弹性、可靠性和少维护
+  revenue_model: 按算力、存储、请求和预留容量收费
+  figures:
+    - {text: "2026 Q3 销售额 $46.0B，同比 +39%；营业利润 $17.8B（全公司 $28.1B）", source: "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report", checked: 2026-12-25}
+    - {text: "自研芯片业务年化收入超过 $20B（公司自报）", source: "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders", checked: 2026-12-25}
+  moat: 规模、服务广度、客户数据引力、长期运维经验；自研芯片带来成本优势
+  competitors: [Microsoft Azure, Google Cloud, Oracle Cloud]
+  categories:
+    - slug: database
+      name: 数据库
+      engineering: 一致性、并发冲突、扩展与尾延迟
+      problems: [PROB-04]
+      capabilities: [CAP-11, CAP-12, CAP-10]
+      products:
+        - {slug: amazon-aurora-dsql, id: PRD-175, name: Aurora DSQL, one_liner: serverless 分布式 SQL，提交时裁决写冲突}
+        - {slug: amazon-aurora, name: Aurora, one_liner: 托管的 MySQL / PostgreSQL 兼容关系数据库, official_url: "https://aws.amazon.com/rds/aurora/", competitors: [Cloud SQL / AlloyDB, Azure Database]}
+        - {slug: amazon-dynamodb, name: DynamoDB, one_liner: serverless 键值与文档数据库, official_url: "https://aws.amazon.com/dynamodb/", competitors: [Cosmos DB, Bigtable, MongoDB Atlas]}
+    - slug: ai-platform
+      name: AI 与 Agent 平台
+      engineering: Agent 隔离运行、身份与授权、评测、模型路由
+      problems: [PROB-01, PROB-02, PROB-05]
+      capabilities: [CAP-05, CAP-08, CAP-09]
+      products:
+        - {slug: aws-bedrock-agentcore, id: PRD-174, name: Bedrock AgentCore, one_liner: 托管运行 Agent，并控制它能调用什么}
+        - {slug: amazon-bedrock, name: Bedrock, one_liner: 托管的多家基础模型 API, official_url: "https://aws.amazon.com/bedrock/", competitors: [Microsoft Foundry, Google Gemini Enterprise Agent Platform]}
+        - {slug: amazon-sagemaker, name: SageMaker, one_liner: 模型训练、部署与数据分析平台, official_url: "https://aws.amazon.com/sagemaker/", competitors: [Databricks, Vertex AI, Azure ML]}
+    - slug: compute
+      name: 计算与 Serverless
+      engineering: 冷启动、多租户隔离、容量预测
+      problems: []
+      capabilities: [CAP-12, CAP-10]
+      products:
+        - {slug: amazon-ec2, name: EC2, one_liner: 虚拟机与裸金属实例, official_url: "https://aws.amazon.com/ec2/", competitors: [Azure VMs, Compute Engine]}
+        - {slug: aws-lambda, name: Lambda, one_liner: 按调用执行函数, official_url: "https://aws.amazon.com/lambda/", competitors: [Cloudflare Workers, Cloud Run, Azure Functions]}
+    - slug: storage
+      name: 存储
+      engineering: 持久性、热点与数据放置、超大规模运维
+      problems: []
+      capabilities: [CAP-12, CAP-10, CAP-09]
+      products:
+        - {slug: amazon-s3, name: S3, one_liner: 对象存储, official_url: "https://aws.amazon.com/s3/", competitors: [Azure Blob Storage, Cloud Storage, Cloudflare R2]}
+    - slug: silicon
+      name: 自研芯片
+      engineering: 编译器、运行时、分布式训练与故障容忍
+      problems: []
+      capabilities: [CAP-10, CAP-12]
+      products:
+        - {slug: aws-trainium, name: Trainium, one_liner: AI 训练与推理芯片, official_url: "https://aws.amazon.com/ai/machine-learning/trainium/", competitors: [NVIDIA GPU, Google TPU, Microsoft Maia]}
+- id: SEG-CO-002-01
+  company_id: CO-002
+  dashboard_id: PRD-015
+  slug: stores
+  order: 2
+  name: 零售与履约
+  summary: 自营电商、第三方市场、Prime 会员和物流网络
+  users: 消费者与第三方卖家
+  payers: 消费者付货款和会员费；卖家付佣金与物流费
+  value: 价格、选择、配送速度；卖家换取流量和履约
+  revenue_model: 自营差价、佣金与物流费、订阅
+  figures:
+    - {text: "2026 Q3 北美 $112.9B（+6%）、国际 $43.1B（+5%）；收入最大，利润率低于 AWS", source: "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report", checked: 2026-12-25}
+  moat: 履约网络和卖家生态
+  competitors: [Walmart, Shopify 商户, Temu, TikTok Shop]
+  categories:
+    - slug: marketplace
+      name: 市场与履约
+      engineering: 库存与订单状态一致、实时预测、仓储自动化
+      problems: []
+      capabilities: [CAP-11, CAP-05, CAP-10]
+      products:
+        - {slug: fulfillment-by-amazon, name: Fulfillment by Amazon, one_liner: 卖家把库存交给 Amazon 仓储配送, official_url: "https://sell.amazon.com/fulfillment-by-amazon", competitors: [Walmart Fulfillment Services]}
+- id: SEG-CO-002-02
+  company_id: CO-002
+  dashboard_id: PRD-016
+  slug: advertising
+  order: 3
+  name: 广告
+  summary: 在购物和视频场景卖广告位
+  users: 卖家与品牌的营销团队
+  payers: 卖家与品牌
+  value: 触达购买意图明确的流量
+  revenue_model: 按点击和展示收费
+  figures:
+    - {text: "2026 Q3 广告收入 $19.6B，同比 +11%", source: "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report", checked: 2026-12-24}
+  moat: 第一方购买数据与闭环归因
+  competitors: [Google, Meta, Walmart Connect]
+  categories:
+    - slug: ads
+      name: 广告系统
+      engineering: 低延迟竞价与排序、归因、实验
+      problems: []
+      capabilities: [CAP-10, CAP-07]
+      products:
+        - {slug: amazon-ads, name: Amazon Ads, one_liner: 赞助商品与程序化广告, official_url: "https://advertising.amazon.com/", competitors: [Google Ads, Meta Ads]}
+- id: SEG-CO-002-04
+  company_id: CO-002
+  dashboard_id: PRD-018
+  slug: devices-leo
+  order: 4
+  name: 设备与 Leo
+  summary: 消费电子与低轨卫星宽带
+  users: 家庭、偏远地区和企业网络
+  payers: 消费者与企业
+  value: 硬件入口与连接服务
+  revenue_model: 硬件、订阅、连接服务
+  figures:
+    - {text: "Leo 在轨卫星 200 颗以上，计划 2026 年年中商用（2026-04 股东信）", source: "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders", checked: 2026-12-25}
+  moat: 早期投入，壁垒尚未形成
+  competitors: [SpaceX Starlink, Apple, Google]
+  categories:
+    - slug: leo
+      name: 卫星网络与设备
+      engineering: 嵌入式可靠性、网络与功耗
+      problems: []
+      capabilities: [CAP-12, CAP-10]
+      products:
+        - {slug: amazon-leo, name: Amazon Leo, one_liner: 低轨卫星宽带, official_url: "https://leo.amazon.com/", competitors: [SpaceX Starlink]}

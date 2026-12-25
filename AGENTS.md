@@ -10,6 +10,7 @@
 |---|---|
 | 回答“目标、岗位、项目、时间” | `docs/` |
 | 按 ID 查岗位、产品、能力、资源之间的关系 | [knowledge/](knowledge/README.md)，整合版是 `knowledge/index.json` |
+| 做网站（设计、数据映射、开发计划） | [website/](website/README.md) |
 | 查某个产品、做 Lab | [products/](products/README.md)，约定见该页 |
 | 查某家公司 | `research/companies/<公司>.md` |
 | 查某个岗位 | 用 `job_id` 在 `data/jobs-*.csv` 查，再开 `url` |

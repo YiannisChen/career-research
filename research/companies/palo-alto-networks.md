@@ -1,12 +1,12 @@
 # Palo Alto Networks
 
-调研日期 2026-12-22 ｜ CO-025 ｜ PANW
+调研日期 2026-12-22 ｜ PANW
 
-> 标签：[事实] 有来源，[第三方] 媒体或分析机构，[推断] 我的判断。没有链接的产品与客户描述来自岗位原文或公开产品常识，本轮未逐条核对。本页不含个人匹配度、优先级或投递建议。
+> 网络安全和安全运营平台，靠合并供应商扩大合同。工程重点是高速检测、误报控制和海量安全数据。
 
 ## 1. 商业模式与客户
 
-- FY26 Q3 剩余履约义务 $18.4B，同比 36%；公司已收购 CyberArk 与 Chronosphere。[事实，[投资者关系](https://investors.paloaltonetworks.com/)、[Chronosphere 公告](https://paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-chronosphere-acquisition--unifying-observability-and-security-for-the-ai-era)]
+- FY26 Q3 剩余履约义务 $18.4B，同比 36%；公司已收购 CyberArk 与 Chronosphere（[投资者关系](https://investors.paloaltonetworks.com/)、[Chronosphere 公告](https://paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-chronosphere-acquisition--unifying-observability-and-security-for-the-ai-era)）。
 - **怎么赚钱**：防火墙硬件与订阅、云安全、安全运营平台，靠合并供应商扩大合同。
 - **谁用，谁付费**：安全运营和网络团队使用，CISO 付费，希望减少工具数量和响应时间。
 
@@ -21,20 +21,20 @@
 
 ## 3. 壁垒、竞争与公司规模
 
-- **壁垒 [推断]**：威胁数据、部署量、企业采购关系和渠道。
+- **壁垒**：威胁数据、部署量、企业采购关系和渠道。
 - **竞争**：CrowdStrike、Zscaler、Fortinet、Microsoft、Wiz（Google）。
-- **规模差异 [推断]**：大平台适合合并采购；创业公司常先解决新的攻击面，之后被收购。
+- **规模差异**：大平台适合合并采购；创业公司常先解决新的攻击面，之后被收购。
 
 ## 4. 招聘方式与团队问题
 
 - 样本 2 份，一份通用、一份属于 Cloud-Delivered Security Services。周期较旧（2026 与 2025），代表性有限。
 
-## 5. 能力的持久性 [推断]
+## 5. 哪些能力更耐久
 
 - **更可能保持高门槛**：高性能网络处理、检测质量、对抗性思维、身份安全。
 - **更容易被自动化**：一级告警分诊、规则模板、合规报表。
 
-## 6. 未核实
+## 6. 还不清楚的
 
 2027 夏季岗位；三项收购的工程整合；XSIAM 自动响应准确率。
 

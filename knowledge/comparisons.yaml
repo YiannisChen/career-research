@@ -1,0 +1,22 @@
+# Side-by-side tables for /compare. Cells restate the product pages (section 5 and 7 of each page) and keep
+# their sources there; "Unknown" means the page did not establish it. No new research.
+- id: CMP-01
+  slug: agent-runtimes
+  title: Agent 运行时
+  source_page: products/aws-bedrock-agentcore/README.md
+  items: [{name: Bedrock AgentCore Runtime, product: PRD-174}, {name: Foundry hosted agents, product: PRD-019}, {name: AWS Lambda durable functions}, {name: Temporal}, {name: LangSmith Agent Server}]
+  rows:
+    - {dimension: 执行单位, cells: ["每 session 一个 microVM", "每 session 一个 VM 隔离沙箱", "checkpoint 加 replay 的函数执行", "工作流与 Activity", "任务队列上的 run"]}
+    - {dimension: 崩溃后从哪继续, cells: ["不记录应用步骤，由应用负责", "恢复持久化的 $HOME", "步骤级恢复，最长一年", "按工作流历史继续", "lease 加 PostgreSQL checkpoint"]}
+    - {dimension: 仍要应用保证, cells: ["幂等、状态持久化", "Unknown", "Unknown", "Activity 幂等", "Unknown"]}
+    - {dimension: 适合, cells: ["需要强隔离地跑任意框架和代码", "已在 Azure 与 Microsoft 身份体系", "步骤清楚的长流程", "跨系统的持久执行", "LangChain / LangGraph 编排"]}
+- id: CMP-02
+  slug: distributed-sql
+  title: 分布式与云数据库
+  source_page: products/amazon-aurora-dsql/README.md
+  items: [{name: Aurora DSQL, product: PRD-175}, {name: Spanner}, {name: CockroachDB}, {name: Aurora PostgreSQL}, {name: Aurora PostgreSQL Limitless}]
+  rows:
+    - {dimension: 做法, cells: ["执行、裁决、日志、存储分离", "TrueTime 加 commit wait", "Raft 分布式事务", "writer 加 reader 实例", "router 加多个 PostgreSQL shard"]}
+    - {dimension: 默认隔离, cells: ["REPEATABLE READ（snapshot）", "serializable", "SERIALIZABLE", "Unknown", "Unknown"]}
+    - {dimension: 主要代价, cells: ["冲突要应用重试；事务有上限", "不是 PostgreSQL 引擎", "要管理节点（托管版另议）", "写扩展和跨 Region 多写较弱（推断）", "要设计 shard key"]}
+    - {dimension: 适合, cells: ["多 Region 强一致可写，能接受重试", "已在 GCP", "跨云或自托管", "要完整 PostgreSQL 与扩展生态", "要分片写扩展"]}

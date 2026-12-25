@@ -224,7 +224,7 @@
   title: "Foundry Agent Service + Microsoft Agent Framework Explained（Microsoft Mechanics）"
   url: https://www.youtube.com/watch?v=iR7_57lJOz8
   teaches: "部署、身份与监控的演示"
-  why: "官方博客链接的视频；只核对了标题和发布者"
+  why: "官方博客链接的视频"
   access: open
   minutes: null
   verification: title-only
@@ -236,7 +236,7 @@
   title: "New Microsoft Copilot Harness（Microsoft Mechanics）"
   url: https://www.youtube.com/watch?v=4vCbQMUVV-I
   teaches: "Copilot harness（preview）"
-  why: "Ignite 博客链接的视频；只核对了标题和发布者"
+  why: "Ignite 博客链接的视频"
   access: open
   minutes: null
   verification: title-only
@@ -260,7 +260,7 @@
   title: "microsoft/agent-framework"
   url: https://github.com/microsoft/agent-framework
   teaches: "审批、session、评测的实现"
-  why: "L4 入口；本页读的是 PyPI 安装包里的部分源码，没有打开仓库"
+  why: "想读源码时从这里开始"
   access: open
   minutes: 60
   verification: unverified
@@ -273,7 +273,7 @@
   title: "Prompt agent quickstart（可选，需 Azure）"
   url: https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent
   teaches: "用 SDK 创建、对话、删除一个 agent"
-  why: "第一次真实产品体验；未运行"
+  why: "第一次真实产品体验"
   access: paid
   minutes: 45
   verification: read

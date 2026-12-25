@@ -1,14 +1,8 @@
-# ServiceNow 研究报告
+# ServiceNow
 
-> 第一批研究记录（2026-12-22，22 份 JD）。文中的匹配度、优先级和准备建议已由[主文档](../../docs/01-career-positioning.md)取代，其余事实与来源仍可引用。
+调研日期 2026-12-22｜NYSE: NOW
 
-调研日期 2026-12-22｜Company ID `CO-007`｜NYSE: NOW
-
-## 结论
-
-- 三家里与你最匹配。它有专门面向 Master’s 的 AI Engineering 实习，毕业要求只有下限，没有上限。
-- 收购 Moveworks 后，招聘中出现一批 agent runtime、harness 和 evaluation 岗位，能直接承接你在 Catalyst 和节点运维中的经验。
-- 公司业绩稳健，但市场担心 AI 减少客户的员工席位。对求职的实际影响是 headcount 有不确定性，要避免只押这一家。
+> 把 IT、客服、HR 和安全等企业流程放在同一个平台上执行。适合学企业级全栈、权限审计和 Agent 运行时。
 
 ## 1. 业务与商业模式
 
@@ -23,25 +17,27 @@
 
 **核心业务**：把 IT、客服、HR、安全和资产管理等跨部门流程放在同一平台执行，绝大多数收入来自订阅。
 
-**客户为什么付费 [推断]**：买的是可审计的流程执行。工单、权限、审批和系统记录在同一处，替换成本很高。
+**客户为什么付费**：买的是可审计的流程执行。工单、权限、审批和系统记录在同一处，替换成本很高。
 
-**收费方式**：订阅为主，部分 AI 和数据产品对超出额度的用量收费。[事实，[FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm)] CFO 在 2026-12-09 表示约一半净新增 ACV 来自非席位定价。[第三方转述，[TIKR](https://www.tikr.com/blog/servicenow-says-half-of-our-net-new-acv-is-no-longer-seat-based-thats-its-answer-to-ai-shrinking-headcount)]
+**收费方式**：订阅为主，部分 AI 和数据产品对超出额度的用量收费（[FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm)）。CFO 在 2026-12-09 表示约一半净新增 ACV 来自非席位定价。（第三方转述，[TIKR](https://www.tikr.com/blog/servicenow-says-half-of-our-net-new-acv-is-no-longer-seat-based-thats-its-answer-to-ai-shrinking-headcount)）
 
 **竞争者**：10-K 点名 Microsoft、Oracle、SAP、Salesforce、Workday，以及 AI 平台和企业自建方案。
 
-**竞争优势 [推断]**：流程和权限数据、98% 续约率、大企业关系。AI 初创公司可以更快做出 agent，但要取得对生产系统的写权限和审计信任更难。
+**竞争优势**：流程和权限数据、98% 续约率、大企业关系。AI 初创公司可以更快做出 agent，但要取得对生产系统的写权限和审计信任更难。
 
 **AI 的影响**
-- 促进：AI ACV 目标两次上调，agent 生产环境用量年初至今同比超过 13 倍。[公司自报]
-- 威胁：客户员工减少会压缩席位收入；Microsoft 和模型厂商可能掌握 agent 入口。股价在 2026 年 12 月初跌到 52 周低点。[第三方，TIKR]
+- 促进：AI ACV 目标两次上调，agent 生产环境用量年初至今同比超过 13 倍。
+- 威胁：客户员工减少会压缩席位收入；Microsoft 和模型厂商可能掌握 agent 入口。股价在 2026 年 12 月初跌到 52 周低点（第三方：TIKR）。
 
-**未来 2–3 年 [预测]**：关键看用量收入能否补上席位压力，以及 Armis、Veza 和 Moveworks 的整合。2026 年前九个月用于并购的现金为 $9,167M。[事实，财报]
+**未来 2–3 年 （预测）**：关键看用量收入能否补上席位压力，以及 Armis、Veza 和 Moveworks 的整合。2026 年前九个月用于并购的现金为 $9,167M（财报）。
 
 ## 2. 产品与工程
 
 详见 [ServiceNow agent 平台](../products/servicenow-agent-platform.md)。
 
 ## 3. 招聘
+
+它有专门面向 Master’s 的 AI Engineering 实习，毕业时间只设下限。收购 Moveworks 后多了一批 agent runtime、harness 和 evaluation 岗位。市场担心 AI 会减少客户的员工席位，headcount 有不确定性，不适合只押这一家。
 
 | 岗位 | 状态 | 毕业窗口 |
 |---|---|---|
@@ -62,29 +58,21 @@
 
 **正式岗关键词**：抽取 92 份美国工程岗位，78 份提到 reliability、latency 或 performance，61 份提到 agents，59 份提到 observability 或 on-call，49 份提到 Python，33 份提到 evaluation。这里含同类岗位的重复发布，适合看方向，不适合当精确市场份额。
 
-**国际学生**：核心实习 JD 未写 Sponsorship。要逐岗检查，因为 Federal 岗位和 2026 年 Orlando 的 Technical AI Architect Intern 明确写了不提供雇主 Sponsorship。[事实] FY2025 有 906 份 certified H-1B LCA，FY2026 有 656 份。[第三方整理，[Careery](https://careery.pro/h1b-sponsors/servicenow-inc)]
+**国际学生**：核心实习 JD 未写 Sponsorship。要逐岗检查，因为 Federal 岗位和 2026 年 Orlando 的 Technical AI Architect Intern 明确写了不提供雇主 Sponsorship。FY2025 有 906 份 certified H-1B LCA，FY2026 有 656 份。（第三方整理，[Careery](https://careery.pro/h1b-sponsors/servicenow-inc)）
 
 **学历细节**：一个 Assoc Software Engineer 岗位（JBR0003610）写明最高学历不超过 Bachelor’s。有 Master’s 后应投 Software Engineer 级别。
 
-## 4. 对你的匹配度
-
-| 维度 | 判断 |
-|---|---|
-| 有利 | 电信政务 Dify 流程与企业流程场景接近；Java 会话状态；流式事件排查；Catalyst 的拒答评测 |
-| 不利 | 缺少有真实流量的后端服务；cloud、CI/CD 和监控证据不足；LLM 生成代码的掌握程度需要证明 |
-| 策略 | 作为第一主目标，围绕 durable agent runtime 和 abstention evaluation 准备 |
-
-## 缺失信息
+## 暂时查不到的
 
 实习转正率、面试各轮通过率、团队匹配规则和 Sponsorship 官方政策均为 Unknown。
 
 ---
 
-# Phase 1B 补充：业务到工程需求的反向研究
+# 从业务看工程需求
 
 更新 2026-12-22。商业数据见第 1 节，运行时与评测见 [产品页](../products/servicenow-agent-platform.md)。最近季度总营收 $4.11B，同比 20.5%。[[SEC](../sources/sec-financials.md)]
 
-## A. 谁使用，谁付费，解决什么问题
+## 谁使用，谁付费，解决什么问题
 
 | 产品线 | 使用者 | 付费者 | 解决的问题 |
 |---|---|---|---|
@@ -93,32 +81,32 @@
 | HR、客服工作流 | 员工、客服 | 业务部门负责人 | 跨部门流程靠邮件和人工转交 |
 | Now Assist、AI Control Tower | 全体员工、AI 治理团队 | CIO | agent 数量增长后，缺少权限、成本和行为的统一管理 |
 
-客户买的是能执行并留下审计记录的流程，数据库和界面只是载体。agent 能否安全地修改生产记录，因此比回答是否流畅更重要。[推断]
+客户买的是能执行并留下审计记录的流程，数据库和界面只是载体。agent 能否安全地修改生产记录，因此比回答是否流畅更重要。
 
-## B. 核心架构与工程难点
+## 核心架构与工程难点
 
-1. **单一数据模型加每客户独立实例。** 好处是隔离和合规，代价是海量实例的升级、备份和容量管理。[推断]
+1. **单一数据模型加每客户独立实例。** 好处是隔离和合规，代价是海量实例的升级、备份和容量管理。
 2. **RaptorDB。** 目标是同一份数据同时承担事务和分析。公司给出的提速倍数来自自家场景，[内部案例](https://www.servicenow.com/in/customers/now-on-now-raptordb.html)。没有找到存储引擎层面的公开资料。
-3. **Workflow Data Fabric。** 对外部数据仓库做零拷贝访问，难点转为远端延迟、权限映射和结果一致性。[推断；产品范围见 [Avasant](https://avasant.com/report/servicenow-knowledge-2026-navigating-the-shift-to-autonomous-enterprise-ai/)]
-4. **长时间运行的 agent。** Moveworks 团队的 JD 写明 lease、checkpoint、消息顺序和持久化状态机。这是本次样本里描述得最具体的 agent 运行时岗位。[事实]
+3. **Workflow Data Fabric。** 对外部数据仓库做零拷贝访问，难点转为远端延迟、权限映射和结果一致性。（产品范围见 [Avasant](https://avasant.com/report/servicenow-knowledge-2026-navigating-the-shift-to-autonomous-enterprise-ai/)）
+4. **长时间运行的 agent。** Moveworks 团队的 JD 写明 lease、checkpoint、消息顺序和持久化状态机。这是本次样本里描述得最具体的 agent 运行时岗位。
 
-## C. 壁垒、竞争与公司规模
+## 壁垒、竞争与公司规模
 
 | 维度 | 判断 |
 |---|---|
-| 壁垒来源 | 客户关系和流程沉淀最强，其次是配置数据（CMDB）和合作伙伴渠道。底层模型不是壁垒。[推断] |
+| 壁垒来源 | 客户关系和流程沉淀最强，其次是配置数据（CMDB）和合作伙伴渠道。底层模型不是壁垒。 |
 | 直接竞争 | 10-K 点名 Microsoft、Oracle、SAP、Salesforce、Workday |
 | 替代方案 | Atlassian Jira Service Management；企业用通用 agent 直接连各系统 |
 | 大公司的优势 | 审计、权限、合规认证和既有合同 |
-| 创业公司的优势 | 没有历史界面和席位定价的负担。收购 Moveworks 说明这部分能力公司选择了买入 [推断] |
+| 创业公司的优势 | 没有历史界面和席位定价的负担。收购 Moveworks 说明这部分能力公司选择了买入 |
 
-## D. 招聘信号
+## 招聘信号
 
 - AI Engineering 的本科、硕士岗位属于 **General Hiring**：先按技能面试，再匹配团队。
 - 安全软件和 AI 安全两个实习属于 **Team-Specific**，写明 prompt 集成、基础评测、漏洞验证。
-- AI Engineering 的实习职责包含监控和生产故障处理，工作不止于写功能。[事实，JD]
+- AI Engineering 的实习职责包含监控和生产故障处理，工作不止于写功能（JD）。
 
-## E. 能力的持久性 [推断]
+## 哪些能力更耐久
 
 | 更可能保持高门槛 | 更容易被 AI 自动化 |
 |---|---|
@@ -128,11 +116,11 @@
 
 最后一列对公司本身也是风险：流程配置变便宜，会压缩实施服务的价值。
 
-## F. 仍未确认
+## 还不清楚的
 
 RaptorDB 内部设计、AI Engineering 内部的团队清单、agent 用量计费的单价与毛利。
 
-## G. 岗位样本
+## 岗位样本
 
 <!-- jobs:ServiceNow -->
 实习样本 5 份（集中招聘后匹配团队 3，具体团队或产品 2）；New Grad 18 份；有经验岗位对照样本 1 份。

@@ -1,15 +1,15 @@
 # Salesforce
 
-调研日期 2026-12-22 ｜ CO-009 ｜ CRM
+调研日期 2026-12-22 ｜ CRM
 
-> 标签：[事实] 有来源，[第三方] 媒体或分析机构，[推断] 我的判断。没有链接的产品与客户描述来自岗位原文或公开产品常识，本轮未逐条核对。本页不含个人匹配度、优先级或投递建议。
+> CRM 起家，现在加上 Agentforce 和数据层。适合学多租户平台和企业 Agent 的可控执行。
 
 ## 1. 商业模式与客户
 
-- FY27 Q3 营收 $11.63B，同比 13.4%；12 个月内待确认收入（cRPO）$33.6B。[事实，[SEC](../sources/sec-financials.md)；cRPO 为公司口径]
+- FY27 Q3 营收 $11.63B，同比 13.4%；12 个月内待确认收入（cRPO）$33.6B（[SEC](../sources/sec-financials.md)；cRPO 为公司口径）。
 - **怎么赚钱**：CRM 席位订阅，加上 Agentforce 与 Data 360 的用量收费。
 - **谁用，谁付费**：销售、客服和市场人员使用，业务负责人与 CIO 付费，换取客户记录统一和流程可管理。
-- 定价同时保留多种方式，反映席位收入与 agent 结果收费之间的冲突。[第三方，[SaaStr](https://www.saastr.com/salesforce-now-has-3-pricing-models-for-agentforce-and-maybe-right-now-thats-the-way-to-do-it)]
+- 定价同时保留多种方式，反映席位收入与 agent 结果收费之间的冲突（第三方：[SaaStr](https://www.saastr.com/salesforce-now-has-3-pricing-models-for-agentforce-and-maybe-right-now-thats-the-way-to-do-it)）。
 
 ## 2. 产品与架构
 
@@ -22,9 +22,9 @@
 
 ## 3. 壁垒与竞争
 
-- **壁垒 [推断]**：客户关系、客户数据、AppExchange 与实施伙伴渠道。
-- **竞争**：Microsoft Dynamics、HubSpot、ServiceNow；客服 agent 领域有 Sierra、Decagon。有第三方页面称公司已于 2026 年 9 月收购 Fin（原 Intercom），本轮未取得官方公告，**未核实**。
-- **规模差异 [推断]**：大公司拥有记录系统和权限，创业公司能直接按解决结果收费，没有席位收入可损失。
+- **壁垒**：客户关系、客户数据、AppExchange 与实施伙伴渠道。
+- **竞争**：Microsoft Dynamics、HubSpot、ServiceNow；客服 agent 领域有 Sierra、Decagon。有第三方页面称公司已于 2026 年 9 月收购 Fin（原 Intercom），未取得官方公告，**未核实**。
+- **规模差异**：大公司拥有记录系统和权限，创业公司能直接按解决结果收费，没有席位收入可损失。
 
 ## 4. 招聘与团队问题
 
@@ -32,12 +32,12 @@
 - AI Labs 把产品工程、研究、产品和客户方向放在同一申请里，客户方向不属于本研究范围。
 - AI Research Incubator 的工作是把研究变为客户原型，介于研究和产品之间。
 
-## 5. 能力的持久性 [推断]
+## 5. 哪些能力更耐久
 
 - **更可能保持高门槛**：多租户平台、数据权限、确定性流程与模型混合执行、评测。
 - **更容易被自动化**：表单配置、简单 Apex 与集成代码、报表。
 
-## 6. 未核实
+## 6. 还不清楚的
 
 Agentforce 的真实解决率；实习团队匹配流程；BS 与 MS 要求在不同页面冲突。
 

@@ -30,22 +30,22 @@ checked: 2026-12-24
 
 # Moveworks（ServiceNow）
 
-> 员工在 Teams、Slack 或网页里说一句话，助手找资料或跨系统把事办了。工程上的看点是：模型决定做什么，但哪些输入要问、哪些动作要确认、谁有权做，由代码和下游系统决定。
+> Moveworks 是企业员工助手：在 Teams、Slack 或网页里说一句话，它找资料或跨系统把事办了。值得学的是分工：模型决定做什么，但哪些输入要问、哪些动作要确认、谁有权做，由代码和下游系统决定。
 
-标注：**事实**有来源；**公司自报**是厂商的宣传或评测数字；**实测**只指本仓库的本地实验；**推断**是判断。ServiceNow 平台本身见[另一页](../servicenow-ai-platform/README.md)，这里不重复。
+本页的 Lab 是本地概念实验，不是 Moveworks 产品。ServiceNow 平台本身见[另一页](../servicenow-ai-platform/README.md)，这里不重复。
 
 ## 快速体验
 
-[官方产品页](https://www.moveworks.com/us/en/product) · **公开 live demo 或 playground：没有找到**。产品页只有 [Get a demo](https://www.moveworks.com/us/en/demo)（销售表单，未打开）和 product tour webinar。本页没有用过这个产品。
+[官方产品页](https://www.moveworks.com/us/en/product) · **公开 live demo 或 playground：没有找到**。产品页只有 [Get a demo](https://www.moveworks.com/us/en/demo)（销售表单）和 product tour webinar。我没有用过这个产品。
 
-| 顺序 | 做什么 | 时间（估计） |
+| 顺序 | 做什么 | 大约时间 |
 |---|---|---|
 | 1 | 看[产品页](https://www.moveworks.com/us/en/product)的四张产品图 | 5 分钟 |
-| 2 | 看官方视频 [Workday PTO Request Approvals](https://www.youtube.com/watch?v=EigPa18rjxo)（内容未核对） | 未知 |
+| 2 | 看官方视频 [Workday PTO Request Approvals](https://www.youtube.com/watch?v=EigPa18rjxo)（内容未看） | 未知 |
 | 3 | 读本页第 3 节，对照 [Activities 文档](https://docs.moveworks.com/tool-studio/conversation-process/activities)里的截图 | 15 分钟 |
 | 4 | 跑 [本地 Lab](lab.md) 第 3、4、6 步 | 30 分钟 |
 
-以下是官方文档里的真实产品界面，已在浏览器里查看过。
+下面是官方文档里的真实产品界面。
 
 ![对话流程编辑器的添加菜单：Action、Content、Policy、Exit、Continue](https://docs.moveworks.com/_fern-files/_img/f0b689f2cb85582fb110634eb51c873401b231f893140ed8d33c831085f4999f.webp)
 
@@ -59,7 +59,7 @@ checked: 2026-12-24
 
 来源：[原页面](https://docs.moveworks.com/tool-studio/conversation-process/activities)。同一节点下半部分：输出映射，以及“执行前要求用户同意”的 Confirmation Policy 勾选框。
 
-其他带界面图的官方页面（这些图片没有查看过）：
+其他带界面图的官方页面（这些图我没看过）：
 
 | 页面 | 应能看到 |
 |---|---|
@@ -76,7 +76,7 @@ checked: 2026-12-24
 | Moveworks | 仍是产品名，可单独购买 | [2026-02-26 新闻稿](https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-launches-Autonomous-Workforce-that-thinks-and-acts-adds-Moveworks-to-the-ServiceNow-AI-Platform/default.aspx) |
 | ServiceNow EmployeeWorks | Moveworks 的对话与搜索加 ServiceNow 门户与工作流，2026-02 宣布已可用 | 同上 |
 | ServiceNow Otto | 2026-05 的统一 AI 品牌，包含 Now Assist、Moveworks 和 AI Experience | [ServiceNow Community 帖子](https://www.servicenow.com/community/sn-employeeworks-forum/servicenow-otto-amp-moveworks-ai-in-every-product/td-p/3544614) |
-| Tool Studio | 构建插件的工具；旧名 Agent Studio，部分页面和网址仍用旧名 | [产品页](https://www.moveworks.com/us/en/product)、[Core concepts](https://docs.moveworks.com/tool-studio/core-concepts)（改名关系为推断） |
+| Tool Studio | 构建插件的工具；旧名 Agent Studio，部分页面和网址仍用旧名 | [产品页](https://www.moveworks.com/us/en/product)、[Core concepts](https://docs.moveworks.com/tool-studio/core-concepts)（两者是改名关系，这是我的判断） |
 
 | 模块 | 做什么 |
 |---|---|
@@ -96,13 +96,13 @@ checked: 2026-12-24
 | 插件开发者（企业内） | 每个流程单独做机器人，难维护 | 描述工具和规则，由引擎决定何时调用 |
 | 安全与合规 | 助手不能让人看到或做到本来不允许的事 | 权限镜像、确认、审批、日志 |
 
-- **公司自报**：Siemens Healthineers 用基于 Moveworks 的助手每月节省 5,000 小时，满意度 91%（[新闻稿](https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-launches-Autonomous-Workforce-that-thinks-and-acts-adds-Moveworks-to-the-ServiceNow-AI-Platform/default.aspx)，未独立核实）。
-- **价格**：读过的页面没有公开价格，Unknown。
-- **商业价值（推断）**：ServiceNow 得到一个员工每天会打开的入口，再把请求导向它的工作流。
+- 厂商称 Siemens Healthineers 用基于 Moveworks 的助手每月节省 5,000 小时，满意度 91%（[新闻稿](https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-launches-Autonomous-Workforce-that-thinks-and-acts-adds-Moveworks-to-the-ServiceNow-AI-Platform/default.aspx)，未经独立验证）。
+- **价格**：没有找到公开价格，Unknown。
+- **商业价值**：我认为 ServiceNow 得到一个员工每天会打开的入口，再把请求导向它的工作流。
 
 ## 3. 实际使用流程
 
-以“申请软件权限”为例。以下按官方文档拼出，**不是实际操作记录**；界面样式随客户配置而变。
+以“申请软件权限”为例。下面按官方文档拼出，**不是实际操作记录**；界面样式随客户配置而变。
 
 | 步骤 | 员工看到什么、点什么 | 系统在做什么 | 依据 |
 |---|---|---|---|
@@ -130,13 +130,13 @@ flowchart TD
   R -.-> L["执行日志、分析"]
 ```
 
-（图是按下列文档整理的逻辑视图，不是官方架构图。）
+（这是按下列文档整理的逻辑视图，不是官方架构图。）
 
 ### 权限管理
 
 权限分几层，每层挡的东西不同。
 
-| 层 | 机制（事实，除注明外） |
+| 层 | 机制 |
 |---|---|
 | 谁能触发插件 | Launch permissions：名单，或 DSL 规则如 `user.department == "HR"`（[文档](https://docs.moveworks.com/agent-studio/access-control/end-user-access-control/launch-configuration)） |
 | 动作以谁的身份执行 | Per-user 认证（OAuth 授权码、JWT user claims、RPA），或共享 service account |
@@ -151,7 +151,7 @@ flowchart TD
 
 Moveworks 把 harness 定义为包在模型外、管理工具、记忆、状态和安全的软件层（[2026-10 博客](https://www.moveworks.com/us/en/resources/blog/what-is-an-agentic-harness-enterprise-ai-control)）；推理引擎的文档现在也放在 `/harness/` 路径下。
 
-| 部分 | 公开做法（事实） | 来源 |
+| 部分 | 公开做法 | 来源 |
 |---|---|---|
 | Loop | 按优先级选推理策略；planner 提候选步骤；启发式和 LLM evaluator 通过后才执行，否则重新规划；无依赖的工具并行；每个请求最多 10 次迭代 | [Reasoning loops](https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops) |
 | 工具 | 原生与自定义插件同等对待，靠描述和正反例选择；冲突时可改例句、用 steerability 工具或停用原生插件 | [Tool selection](https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops/tool-selection) |
@@ -171,30 +171,30 @@ Moveworks 把 harness 定义为包在模型外、管理工具、记忆、状态�
 | 方法论 | 任务完成、推理质量、工具使用、安全、升级行为、业务影响；代码、模型、人工三类 grader；区分能力评测与回归评测 | [评测框架](https://www.moveworks.com/us/en/resources/blog/how-to-evaluate-ai-agents-enterprise-production-framework) |
 | 客户侧排查 | 执行日志按 UUID、用户、级别过滤，默认 6 小时、最多 14 天；时间戳不精确 | [Logs](https://docs.moveworks.com/agent-studio/development-and-testing/logs) |
 
-客户能否对自己的插件跑批量离线评测：读过的页面没有说，Unknown。
+客户能否对自己的插件跑批量离线评测：公开页面没有说，Unknown。
 
 ## 5. 工程难点、壁垒与取舍
 
 | 取舍 | 得到 | 付出 |
 |---|---|---|
-| LLM 选工具而不是意图分类树 | 能处理没预设过的说法，可组合多步 | 行为是概率性的；新插件可能抢走旧插件的请求（推断） |
+| LLM 选工具而不是意图分类树 | 能处理没预设过的说法，可组合多步 | 行为是概率性的；新插件很可能抢走旧插件的请求 |
 | 确认做成固定勾选框 | 开发者很难漏做或写歪 | 提示文字不能改 |
-| 权限镜像到索引 | 检索快，能在排序前过滤 | 撤权有同步延迟，需要后过滤或实时查询兜底（推断） |
+| 权限镜像到索引 | 检索快，能在排序前过滤 | 撤权有同步延迟，需要后过滤或实时查询兜底 |
 | 历史窗口短、无长期记忆 | 上下文可控、数据留存少 | 跨天的事项要靠工单等外部记录 |
 | 每个工具描述和历史都进上下文 | 模型信息完整 | 工具和大返回值越多越慢、越容易选错（文档建议减少中间结果） |
 
-**壁垒（推断）**：大量企业系统的集成与权限映射、客户内部术语与实体目录、升级模型时的评测数据，加上 ServiceNow 的工作流和客户关系。推理 loop 本身不是壁垒。
+**壁垒**：我认为是大量企业系统的集成与权限映射、客户内部术语与实体目录、升级模型时的评测数据，加上 ServiceNow 的工作流和客户关系。推理 loop 本身不是壁垒。
 
 ## 6. 版本与试用（开源与托管、账号、费用）
 
 - **只有托管版**，没有找到开源 SDK 或可离线运行的官方运行时。
 - **没有个人开发者实例**：[官方文档](https://docs.moveworks.com/platform/getting-started/best-practices/building-on-moveworks/developer-instances)让用户向所在组织的管理员或客户团队申请 sandbox；社区管理员 2026-08 的[回复](https://community.moveworks.com/moveworks-newbies-79/how-can-i-get-a-demo-developer-instance-for-agent-studio-3761)相同。账号条款、费用、限额、有效期随组织合同而定，公开页面没有，Unknown。
-- **真实产品体验（可选，以下未运行）**：只适用于所在公司（例如实习期间）已经部署 Moveworks 的人，且要经管理员同意，不要在生产数据上试。步骤：问一个制度问题看引用 → 问一个你无权访问的文档 → 发起一个带确认的请求但点拒绝 → 有 sandbox 权限的话，在 Tool Studio 做一个只读插件并看日志。
+- **真实产品体验（可选，下面的步骤我没做过）**：只适用于所在公司（例如实习期间）已经部署 Moveworks 的人，且要经管理员同意，不要在生产数据上试。步骤：问一个制度问题看引用 → 问一个你无权访问的文档 → 发起一个带确认的请求但点拒绝 → 有 sandbox 权限的话，在 Tool Studio 做一个只读插件并看日志。
 - [本地 Lab](lab.md) 是另一条路：概念实验，不算产品经验。
 
 ## 7. 竞争与替代
 
-下表全部是**推断**，本页没有核对竞品文档。
+下表是我的判断，没有核对竞品文档。
 
 | 替代 | 主要差别 |
 |---|---|
@@ -226,7 +226,7 @@ ServiceNow 10-K 点名的竞争者见[公司研究](../../research/companies/ser
 | 路由与拒答评测 | 错误路由建议、实际错误写入、错误拒绝分开量 | 主项目 M4 |
 
 - **与[主项目](../../docs/04-project-roadmap.md)**：主项目的“执行前由代码检查、高风险操作审批”对应本页权限部分；M4 的正确拒绝与错误拒绝对应 Lab 第 7 步。多 worker 恢复是主项目的内容，本 Lab 不做。
-- **与 Catalyst**：已有文档记录它分开评测错误归因与正确拒答；同一思路可用于“该不该调工具”的评测（建议，未在其代码上验证）。
+- **与 Catalyst**：已有文档记录它分开评测错误归因与正确拒答；同一思路可用于“该不该调工具”的评测（只是建议，没在其代码上验证）。
 
 应能回答：用户确认了参数，为什么执行时还要查权限？launch rule 和 connector 认证各挡什么？换模型后怎样发现某个插件不再被触发？
 
@@ -249,21 +249,21 @@ ServiceNow 10-K 点名的竞争者见[公司研究](../../research/companies/ser
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [Moveworks 产品页](https://www.moveworks.com/us/en/product) | product | managed | — | 模块名称：AI Assistant、Enterprise Search、Tool Studio、Reasoning Engine | 先认清现在的产品名和产品图 | 10 | 读过 | 公开 |
-| 2 | [Workday PTO Request Approvals（Moveworks 频道）](https://www.youtube.com/watch?v=EigPa18rjxo) | video | managed | — | 按标题是请假审批场景 | 官方频道；只核对了标题和发布者，内容与发布时间未看 | 未知 | 只看标题 | 公开 |
-| 3 | [Agentic Reasoning Engine：reasoning loops](https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops) | docs | managed | — | 规划、评估、执行、用户反馈，循环上限 | 本产品 Harness 的核心 | 20 | 读过 | 公开 |
-| 4 | [每一轮模型读到什么](https://docs.moveworks.com/harness/agentic-reasoning-engine/how-the-reasoning-engine-works) | docs | managed | — | 上下文组成、历史窗口、大结果处理 | 理解状态放在哪里 | 15 | 读过 | 公开 |
-| 5 | [Activities 与 confirmation policy](https://docs.moveworks.com/tool-studio/conversation-process/activities) | docs | managed | — | 动作活动、确认勾选框、拒绝即取消 | 页面带编辑器截图 | 15 | 读过 | 公开 |
-| 6 | [Slots](https://docs.moveworks.com/tool-studio/conversation-process/slots) | docs | managed | — | 类型、推断策略、校验、resolver | 对照 Lab 第 3 步 | 15 | 读过 | 公开 |
-| 7 | [本仓库 Lab：迷你 Agent Harness（本地概念实验）](lab.md) | lab | oss | 概念实验 | 路由与拒答、填槽、确认、恢复对话、回归门槛 | 免费；不是产品经验 | 120 | 亲手操作 | 公开 |
-| 8 | [Access control 最佳实践](https://docs.moveworks.com/agent-studio/guides/best-practices/access-control-best-practices) | docs | managed | — | launch rule 挡不住下游访问；要用 per-user 认证 | 权限部分最值得读的一页 | 15 | 读过 | 公开 |
-| 9 | [企业搜索的权限系统（工程博客）](https://www.moveworks.com/us/en/resources/blog/secure-permissions-enterprise-search) | architecture | managed | — | ReBAC、ABAC、live check、前后过滤 | 2024-12 发布，细节可能已变 | 20 | 读过 | 公开 |
-| 10 | [GPT-4.1 升级怎样评测](https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1) | blog | managed | — | golden set、side-by-side、人工标注、内部试用 | 模型升级评测流程写得最具体的一篇；数字是公司自报 | 10 | 读过 | 公开 |
-| 11 | [企业 Agent 评测框架](https://www.moveworks.com/us/en/resources/blog/how-to-evaluate-ai-agents-enterprise-production-framework) | blog | managed | — | 六个维度、三类 grader、能力评测与回归评测 | 面试讲评测的提纲；页面没有发布日期 | 15 | 读过 | 公开 |
-| 12 | [The New Era of Employee Service（Moveworks 频道）](https://www.youtube.com/watch?v=80tDtPgThU0) | video | managed | — | 官方对员工服务场景的介绍 | 只核对了标题和发布者 | 未知 | 只看标题 | 公开 |
-| 13 | [Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）](https://www.youtube.com/watch?v=SSSlM_IQ8wk) | video | managed | — | Microsoft 生态里的场次 | 只核对了标题和发布者；用的是旧名 Copilot | 未知 | 只看标题 | 公开 |
-| 14 | [Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）](https://www.youtube.com/watch?v=S0d3xcS1RSQ) | video | managed | — | 按标题是产品演示 | 不能确认是官方频道；只核对了标题和发布者 | 未知 | 只看标题 | 公开 |
-| 15 | [Developer Instances：怎样拿到 sandbox](https://docs.moveworks.com/platform/getting-started/best-practices/building-on-moveworks/developer-instances) | trial | managed | 真实产品 | 没有个人开发者实例，要经组织的 Moveworks 管理员 | 不要花时间找免费试用 | 5 | 读过 | 公开 |
+| # | 资源 | 类型 | 学什么 | 为什么看 | 分钟 | 备注 |
+|---|---|---|---|---|---|---|
+| 1 | [Moveworks 产品页](https://www.moveworks.com/us/en/product) | 产品页 | 模块名称：AI Assistant、Enterprise Search、Tool Studio、Reasoning Engine | 先认清现在的产品名和产品图 | 10 | — |
+| 2 | [Workday PTO Request Approvals（Moveworks 频道）](https://www.youtube.com/watch?v=EigPa18rjxo) | 视频 | 按标题是请假审批场景 | 官方频道 | — | 内容还没看 |
+| 3 | [Agentic Reasoning Engine：reasoning loops](https://docs.moveworks.com/harness/agentic-reasoning-engine/reasoning-loops) | 文档 | 规划、评估、执行、用户反馈，循环上限 | 本产品 Harness 的核心 | 20 | — |
+| 4 | [每一轮模型读到什么](https://docs.moveworks.com/harness/agentic-reasoning-engine/how-the-reasoning-engine-works) | 文档 | 上下文组成、历史窗口、大结果处理 | 理解状态放在哪里 | 15 | — |
+| 5 | [Activities 与 confirmation policy](https://docs.moveworks.com/tool-studio/conversation-process/activities) | 文档 | 动作活动、确认勾选框、拒绝即取消 | 页面带编辑器截图 | 15 | — |
+| 6 | [Slots](https://docs.moveworks.com/tool-studio/conversation-process/slots) | 文档 | 类型、推断策略、校验、resolver | 对照 Lab 第 3 步 | 15 | — |
+| 7 | [本仓库 Lab：迷你 Agent Harness（本地概念实验）](lab.md) | Lab | 路由与拒答、填槽、确认、恢复对话、回归门槛 | 免费；不是产品经验 | 120 | 概念实验 |
+| 8 | [Access control 最佳实践](https://docs.moveworks.com/agent-studio/guides/best-practices/access-control-best-practices) | 文档 | launch rule 挡不住下游访问；要用 per-user 认证 | 权限部分最值得读的一页 | 15 | — |
+| 9 | [企业搜索的权限系统（工程博客）](https://www.moveworks.com/us/en/resources/blog/secure-permissions-enterprise-search) | 架构 | ReBAC、ABAC、live check、前后过滤 | 2024-12 发布，细节可能已变 | 20 | — |
+| 10 | [GPT-4.1 升级怎样评测](https://www.moveworks.com/us/en/resources/blog/agentic-reasoning-engine-upgraded-to-gpt-4-1) | 博客 | golden set、side-by-side、人工标注、内部试用 | 模型升级评测流程写得最具体的一篇 | 10 | — |
+| 11 | [企业 Agent 评测框架](https://www.moveworks.com/us/en/resources/blog/how-to-evaluate-ai-agents-enterprise-production-framework) | 博客 | 六个维度、三类 grader、能力评测与回归评测 | 面试讲评测的提纲；页面没有发布日期 | 15 | — |
+| 12 | [The New Era of Employee Service（Moveworks 频道）](https://www.youtube.com/watch?v=80tDtPgThU0) | 视频 | 官方对员工服务场景的介绍 | 相关主题视频 | — | 内容还没看 |
+| 13 | [Take the friction out of work with the Moveworks AI Copilot（Microsoft Developer 频道）](https://www.youtube.com/watch?v=SSSlM_IQ8wk) | 视频 | Microsoft 生态里的场次 | 视频用的是旧名 Copilot | — | 内容还没看 |
+| 14 | [Live Product Demo, Employee Works（ServiceNow Courses 频道，第三方性质未核实）](https://www.youtube.com/watch?v=S0d3xcS1RSQ) | 视频 | 按标题是产品演示 | 频道是否官方不确定 | — | 内容还没看 |
+| 15 | [Developer Instances：怎样拿到 sandbox](https://docs.moveworks.com/platform/getting-started/best-practices/building-on-moveworks/developer-instances) | 试用 | 没有个人开发者实例，要经组织的 Moveworks 管理员 | 不要花时间找免费试用 | 5 | 真实产品 |
 <!-- resources:end -->

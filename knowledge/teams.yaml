@@ -1,0 +1,14 @@
+# Which team each job belongs to, and where that team sits in knowledge/segments.yaml.
+# Covers every Amazon job in the intern and new-grad tables; build_knowledge.py fails if one is missing.
+# segment/category null = not placed. basis: team = the JD names the team; pool = team matched after hiring;
+# unknown = only a title was recovered from a listing index.
+- {company_id: CO-002, name: AWS Database, segment: aws, category: database, basis: team, jobs: [JOB-AMZN-002, JOB-NG-018, JOB-NG-024]}
+- {company_id: CO-002, name: Annapurna Labs（芯片软件）, segment: aws, category: silicon, basis: team, jobs: [JOB-AMZN-004, JOB-NG-023]}
+- {company_id: CO-002, name: Amazon Dedicated Cloud, segment: aws, category: null, basis: team, jobs: [JOB-AMZN-010, JOB-NG-025, JOB-NG-026]}
+- {company_id: CO-002, name: Amazon Robotics, segment: stores, category: marketplace, basis: team, jobs: [JOB-AMZN-006, JOB-AMZN-012, JOB-NG-015, JOB-NG-017, JOB-NG-019]}
+- {company_id: CO-002, name: Amazon Leo, segment: devices-leo, category: leo, basis: team, jobs: [JOB-AMZN-009, JOB-AMZN-011, JOB-NG-021, JOB-NG-022, JOB-NG-027]}
+- {company_id: CO-002, name: 设备与嵌入式, segment: devices-leo, category: null, basis: team, jobs: [JOB-AMZN-008, JOB-NG-020]}
+- {company_id: CO-002, name: Twitch, segment: null, category: null, basis: team, jobs: [JOB-AMZN-001, JOB-NG-028]}
+- {company_id: CO-002, name: AGI 与 Frontier AI, segment: null, category: null, basis: team, jobs: [JOB-AMZN-005, JOB-AMZN-017]}
+- {company_id: CO-002, name: 通用 SDE 与专业方向招聘, segment: null, category: null, basis: pool, jobs: [JOB-AMZN-003, JOB-AMZN-007, JOB-AMZN-013, JOB-AMZN-014, JOB-AMZN-015, JOB-AMZN-016, JOB-AMZN-018, JOB-AMZN-019, JOB-NG-016]}
+- {company_id: CO-002, name: 历史列表（只有标题）, segment: null, category: null, basis: unknown, jobs: [JOB-NG-H001, JOB-NG-H002, JOB-NG-H003, JOB-NG-H004, JOB-NG-H005, JOB-NG-H006, JOB-NG-H007, JOB-NG-H008, JOB-NG-H009, JOB-NG-H010, JOB-NG-H011, JOB-NG-H012, JOB-NG-H013, JOB-NG-H014, JOB-NG-H015]}

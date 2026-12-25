@@ -1,6 +1,6 @@
 # 2028–2029 招聘策略
 
-**2027-06-30 前达到可投递状态。** 2028 暑期实习很可能在入学前就开始开放。以下日期由 2024–2027 周期推算，开放后以原页为准。
+**我要在 2027-06-30 前达到可投递状态。** 2028 暑期实习很可能在入学前就开放。下面的日期按 2024–2027 周期推算，以实际开放页面为准。
 
 ```mermaid
 gantt
@@ -31,7 +31,7 @@ gantt
 | 全职主投季 | 2028 秋，属于 2029 New Grad | 2029 秋，多数公司归入 2030 批次 |
 | 主要风险 | 只有一次暑期实习 | 部分 2028 岗位投不了 |
 
-在得到答复前，按 May 2029 的节奏准备，保留 Dec 2029 作为第二次实习的选项。简历只写学校认可的日期。
+得到答复前，我按 May 2029 的节奏准备，保留 Dec 2029 作为第二次实习的选项。简历只写学校认可的日期。
 
 ## 投递组合
 
@@ -42,24 +42,24 @@ gantt
 | 冲刺 | Databricks、Snowflake、Stripe、Notion、DoorDash | 列表条目少或要求高，出现即投 |
 | 扩大面 | 有软件团队的传统企业、中型 SaaS | 固定保留一部分投递量，10 月视进展增加 |
 
-搜索时用 “Software Engineer Intern”，不要只搜 “AI Engineer”。分组依据见[早期决策简报](../research/archive/phase-3-decision-brief.md)和[历史周期](../research/market-trends/2024-2027-historical-recruiting.md)。它反映岗位条目与窗口，不是录取概率。
+搜索时用 “Software Engineer Intern”，不要只搜 “AI Engineer”。分组参考[早期决策简报](../research/archive/phase-3-decision-brief.md)和[历史周期](../research/market-trends/2024-2027-historical-recruiting.md)，反映的是岗位开放时间和窗口。
 
 ## 面试准备
 
 | 环节 | 已看到的内容 | 准备 |
 |---|---|---|
-| 在线测评 | 算法；Amazon 另有代码库与 AI 辅助调试的候选人自述 | 限时 Medium，练习在陌生代码里找错 |
+| 在线测评 | 算法；有候选人提到 Amazon 还考代码库和 AI 辅助调试 | 限时 Medium，练习在陌生代码里找错 |
 | 编码 | 算法，写小类并逐步加需求 | 接口、测试、需求变化 |
 | 项目深挖 | 取舍、失败与个人贡献 | 用主项目的故障报告回答 |
 | 行为面 | 解决模糊问题、协作、ownership | 准备 5 个带结果的故事 |
 | 团队匹配（Google 等） | 通过面试后仍可能等待数周 | 不停止其他流程 |
 
-自述样本很小，见[面试情报](../research/interviews/batch-1-interview-intelligence.md)与[流程信息](../research/interviews/phase-1b-hiring-process-signals.md)。
+面经样本很小，见[面试情报](../research/interviews/batch-1-interview-intelligence.md)与[流程信息](../research/interviews/phase-1b-hiring-process-signals.md)。
 
 ## 实习到全职
 
 1. **实习第 4–6 周**问清全职名额、评价标准和决定时间。
-2. 每周保留固定时间练题和投递，**拿到书面 offer 前不停**。好评但没有名额是反复出现的情况。
+2. 每周留固定时间练题和投递，**拿到书面 offer 前不停**。表现好但没名额的情况很常见。
 3. 目标公司没有可信的公开转正率。行业参考值是 2024–25 届实习转化率 63.1%（NACE，全部专业），不能套用到单个公司。
 4. 离职前整理脱敏成果：问题、贡献、指标、取舍。
 
@@ -79,4 +79,4 @@ gantt
 
 ## 投递时顺手核对
 
-每个岗位记录三项元数据：学位要求、毕业窗口、工作许可或 sponsorship 说明。没写就记 `Unknown`，再问 recruiter。它们决定是否投递某个岗位，不改变技术方向。规则变化见[工作许可研究](../research/career-strategy/work-authorization.md)和[逐岗资格核对](../research/market-trends/cycle-intelligence/candidate-eligibility.md)。
+每个岗位看一下学位要求、毕业窗口和 sponsorship 说明，没写就问 recruiter。它们决定某个岗位投不投，不改变技术方向。规则变化见[工作许可研究](../research/career-strategy/work-authorization.md)和[逐岗资格核对](../research/market-trends/cycle-intelligence/candidate-eligibility.md)。

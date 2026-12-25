@@ -27,27 +27,35 @@ screenshots:
   - url: https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png
     source: https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/
     caption: Console：获取 15 分钟有效的连接 token
+entry_links:
+  - {kind: official, label: 产品页, url: "https://aws.amazon.com/rds/aurora/dsql/", account: none, note: ""}
+  - {kind: playground, label: Aurora DSQL Playground, url: "https://playground.dsql.demo.aws/", account: none, note: 官方称不需要账号；使用即同意其条款；只打开过首页}
+  - {kind: docs, label: 用户指南, url: "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html", account: none, note: ""}
+  - {kind: signup, label: 注册 AWS 账号, url: "https://signin.aws.amazon.com/signup?request_type=register", account: none, note: 需要本人决定；超出免费额度收费}
+  - {kind: console, label: DSQL 控制台, url: "https://console.aws.amazon.com/dsql", account: aws, note: 本仓库没有使用过}
+  - {kind: pricing, label: 价格与免费额度, url: "https://aws.amazon.com/rds/aurora/dsql/pricing/", account: none, note: ""}
+  - {kind: source, label: 官方示例代码, url: "https://github.com/aws-samples/aurora-dsql-samples", account: none, note: 数据库核心不开源}
 checked: 2026-12-24
 ---
 
 # Amazon Aurora DSQL
 
-> 结论：DSQL 值得学的不是“又一个兼容 PostgreSQL 的数据库”，而是一套清楚的取舍：读和执行不协调，只在 `COMMIT` 时检查写冲突。换来跨 AZ、跨 Region 扩展，代价是应用必须处理 `40001` 重试、幂等和 write skew，事务大小和 PostgreSQL 功能也受限。这些代价本地就能练。
+> Aurora DSQL 是 AWS 的 serverless 分布式 SQL 数据库，读和执行不做协调，只在 `COMMIT` 时检查写冲突。这换来跨 AZ、跨 Region 扩展，代价是应用要处理 `40001` 重试、幂等和 write skew，事务大小和 PostgreSQL 功能也受限。值得学的正是这套取舍，而且代价部分在本地就能练。
 
-标注：**事实**有来源；**公司自报**是 AWS 自己的数字或客户引言；**实测**是本地跑出来的（PostgreSQL 16，**不是 DSQL**）；**推断**是判断。动手部分见 [Lab](lab.md)，约 3 小时。
+想动手就做 [Lab](lab.md)，约 3 小时。
 
 ## 快速体验
 
-**体验类型**：Playground 和 Console 是真实产品；[Lab](lab.md) 是本地概念实验。
+Playground 和 Console 是真实产品。[Lab](lab.md) 是本地概念实验：数字来自本地 PostgreSQL 16，**不是 DSQL**。
 
 - **官方产品页**：<https://aws.amazon.com/rds/aurora/dsql/>
-- **官方 Live Demo**：[Aurora DSQL Playground](https://playground.dsql.demo.aws/)。官方称[不需要 AWS 账号](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-aurora-dsql-launches-playground)，页面写明查询跑在临时集群上，不要放敏感数据；保留多久 Unknown。2026-12-24 只打开了首页，**没有进入 workspace、没有执行 SQL**（开始使用即表示同意其 Terms of Service，留给读者自己决定）。
-- **Console**：<https://console.aws.amazon.com/dsql>，需要 AWS 账号，超出免费额度会收费（见第 6 节）。未使用。
+- **官方 Live Demo**：[Aurora DSQL Playground](https://playground.dsql.demo.aws/)。官方称[不需要 AWS 账号](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-aurora-dsql-launches-playground)，页面写明查询跑在临时集群上，不要放敏感数据；没说数据保留多久。开始使用即表示同意其 Terms of Service。我只打开过首页，**没有执行过 SQL**。
+- **Console**：<https://console.aws.amazon.com/dsql>，需要 AWS 账号，超出免费额度会收费（见第 6 节）。我没有用过。
 
 ![Aurora DSQL Playground 首页，可选 Empty、Pet Clinic、Chinook 三种 workspace](images/playground-home.png)
-*Playground 首页（本仓库 2026-12-24 截取）。*
+*Playground 首页（2026-12-24 截取）。*
 
-以下 Console 截图来自[官方 GA 博客](https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/)（2025-05，界面可能已变），只链接原图。
+以下 Console 截图来自[官方 GA 博客](https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/)（2025-05，界面可能已变）。
 
 ![Console：创建单个 cluster，默认开启 deletion protection](https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-3-1-create-single-cluster.png)
 *创建单个 cluster，默认开启 deletion protection。*
@@ -64,12 +72,12 @@ checked: 2026-12-24
 
 ## 1. 定位与核心功能
 
-AWS 的 serverless 分布式 OLTP 关系数据库，兼容 PostgreSQL 16 协议和一部分 SQL（[用户指南](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html)，事实）。2024-12 预览，2025-05-27 GA（[Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)）。它挂在 Aurora 名下，但是独立产品，不是 Aurora PostgreSQL 的一个功能（[FAQ](https://aws.amazon.com/rds/aurora/dsql/faqs/)）。
+AWS 的 serverless 分布式 OLTP 关系数据库，兼容 PostgreSQL 16 协议和一部分 SQL（[用户指南](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html)）。2024-12 预览，2025-05-27 GA（[Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)）。它挂在 Aurora 名下，但是独立产品，不是 Aurora PostgreSQL 的一个功能（[FAQ](https://aws.amazon.com/rds/aurora/dsql/faqs/)）。
 
 | 功能 | 一句话 |
 |---|---|
 | Serverless | 没有实例可选；计算、读、写、存储分别扩缩 |
-| 高可用 | 单 Region 设计目标 99.99%，多 Region 99.999%（公司自报） |
+| 高可用 | 单 Region 设计目标 99.99%，多 Region 99.999%（AWS 的数字） |
 | 多 Region active-active | 两个 Region 加一个 witness，或三个可读写 Region |
 | 事务 | ACID，强一致的 snapshot isolation（等同 PostgreSQL `REPEATABLE READ`） |
 | 周边 | IAM 认证、CDC、PITR、审计日志、各语言 connector |
@@ -82,9 +90,9 @@ AWS 的 serverless 分布式 OLTP 关系数据库，兼容 PostgreSQL 16 协议�
 | 不想做分片和 failover 的小团队 | 运维成本 | 没有实例、补丁和主从切换 |
 | 全球或受监管业务（账本、支出管理） | 要多 Region 可写，又不能丢强一致 | Region 故障时多数派一侧继续服务 |
 
-AWS 举的场景是核心账本、全球支出管理、数字货币基础设施（[金融场景博客](https://aws.amazon.com/blogs/database/amazon-aurora-dsql-for-global-scale-financial-transactions/)，方案文章，没有点名客户）。
+AWS 举的场景是核心账本、全球支出管理、数字货币基础设施（见这篇[金融场景方案文章](https://aws.amazon.com/blogs/database/amazon-aurora-dsql-for-global-scale-financial-transactions/)，没有点名客户）。
 
-**公开客户（全部是公司自报，引自[产品页](https://aws.amazon.com/rds/aurora/dsql/)，未独立核实）**：
+**公开客户**。下面的说法引自[产品页](https://aws.amazon.com/rds/aurora/dsql/)，是厂商公开材料，未经独立验证。
 
 | 客户 | 页面上的说法 |
 |---|---|
@@ -95,9 +103,9 @@ AWS 举的场景是核心账本、全球支出管理、数字货币基础设施�
 | MIXI | 数据库运维工作量接近零 |
 | IVRy | 没有基础设施要管理，没有维护停机 |
 
-省钱比例的基线、负载和计算方式 Unknown。
+省钱比例没有给出基线、负载和算法。
 
-**商业价值（推断）**：让“需要关系模型但不想管实例”的新应用留在 AWS，用量计费让小应用也能起步，并补上多 Region 强一致 SQL 这一格，对标 Spanner。
+**商业价值**：我认为是让“需要关系模型但不想管实例”的新应用留在 AWS，用量计费让小应用也能起步，并补上多 Region 强一致 SQL 这一格，对标 Spanner。
 
 ## 3. 实际使用流程
 
@@ -124,18 +132,18 @@ flowchart LR
   J -.->|"快照"| O["S3"]
 ```
 
-来源：[组件说明](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components)、[写路径](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html)、[读路径](https://brooker.co.za/blog/2024/12/04/inside-dsql.html)、[论文](https://arxiv.org/abs/2607.13276)（2026-07，作者是 DSQL 团队，未经我确认的同行评审）。
+来源：[组件说明](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components)、[写路径](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html)、[读路径](https://brooker.co.za/blog/2024/12/04/inside-dsql.html)、[论文](https://arxiv.org/abs/2607.13276)（2026-07，DSQL 团队撰写，是否经过同行评审没有确认）。
 
 - **读**：事务开始时从精确时钟取 `τ_start`，直接读最近副本上该时刻的版本，不加锁，也不经过 Adjudicator。Storage 要等到确认 `τ_start` 之前的提交都到齐才返回。过滤、投影、聚合可以下推到 Storage。
 - **写**：`COMMIT` 前写入只在 Query Processor 里。提交时 Adjudicator 检查同一 key 是否在 `τ_start` 之后被别人提交过。通过后写进 Journal 就算提交成功，Storage 之后应用。
 - **跨 Adjudicator**：类似 2PC 的投票，但最后只写一条 Journal；涉及的 Adjudicator 越多，提交越慢（论文）。
 - **时钟**：论文指出时钟误差超出界限时，只能保证 snapshot isolation，失去 linearizability。
 - **多 Region**：Journal 在三个 Region 中达到 2/3 才提交。[witness](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-topologies.html) 只存加密的日志，没有 endpoint；也可选三个可读写 Region、无 witness，建好后不能改。一个 Region 被分区时它停止读写，多数派一侧继续（[CAP 说明](https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/)）。
-- **延迟（公司自报，论文）**：两 Region 配置下，p99 主键 `SELECT` 约 2 ms、`UPDATE` 约 3 ms、`COMMIT` 约 30 ms（单 Region 7.4 ms）；只读事务的 `COMMIT` 低于 1.5 ms。
+- **延迟（论文里的 AWS 数字）**：两 Region 配置下，p99 主键 `SELECT` 约 2 ms、`UPDATE` 约 3 ms、`COMMIT` 约 30 ms（单 Region 7.4 ms）；只读事务的 `COMMIT` 低于 1.5 ms。
 
 ## 5. 工程难点与取舍
 
-**核心壁垒（推断）**：单个机制（MVCC、OCC、复制日志）都是公开知识。难的是把它们拆成独立服务后仍然正确且尾延迟稳定：时钟与各 Adjudicator 的进度协调、Crossbar 在部分节点变慢时不拖垮全局、多租户 microVM 隔离，以及多年运营云服务的故障经验。团队公开过两个例子（公司自报，[All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html)）：早期模拟中偶发 1 秒停顿让尾延迟到约 10 秒；Adjudicator 从 Kotlin 改 Rust 后吞吐从 2,000–3,000 到 30,000 TPS，主要动机是去掉 GC 停顿。论文称核心协议用 TLA+ 和 P 做过模型检查，并做确定性模拟测试。
+**核心壁垒**：单个机制（MVCC、OCC、复制日志）都是公开知识，我认为难的是把它们拆成独立服务后仍然正确且尾延迟稳定：时钟与各 Adjudicator 的进度协调、Crossbar 在部分节点变慢时不拖垮全局、多租户 microVM 隔离，以及多年运营云服务的故障经验。团队在 [All Things Distributed](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) 上公开过两个例子：早期模拟中偶发 1 秒停顿让尾延迟到约 10 秒；Adjudicator 从 Kotlin 改 Rust 后吞吐从 2,000–3,000 到 30,000 TPS，主要动机是去掉 GC 停顿。论文称核心协议用 TLA+ 和 P 做过模型检查，并做确定性模拟测试。
 
 | 取舍 | 得到 | 付出 |
 |---|---|---|
@@ -151,7 +159,7 @@ flowchart LR
 
 两个事务改同一行，先提交者赢，后者得到 SQLSTATE `40001`（`OC000`）。会话的 schema 缓存过期也返回 `40001`（`OC001`），`GRANT` 这类 DDL 就能触发。`SELECT ... FOR UPDATE` 不阻塞，只是让读到的行按“写过”参与裁决；`FOR KEY SHARE` 只防删除和改 key 列。
 
-**实测（本地 PostgreSQL，只说明现象类别）**：16 个 worker 更新同一行，800 次成功提交伴随 1,167 次 `40001`；只插入随机主键为 0 次。细节见 [Lab](lab.md)。PostgreSQL 会先锁等待再报错，DSQL 不等待、到提交才报错，所以数字不能套用。
+**本地 PostgreSQL 实测**（只说明现象类别）：16 个 worker 更新同一行，800 次成功提交伴随 1,167 次 `40001`；只插入随机主键为 0 次。细节见 [Lab](lab.md)。PostgreSQL 会先锁等待再报错，DSQL 不等待、到提交才报错，所以数字不能套用。
 
 ## 6. PostgreSQL 兼容性、费用与试用
 
@@ -176,26 +184,26 @@ flowchart LR
 - 索引用 `CREATE INDEX ASYNC`；一个事务只能一条 DDL，不能和 DML 混合。
 - Extensions、pgvector、几何类型不支持（[方言差异博客](https://aws.amazon.com/blogs/database/dsql-sql-dialect-how-amazon-aurora-dsql-differs-from-single-instance-postgresql/)）。
 
-**来源冲突**：上面这篇博客（标注 2026-08 更新）仍写不支持 PL/pgSQL 和 trigger，晚于它的 Release notes 已加入；论文写首发版不强制外键，现在已支持。以最新 Release notes 和文档为准。官方支持清单自称不完整，没列出的功能按未确认处理。
+**来源互相矛盾**：上面这篇博客（标注 2026-08 更新）仍写不支持 PL/pgSQL 和 trigger，晚于它的 Release notes 已加入；论文写首发版不强制外键，现在已支持。以最新 Release notes 和文档为准。官方支持清单自称不完整，没列出的功能先当作不确定。
 
 **费用**（[定价页](https://aws.amazon.com/rds/aurora/dsql/pricing/)）：每月前 100,000 DPU 和 1 GB 存储免费；页面示例按 $8 / 百万 DPU、$0.33 / GB-月计算（随 Region 变化）。多 Region 写入另计复制 DPU，各数据 Region 分别计存储，witness 不收费。DPU 由计算、读、写等组成，**中止事务做过的工作也计费**。
 
-**可选的真实账号体验（未执行）**：默认配额等见[限额页](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。用完删除集群；Console 默认开启 deletion protection，它会[阻止删除](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html)，需先关闭。另查是否留下备份，并设预算告警。**先用 Playground 和本地 Lab，不需要账号。**
+**可选的真实账号体验**：默认配额等见[限额页](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。用完删除集群；Console 默认开启 deletion protection，它会[阻止删除](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html)，需先关闭。另查是否留下备份，并设预算告警。**先用 Playground 和本地 Lab，不需要账号。**
 
 ## 7. 竞争与替代
 
 | 产品 | 做法 | 相对 DSQL |
 |---|---|---|
-| [Spanner](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency) | TrueTime 加 commit wait，默认 serializable、external consistency，可选 repeatable read | 隔离更强、历史更长；不是 PostgreSQL 引擎（它的 PostgreSQL 接口本页未核实） |
+| [Spanner](https://docs.cloud.google.com/spanner/docs/true-time-external-consistency) | TrueTime 加 commit wait，默认 serializable、external consistency，可选 repeatable read | 隔离更强、历史更长；不是 PostgreSQL 引擎（它的 PostgreSQL 接口没有核实） |
 | [CockroachDB](https://docs.cockroachlabs.com/docs/stable/architecture/transaction-layer) | Raft，默认 `SERIALIZABLE`，write intent 同时起排他锁作用，HLC 时钟 | 可跨云和自托管；要管理节点（托管版另议） |
-| Aurora PostgreSQL | 常规 Aurora 集群，writer 和 reader 实例 | PostgreSQL 兼容性和扩展生态好得多；写扩展和跨 Region 多写不是强项（推断） |
+| Aurora PostgreSQL | 常规 Aurora 集群，writer 和 reader 实例 | PostgreSQL 兼容性和扩展生态好得多；写扩展和跨 Region 多写不是强项 |
 | [Aurora PostgreSQL Limitless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-architecture.html) | Router 加多个 PostgreSQL shard，按 shard key 哈希分布 | 要设计 shard key 和表类型；更接近传统分片 |
 
-选型（推断）：要完整 PostgreSQL 或 pgvector，选 Aurora PostgreSQL；要多 Region 强一致可写且能接受重试和限制，看 DSQL；要跨云，看 CockroachDB；已在 GCP，看 Spanner。
+我的选型判断：要完整 PostgreSQL 或 pgvector，选 Aurora PostgreSQL；要多 Region 强一致可写且能接受重试和限制，看 DSQL；要跨云，看 CockroachDB；已在 GCP，看 Spanner。
 
 ## 8. 团队与真实 JD
 
-2026-12-24 用 [amazon.jobs 搜索接口查 “Aurora DSQL”](https://www.amazon.jobs/en/search.json?base_query=%22Aurora+DSQL%22&result_limit=50)，返回 13 条，**标题里没有实习或 Early Career**。岗位单页当天跳转到登录页，下表来自接口返回的正文。
+2026-12-24 在 [amazon.jobs 搜 “Aurora DSQL”](https://www.amazon.jobs/en/search.json?base_query=%22Aurora+DSQL%22&result_limit=50) 有 13 条结果，**标题里没有实习或 Early Career**。
 
 | Job ID | 岗位（Seattle） | 要求 | 要点 |
 |---|---|---|---|
@@ -206,7 +214,7 @@ flowchart LR
 
 这些是有经验岗位，**不能当实习门槛**。
 
-**能投的相关岗位**：`JOB-AMZN-002`（SDE Intern, AWS Database 2027）和 `JOB-NG-018`（全职）。接口返回的实习 JD 正文**没有提 DSQL 或 Aurora**；它让申请人选填 Distributed Systems and Data Management、Database Systems、Query Processing and Optimization 等专长，写明 code review（含 AI 生成代码）、CI/CD 和 on-call。进组后是否做 DSQL：Unknown。
+**能投的相关岗位**：`JOB-AMZN-002`（SDE Intern, AWS Database 2027）和 `JOB-NG-018`（全职）。实习 JD 正文**没有提 DSQL 或 Aurora**；它让申请人选填 Distributed Systems and Data Management、Database Systems、Query Processing and Optimization 等专长，写明 code review（含 AI 生成代码）、CI/CD 和 on-call。进组后会不会做 DSQL 说不准。
 
 ## 9. 可迁移能力、与目标岗位和 Catalyst 的关系
 
@@ -219,7 +227,7 @@ flowchart LR
 
 **主项目**：状态放在 PostgreSQL。Lab 的结论可直接用：lease 抢占和状态迁移要让冲突落在同一行（条件 `UPDATE` 或守卫行），只“读到没人持有”再插入另一行会出现 write skew；每个副作用带幂等键。换到 DSQL 时锁等待会变成提交失败，重试循环必须从一开始就有。
 
-**Catalyst**：不建议为此迁移存储。可做的小检查（建议，未在 Catalyst 代码上验证）：列出所有“读后写”的地方，问两个并发 run 同时执行会怎样，并补一个并发测试。
+**Catalyst**：不建议为此迁移存储。可做的小检查（只是建议，没有在 Catalyst 代码上验证）：列出所有“读后写”的地方，问两个并发 run 同时执行会怎样，并补一个并发测试。
 
 **面试应能回答**：
 
@@ -249,27 +257,27 @@ DSQL 核心不开源，没有上游可读；L4 可读论文，或读 [aurora-dsq
 ## 学习资源（按推荐顺序）
 
 <!-- resources:begin -->
-| # | 资源 | 类型 | 版本 | 体验 | 学什么 | 为什么看 | 分钟（估） | 验证 | 访问 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [Aurora DSQL 用户指南总览](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) | docs | managed | — | 产品范围、组件、单与多 Region | 后面内容的地图 | 10 | 读过 | 公开 |
-| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | trial | managed | 真实产品 | 浏览器里写 SQL、看 EXPLAIN | 官方称不需账号。只打开过首页，没有进入 workspace 或执行 SQL | 15 | 读过 | 公开 |
-| 3 | [本仓库 Lab：冲突、重试、热点、write skew](lab.md) | lab | oss | 概念实验 | 应用侧要承担的并发问题 | 本地 PostgreSQL，不是 DSQL | 180 | 亲手操作 | 公开 |
-| 4 | [Concurrency control in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html) | docs | managed | — | OC000、OC001、FOR UPDATE、冲突矩阵 | 写应用代码前必读 | 15 | 读过 | 公开 |
-| 5 | [Marc Brooker：DSQL 开篇与目标](https://brooker.co.za/blog/2024/12/03/aurora-dsql.html) | blog | managed | — | 为什么做 DSQL，设计目标 | 团队工程师的个人博客系列起点 | 10 | 读过 | 公开 |
-| 6 | [Marc Brooker：Reads and Compute](https://brooker.co.za/blog/2024/12/04/inside-dsql.html) | blog | managed | — | QP、τ_start、MVCC、下推 | 读路径讲得最清楚 | 15 | 读过 | 公开 |
-| 7 | [Marc Brooker：Transactions and Durability](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html) | blog | managed | — | Adjudicator、Journal、提交流程 | 写路径核心 | 15 | 读过 | 公开 |
-| 8 | [Marc Brooker：Wait! Isn't That Impossible?](https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/) | blog | managed | — | witness、分区时哪边可用 | 理解 CAP 下的取舍 | 10 | 读过 | 公开 |
-| 9 | [Marc Brooker：OCC 与隔离级别](https://brooker.co.za/blog/2024/12/17/occ-and-isolation) | blog | managed | — | 为什么选 SI，write skew 从哪来 | 配合 Lab 第 4 步 | 15 | 读过 | 公开 |
-| 10 | [Marc Brooker：Decomposing Aurora DSQL](https://brooker.co.za/blog/2025/04/17/decomposing.html) | blog | managed | — | 哪些步骤需要协调 | 把架构变成可迁移的分析框架 | 15 | 读过 | 公开 |
-| 11 | [DSQL components（AWS Database Blog）](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components) | architecture | managed | — | QP、Adjudicator、Journal、Crossbar、Storage | 组件职责对照表 | 20 | 读过 | 公开 |
-| 12 | [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) | blog | managed | — | Crossbar 尾延迟、改用 Rust | 真实的工程决策过程；数字为公司自报 | 25 | 读过 | 公开 |
-| 13 | [Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）](https://arxiv.org/abs/2607.13276) | paper | managed | — | 完整协议、跨分片提交、评测与限制 | L4 主材料 | 90 | 读过 | 公开 |
-| 14 | [Concurrency control 实践博客（AWS）](https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/) | docs | managed | — | 退避、幂等、只追加模式 | 和 Lab 第 5、6 步对照 | 15 | 读过 | 公开 |
-| 15 | [re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）](https://www.youtube.com/watch?v=sCHlFiEEY6E) | video | managed | — | 架构深入 | 官方会议场次。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 16 | [re:Invent 2025 DAT455：A tale of two transactions（AWS Events）](https://www.youtube.com/watch?v=SNnUpYvBfow) | video | managed | — | 事务主题 | 只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 17 | [Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）](https://www.youtube.com/watch?v=rLjK64J8ev4) | video | managed | — | 事务与协调 | 高校数据库组讲座。只核对了标题和发布者，内容未看 | 60 | 只看标题 | 公开 |
-| 18 | [Aurora DSQL Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html) | docs | managed | — | 最新兼容性变化 | 旧文章的“不支持”清单常已过时 | 10 | 读过 | 公开 |
-| 19 | [Cluster quotas and database limits](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html) | docs | managed | — | 事务、表、连接限额 | 设计前先查 | 10 | 读过 | 公开 |
-| 20 | [Aurora DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/) | docs | managed | — | DPU、免费额度、多 Region 计费 | 开账号前先看 | 10 | 读过 | 公开 |
-| 21 | [aws-samples/aurora-dsql-samples（MIT-0）](https://github.com/aws-samples/aurora-dsql-samples) | source | oss | — | 各语言连接与 OCC 重试示例 | 看官方示例怎么写重试；我读过部分 Python 代码，未运行 | 30 | 读过 | 公开 |
+| # | 资源 | 类型 | 学什么 | 为什么看 | 分钟 | 备注 |
+|---|---|---|---|---|---|---|
+| 1 | [Aurora DSQL 用户指南总览](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) | 文档 | 产品范围、组件、单与多 Region | 后面内容的地图 | 10 | — |
+| 2 | [Aurora DSQL Playground](https://playground.dsql.demo.aws/) | 试用 | 浏览器里写 SQL、看 EXPLAIN | 浏览器里直接试，官方称不需账号 | 15 | 真实产品 |
+| 3 | [本仓库 Lab：冲突、重试、热点、write skew](lab.md) | Lab | 应用侧要承担的并发问题 | 本地 PostgreSQL，不是 DSQL | 180 | 概念实验 |
+| 4 | [Concurrency control in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html) | 文档 | OC000、OC001、FOR UPDATE、冲突矩阵 | 写应用代码前必读 | 15 | — |
+| 5 | [Marc Brooker：DSQL 开篇与目标](https://brooker.co.za/blog/2024/12/03/aurora-dsql.html) | 博客 | 为什么做 DSQL，设计目标 | 团队工程师的个人博客系列起点 | 10 | — |
+| 6 | [Marc Brooker：Reads and Compute](https://brooker.co.za/blog/2024/12/04/inside-dsql.html) | 博客 | QP、τ_start、MVCC、下推 | 读路径讲得最清楚 | 15 | — |
+| 7 | [Marc Brooker：Transactions and Durability](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html) | 博客 | Adjudicator、Journal、提交流程 | 写路径核心 | 15 | — |
+| 8 | [Marc Brooker：Wait! Isn't That Impossible?](https://brooker.co.za/blog/2024/12/06/inside-dsql-cap/) | 博客 | witness、分区时哪边可用 | 理解 CAP 下的取舍 | 10 | — |
+| 9 | [Marc Brooker：OCC 与隔离级别](https://brooker.co.za/blog/2024/12/17/occ-and-isolation) | 博客 | 为什么选 SI，write skew 从哪来 | 配合 Lab 第 4 步 | 15 | — |
+| 10 | [Marc Brooker：Decomposing Aurora DSQL](https://brooker.co.za/blog/2025/04/17/decomposing.html) | 博客 | 哪些步骤需要协调 | 把架构变成可迁移的分析框架 | 15 | — |
+| 11 | [DSQL components（AWS Database Blog）](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components) | 架构 | QP、Adjudicator、Journal、Crossbar、Storage | 组件职责对照表 | 20 | — |
+| 12 | [Just make it scale: An Aurora DSQL story](https://www.allthingsdistributed.com/2025/05/just-make-it-scale-an-aurora-dsql-story.html) | 博客 | Crossbar 尾延迟、改用 Rust | 真实的工程决策过程 | 25 | — |
+| 13 | [Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）](https://arxiv.org/abs/2607.13276) | 论文 | 完整协议、跨分片提交、评测与限制 | L4 主材料 | 90 | — |
+| 14 | [Concurrency control 实践博客（AWS）](https://aws.amazon.com/blogs/database/concurrency-control-in-amazon-aurora-dsql/) | 文档 | 退避、幂等、只追加模式 | 和 Lab 第 5、6 步对照 | 15 | — |
+| 15 | [re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）](https://www.youtube.com/watch?v=sCHlFiEEY6E) | 视频 | 架构深入 | 官方会议场次 | 60 | 内容还没看 |
+| 16 | [re:Invent 2025 DAT455：A tale of two transactions（AWS Events）](https://www.youtube.com/watch?v=SNnUpYvBfow) | 视频 | 事务主题 | 官方场次 | 60 | 内容还没看 |
+| 17 | [Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）](https://www.youtube.com/watch?v=rLjK64J8ev4) | 视频 | 事务与协调 | 高校数据库组讲座 | 60 | 内容还没看 |
+| 18 | [Aurora DSQL Release notes](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html) | 文档 | 最新兼容性变化 | 旧文章的“不支持”清单常已过时 | 10 | — |
+| 19 | [Cluster quotas and database limits](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html) | 文档 | 事务、表、连接限额 | 设计前先查 | 10 | — |
+| 20 | [Aurora DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/) | 文档 | DPU、免费额度、多 Region 计费 | 开账号前先看 | 10 | — |
+| 21 | [aws-samples/aurora-dsql-samples（MIT-0）](https://github.com/aws-samples/aurora-dsql-samples) | 源码 | 各语言连接与 OCC 重试示例 | 看官方示例怎么写重试 | 30 | — |
 <!-- resources:end -->
