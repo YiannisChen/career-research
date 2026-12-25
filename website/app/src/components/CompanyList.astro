@@ -1,0 +1,21 @@
+---
+import { companies, jobsOf, productsOf, reportLead, segmentsOf } from '../lib/data';
+import { humanize } from '../lib/markdown';
+const rows = companies().map((c) => {
+  const jobs = jobsOf(c.name);
+  const deep = productsOf(c.id).map((p) => p.name);
+  const brief = segmentsOf(c.id).flatMap((s) => s.categories.flatMap((x) => x.products.map((p) => p.name)));
+  const open = (level: string) => jobs.filter((j) => j.level === level && j.status === 'Open').length;
+  return { c, lead: humanize(reportLead(c.report)), deep, reps: (deep.length ? deep : brief).slice(0, 3), intern: open('Intern'), ng: open('New Grad') };
+}).sort((a, b) => b.deep.length - a.deep.length || a.c.name.localeCompare(b.c.name));
+---
+<h1>Companies</h1>
+<p class="muted">北美科技公司靠什么赚钱、产品是什么、和哪些岗位有关。</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>公司</th><th>一句话</th><th>代表产品</th><th>开放实习</th><th>开放 New Grad</th></tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr><td><a href={`/companies/${r.c.slug}`}>{r.c.name}</a></td><td>{r.lead}</td><td class="muted small">{r.reps.join(' · ') || '—'}</td><td>{r.intern}</td><td>{r.ng}</td></tr>
+    ))}
+  </tbody>
+</table></div>

@@ -1,0 +1,11 @@
+---
+import type { EntryLink } from '../lib/types';
+interface Props { links: EntryLink[]; lab?: { href: string; label: string } }
+const { links, lab } = Astro.props;
+const extra = (l: EntryLink) => l.account === 'aws' ? '需要 AWS 账号' : l.kind === 'playground' ? '免账号' : /按量计费/.test(l.note ?? '') ? '按量计费' : '';
+---
+<ul class="entries">
+  {links.map((l) => <li><a class="ext" href={l.url} target="_blank" rel="noopener noreferrer">{l.label}{extra(l) && <span class="muted small"> · {extra(l)}</span>}</a></li>)}
+  {lab && <li><a href={lab.href}>{lab.label}</a></li>}
+</ul>
+<ul class="muted small">{links.filter((l) => l.note).map((l) => <li>{l.label}：{l.note}</li>)}</ul>

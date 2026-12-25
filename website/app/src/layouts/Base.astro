@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+interface Props { title: string; section?: string; wide?: boolean; canonical?: string; description?: string; toc?: { id: string; label: string }[] }
+const { title, section, wide, canonical, description, toc = [] } = Astro.props;
+const url = new URL(canonical ?? Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const nav = [['companies', 'Companies'], ['products', 'Products'], ['jobs', 'Jobs'], ['learning', 'Learning']];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title} · Career Research</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="data:," />
+  <script is:inline>const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body>
+  <header class="topbar">
+    {nav.map(([id, label]) => <a href={`/${id}`} aria-current={section === id ? 'page' : undefined}>{label}</a>)}
+    <div class="right">
+      <a href="/research" aria-current={section === 'research' ? 'page' : undefined}>Research &amp; Strategy</a>
+      <button type="button" data-theme-toggle aria-label="切换深浅主题">◐</button>
+    </div>
+  </header>
+  <div class:list={['shell', { wide }]}>
+    <slot name="side" />
+    <main>
+      {toc.length > 0 && (
+        <select class="toc-select" data-toc-select aria-label="本页目录">
+          <option value="">本页目录</option>
+          {toc.map((t) => <option value={t.id}>{t.label}</option>)}
+        </select>
+      )}
+      <slot />
+    </main>
+    {toc.length > 0 && <nav class="toc" aria-label="本页目录"><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul></nav>}
+  </div>
+  <script>import '../scripts/site';</script>
+</body>
+</html>

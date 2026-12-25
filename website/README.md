@@ -1,6 +1,6 @@
 # Career Research Website：产品与开发文档
 
-部署目标：`career-research.yannischen.dev`。本目录目前只有设计与内容准备，没有前端代码。
+部署目标：`career-research.yannischen.dev`。设计文档在本目录，代码在 [app/](app/README.md)。
 
 | 文档 | 内容 |
 |---|---|

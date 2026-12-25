@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { briefProducts, db, products, roadmapTier } from '../../lib/data';
+const caps = Object.values(db().index.capabilities);
+---
+<Base title="Products" section="products" wide>
+  <h1>Products</h1>
+  <div class="table-wrap"><table>
+    <thead><tr><th>产品</th><th>公司</th><th>一句话</th><th>能学到什么</th></tr></thead>
+    <tbody>{products().map((p) => (
+      <tr><td><a href={`/products/${p.slug}`}>{p.name}</a> {roadmapTier(p.id) && <span class="tag">{roadmapTier(p.id)}</span>}</td><td>{p.company}</td><td>{p.summary}</td><td class="muted small">{caps.filter((c) => c.products.includes(p.id)).slice(0, 3).map((c) => c.name).join('、')}</td></tr>
+    ))}</tbody>
+  </table></div>
+  <details>
+    <summary>简要条目（尚未深入研究）</summary>
+    <ul class="rows">{briefProducts().map((b) => <li><a href={`/products/${b.slug}`}>{b.name}</a> <span class="muted small">{b.one_liner}</span></li>)}</ul>
+  </details>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { readRepo } from '../lib/data';
+import { humanize, researchPages } from '../lib/markdown';
+interface Props { current?: string }
+const pages = researchPages.map((p) => ({ ...p, title: humanize(/^#\s+(.+)$/m.exec(readRepo(p.file))?.[1] ?? p.slug), support: p.file.startsWith('research/') }));
+---
+<ul>{pages.filter((p) => !p.support).map((p) => <li><a href={`/research/${p.slug}`} aria-current={p.slug === Astro.props.current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
+<details open={pages.some((p) => p.support && p.slug === Astro.props.current)}>
+  <summary>更多研究（支撑证据）</summary>
+  <ul>{pages.filter((p) => p.support).map((p) => <li><a href={`/research/${p.slug}`} aria-current={p.slug === Astro.props.current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
+</details>

@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ResourceItem from '../../../components/ResourceItem.astro';
+import { db } from '../../../lib/data';
+import { humanize } from '../../../lib/markdown';
+import { priorityLabel } from '../../../lib/labels';
+
+export function getStaticPaths() {
+  return Object.values(db().index.capabilities).map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const { index } = db();
+---
+<Base title={c.name} section="learning">
+  <p class="small"><a href="/learning">← Learning</a></p>
+  <h1>{c.name} <span class="tag">{priorityLabel[c.priority]}</span></h1>
+  <p><strong>为什么练</strong>：{humanize(c.why)}</p>
+  <p><strong>怎么练</strong>：{humanize(c.practice)}</p>
+  <p><strong>做到什么</strong>：{humanize(c.evidence)}</p>
+  {c.problems.length > 0 && <Fragment><h2>工程问题</h2><ul>{c.problems.map((id) => <li>{index.problems[id].engineering}<span class="muted small"> {index.problems[id].business}</span></li>)}</ul></Fragment>}
+  {c.products.length > 0 && <Fragment><h2>相关产品</h2><ul>{c.products.map((id) => index.products[id] && <li><a href={`/products/${index.products[id].slug}`}>{index.products[id].name}</a></li>)}</ul></Fragment>}
+  {c.resources.length > 0 && <Fragment><h2>资料</h2><ul class="rows">{c.resources.map((id) => index.resources[id] && <ResourceItem resource={index.resources[id]} />)}</ul></Fragment>}
+</Base>

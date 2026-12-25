@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db } from '../../lib/data';
+import { byStatus, known, levelLabel, statusLabel } from '../../lib/labels';
+const jobs = [...db().jobs].sort(byStatus);
+const open = jobs.filter((j) => j.status === 'Open');
+const other = jobs.filter((j) => j.status !== 'Open');
+const asOf = jobs.map((j) => j.accessed).filter(known).sort().pop();
+---
+<Base title="Jobs" section="jobs" wide>
+  <h1>Jobs</h1>
+  <p class="muted">这是 2026–2027 招聘季的实习和 New Grad 岗位，用来判断 2028 实习和 2029 全职的要求。数据截至 {asOf}。</p>
+  {[{ title: `开放中（${open.length}）`, rows: open, fold: false }, { title: `已关闭或状态未知（${other.length}）`, rows: other, fold: true }].map((group) => {
+    const table = (
+      <div class="table-wrap"><table>
+        <thead><tr><th>岗位</th><th>公司</th><th>级别</th><th>地点</th><th>招聘季</th><th>状态</th></tr></thead>
+        <tbody>{group.rows.map((j) => <tr><td><a href={`/jobs/${j.job_id}`}>{j.title}</a></td><td>{j.company}</td><td>{levelLabel[j.level]}</td><td class="small">{known(j.loc) ? j.loc : '未公开'}</td><td class="small">{known(j.cycle) ? j.cycle : '未公开'}</td><td class="small">{statusLabel[j.status]}</td></tr>)}</tbody>
+      </table></div>
+    );
+    return group.fold ? <details><summary>{group.title}</summary>{table}</details> : <section><h2>{group.title}</h2>{table}</section>;
+  })}
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchList from '../../components/ResearchList.astro';
+import { GITHUB, readRepo } from '../../lib/data';
+import { createMarkdown, humanize, researchPages } from '../../lib/markdown';
+import { splitSections } from '../../lib/validate';
+
+export function getStaticPaths() {
+  return researchPages.map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+const { file, slug } = Astro.props;
+const text = readRepo(file);
+const title = humanize(/^#\s+(.+)$/m.exec(text)?.[1] ?? slug);
+const md = createMarkdown(file);
+const { intro, sections } = splitSections(text.replace(/^#\s+.+\n/m, ''));
+const rendered = sections.map((s) => md.render(`## ${s.title}\n\n${s.body}`));
+const toc = sections.map((s, i) => ({ id: /<h2 id="([^"]+)"/.exec(rendered[i])?.[1] ?? '', label: humanize(s.title.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')) }));
+---
+<Base title={title} section="research" toc={toc}>
+  <nav class="sidenav" slot="side" aria-label="Research &amp; Strategy"><ResearchList current={slug} /></nav>
+  <h1>{title}</h1>
+  {slug === 'mentor-brief' && <p class="muted">约 2 分钟</p>}
+  <div set:html={md.render(intro)} />
+  {rendered.map((html) => <div set:html={html} />)}
+  <p class="small muted"><a class="ext" href={GITHUB + file} target="_blank" rel="noopener noreferrer">在仓库中查看</a></p>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db } from '../../lib/data';
+import { humanize, idName } from '../../lib/markdown';
+import { priorityLabel } from '../../lib/labels';
+const { index } = db();
+const caps = Object.values(index.capabilities);
+const resource = (id: string) => ({ title: idName(id).text, url: index.resources[id]?.url });
+---
+<Base title="Learning" section="learning">
+  <h1>Learning</h1>
+  <p class="muted">这是推荐顺序，可以调整。本机进度记录还没做。</p>
+  <h2>路线</h2>
+  {index.roadmap.months.map((m) => (
+    <details>
+      <summary>{m.month} · {humanize(m.label)}</summary>
+      <ul>
+        {([['编码', m.coding], ['系统', m.systems], ['Agent', m.agentic], ['项目', m.project], ['开源', m.opensource]] as const).map(([k, v]) => v && <li>{k}：{humanize(v)}</li>)}
+        {m.gate?.length ? <li>过关：{m.gate.map(humanize).join('；')}</li> : null}
+      </ul>
+      {m.refs?.length ? <p class="small">资料：{m.refs.map((id, i) => { const r = resource(id); return <Fragment>{i > 0 && '、'}{r.url?.startsWith('http') ? <a class="ext" href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}</Fragment>; })}</p> : null}
+    </details>
+  ))}
+  <h2>能力地图</h2>
+  {Object.entries(priorityLabel).map(([key, label]) => caps.some((c) => c.priority === key) && (
+    <Fragment>
+      <h3>{label}</h3>
+      <ul>{caps.filter((c) => c.priority === key).map((c) => <li><a href={`/learning/capabilities/${c.id}`}>{c.name}</a><span class="muted small"> {humanize(c.why)}</span></li>)}</ul>
+    </Fragment>
+  ))}
+  <h2>产品取舍</h2>
+  <ul>{index.roadmap.products.map((r) => index.products[r.id] && <li><a href={`/products/${index.products[r.id].slug}`}>{index.products[r.id].name}</a> <span class="tag">{r.tier === 'core' ? '必修' : '选修'}</span> <span class="muted small">{humanize(r.why)}</span></li>)}</ul>
+</Base>
