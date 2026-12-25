@@ -30,9 +30,9 @@ roles:
 roles_note: 这些是 2026–2027 周期的岗位，2028 周期开放后我按同类替换。
 
 abilities:
-  - {name: 限时独立编码, why: 所有岗位的第一关，也是我现在最大的缺口。, url: /learning/dsa}
-  - {name: 生产级后端, why: 幂等、恢复、并发和可观测性。我还没有长期运行、有用户的服务经验。, url: /learning/projects}
-  - {name: 权限与评测, why: 授权与审计、评测集与回归。我有评测经验，还没接进 CI。, url: /learning/projects}
+  - {name: 限时独立编码, why: 所有岗位的第一关。, url: /learning/dsa}
+  - {name: 生产级后端, why: 幂等、恢复、并发和可观测性。, url: /learning/projects}
+  - {name: 权限与评测, why: 授权与审计、评测集与回归。, url: /learning/projects}
   - {name: 英文边写边讲, why: 面试和日常协作都要用。, url: /learning/interview}
 
 next:

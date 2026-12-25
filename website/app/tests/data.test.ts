@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from 'csv-parse/sync';
-import { db, briefProducts, companies, products, readRepo } from '../src/lib/data';
-import { createMarkdown, humanize, resolveHref } from '../src/lib/markdown';
+import { db, briefProducts, companies, products, publish, readRepo } from '../src/lib/data';
+import { createMarkdown, humanize, researchPages, resolveHref } from '../src/lib/markdown';
 import { relationToProduct } from '../src/lib/relations';
 import { library } from '../src/lib/library';
 import { linkEntities, profileOf } from '../src/lib/profile';
@@ -97,5 +97,14 @@ describe('learning library', () => {
     expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
     const text = readRepo('knowledge/library.yaml');
     for (const id of Object.keys(db().index.resources).filter((id) => id.startsWith('RES-GEN-'))) expect(text, id).toContain(`ref: ${id}`);
+  });
+});
+
+describe('public build', () => {
+  it('leaves out the documents listed in publish.yaml', () => {
+    for (const file of publish().research_hidden) {
+      expect(researchPages.map((p) => p.file)).not.toContain(file);
+      expect(resolveHref(file, 'README.md')).toContain('github.com');
+    }
   });
 });

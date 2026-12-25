@@ -1,7 +1,7 @@
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { renderMermaidSVG } from 'beautiful-mermaid';
-import { db, GITHUB, companies, products } from './data';
+import { db, GITHUB, companies, products, publish } from './data';
 
 const RESEARCH: Record<string, string> = {
   'docs/00-mentor-summary.md': 'mentor-brief',
@@ -15,11 +15,12 @@ const RESEARCH: Record<string, string> = {
   'research/market-trends/2027-us-masters-countercyclical-entry.md': '2027-entry',
   'research/market-trends/2024-2027-historical-recruiting.md': 'recruiting-history',
 };
-export const researchPages = Object.entries(RESEARCH).map(([file, slug]) => ({ file, slug }));
+const hidden = new Set(publish().research_hidden);
+export const researchPages = Object.entries(RESEARCH).filter(([file]) => !hidden.has(file)).map(([file, slug]) => ({ file, slug }));
 
 /** Maps a repository path to a site URL, or to GitHub when the site has no page for it. */
 export function siteUrl(repoPath: string): string {
-  if (RESEARCH[repoPath]) return `/research/${RESEARCH[repoPath]}`;
+  if (RESEARCH[repoPath] && !hidden.has(repoPath)) return `/research/${RESEARCH[repoPath]}`;
   const product = products().find((p) => p.page === repoPath);
   if (product) return `/products/${product.slug}`;
   const lab = /^products\/([^/]+)\/lab\.md$/.exec(repoPath);

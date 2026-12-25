@@ -1,0 +1,11 @@
+# What the public website leaves out: personal plan documents and personal sections of the Strategy page.
+# The repository keeps them. Delete a line to publish it, then deploy.
+research_hidden:
+  - docs/00-mentor-summary.md
+  - docs/01-career-positioning.md
+  - CAREER-THESIS.md
+  - docs/04-project-roadmap.md
+  - docs/05-recruiting-strategy.md
+strategy_hidden:
+  - background   # 我的起点
+  - open         # 想请教的问题

@@ -15,6 +15,12 @@ export function readRepo(file: string): string {
   return fs.readFileSync(full, 'utf8');
 }
 
+/** knowledge/publish.yaml: personal material the public site leaves out. */
+export function publish(): { research_hidden: string[]; strategy_hidden: string[] } {
+  const p = parseYaml(readRepo('knowledge/publish.yaml')) ?? {};
+  return { research_hidden: p.research_hidden ?? [], strategy_hidden: p.strategy_hidden ?? [] };
+}
+
 export function frontMatter(text: string): { data: Record<string, any>; body: string } {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   return m ? { data: parseYaml(m[1]), body: text.slice(m[0].length) } : { data: {}, body: text };

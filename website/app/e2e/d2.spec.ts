@@ -105,7 +105,7 @@ test('Strategy states the conclusion on the first screen and ends with the open 
   await page.locator('.topbar').getByRole('link', { name: 'Strategy' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('AI Systems');
   await expect(page.locator('.chain')).toBeInViewport();
-  for (const id of ['me', 'market', 'roles', 'gaps', 'next', 'open']) await expect(page.locator(`#${id}`)).toBeAttached();
+  for (const id of ['market', 'roles', 'gaps', 'next']) await expect(page.locator(`#${id}`)).toBeAttached();
   await expect(page.locator('main')).not.toContainText('2027-02 至 04');
 });
 

@@ -2,10 +2,12 @@
 import { readRepo } from '../lib/data';
 import { humanize, researchPages } from '../lib/markdown';
 interface Props { current?: string }
-const pages = researchPages.map((p) => ({ ...p, title: humanize(/^#\s+(.+)$/m.exec(readRepo(p.file))?.[1] ?? p.slug), support: p.file.startsWith('research/') || p.file.startsWith('docs/04') }));
+const listed = researchPages.map((p) => ({ ...p, title: humanize(/^#\s+(.+)$/m.exec(readRepo(p.file))?.[1] ?? p.slug), support: p.file.startsWith('research/') || p.file.startsWith('docs/04') }));
+// With no main document published, the supporting ones are the list.
+const pages = listed.some((p) => !p.support) ? listed : listed.map((p) => ({ ...p, support: false }));
 ---
 <ul>{pages.filter((p) => !p.support).map((p) => <li><a href={`/research/${p.slug}`} aria-current={p.slug === Astro.props.current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
-<details open={pages.some((p) => p.support && p.slug === Astro.props.current)}>
+{pages.some((p) => p.support) && <details open={pages.some((p) => p.support && p.slug === Astro.props.current)}>
   <summary>更多研究（支撑证据）</summary>
   <ul>{pages.filter((p) => p.support).map((p) => <li><a href={`/research/${p.slug}`} aria-current={p.slug === Astro.props.current ? 'page' : undefined}>{p.title}</a></li>)}</ul>
-</details>
+</details>}

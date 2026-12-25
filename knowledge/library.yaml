@@ -21,7 +21,7 @@ categories:
   - id: projects
     name: Projects & AI Systems
     note: 读优秀 Agent 项目的源码和取舍，独立复现核心模块，再试着提 Issue 和 PR。不必全部学，标记正在看的即可。
-    slots: [Mac 老师的 Agentic Systems 材料, Mac 老师的 Distributed Systems 材料]
+    slots: [Agentic Systems 课程材料, Distributed Systems 课程材料]
     groups: [{key: runtime, name: Agent Runtime & Harness}, {key: orchestration, name: Orchestration & Frameworks}, {key: eval, name: Evaluation & Observability}, {key: backend, name: 可靠后端与权限}, {key: mine, name: 我的项目}]
   - id: interview
     name: Interview & Communication
