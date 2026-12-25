@@ -26,6 +26,14 @@ screenshots:
   - url: https://docs.aws.amazon.com/images/bedrock-agentcore/latest/devguide/images/tui/add-memory.gif
     source: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html
     caption: AgentCore CLI：选择 Memory 提取策略和保留天数
+entry_links:
+  - {kind: official, label: 产品页, url: "https://aws.amazon.com/bedrock/agentcore/", account: none, note: ""}
+  - {kind: walkthrough, label: 交互导览（Storylane）, url: "https://aws.storylane.io/share/p609kccphl9y", account: none, note: 点击式导览，不是真实环境；内容未逐步查看}
+  - {kind: docs, label: 官方开发指南, url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html", account: none, note: ""}
+  - {kind: signup, label: 注册 AWS 账号, url: "https://signin.aws.amazon.com/signup?request_type=register", account: none, note: 需要本人决定；按量计费}
+  - {kind: console, label: AgentCore 控制台, url: "https://console.aws.amazon.com/bedrock-agentcore/", account: aws, note: 按量计费，本仓库没有使用过}
+  - {kind: pricing, label: 价格, url: "https://aws.amazon.com/bedrock/agentcore/pricing/", account: none, note: ""}
+  - {kind: source, label: Python SDK 源码, url: "https://github.com/aws/bedrock-agentcore-sdk-python", account: none, note: 只有 SDK 开源，服务闭源}
 checked: 2026-12-24
 ---
 

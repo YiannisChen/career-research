@@ -27,6 +27,14 @@ screenshots:
   - url: https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png
     source: https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/
     caption: Console：获取 15 分钟有效的连接 token
+entry_links:
+  - {kind: official, label: 产品页, url: "https://aws.amazon.com/rds/aurora/dsql/", account: none, note: ""}
+  - {kind: playground, label: Aurora DSQL Playground, url: "https://playground.dsql.demo.aws/", account: none, note: 官方称不需要账号；使用即同意其条款；只打开过首页}
+  - {kind: docs, label: 用户指南, url: "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html", account: none, note: ""}
+  - {kind: signup, label: 注册 AWS 账号, url: "https://signin.aws.amazon.com/signup?request_type=register", account: none, note: 需要本人决定；超出免费额度收费}
+  - {kind: console, label: DSQL 控制台, url: "https://console.aws.amazon.com/dsql", account: aws, note: 本仓库没有使用过}
+  - {kind: pricing, label: 价格与免费额度, url: "https://aws.amazon.com/rds/aurora/dsql/pricing/", account: none, note: ""}
+  - {kind: source, label: 官方示例代码, url: "https://github.com/aws-samples/aurora-dsql-samples", account: none, note: 数据库核心不开源}
 checked: 2026-12-24
 ---
 

@@ -3,6 +3,8 @@
 # verification: hands-on | read | title-only. minutes: estimated study time. access: open | free-account | paid
 - order: 1
   id: RES-PRD-175-01
+  tier: intro
+  pick: true
   type: docs
   edition: managed
   title: "Aurora DSQL 用户指南总览"
@@ -16,6 +18,8 @@
 - order: 2
   type: trial
   id: EXP-PRD-175-01
+  tier: intro
+  pick: true
   experience: product
   edition: managed
   title: "Aurora DSQL Playground"
@@ -29,6 +33,8 @@
 - order: 3
   type: lab
   id: LAB-PRD-175-01
+  tier: advanced
+  pick: true
   experience: concept
   edition: oss
   title: "本仓库 Lab：冲突、重试、热点、write skew"
@@ -41,6 +47,8 @@
   verification: hands-on
 - order: 4
   id: RES-PRD-175-02
+  tier: advanced
+  pick: true
   type: docs
   edition: managed
   title: "Concurrency control in Aurora DSQL"
@@ -53,6 +61,7 @@
   verification: read
 - order: 5
   id: RES-PRD-175-03
+  tier: intro
   type: blog
   edition: managed
   title: "Marc Brooker：DSQL 开篇与目标"
@@ -65,6 +74,7 @@
   verification: read
 - order: 6
   id: RES-PRD-175-04
+  tier: advanced
   type: blog
   edition: managed
   title: "Marc Brooker：Reads and Compute"
@@ -77,6 +87,8 @@
   verification: read
 - order: 7
   id: RES-PRD-175-05
+  tier: advanced
+  pick: true
   type: blog
   edition: managed
   title: "Marc Brooker：Transactions and Durability"
@@ -89,6 +101,7 @@
   verification: read
 - order: 8
   id: RES-PRD-175-06
+  tier: advanced
   type: blog
   edition: managed
   title: "Marc Brooker：Wait! Isn't That Impossible?"
@@ -101,6 +114,7 @@
   verification: read
 - order: 9
   id: RES-PRD-175-07
+  tier: deep
   type: blog
   edition: managed
   title: "Marc Brooker：OCC 与隔离级别"
@@ -113,6 +127,7 @@
   verification: read
 - order: 10
   id: RES-PRD-175-08
+  tier: deep
   type: blog
   edition: managed
   title: "Marc Brooker：Decomposing Aurora DSQL"
@@ -125,6 +140,7 @@
   verification: read
 - order: 11
   id: RES-PRD-175-09
+  tier: advanced
   type: architecture
   edition: managed
   title: "DSQL components（AWS Database Blog）"
@@ -137,6 +153,7 @@
   verification: read
 - order: 12
   id: RES-PRD-175-10
+  tier: intro
   type: blog
   edition: managed
   title: "Just make it scale: An Aurora DSQL story"
@@ -149,6 +166,8 @@
   verification: read
 - order: 13
   id: RES-PRD-175-11
+  tier: deep
+  pick: true
   type: paper
   edition: managed
   title: "Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）"
@@ -161,6 +180,7 @@
   verification: read
 - order: 14
   id: RES-PRD-175-12
+  tier: advanced
   type: docs
   edition: managed
   title: "Concurrency control 实践博客（AWS）"
@@ -173,6 +193,7 @@
   verification: read
 - order: 15
   id: RES-PRD-175-13
+  tier: deep
   type: video
   edition: managed
   title: "re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）"
@@ -185,6 +206,7 @@
   verification: title-only
 - order: 16
   id: RES-PRD-175-14
+  tier: deep
   type: video
   edition: managed
   title: "re:Invent 2025 DAT455：A tale of two transactions（AWS Events）"
@@ -197,6 +219,7 @@
   verification: title-only
 - order: 17
   id: RES-PRD-175-15
+  tier: deep
   type: video
   edition: managed
   title: "Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）"
@@ -209,6 +232,7 @@
   verification: title-only
 - order: 18
   id: RES-PRD-175-16
+  tier: advanced
   type: docs
   edition: managed
   title: "Aurora DSQL Release notes"
@@ -221,6 +245,7 @@
   verification: read
 - order: 19
   id: RES-PRD-175-17
+  tier: advanced
   type: docs
   edition: managed
   title: "Cluster quotas and database limits"
@@ -233,6 +258,7 @@
   verification: read
 - order: 20
   id: RES-PRD-175-18
+  tier: advanced
   type: docs
   edition: managed
   title: "Aurora DSQL Pricing"
@@ -245,6 +271,7 @@
   verification: read
 - order: 21
   id: RES-PRD-175-19
+  tier: deep
   type: source
   edition: oss
   title: "aws-samples/aurora-dsql-samples（MIT-0）"

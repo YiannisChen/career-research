@@ -49,6 +49,10 @@ def collect():
     roadmap = load("roadmap")
     progress = load("progress")["entries"] or []
 
+    segments = index_by(load("segments"))
+    teams = load("teams")
+    comparisons = index_by(load("comparisons"))
+
     jobs = {}
     for f in ("jobs-intern.csv", "jobs-new-grad.csv", "jobs-experienced-sample.csv"):
         with open(ROOT / "data" / f, newline="", encoding="utf-8") as h:
@@ -75,7 +79,7 @@ def collect():
             if rid in resources:
                 errors.append(f"duplicate id {rid}")
             resources[rid] = {**r, "url": url, "product_id": meta["id"]}
-    for r in load("resources"):
+    for r in load("resources") + load("company-resources"):
         missing = {"id", "type", "title", "url", "teaches", "capabilities", "access", "verification", "checked"} - set(r)
         if missing or r["access"] not in {"open", "free-account", "paid"} or r["verification"] not in {"hands-on", "read", "title-only", "link-only", "unverified"}:
             errors.append(f"{r['id']}: bad resource fields {sorted(missing)}")
@@ -119,6 +123,46 @@ def collect():
             check(m["month"], [m["project"]], milestones)
             if m["project"] in milestones and milestones[m["project"]]["month"] != m["month"]:
                 errors.append(f"{m['month']}: milestone {m['project']} belongs to {milestones[m['project']]['month']}")
+    slots, slugs = {}, set()
+    for s in segments.values():
+        check(s["id"], [s["company_id"]], companies)
+        for c in s["categories"]:
+            slots[(s["company_id"], s["slug"], c["slug"])] = c
+            check(c["slug"], c["problems"], problems)
+            check(c["slug"], c["capabilities"], caps)
+            for p in c["products"]:
+                if p["slug"] in slugs:
+                    errors.append(f"duplicate product slug {p['slug']}")
+                slugs.add(p["slug"])
+                if "id" in p:
+                    check(p["slug"], [p["id"]], products)
+                    if p["id"] in products and products[p["id"]]["slug"] != p["slug"]:
+                        errors.append(f"{p['slug']}: slug differs from {p['id']}")
+                elif not p.get("official_url"):
+                    errors.append(f"{p['slug']}: needs official_url or a product page id")
+    placed = []
+    for t in teams:
+        check(t["name"], t["jobs"], jobs)
+        placed += t["jobs"]
+        if t["basis"] not in {"named", "team", "pool", "unknown"}:
+            errors.append(f"team {t['name']}: bad basis")
+        if t["segment"]:
+            if not any(k[:2] == (t["company_id"], t["segment"]) and t["category"] in (None, k[2]) for k in slots):
+                errors.append(f"team {t['name']}: unknown segment/category")
+    for cid in {t["company_id"] for t in teams}:
+        name = companies[cid]["name"]
+        mine = {j for j, r in jobs.items() if r["company"] == name and not j.startswith("EXP-")}
+        check(f"teams of {name} (job without a team)", sorted(mine - set(placed)), {})
+    errors.extend(f"job in two teams: {j}" for j in sorted({j for j in placed if placed.count(j) > 1}))
+    for r in resources.values():
+        if r.get("tier", "intro") not in {"intro", "advanced", "deep"}:
+            errors.append(f"{r['id']}: bad tier")
+        if r.get("company_id"):
+            check(r["id"], [r["company_id"]], companies)
+    for c in comparisons.values():
+        check(c["id"], [i["product"] for i in c["items"] if "product" in i], products)
+        errors.extend(f"{c['id']}: {r['dimension']} needs {len(c['items'])} cells" for r in c["rows"] if len(r["cells"]) != len(c["items"]))
+
     known = {*resources, *labs, *caps, *(f"{m['project']}/{m['id']}" for m in milestones.values())}
     for e in progress:
         check("progress", [e.get("ref")], known)
@@ -127,9 +171,10 @@ def collect():
 
     return dict(companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
                 skills=skills, problems=problems, roles=roles, projects=projects, roadmap=roadmap,
-                progress=progress, signals=roles_file["signals"],
+                progress=progress, signals=roles_file["signals"], segments=segments, teams=teams, comparisons=comparisons,
                 jobs={j: jobs[j] for j in sorted({*(r["job_id"] for r in roles.values()), *roles_file["alternates"],
-                                                  *(j for p in products.values() for j in p["related_jobs"])}) if j in jobs})
+                                                  *(j for p in products.values() for j in p["related_jobs"]),
+                                                  *(j for t in teams for j in t["jobs"])}) if j in jobs})
 
 
 def backlinks(k):
@@ -137,6 +182,8 @@ def backlinks(k):
     for cid, c in k["companies"].items():
         c["products"] = [p for p, v in k["products"].items() if v["company_id"] == cid]
         c["roles"] = [t for t, r in k["roles"].items() if r["company_id"] == cid]
+        c["segments"] = [s["id"] for s in sorted(k["segments"].values(), key=lambda s: s["order"]) if s["company_id"] == cid]
+        c["resources"] = [r for r, v in k["resources"].items() if v.get("company_id") == cid]
     for cid, c in k["capabilities"].items():
         c["skills"] = [s for s, v in k["skills"].items() if cid in v["capabilities"]]
         c["problems"] = [p for p, v in k["problems"].items() if cid in v["capabilities"]]
@@ -235,7 +282,7 @@ def main():
     errors.extend(f"table not used by any page: {n}" for n in set(generated) - used)
     if stale and not write:
         errors.extend(f"out of date: {p.relative_to(ROOT)} (run tools/build_knowledge.py --write)" for p in stale)
-    print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects")))
+    print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects", "segments", "teams", "comparisons")))
     return bool(errors)
 
 

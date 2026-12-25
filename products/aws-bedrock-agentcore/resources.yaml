@@ -2,6 +2,8 @@
 #   python3 tools/check_products.py --write
 - order: 1
   id: RES-PRD-174-01
+  tier: intro
+  pick: true
   type: docs
   edition: managed
   title: "AgentCore 总览"
@@ -15,6 +17,8 @@
 - order: 2
   type: lab
   id: LAB-PRD-174-01
+  tier: advanced
+  pick: true
   experience: concept
   edition: oss
   title: "本仓库 Lab：Runtime 约定给了什么、没给什么"
@@ -27,6 +31,7 @@
   checked: 2026-12-24
 - order: 3
   id: RES-PRD-174-02
+  tier: advanced
   type: docs
   edition: managed
   title: "Runtime 怎样工作"
@@ -39,6 +44,8 @@
   checked: 2026-12-24
 - order: 4
   id: RES-PRD-174-03
+  tier: advanced
+  pick: true
   type: docs
   edition: managed
   title: "Session 隔离与生命周期"
@@ -51,6 +58,7 @@
   checked: 2026-12-24
 - order: 5
   id: RES-PRD-174-04
+  tier: advanced
   type: docs
   edition: managed
   title: "HTTP protocol contract"
@@ -63,6 +71,7 @@
   checked: 2026-12-24
 - order: 6
   id: RES-PRD-174-05
+  tier: advanced
   type: docs
   edition: managed
   title: "异步与长任务"
@@ -75,6 +84,8 @@
   checked: 2026-12-24
 - order: 7
   id: RES-PRD-174-06
+  tier: deep
+  pick: true
   type: docs
   edition: managed
   title: "V2 快照启动优化"
@@ -87,6 +98,7 @@
   checked: 2026-12-24
 - order: 8
   id: RES-PRD-174-07
+  tier: advanced
   type: docs
   edition: managed
   title: "Temporal policies"
@@ -99,6 +111,7 @@
   checked: 2026-12-24
 - order: 9
   id: RES-PRD-174-08
+  tier: advanced
   type: docs
   edition: managed
   title: "Release notes"
@@ -111,6 +124,7 @@
   checked: 2026-12-24
 - order: 10
   id: RES-PRD-174-09
+  tier: deep
   type: blog
   edition: managed
   title: "新一代 AgentCore Runtime"
@@ -123,6 +137,7 @@
   checked: 2026-12-24
 - order: 11
   id: RES-PRD-174-10
+  tier: intro
   type: blog
   edition: managed
   title: "Marc Brooker：Firecracker 与 AgentCore"
@@ -135,6 +150,7 @@
   checked: 2026-12-24
 - order: 12
   id: RES-PRD-174-11
+  tier: advanced
   type: blog
   edition: managed
   title: "Thomson Reuters 的平台工程 Agent"
@@ -147,6 +163,7 @@
   checked: 2026-12-24
 - order: 13
   id: RES-PRD-174-12
+  tier: advanced
   type: video
   edition: managed
   title: "re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）"
@@ -159,6 +176,7 @@
   checked: 2026-12-24
 - order: 14
   id: RES-PRD-174-13
+  tier: advanced
   type: video
   edition: managed
   title: "re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）"
@@ -171,6 +189,7 @@
   checked: 2026-12-24
 - order: 15
   id: RES-PRD-174-14
+  tier: deep
   type: source
   edition: oss
   title: "aws/bedrock-agentcore-sdk-python"
@@ -183,6 +202,7 @@
   checked: 2026-12-24
 - order: 16
   id: RES-PRD-174-15
+  tier: advanced
   type: source
   edition: both
   title: "awslabs/agentcore-samples"
@@ -196,6 +216,7 @@
 - order: 17
   type: trial
   id: EXP-PRD-174-01
+  tier: advanced
   experience: product
   edition: managed
   title: "AgentCore CLI 入门（可选，收费）"
@@ -209,6 +230,7 @@
 - order: 18
   type: demo
   id: EXP-PRD-174-02
+  tier: intro
   experience: walkthrough
   edition: managed
   title: 交互演示（Storylane）

@@ -12,6 +12,10 @@
 | [resources.yaml](resources.yaml) | 跨产品的学习资源 | `RES-GEN-` |
 | [projects.yaml](projects.yaml) | 项目与里程碑 | `PRJ-`、`M0`–`M5` |
 | [roadmap.yaml](roadmap.yaml) | 到 2027-06 的月度计划、产品取舍、过关方式 | 月份 |
+| [segments.yaml](segments.yaml) | 业务单元、产品类别与产品位置（目前只有 Amazon） | `SEG-` |
+| [teams.yaml](teams.yaml) | 岗位所属团队与依据 | `job_id` |
+| [company-resources.yaml](company-resources.yaml) | 公司级学习资源 | `RES-CO-` |
+| [comparisons.yaml](comparisons.yaml) | 产品横向比较表 | `CMP-` |
 | [progress.yaml](progress.yaml) | 本人的学习进度，agent 不得代填 | 引用上述 ID |
 | [index.json](index.json) | 生成物：全部实体与反向链接，网站读这一个文件 | — |
 

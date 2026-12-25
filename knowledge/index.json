@@ -6,7 +6,9 @@
    "name": "Google",
    "report": "research/companies/google.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-002": {
    "id": "CO-002",
@@ -19,6 +21,24 @@
    ],
    "roles": [
     "T2"
+   ],
+   "segments": [
+    "SEG-CO-002-03",
+    "SEG-CO-002-01",
+    "SEG-CO-002-02",
+    "SEG-CO-002-04"
+   ],
+   "resources": [
+    "RES-CO-002-01",
+    "RES-CO-002-02",
+    "RES-CO-002-03",
+    "RES-CO-002-04",
+    "RES-CO-002-05",
+    "RES-CO-002-06",
+    "RES-CO-002-07",
+    "RES-CO-002-08",
+    "RES-CO-002-09",
+    "RES-CO-002-10"
    ]
   },
   "CO-003": {
@@ -29,7 +49,9 @@
    "products": [
     "PRD-019"
    ],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-004": {
    "id": "CO-004",
@@ -37,7 +59,9 @@
    "name": "Meta",
    "report": "research/companies/meta.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-005": {
    "id": "CO-005",
@@ -45,7 +69,9 @@
    "name": "Apple",
    "report": "research/companies/apple.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-006": {
    "id": "CO-006",
@@ -56,7 +82,9 @@
     "PRD-001",
     "PRD-003"
    ],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-007": {
    "id": "CO-007",
@@ -70,7 +98,9 @@
    "roles": [
     "T3",
     "T4"
-   ]
+   ],
+   "segments": [],
+   "resources": []
   },
   "CO-008": {
    "id": "CO-008",
@@ -78,7 +108,9 @@
    "name": "Adobe",
    "report": "research/companies/adobe.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-009": {
    "id": "CO-009",
@@ -86,7 +118,9 @@
    "name": "Salesforce",
    "report": "research/companies/salesforce.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-010": {
    "id": "CO-010",
@@ -96,7 +130,9 @@
    "products": [
     "PRD-040"
    ],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-011": {
    "id": "CO-011",
@@ -104,7 +140,9 @@
    "name": "NVIDIA",
    "report": "research/companies/nvidia.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-014": {
    "id": "CO-014",
@@ -112,7 +150,9 @@
    "name": "Scale AI",
    "report": "research/companies/scale-ai.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-015": {
    "id": "CO-015",
@@ -120,7 +160,9 @@
    "name": "Glean",
    "report": "research/companies/glean.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-016": {
    "id": "CO-016",
@@ -128,7 +170,9 @@
    "name": "Netflix",
    "report": "research/companies/netflix.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-017": {
    "id": "CO-017",
@@ -136,7 +180,9 @@
    "name": "LinkedIn",
    "report": "research/companies/linkedin.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-018": {
    "id": "CO-018",
@@ -144,7 +190,9 @@
    "name": "TikTok",
    "report": "research/companies/tiktok-bytedance.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-020": {
    "id": "CO-020",
@@ -152,7 +200,9 @@
    "name": "MongoDB",
    "report": "research/companies/mongodb.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-021": {
    "id": "CO-021",
@@ -160,7 +210,9 @@
    "name": "Datadog",
    "report": "research/companies/datadog.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-022": {
    "id": "CO-022",
@@ -168,7 +220,9 @@
    "name": "Cloudflare",
    "report": "research/companies/cloudflare.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-023": {
    "id": "CO-023",
@@ -176,7 +230,9 @@
    "name": "Rubrik",
    "report": "research/companies/rubrik.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-024": {
    "id": "CO-024",
@@ -184,7 +240,9 @@
    "name": "Palantir",
    "report": "research/companies/palantir.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-025": {
    "id": "CO-025",
@@ -192,7 +250,9 @@
    "name": "Palo Alto Networks",
    "report": "research/companies/palo-alto-networks.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-026": {
    "id": "CO-026",
@@ -200,7 +260,9 @@
    "name": "Stripe",
    "report": "research/companies/stripe.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-027": {
    "id": "CO-027",
@@ -208,7 +270,9 @@
    "name": "Ramp",
    "report": "research/companies/ramp.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-028": {
    "id": "CO-028",
@@ -216,7 +280,9 @@
    "name": "Coinbase",
    "report": "research/companies/coinbase.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-029": {
    "id": "CO-029",
@@ -224,7 +290,9 @@
    "name": "Robinhood",
    "report": "research/companies/robinhood.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-030": {
    "id": "CO-030",
@@ -234,7 +302,9 @@
    "products": [],
    "roles": [
     "T1"
-   ]
+   ],
+   "segments": [],
+   "resources": []
   },
   "CO-031": {
    "id": "CO-031",
@@ -242,7 +312,9 @@
    "name": "Uber",
    "report": "research/companies/uber.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-032": {
    "id": "CO-032",
@@ -250,7 +322,9 @@
    "name": "Pinterest",
    "report": "research/companies/pinterest.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-033": {
    "id": "CO-033",
@@ -258,7 +332,9 @@
    "name": "Roblox",
    "report": "research/companies/roblox.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-034": {
    "id": "CO-034",
@@ -266,7 +342,9 @@
    "name": "Snap",
    "report": "research/companies/snap.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-035": {
    "id": "CO-035",
@@ -274,7 +352,9 @@
    "name": "Figma",
    "report": "research/companies/figma.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-036": {
    "id": "CO-036",
@@ -286,7 +366,9 @@
    ],
    "roles": [
     "T5"
-   ]
+   ],
+   "segments": [],
+   "resources": []
   },
   "CO-037": {
    "id": "CO-037",
@@ -294,7 +376,9 @@
    "name": "Sierra",
    "report": "research/companies/sierra.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-038": {
    "id": "CO-038",
@@ -302,7 +386,9 @@
    "name": "Harvey",
    "report": "research/companies/harvey.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-039": {
    "id": "CO-039",
@@ -310,7 +396,9 @@
    "name": "Together AI",
    "report": "research/companies/together-ai.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-040": {
    "id": "CO-040",
@@ -318,7 +406,9 @@
    "name": "Replit",
    "report": "research/companies/replit.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-041": {
    "id": "CO-041",
@@ -326,7 +416,9 @@
    "name": "Waymo",
    "report": "research/companies/waymo.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-042": {
    "id": "CO-042",
@@ -334,7 +426,9 @@
    "name": "Zoox",
    "report": "research/companies/zoox.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-043": {
    "id": "CO-043",
@@ -342,7 +436,9 @@
    "name": "Anduril",
    "report": "research/companies/anduril.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-044": {
    "id": "CO-044",
@@ -350,7 +446,9 @@
    "name": "Verkada",
    "report": "research/companies/verkada.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   },
   "CO-045": {
    "id": "CO-045",
@@ -358,7 +456,9 @@
    "name": "Neuralink",
    "report": "research/companies/neuralink.md",
    "products": [],
-   "roles": []
+   "roles": [],
+   "segments": [],
+   "resources": []
   }
  },
  "products": {
@@ -413,6 +513,57 @@
      "url": "https://d2908q01vomqb2.cloudfront.net/da4b9237bacccdf19c0760cab7aec4a8359010b0/2025/05/16/2025-aurora-dsql-4-connect-cluster.png",
      "source": "https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available/",
      "caption": "Console：获取 15 分钟有效的连接 token"
+    }
+   ],
+   "entry_links": [
+    {
+     "kind": "official",
+     "label": "产品页",
+     "url": "https://aws.amazon.com/rds/aurora/dsql/",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "playground",
+     "label": "Aurora DSQL Playground",
+     "url": "https://playground.dsql.demo.aws/",
+     "account": "none",
+     "note": "官方称不需要账号；使用即同意其条款；只打开过首页"
+    },
+    {
+     "kind": "docs",
+     "label": "用户指南",
+     "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "signup",
+     "label": "注册 AWS 账号",
+     "url": "https://signin.aws.amazon.com/signup?request_type=register",
+     "account": "none",
+     "note": "需要本人决定；超出免费额度收费"
+    },
+    {
+     "kind": "console",
+     "label": "DSQL 控制台",
+     "url": "https://console.aws.amazon.com/dsql",
+     "account": "aws",
+     "note": "本仓库没有使用过"
+    },
+    {
+     "kind": "pricing",
+     "label": "价格与免费额度",
+     "url": "https://aws.amazon.com/rds/aurora/dsql/pricing/",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "source",
+     "label": "官方示例代码",
+     "url": "https://github.com/aws-samples/aurora-dsql-samples",
+     "account": "none",
+     "note": "数据库核心不开源"
     }
    ],
    "checked": "2026-12-24",
@@ -501,6 +652,57 @@
      "url": "https://docs.aws.amazon.com/images/bedrock-agentcore/latest/devguide/images/tui/add-memory.gif",
      "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html",
      "caption": "AgentCore CLI：选择 Memory 提取策略和保留天数"
+    }
+   ],
+   "entry_links": [
+    {
+     "kind": "official",
+     "label": "产品页",
+     "url": "https://aws.amazon.com/bedrock/agentcore/",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "walkthrough",
+     "label": "交互导览（Storylane）",
+     "url": "https://aws.storylane.io/share/p609kccphl9y",
+     "account": "none",
+     "note": "点击式导览，不是真实环境；内容未逐步查看"
+    },
+    {
+     "kind": "docs",
+     "label": "官方开发指南",
+     "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "signup",
+     "label": "注册 AWS 账号",
+     "url": "https://signin.aws.amazon.com/signup?request_type=register",
+     "account": "none",
+     "note": "需要本人决定；按量计费"
+    },
+    {
+     "kind": "console",
+     "label": "AgentCore 控制台",
+     "url": "https://console.aws.amazon.com/bedrock-agentcore/",
+     "account": "aws",
+     "note": "按量计费，本仓库没有使用过"
+    },
+    {
+     "kind": "pricing",
+     "label": "价格",
+     "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+     "account": "none",
+     "note": ""
+    },
+    {
+     "kind": "source",
+     "label": "Python SDK 源码",
+     "url": "https://github.com/aws/bedrock-agentcore-sdk-python",
+     "account": "none",
+     "note": "只有 SDK 开源，服务闭源"
     }
    ],
    "checked": "2026-12-24",
@@ -1453,6 +1655,8 @@
   "RES-PRD-175-01": {
    "order": 1,
    "id": "RES-PRD-175-01",
+   "tier": "intro",
+   "pick": true,
    "type": "docs",
    "edition": "managed",
    "title": "Aurora DSQL 用户指南总览",
@@ -1469,6 +1673,8 @@
    "order": 2,
    "type": "trial",
    "id": "EXP-PRD-175-01",
+   "tier": "intro",
+   "pick": true,
    "experience": "product",
    "edition": "managed",
    "title": "Aurora DSQL Playground",
@@ -1485,6 +1691,8 @@
    "order": 3,
    "type": "lab",
    "id": "LAB-PRD-175-01",
+   "tier": "advanced",
+   "pick": true,
    "experience": "concept",
    "edition": "oss",
    "title": "本仓库 Lab：冲突、重试、热点、write skew",
@@ -1500,6 +1708,8 @@
   "RES-PRD-175-02": {
    "order": 4,
    "id": "RES-PRD-175-02",
+   "tier": "advanced",
+   "pick": true,
    "type": "docs",
    "edition": "managed",
    "title": "Concurrency control in Aurora DSQL",
@@ -1515,6 +1725,7 @@
   "RES-PRD-175-03": {
    "order": 5,
    "id": "RES-PRD-175-03",
+   "tier": "intro",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：DSQL 开篇与目标",
@@ -1530,6 +1741,7 @@
   "RES-PRD-175-04": {
    "order": 6,
    "id": "RES-PRD-175-04",
+   "tier": "advanced",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：Reads and Compute",
@@ -1545,6 +1757,8 @@
   "RES-PRD-175-05": {
    "order": 7,
    "id": "RES-PRD-175-05",
+   "tier": "advanced",
+   "pick": true,
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：Transactions and Durability",
@@ -1560,6 +1774,7 @@
   "RES-PRD-175-06": {
    "order": 8,
    "id": "RES-PRD-175-06",
+   "tier": "advanced",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：Wait! Isn't That Impossible?",
@@ -1575,6 +1790,7 @@
   "RES-PRD-175-07": {
    "order": 9,
    "id": "RES-PRD-175-07",
+   "tier": "deep",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：OCC 与隔离级别",
@@ -1590,6 +1806,7 @@
   "RES-PRD-175-08": {
    "order": 10,
    "id": "RES-PRD-175-08",
+   "tier": "deep",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：Decomposing Aurora DSQL",
@@ -1605,6 +1822,7 @@
   "RES-PRD-175-09": {
    "order": 11,
    "id": "RES-PRD-175-09",
+   "tier": "advanced",
    "type": "architecture",
    "edition": "managed",
    "title": "DSQL components（AWS Database Blog）",
@@ -1620,6 +1838,7 @@
   "RES-PRD-175-10": {
    "order": 12,
    "id": "RES-PRD-175-10",
+   "tier": "intro",
    "type": "blog",
    "edition": "managed",
    "title": "Just make it scale: An Aurora DSQL story",
@@ -1635,6 +1854,8 @@
   "RES-PRD-175-11": {
    "order": 13,
    "id": "RES-PRD-175-11",
+   "tier": "deep",
+   "pick": true,
    "type": "paper",
    "edition": "managed",
    "title": "Aurora DSQL: Scalable, Multi-Region OLTP（arXiv 2607.13276）",
@@ -1650,6 +1871,7 @@
   "RES-PRD-175-12": {
    "order": 14,
    "id": "RES-PRD-175-12",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Concurrency control 实践博客（AWS）",
@@ -1665,6 +1887,7 @@
   "RES-PRD-175-13": {
    "order": 15,
    "id": "RES-PRD-175-13",
+   "tier": "deep",
    "type": "video",
    "edition": "managed",
    "title": "re:Invent 2025 DAT439：Deep dive into Aurora DSQL and its architecture（AWS Events）",
@@ -1680,6 +1903,7 @@
   "RES-PRD-175-14": {
    "order": 16,
    "id": "RES-PRD-175-14",
+   "tier": "deep",
    "type": "video",
    "edition": "managed",
    "title": "re:Invent 2025 DAT455：A tale of two transactions（AWS Events）",
@@ -1695,6 +1919,7 @@
   "RES-PRD-175-15": {
    "order": 17,
    "id": "RES-PRD-175-15",
+   "tier": "deep",
    "type": "video",
    "edition": "managed",
    "title": "Transactions and Coordination in Amazon Aurora DSQL（CMU Database Group）",
@@ -1710,6 +1935,7 @@
   "RES-PRD-175-16": {
    "order": 18,
    "id": "RES-PRD-175-16",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Aurora DSQL Release notes",
@@ -1725,6 +1951,7 @@
   "RES-PRD-175-17": {
    "order": 19,
    "id": "RES-PRD-175-17",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Cluster quotas and database limits",
@@ -1740,6 +1967,7 @@
   "RES-PRD-175-18": {
    "order": 20,
    "id": "RES-PRD-175-18",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Aurora DSQL Pricing",
@@ -1755,6 +1983,7 @@
   "RES-PRD-175-19": {
    "order": 21,
    "id": "RES-PRD-175-19",
+   "tier": "deep",
    "type": "source",
    "edition": "oss",
    "title": "aws-samples/aurora-dsql-samples（MIT-0）",
@@ -1770,6 +1999,8 @@
   "RES-PRD-174-01": {
    "order": 1,
    "id": "RES-PRD-174-01",
+   "tier": "intro",
+   "pick": true,
    "type": "docs",
    "edition": "managed",
    "title": "AgentCore 总览",
@@ -1786,6 +2017,8 @@
    "order": 2,
    "type": "lab",
    "id": "LAB-PRD-174-01",
+   "tier": "advanced",
+   "pick": true,
    "experience": "concept",
    "edition": "oss",
    "title": "本仓库 Lab：Runtime 约定给了什么、没给什么",
@@ -1801,6 +2034,7 @@
   "RES-PRD-174-02": {
    "order": 3,
    "id": "RES-PRD-174-02",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Runtime 怎样工作",
@@ -1816,6 +2050,8 @@
   "RES-PRD-174-03": {
    "order": 4,
    "id": "RES-PRD-174-03",
+   "tier": "advanced",
+   "pick": true,
    "type": "docs",
    "edition": "managed",
    "title": "Session 隔离与生命周期",
@@ -1831,6 +2067,7 @@
   "RES-PRD-174-04": {
    "order": 5,
    "id": "RES-PRD-174-04",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "HTTP protocol contract",
@@ -1846,6 +2083,7 @@
   "RES-PRD-174-05": {
    "order": 6,
    "id": "RES-PRD-174-05",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "异步与长任务",
@@ -1861,6 +2099,8 @@
   "RES-PRD-174-06": {
    "order": 7,
    "id": "RES-PRD-174-06",
+   "tier": "deep",
+   "pick": true,
    "type": "docs",
    "edition": "managed",
    "title": "V2 快照启动优化",
@@ -1876,6 +2116,7 @@
   "RES-PRD-174-07": {
    "order": 8,
    "id": "RES-PRD-174-07",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Temporal policies",
@@ -1891,6 +2132,7 @@
   "RES-PRD-174-08": {
    "order": 9,
    "id": "RES-PRD-174-08",
+   "tier": "advanced",
    "type": "docs",
    "edition": "managed",
    "title": "Release notes",
@@ -1906,6 +2148,7 @@
   "RES-PRD-174-09": {
    "order": 10,
    "id": "RES-PRD-174-09",
+   "tier": "deep",
    "type": "blog",
    "edition": "managed",
    "title": "新一代 AgentCore Runtime",
@@ -1921,6 +2164,7 @@
   "RES-PRD-174-10": {
    "order": 11,
    "id": "RES-PRD-174-10",
+   "tier": "intro",
    "type": "blog",
    "edition": "managed",
    "title": "Marc Brooker：Firecracker 与 AgentCore",
@@ -1936,6 +2180,7 @@
   "RES-PRD-174-11": {
    "order": 12,
    "id": "RES-PRD-174-11",
+   "tier": "advanced",
    "type": "blog",
    "edition": "managed",
    "title": "Thomson Reuters 的平台工程 Agent",
@@ -1951,6 +2196,7 @@
   "RES-PRD-174-12": {
    "order": 13,
    "id": "RES-PRD-174-12",
+   "tier": "advanced",
    "type": "video",
    "edition": "managed",
    "title": "re:Invent 2025 AIM3310：企业 Agent 最佳实践（AWS Events）",
@@ -1966,6 +2212,7 @@
   "RES-PRD-174-13": {
    "order": 14,
    "id": "RES-PRD-174-13",
+   "tier": "advanced",
    "type": "video",
    "edition": "managed",
    "title": "re:Invent 2025 AIM3330：Keep Your Agents Out of Trouble（AWS Events）",
@@ -1981,6 +2228,7 @@
   "RES-PRD-174-14": {
    "order": 15,
    "id": "RES-PRD-174-14",
+   "tier": "deep",
    "type": "source",
    "edition": "oss",
    "title": "aws/bedrock-agentcore-sdk-python",
@@ -1996,6 +2244,7 @@
   "RES-PRD-174-15": {
    "order": 16,
    "id": "RES-PRD-174-15",
+   "tier": "advanced",
    "type": "source",
    "edition": "both",
    "title": "awslabs/agentcore-samples",
@@ -2012,6 +2261,7 @@
    "order": 17,
    "type": "trial",
    "id": "EXP-PRD-174-01",
+   "tier": "advanced",
    "experience": "product",
    "edition": "managed",
    "title": "AgentCore CLI 入门（可选，收费）",
@@ -2028,6 +2278,7 @@
    "order": 18,
    "type": "demo",
    "id": "EXP-PRD-174-02",
+   "tier": "intro",
    "experience": "walkthrough",
    "edition": "managed",
    "title": "交互演示（Storylane）",
@@ -4280,6 +4531,197 @@
    "verification": "read",
    "checked": "2026-12-24",
    "product_id": null
+  },
+  "RES-CO-002-01": {
+   "id": "RES-CO-002-01",
+   "company_id": "CO-002",
+   "segment": null,
+   "tier": "intro",
+   "pick": true,
+   "type": "docs",
+   "title": "Andy Jassy 2025 股东信",
+   "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+   "teaches": "各业务的规模、投入方向和公司自己的解释",
+   "capabilities": [],
+   "access": "open",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-02": {
+   "id": "RES-CO-002-02",
+   "company_id": "CO-002",
+   "segment": null,
+   "tier": "intro",
+   "pick": true,
+   "type": "docs",
+   "title": "2026 Q3 财报新闻稿",
+   "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+   "teaches": "分部收入、营业利润和资本开支",
+   "capabilities": [],
+   "access": "open",
+   "minutes": 15,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-03": {
+   "id": "RES-CO-002-03",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "advanced",
+   "pick": true,
+   "type": "blog",
+   "title": "Amazon Builders' Library",
+   "url": "https://builder.aws.com/learn/topics/builders-library",
+   "teaches": "Amazon 工程师写的超时、重试、健康检查、多租户公平性",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "access": "open",
+   "minutes": null,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-04": {
+   "id": "RES-CO-002-04",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "advanced",
+   "pick": true,
+   "type": "blog",
+   "title": "Building and operating a pretty big storage system called S3",
+   "url": "https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html",
+   "teaches": "超大规模怎样改变硬件、软件和团队的取舍",
+   "capabilities": [
+    "CAP-09",
+    "CAP-10"
+   ],
+   "access": "open",
+   "minutes": 30,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-05": {
+   "id": "RES-CO-002-05",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "deep",
+   "pick": true,
+   "type": "paper",
+   "title": "Amazon DynamoDB（USENIX ATC 2022）",
+   "url": "https://www.usenix.org/conference/atc22/presentation/elhemali",
+   "teaches": "限流公平性、热点、可用性与运维的演进",
+   "capabilities": [
+    "CAP-12",
+    "CAP-09"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-06": {
+   "id": "RES-CO-002-06",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "deep",
+   "pick": false,
+   "type": "paper",
+   "title": "Dynamo: Amazon's Highly Available Key-value Store（SOSP 2007）",
+   "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+   "teaches": "可用性与一致性的取舍、版本与冲突处理",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-07": {
+   "id": "RES-CO-002-07",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "deep",
+   "pick": false,
+   "type": "paper",
+   "title": "Amazon Aurora（SIGMOD 2017）",
+   "url": "https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases",
+   "teaches": "把 redo log 处理下推到存储层",
+   "capabilities": [
+    "CAP-11",
+    "CAP-12"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-08": {
+   "id": "RES-CO-002-08",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "deep",
+   "pick": false,
+   "type": "paper",
+   "title": "Firecracker（NSDI 2020）",
+   "url": "https://www.usenix.org/conference/nsdi20/presentation/agache",
+   "teaches": "Lambda 与 Fargate 的轻量虚拟化隔离",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "read",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-09": {
+   "id": "RES-CO-002-09",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "advanced",
+   "pick": true,
+   "type": "video",
+   "title": "re:Invent 2025 DAT435：Dive deep into Amazon DynamoDB",
+   "url": "https://www.youtube.com/watch?v=B05YpQ089w8",
+   "teaches": "DynamoDB 架构（按标题，内容未看）",
+   "capabilities": [
+    "CAP-11",
+    "CAP-12"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "title-only",
+   "checked": "2026-12-25",
+   "product_id": null
+  },
+  "RES-CO-002-10": {
+   "id": "RES-CO-002-10",
+   "company_id": "CO-002",
+   "segment": "aws",
+   "tier": "advanced",
+   "pick": false,
+   "type": "video",
+   "title": "re:Invent 2022 STG203：Deep dive on Amazon S3",
+   "url": "https://www.youtube.com/watch?v=v3HfUNQ0JOE",
+   "teaches": "S3 架构（按标题，内容未看）",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "access": "open",
+   "minutes": 60,
+   "verification": "title-only",
+   "checked": "2026-12-25",
+   "product_id": null
   }
  },
  "capabilities": {
@@ -4444,7 +4886,8 @@
     "RES-GEN-08",
     "RES-GEN-09",
     "RES-GEN-11",
-    "RES-GEN-17"
+    "RES-GEN-17",
+    "RES-CO-002-03"
    ]
   },
   "CAP-06": {
@@ -4588,7 +5031,9 @@
    ],
    "resources": [
     "RES-GEN-13",
-    "RES-GEN-14"
+    "RES-GEN-14",
+    "RES-CO-002-04",
+    "RES-CO-002-05"
    ]
   },
   "CAP-10": {
@@ -4625,7 +5070,9 @@
     "M5"
    ],
    "resources": [
-    "RES-GEN-07"
+    "RES-GEN-07",
+    "RES-CO-002-03",
+    "RES-CO-002-04"
    ]
   },
   "CAP-11": {
@@ -4667,7 +5114,9 @@
    ],
    "resources": [
     "RES-GEN-05",
-    "RES-GEN-12"
+    "RES-GEN-12",
+    "RES-CO-002-07",
+    "RES-CO-002-09"
    ]
   },
   "CAP-12": {
@@ -4702,7 +5151,13 @@
    "resources": [
     "RES-GEN-08",
     "RES-GEN-10",
-    "RES-GEN-11"
+    "RES-GEN-11",
+    "RES-CO-002-05",
+    "RES-CO-002-06",
+    "RES-CO-002-07",
+    "RES-CO-002-08",
+    "RES-CO-002-09",
+    "RES-CO-002-10"
    ]
   },
   "CAP-13": {
@@ -5406,6 +5861,632 @@
    }
   }
  ],
+ "segments": {
+  "SEG-CO-002-03": {
+   "id": "SEG-CO-002-03",
+   "company_id": "CO-002",
+   "dashboard_id": "PRD-017",
+   "slug": "aws",
+   "order": 1,
+   "name": "AWS 云服务",
+   "summary": "按用量出租算力、存储、数据库和 AI 平台",
+   "users": "开发者与运维团队",
+   "payers": "企业 IT 与业务部门",
+   "value": "换取弹性、可靠性和少维护",
+   "revenue_model": "按算力、存储、请求和预留容量收费",
+   "figures": [
+    {
+     "text": "2026 Q3 销售额 $46.0B，同比 +39%；营业利润 $17.8B（全公司 $28.1B）",
+     "source": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "checked": "2026-12-25"
+    },
+    {
+     "text": "自研芯片业务年化收入超过 $20B（公司自报）",
+     "source": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+     "checked": "2026-12-25"
+    }
+   ],
+   "moat": "规模、服务广度、客户数据引力、长期运维经验；自研芯片带来成本优势",
+   "competitors": [
+    "Microsoft Azure",
+    "Google Cloud",
+    "Oracle Cloud"
+   ],
+   "categories": [
+    {
+     "slug": "database",
+     "name": "数据库",
+     "engineering": "一致性、并发冲突、扩展与尾延迟",
+     "problems": [
+      "PROB-04"
+     ],
+     "capabilities": [
+      "CAP-11",
+      "CAP-12",
+      "CAP-10"
+     ],
+     "products": [
+      {
+       "slug": "amazon-aurora-dsql",
+       "id": "PRD-175",
+       "name": "Aurora DSQL",
+       "one_liner": "serverless 分布式 SQL，提交时裁决写冲突"
+      },
+      {
+       "slug": "amazon-aurora",
+       "name": "Aurora",
+       "one_liner": "托管的 MySQL / PostgreSQL 兼容关系数据库",
+       "official_url": "https://aws.amazon.com/rds/aurora/",
+       "competitors": [
+        "Cloud SQL / AlloyDB",
+        "Azure Database"
+       ]
+      },
+      {
+       "slug": "amazon-dynamodb",
+       "name": "DynamoDB",
+       "one_liner": "serverless 键值与文档数据库",
+       "official_url": "https://aws.amazon.com/dynamodb/",
+       "competitors": [
+        "Cosmos DB",
+        "Bigtable",
+        "MongoDB Atlas"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ai-platform",
+     "name": "AI 与 Agent 平台",
+     "engineering": "Agent 隔离运行、身份与授权、评测、模型路由",
+     "problems": [
+      "PROB-01",
+      "PROB-02",
+      "PROB-05"
+     ],
+     "capabilities": [
+      "CAP-05",
+      "CAP-08",
+      "CAP-09"
+     ],
+     "products": [
+      {
+       "slug": "aws-bedrock-agentcore",
+       "id": "PRD-174",
+       "name": "Bedrock AgentCore",
+       "one_liner": "托管运行 Agent，并控制它能调用什么"
+      },
+      {
+       "slug": "amazon-bedrock",
+       "name": "Bedrock",
+       "one_liner": "托管的多家基础模型 API",
+       "official_url": "https://aws.amazon.com/bedrock/",
+       "competitors": [
+        "Microsoft Foundry",
+        "Google Gemini Enterprise Agent Platform"
+       ]
+      },
+      {
+       "slug": "amazon-sagemaker",
+       "name": "SageMaker",
+       "one_liner": "模型训练、部署与数据分析平台",
+       "official_url": "https://aws.amazon.com/sagemaker/",
+       "competitors": [
+        "Databricks",
+        "Vertex AI",
+        "Azure ML"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "compute",
+     "name": "计算与 Serverless",
+     "engineering": "冷启动、多租户隔离、容量预测",
+     "problems": [],
+     "capabilities": [
+      "CAP-12",
+      "CAP-10"
+     ],
+     "products": [
+      {
+       "slug": "amazon-ec2",
+       "name": "EC2",
+       "one_liner": "虚拟机与裸金属实例",
+       "official_url": "https://aws.amazon.com/ec2/",
+       "competitors": [
+        "Azure VMs",
+        "Compute Engine"
+       ]
+      },
+      {
+       "slug": "aws-lambda",
+       "name": "Lambda",
+       "one_liner": "按调用执行函数",
+       "official_url": "https://aws.amazon.com/lambda/",
+       "competitors": [
+        "Cloudflare Workers",
+        "Cloud Run",
+        "Azure Functions"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "storage",
+     "name": "存储",
+     "engineering": "持久性、热点与数据放置、超大规模运维",
+     "problems": [],
+     "capabilities": [
+      "CAP-12",
+      "CAP-10",
+      "CAP-09"
+     ],
+     "products": [
+      {
+       "slug": "amazon-s3",
+       "name": "S3",
+       "one_liner": "对象存储",
+       "official_url": "https://aws.amazon.com/s3/",
+       "competitors": [
+        "Azure Blob Storage",
+        "Cloud Storage",
+        "Cloudflare R2"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "silicon",
+     "name": "自研芯片",
+     "engineering": "编译器、运行时、分布式训练与故障容忍",
+     "problems": [],
+     "capabilities": [
+      "CAP-10",
+      "CAP-12"
+     ],
+     "products": [
+      {
+       "slug": "aws-trainium",
+       "name": "Trainium",
+       "one_liner": "AI 训练与推理芯片",
+       "official_url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+       "competitors": [
+        "NVIDIA GPU",
+        "Google TPU",
+        "Microsoft Maia"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "SEG-CO-002-01": {
+   "id": "SEG-CO-002-01",
+   "company_id": "CO-002",
+   "dashboard_id": "PRD-015",
+   "slug": "stores",
+   "order": 2,
+   "name": "零售与履约",
+   "summary": "自营电商、第三方市场、Prime 会员和物流网络",
+   "users": "消费者与第三方卖家",
+   "payers": "消费者付货款和会员费；卖家付佣金与物流费",
+   "value": "价格、选择、配送速度；卖家换取流量和履约",
+   "revenue_model": "自营差价、佣金与物流费、订阅",
+   "figures": [
+    {
+     "text": "2026 Q3 北美 $112.9B（+6%）、国际 $43.1B（+5%）；收入最大，利润率低于 AWS",
+     "source": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "checked": "2026-12-25"
+    }
+   ],
+   "moat": "履约网络和卖家生态",
+   "competitors": [
+    "Walmart",
+    "Shopify 商户",
+    "Temu",
+    "TikTok Shop"
+   ],
+   "categories": [
+    {
+     "slug": "marketplace",
+     "name": "市场与履约",
+     "engineering": "库存与订单状态一致、实时预测、仓储自动化",
+     "problems": [],
+     "capabilities": [
+      "CAP-11",
+      "CAP-05",
+      "CAP-10"
+     ],
+     "products": [
+      {
+       "slug": "fulfillment-by-amazon",
+       "name": "Fulfillment by Amazon",
+       "one_liner": "卖家把库存交给 Amazon 仓储配送",
+       "official_url": "https://sell.amazon.com/fulfillment-by-amazon",
+       "competitors": [
+        "Walmart Fulfillment Services"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "SEG-CO-002-02": {
+   "id": "SEG-CO-002-02",
+   "company_id": "CO-002",
+   "dashboard_id": "PRD-016",
+   "slug": "advertising",
+   "order": 3,
+   "name": "广告",
+   "summary": "在购物和视频场景卖广告位",
+   "users": "卖家与品牌的营销团队",
+   "payers": "卖家与品牌",
+   "value": "触达购买意图明确的流量",
+   "revenue_model": "按点击和展示收费",
+   "figures": [
+    {
+     "text": "2026 Q3 广告收入 $19.6B，同比 +11%",
+     "source": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "checked": "2026-12-24"
+    }
+   ],
+   "moat": "第一方购买数据与闭环归因",
+   "competitors": [
+    "Google",
+    "Meta",
+    "Walmart Connect"
+   ],
+   "categories": [
+    {
+     "slug": "ads",
+     "name": "广告系统",
+     "engineering": "低延迟竞价与排序、归因、实验",
+     "problems": [],
+     "capabilities": [
+      "CAP-10",
+      "CAP-07"
+     ],
+     "products": [
+      {
+       "slug": "amazon-ads",
+       "name": "Amazon Ads",
+       "one_liner": "赞助商品与程序化广告",
+       "official_url": "https://advertising.amazon.com/",
+       "competitors": [
+        "Google Ads",
+        "Meta Ads"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "SEG-CO-002-04": {
+   "id": "SEG-CO-002-04",
+   "company_id": "CO-002",
+   "dashboard_id": "PRD-018",
+   "slug": "devices-leo",
+   "order": 4,
+   "name": "设备与 Leo",
+   "summary": "消费电子与低轨卫星宽带",
+   "users": "家庭、偏远地区和企业网络",
+   "payers": "消费者与企业",
+   "value": "硬件入口与连接服务",
+   "revenue_model": "硬件、订阅、连接服务",
+   "figures": [
+    {
+     "text": "Leo 在轨卫星 200 颗以上，计划 2026 年年中商用（2026-04 股东信）",
+     "source": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+     "checked": "2026-12-25"
+    }
+   ],
+   "moat": "早期投入，壁垒尚未形成",
+   "competitors": [
+    "SpaceX Starlink",
+    "Apple",
+    "Google"
+   ],
+   "categories": [
+    {
+     "slug": "leo",
+     "name": "卫星网络与设备",
+     "engineering": "嵌入式可靠性、网络与功耗",
+     "problems": [],
+     "capabilities": [
+      "CAP-12",
+      "CAP-10"
+     ],
+     "products": [
+      {
+       "slug": "amazon-leo",
+       "name": "Amazon Leo",
+       "one_liner": "低轨卫星宽带",
+       "official_url": "https://leo.amazon.com/",
+       "competitors": [
+        "SpaceX Starlink"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "teams": [
+  {
+   "company_id": "CO-002",
+   "name": "AWS Database",
+   "segment": "aws",
+   "category": "database",
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-002",
+    "JOB-NG-018",
+    "JOB-NG-024"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "Annapurna Labs（芯片软件）",
+   "segment": "aws",
+   "category": "silicon",
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-004",
+    "JOB-NG-023"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "Amazon Dedicated Cloud",
+   "segment": "aws",
+   "category": null,
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-010",
+    "JOB-NG-025",
+    "JOB-NG-026"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "Amazon Robotics",
+   "segment": "stores",
+   "category": "marketplace",
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-006",
+    "JOB-AMZN-012",
+    "JOB-NG-015",
+    "JOB-NG-017",
+    "JOB-NG-019"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "Amazon Leo",
+   "segment": "devices-leo",
+   "category": "leo",
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-009",
+    "JOB-AMZN-011",
+    "JOB-NG-021",
+    "JOB-NG-022",
+    "JOB-NG-027"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "设备与嵌入式",
+   "segment": "devices-leo",
+   "category": null,
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-008",
+    "JOB-NG-020"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "Twitch",
+   "segment": null,
+   "category": null,
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-001",
+    "JOB-NG-028"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "AGI 与 Frontier AI",
+   "segment": null,
+   "category": null,
+   "basis": "team",
+   "jobs": [
+    "JOB-AMZN-005",
+    "JOB-AMZN-017"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "通用 SDE 与专业方向招聘",
+   "segment": null,
+   "category": null,
+   "basis": "pool",
+   "jobs": [
+    "JOB-AMZN-003",
+    "JOB-AMZN-007",
+    "JOB-AMZN-013",
+    "JOB-AMZN-014",
+    "JOB-AMZN-015",
+    "JOB-AMZN-016",
+    "JOB-AMZN-018",
+    "JOB-AMZN-019",
+    "JOB-NG-016"
+   ]
+  },
+  {
+   "company_id": "CO-002",
+   "name": "历史列表（只有标题）",
+   "segment": null,
+   "category": null,
+   "basis": "unknown",
+   "jobs": [
+    "JOB-NG-H001",
+    "JOB-NG-H002",
+    "JOB-NG-H003",
+    "JOB-NG-H004",
+    "JOB-NG-H005",
+    "JOB-NG-H006",
+    "JOB-NG-H007",
+    "JOB-NG-H008",
+    "JOB-NG-H009",
+    "JOB-NG-H010",
+    "JOB-NG-H011",
+    "JOB-NG-H012",
+    "JOB-NG-H013",
+    "JOB-NG-H014",
+    "JOB-NG-H015"
+   ]
+  }
+ ],
+ "comparisons": {
+  "CMP-01": {
+   "id": "CMP-01",
+   "slug": "agent-runtimes",
+   "title": "Agent 运行时",
+   "source_page": "products/aws-bedrock-agentcore/README.md",
+   "items": [
+    {
+     "name": "Bedrock AgentCore Runtime",
+     "product": "PRD-174"
+    },
+    {
+     "name": "Foundry hosted agents",
+     "product": "PRD-019"
+    },
+    {
+     "name": "AWS Lambda durable functions"
+    },
+    {
+     "name": "Temporal"
+    },
+    {
+     "name": "LangSmith Agent Server"
+    }
+   ],
+   "rows": [
+    {
+     "dimension": "执行单位",
+     "cells": [
+      "每 session 一个 microVM",
+      "每 session 一个 VM 隔离沙箱",
+      "checkpoint 加 replay 的函数执行",
+      "工作流与 Activity",
+      "任务队列上的 run"
+     ]
+    },
+    {
+     "dimension": "崩溃后从哪继续",
+     "cells": [
+      "不记录应用步骤，由应用负责",
+      "恢复持久化的 $HOME",
+      "步骤级恢复，最长一年",
+      "按工作流历史继续",
+      "lease 加 PostgreSQL checkpoint"
+     ]
+    },
+    {
+     "dimension": "仍要应用保证",
+     "cells": [
+      "幂等、状态持久化",
+      "Unknown",
+      "Unknown",
+      "Activity 幂等",
+      "Unknown"
+     ]
+    },
+    {
+     "dimension": "适合",
+     "cells": [
+      "需要强隔离地跑任意框架和代码",
+      "已在 Azure 与 Microsoft 身份体系",
+      "步骤清楚的长流程",
+      "跨系统的持久执行",
+      "LangChain / LangGraph 编排"
+     ]
+    }
+   ]
+  },
+  "CMP-02": {
+   "id": "CMP-02",
+   "slug": "distributed-sql",
+   "title": "分布式与云数据库",
+   "source_page": "products/amazon-aurora-dsql/README.md",
+   "items": [
+    {
+     "name": "Aurora DSQL",
+     "product": "PRD-175"
+    },
+    {
+     "name": "Spanner"
+    },
+    {
+     "name": "CockroachDB"
+    },
+    {
+     "name": "Aurora PostgreSQL"
+    },
+    {
+     "name": "Aurora PostgreSQL Limitless"
+    }
+   ],
+   "rows": [
+    {
+     "dimension": "做法",
+     "cells": [
+      "执行、裁决、日志、存储分离",
+      "TrueTime 加 commit wait",
+      "Raft 分布式事务",
+      "writer 加 reader 实例",
+      "router 加多个 PostgreSQL shard"
+     ]
+    },
+    {
+     "dimension": "默认隔离",
+     "cells": [
+      "REPEATABLE READ（snapshot）",
+      "serializable",
+      "SERIALIZABLE",
+      "Unknown",
+      "Unknown"
+     ]
+    },
+    {
+     "dimension": "主要代价",
+     "cells": [
+      "冲突要应用重试；事务有上限",
+      "不是 PostgreSQL 引擎",
+      "要管理节点（托管版另议）",
+      "写扩展和跨 Region 多写较弱（推断）",
+      "要设计 shard key"
+     ]
+    },
+    {
+     "dimension": "适合",
+     "cells": [
+      "多 Region 强一致可写，能接受重试",
+      "已在 GCP",
+      "跨云或自托管",
+      "要完整 PostgreSQL 与扩展生态",
+      "要分片写扩展"
+     ]
+    }
+   ]
+  }
+ },
  "jobs": {
   "EXP-NOTIO-001": {
    "job_id": "EXP-NOTIO-001",
@@ -5428,6 +6509,13 @@
    "url": "https://jobs.ashbyhq.com/snowflake/a1f1779b-464c-48f6-a664-56314825c8ac",
    "status": "Open"
   },
+  "JOB-AMZN-001": {
+   "job_id": "JOB-AMZN-001",
+   "company": "Amazon",
+   "title": "Software Engineering Intern",
+   "url": "https://www.amazon.jobs/en/jobs/10622146/software-engineering-intern",
+   "status": "Open"
+  },
   "JOB-AMZN-002": {
    "job_id": "JOB-AMZN-002",
    "company": "Amazon",
@@ -5441,6 +6529,118 @@
    "title": "Software Development Engineer Intern - Summer 2027 (USA)",
    "url": "https://www.amazon.jobs/en/jobs/10552937/software-development-engineer-intern-summer-2027-usa",
    "status": "Open"
+  },
+  "JOB-AMZN-004": {
+   "job_id": "JOB-AMZN-004",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern, Annapurna Labs - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10517567/software-development-engineer-intern-annapurna-labs-2027",
+   "status": "Open"
+  },
+  "JOB-AMZN-005": {
+   "job_id": "JOB-AMZN-005",
+   "company": "Amazon",
+   "title": "NLP Engineer Intern - Summer 2027, Artificial General Intelligence",
+   "url": "https://www.amazon.jobs/en/jobs/10631376/nlp-engineer-intern-summer-2027-artificial-general-intelligence",
+   "status": "Open"
+  },
+  "JOB-AMZN-006": {
+   "job_id": "JOB-AMZN-006",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern/Co-Op, ROBOTICS - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10529525/software-development-engineer-intern-co-op-robotics-2027",
+   "status": "Open"
+  },
+  "JOB-AMZN-007": {
+   "job_id": "JOB-AMZN-007",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern, Machine Learning/Automated Reasoning- Summer 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10593521/software-development-engineer-intern-machine-learning-automated-reasoning-summer-2027",
+   "status": "Open"
+  },
+  "JOB-AMZN-008": {
+   "job_id": "JOB-AMZN-008",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern (Embedded Systems) - Summer 2027 (USA)",
+   "url": "https://www.amazon.jobs/en/jobs/10567914/software-development-engineer-intern-embedded-systems-summer-2027-usa",
+   "status": "Open"
+  },
+  "JOB-AMZN-009": {
+   "job_id": "JOB-AMZN-009",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern, Amazon Leo - Summer 2027 (USA)",
+   "url": "https://www.amazon.jobs/en/jobs/10587999/software-development-engineer-intern-amazon-leo-summer-2027-usa",
+   "status": "Open"
+  },
+  "JOB-AMZN-010": {
+   "job_id": "JOB-AMZN-010",
+   "company": "Amazon",
+   "title": "Software Development Engineer Intern - Summer 2027 (USA) , Amazon Dedicated Cloud (ADC)",
+   "url": "https://www.amazon.jobs/en/jobs/10559746/software-development-engineer-intern-summer-2027-usa-amazon-dedicated-cloud-adc",
+   "status": "Open"
+  },
+  "JOB-AMZN-011": {
+   "job_id": "JOB-AMZN-011",
+   "company": "Amazon",
+   "title": "Software Development Engineer (Embedded Systems) Intern, Amazon Leo - Summer 2027 (USA)",
+   "url": "https://www.amazon.jobs/en/jobs/10571374/software-development-engineer-embedded-systems-intern-amazon-leo-summer-2027-usa",
+   "status": "Open"
+  },
+  "JOB-AMZN-012": {
+   "job_id": "JOB-AMZN-012",
+   "company": "Amazon",
+   "title": "2027 Applied Science Internship - Robotics - United States",
+   "url": "https://www.amazon.jobs/en/jobs/10604778/2027-applied-science-internship-robotics-united-states",
+   "status": "Open"
+  },
+  "JOB-AMZN-013": {
+   "job_id": "JOB-AMZN-013",
+   "company": "Amazon",
+   "title": "Jr. Software Development Engineer - San Diego, CA, Jr. Developer Program",
+   "url": "https://www.amazon.jobs/en/jobs/10633694/jr-software-development-engineer-san-diego-ca-jr-developer-program",
+   "status": "Open"
+  },
+  "JOB-AMZN-014": {
+   "job_id": "JOB-AMZN-014",
+   "company": "Amazon",
+   "title": "Front-End Engineer Internship – 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10609992/front-end-engineer-internship-2027-us",
+   "status": "Open"
+  },
+  "JOB-AMZN-015": {
+   "job_id": "JOB-AMZN-015",
+   "company": "Amazon",
+   "title": "Security Engineer Internship – 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10557133/security-engineer-internship-2027-us",
+   "status": "Open"
+  },
+  "JOB-AMZN-016": {
+   "job_id": "JOB-AMZN-016",
+   "company": "Amazon",
+   "title": "Data Engineer Internship - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10553907/data-engineer-internship-2027-us",
+   "status": "Open"
+  },
+  "JOB-AMZN-017": {
+   "job_id": "JOB-AMZN-017",
+   "company": "Amazon",
+   "title": "2027 Frontier AI & Robotics Internship (Undergraduate) - United States, Frontier AI & Robotics, Frontier AI & Robotics",
+   "url": "https://www.amazon.jobs/en/jobs/10564599/2027-frontier-ai-robotics-internship-undergraduate-united-states-frontier-ai-robotics-frontier-ai-robotics",
+   "status": "Open"
+  },
+  "JOB-AMZN-018": {
+   "job_id": "JOB-AMZN-018",
+   "company": "Amazon",
+   "title": "Software Engineer Intern",
+   "url": "https://web.archive.org/web/20261110212709/https://amazon.jobs/en/jobs/10597379/software-development-engineer-intern-summer-2027",
+   "status": "Closed"
+  },
+  "JOB-AMZN-019": {
+   "job_id": "JOB-AMZN-019",
+   "company": "Amazon",
+   "title": "Software Development Engineer Internship - Fall 2026 - US",
+   "url": "https://web.archive.org/web/20260721140717/https://www.amazon.jobs/en/jobs/3116030/software-development-engineer-internship-fall-2026-us",
+   "status": "Closed"
   },
   "JOB-DBX-001": {
    "job_id": "JOB-DBX-001",
@@ -5477,11 +6677,102 @@
    "url": "https://www.linkedin.com/jobs/view/4499277279/",
    "status": "Open"
   },
+  "JOB-NG-015": {
+   "job_id": "JOB-NG-015",
+   "company": "Amazon",
+   "title": "Software Development Engineer, ROBOTICS - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10607764/software-development-engineer-robotics-2027",
+   "status": "Open"
+  },
+  "JOB-NG-016": {
+   "job_id": "JOB-NG-016",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Early Career - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10583340/software-development-engineer-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-017": {
+   "job_id": "JOB-NG-017",
+   "company": "Amazon",
+   "title": "Software Development Engineer, ROBOTICS, Early Career - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10567489/software-development-engineer-robotics-early-career-2027",
+   "status": "Open"
+  },
   "JOB-NG-018": {
    "job_id": "JOB-NG-018",
    "company": "Amazon",
    "title": "Software Development Engineer (Database) Early Career- 2027 (US)",
    "url": "https://www.amazon.jobs/en/jobs/10593902/software-development-engineer-database-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-019": {
+   "job_id": "JOB-NG-019",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Robotics Manipulation and Automation - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10625889/software-development-engineer-robotics-manipulation-and-automation-2027",
+   "status": "Open"
+  },
+  "JOB-NG-020": {
+   "job_id": "JOB-NG-020",
+   "company": "Amazon",
+   "title": "Software Development Engineer (Embedded Systems) Early Career - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10595839/software-development-engineer-embedded-systems-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-021": {
+   "job_id": "JOB-NG-021",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Amazon Leo, Early Career - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10597803/software-development-engineer-amazon-leo-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-022": {
+   "job_id": "JOB-NG-022",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Amazon Leo, Early Career - 2026",
+   "url": "https://www.amazon.jobs/en/jobs/10513110/software-development-engineer-amazon-leo-early-career-2026",
+   "status": "Open"
+  },
+  "JOB-NG-023": {
+   "job_id": "JOB-NG-023",
+   "company": "Amazon",
+   "title": "Software Development Engineer I, Annapurna Labs, Early Career - 2027",
+   "url": "https://www.amazon.jobs/en/jobs/10558915/software-development-engineer-i-annapurna-labs-early-career-2027",
+   "status": "Open"
+  },
+  "JOB-NG-024": {
+   "job_id": "JOB-NG-024",
+   "company": "Amazon",
+   "title": "Software Development Engineer, AWS Data Services, Early Career - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10636036/software-development-engineer-aws-data-services-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-025": {
+   "job_id": "JOB-NG-025",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Amazon Dedicated Cloud, Early Career - 2026, Amazon Dedicated Cloud (ADC)",
+   "url": "https://www.amazon.jobs/en/jobs/10529546/software-development-engineer-amazon-dedicated-cloud-early-career-2026-amazon-dedicated-cloud-adc",
+   "status": "Open"
+  },
+  "JOB-NG-026": {
+   "job_id": "JOB-NG-026",
+   "company": "Amazon",
+   "title": "Software Development Engineer, Amazon Dedicated Cloud, Early Career - 2027, Amazon Dedicated Cloud (ADC)",
+   "url": "https://www.amazon.jobs/en/jobs/10601956/software-development-engineer-amazon-dedicated-cloud-early-career-2027-amazon-dedicated-cloud-adc",
+   "status": "Open"
+  },
+  "JOB-NG-027": {
+   "job_id": "JOB-NG-027",
+   "company": "Amazon",
+   "title": "Software Development Engineer (Embedded systems), Amazon Leo, Early Career - 2027 (US)",
+   "url": "https://www.amazon.jobs/en/jobs/10598021/software-development-engineer-embedded-systems-amazon-leo-early-career-2027-us",
+   "status": "Open"
+  },
+  "JOB-NG-028": {
+   "job_id": "JOB-NG-028",
+   "company": "Amazon",
+   "title": "Software Dev Engineer I, Security Platform",
+   "url": "https://www.amazon.jobs/en/jobs/10597112/software-dev-engineer-i-security-platform",
    "status": "Open"
   },
   "JOB-NG-072": {
@@ -5497,6 +6788,111 @@
    "title": "Software Engineer New Grad, Machine Learning Platform - Quora (Remote)",
    "url": "https://jobs.ashbyhq.com/quora/cf34f80e-fe5c-454d-bc9a-4c59993ffda0/application?embed=true",
    "status": "Open"
+  },
+  "JOB-NG-H001": {
+   "job_id": "JOB-NG-H001",
+   "company": "Amazon",
+   "title": "EFA Network Software Engineer I, Annapurna Labs",
+   "url": "https://amazon.jobs/en/jobs/10481932/efa-network-software-engineer-i-annapurna-labs",
+   "status": "Unknown"
+  },
+  "JOB-NG-H002": {
+   "job_id": "JOB-NG-H002",
+   "company": "Amazon",
+   "title": "Forward Deployed Engineer, AWS SDE Early Career (US) 2027",
+   "url": "https://amazon.jobs/en/jobs/10624863/forward-deployed-engineer-aws-sde-early-career-us-2027",
+   "status": "Unknown"
+  },
+  "JOB-NG-H003": {
+   "job_id": "JOB-NG-H003",
+   "company": "Amazon",
+   "title": "Forward Deployed Engineer, AWS SDE Early Career - (US Gov Cleared) 2027",
+   "url": "https://amazon.jobs/en/jobs/10624864/forward-deployed-engineer-aws-sde-early-career-us-gov-cleared-2027",
+   "status": "Unknown"
+  },
+  "JOB-NG-H004": {
+   "job_id": "JOB-NG-H004",
+   "company": "Amazon",
+   "title": "Front-End Engineer – 2027 (US)",
+   "url": "https://amazon.jobs/en/jobs/10610793/front-end-engineer-2027-us",
+   "status": "Unknown"
+  },
+  "JOB-NG-H005": {
+   "job_id": "JOB-NG-H005",
+   "company": "Amazon",
+   "title": "Member of Technical Staff, Frontier AI & Robotics (FAR)",
+   "url": "https://amazon.jobs/en/jobs/10618478/member-of-technical-staff-frontier-ai-robotics-far",
+   "status": "Unknown"
+  },
+  "JOB-NG-H006": {
+   "job_id": "JOB-NG-H006",
+   "company": "Amazon",
+   "title": "Robotics - Embedded Software Development Engineer",
+   "url": "https://amazon.jobs/en/jobs/10522935/robotics-embedded-software-development-engineer",
+   "status": "Unknown"
+  },
+  "JOB-NG-H007": {
+   "job_id": "JOB-NG-H007",
+   "company": "Amazon",
+   "title": "Software Dev Engineer",
+   "url": "https://amazon.jobs/en/jobs/10616800/software-dev-engineer",
+   "status": "Unknown"
+  },
+  "JOB-NG-H008": {
+   "job_id": "JOB-NG-H008",
+   "company": "Amazon",
+   "title": "Software Dev Engineer I, Graviton Software, Annapurna Labs",
+   "url": "https://amazon.jobs/en/jobs/10526808/software-dev-engineer-i-graviton-software-annapurna-labs",
+   "status": "Unknown"
+  },
+  "JOB-NG-H009": {
+   "job_id": "JOB-NG-H009",
+   "company": "Amazon",
+   "title": "Software Dev Engineer, Prime Video Personalization & Discovery",
+   "url": "https://amazon.jobs/en/jobs/10412948/software-dev-engineer-prime-video-personalization-discovery",
+   "status": "Unknown"
+  },
+  "JOB-NG-H010": {
+   "job_id": "JOB-NG-H010",
+   "company": "Amazon",
+   "title": "Software Dev Engineer, Product Knowledge Store",
+   "url": "https://amazon.jobs/en/jobs/10633785/software-dev-engineer-product-knowledge-store",
+   "status": "Unknown"
+  },
+  "JOB-NG-H011": {
+   "job_id": "JOB-NG-H011",
+   "company": "Amazon",
+   "title": "Software Development Engineer",
+   "url": "https://amazon.jobs/en/jobs/10508336/software-development-engineer",
+   "status": "Unknown"
+  },
+  "JOB-NG-H012": {
+   "job_id": "JOB-NG-H012",
+   "company": "Amazon",
+   "title": "Software Development Engineer, AWS Neuron Graph Compiler",
+   "url": "https://amazon.jobs/en/jobs/10621439/software-development-engineer-aws-neuron-graph-compiler",
+   "status": "Unknown"
+  },
+  "JOB-NG-H013": {
+   "job_id": "JOB-NG-H013",
+   "company": "Amazon",
+   "title": "Software Development Engineer, SoC HAL",
+   "url": "https://amazon.jobs/en/jobs/10613807/software-development-engineer-soc-hal",
+   "status": "Unknown"
+  },
+  "JOB-NG-H014": {
+   "job_id": "JOB-NG-H014",
+   "company": "Amazon",
+   "title": "Software Engineer I, Commerce",
+   "url": "https://amazon.jobs/en/jobs/10599912/software-engineer-i-commerce",
+   "status": "Unknown"
+  },
+  "JOB-NG-H015": {
+   "job_id": "JOB-NG-H015",
+   "company": "Amazon",
+   "title": "Software Privacy Engineer, Trust Platform & Automation, Devices & Services Trust, Privacy, and Accessibility (TPA)",
+   "url": "https://amazon.jobs/en/jobs/10538147/software-privacy-engineer-trust-platform-automation-devices-services-trust-privacy-and-accessibility-tpa",
+   "status": "Unknown"
   },
   "JOB-NG-H037": {
    "job_id": "JOB-NG-H037",

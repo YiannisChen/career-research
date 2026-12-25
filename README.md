@@ -62,6 +62,7 @@ flowchart LR
 | [knowledge/](knowledge/README.md) | 岗位、产品、能力、资源、项目的结构化关系与稳定 ID |
 | [research/](research/README.md) | 公司、产品、面试、宏观与来源证据，以及历史快照 |
 | [data/](data/README.md) | 岗位与宏观数据表 |
+| [website/](website/README.md) | 网站的产品设计与开发计划（尚未开发） |
 | tools/ | 数据脚本，用法见 [AGENTS.md](AGENTS.md) |
 
 主研究已于 2026-12-24 完成。之后只在 2028 周期岗位开放或出现面试反馈时更新 `docs/` 和 `knowledge/`。
