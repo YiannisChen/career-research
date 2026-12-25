@@ -5104,7 +5104,7 @@
   }
  },
  "roadmap": {
-  "hours_per_week": 20,
+  "hours_per_week": 40,
   "split": {
    "独立编码与 mock（含英文）": 50,
    "主项目（含产品学习）": 30,

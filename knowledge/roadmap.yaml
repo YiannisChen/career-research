@@ -1,6 +1,6 @@
 # Learning plan, 2026-12-24 to 2027-06-30. docs/06-learning-roadmap.md is generated from this file.
-# hours_per_week is an assumption to be replaced after two weeks of real logging.
-hours_per_week: 20
+# hours_per_week was set by the person on 2026-12-25 as a working estimate; the weekly plan stays flexible.
+hours_per_week: 40
 split: {独立编码与 mock（含英文）: 50, 主项目（含产品学习）: 30, Catalyst 与开源: 10, 申请材料: 10}
 # Which products to study and how far. core = required; elective = pick at most one before June.
 products:
