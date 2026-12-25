@@ -1,9 +1,9 @@
 # Company ids follow the Dashboard Companies tab. Only companies with a research report are listed.
 # site, docs, blog: official pages shown on the company Resources tab. Links were opened on 2026-12-25; some sites
 # block scripts and microsoft.com subdomains did not resolve from that network. A missing field does not mean none exists.
-- {id: CO-001, slug: google, name: Google, report: research/companies/google.md, industry: 云与大型平台, site: "https://about.google/", docs: "https://cloud.google.com/docs", blog: "https://research.google/blog/"}
-- {id: CO-002, slug: amazon, name: Amazon, report: research/companies/amazon.md, industry: 云与大型平台, site: "https://www.aboutamazon.com/", docs: "https://docs.aws.amazon.com/", blog: "https://aws.amazon.com/builders-library/"}
-- {id: CO-003, slug: microsoft, name: Microsoft, report: research/companies/microsoft.md, industry: 云与大型平台, site: "https://www.microsoft.com/", docs: "https://learn.microsoft.com/en-us/azure/", blog: "https://devblogs.microsoft.com/engineering-at-microsoft/"}
+- {id: CO-001, slug: google, name: Google, report: research/companies/google.md, industry: 云与大型平台, site: "https://about.google/", docs: "https://cloud.google.com/docs", blog: "https://research.google/blog/", aliases: ["Google Cloud", BigQuery]}
+- {id: CO-002, slug: amazon, name: Amazon, report: research/companies/amazon.md, industry: 云与大型平台, site: "https://www.aboutamazon.com/", docs: "https://docs.aws.amazon.com/", blog: "https://aws.amazon.com/builders-library/", aliases: [AWS, Redshift]}
+- {id: CO-003, slug: microsoft, name: Microsoft, report: research/companies/microsoft.md, industry: 云与大型平台, site: "https://www.microsoft.com/", docs: "https://learn.microsoft.com/en-us/azure/", blog: "https://devblogs.microsoft.com/engineering-at-microsoft/", aliases: [Azure, Fabric]}
 - {id: CO-004, slug: meta, name: Meta, report: research/companies/meta.md, industry: 云与大型平台, site: "https://www.meta.com/about/", docs: "https://developers.facebook.com/docs/", blog: "https://engineering.fb.com/"}
 - {id: CO-005, slug: apple, name: Apple, report: research/companies/apple.md, industry: 云与大型平台, site: "https://www.apple.com/", blog: "https://machinelearning.apple.com/"}
 - {id: CO-006, slug: databricks, name: Databricks, report: research/companies/databricks.md, industry: 数据与基础设施, site: "https://www.databricks.com/", docs: "https://docs.databricks.com/", blog: "https://www.databricks.com/blog/category/engineering"}
@@ -16,7 +16,7 @@
 - {id: CO-015, slug: glean, name: Glean, report: research/companies/glean.md, industry: AI 模型与应用, site: "https://www.glean.com/", blog: "https://www.glean.com/blog"}
 - {id: CO-016, slug: netflix, name: Netflix, report: research/companies/netflix.md, industry: 消费互联网, site: "https://www.netflix.com/"}
 - {id: CO-017, slug: linkedin, name: LinkedIn, report: research/companies/linkedin.md, industry: 消费互联网, site: "https://about.linkedin.com/", blog: "https://www.linkedin.com/blog/engineering"}
-- {id: CO-018, slug: tiktok-bytedance, name: TikTok, report: research/companies/tiktok-bytedance.md, industry: 消费互联网, site: "https://www.tiktok.com/about"}
+- {id: CO-018, slug: tiktok-bytedance, name: TikTok, report: research/companies/tiktok-bytedance.md, industry: 消费互联网, site: "https://www.tiktok.com/about", aliases: [ByteDance]}
 - {id: CO-020, slug: mongodb, name: MongoDB, report: research/companies/mongodb.md, industry: 数据与基础设施, site: "https://www.mongodb.com/"}
 - {id: CO-021, slug: datadog, name: Datadog, report: research/companies/datadog.md, industry: 数据与基础设施, site: "https://www.datadoghq.com/", blog: "https://www.datadoghq.com/blog/engineering/"}
 - {id: CO-022, slug: cloudflare, name: Cloudflare, report: research/companies/cloudflare.md, industry: 数据与基础设施, site: "https://www.cloudflare.com/", blog: "https://blog.cloudflare.com/"}

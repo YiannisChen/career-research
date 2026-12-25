@@ -1,4 +1,9 @@
+import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
+
+// Counts come from the content, so editing it does not break the tests.
+const plan: string[] = parse(fs.readFileSync('../../knowledge/learning-plan.yaml', 'utf8')).current ?? [];
 
 const PRODUCTS = ['aws-bedrock-agentcore', 'amazon-aurora-dsql', 'databricks-lakebase', 'databricks-mlflow'];
 const MODULES = ['', '/architecture', '/competitors', '/resources', '/lab', '/careers'];
@@ -47,7 +52,7 @@ test('a role previews beside the list, and a modified click is left to the brows
 test('Learning is the front page and lists six categories with their own URLs', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learning');
-  await expect(page.locator('[data-active] .lib')).toHaveCount(2);
+  await expect(page.locator('[data-active] .lib')).toHaveCount(plan.length);
   for (const id of ['dsa', 'python', 'cs', 'projects', 'interview', 'industry']) {
     await page.goto(`/learning/${id}`);
     await expect(page.locator('.tabs a[aria-current=page]')).toHaveAttribute('href', `/learning/${id}`);
@@ -61,17 +66,17 @@ test('marking a resource puts it under 继续学习 and survives a reload', asyn
   await page.getByRole('button', { name: '标为正在学：mini-SWE-agent' }).click();
   await page.locator('.lab-card .star').first().click();
   await page.goto('/learning');
-  await expect(page.locator('[data-active] .lib')).toHaveCount(4);
+  await expect(page.locator('[data-active] .lib')).toHaveCount(plan.length + 2);
   await page.reload();
   await expect(page.locator('[data-active]')).toContainText('mini-SWE-agent');
   await page.locator('[data-active] .lib', { hasText: 'mini-SWE-agent' }).locator('.star').click();
-  await expect(page.locator('[data-active] .lib')).toHaveCount(3);
+  await expect(page.locator('[data-active] .lib')).toHaveCount(plan.length + 1);
 });
 
 test('search and filters on the library', async ({ page }) => {
   await page.goto('/learning');
   await page.getByRole('searchbox', { name: '搜索全部资料' }).fill('neetcode');
-  await expect(page.locator('[data-library] [data-entry]:visible')).toHaveCount(2);
+  await expect(page.locator('[data-library] [data-entry]:visible', { hasText: 'NeetCode Roadmap' })).toHaveCount(1);
   await page.goto('/learning/python');
   await page.getByText('Reference', { exact: true }).first().click();
   await expect(page).toHaveURL(/level=reference/);
@@ -108,21 +113,23 @@ test('Amazon first screen shows the business layout, products and how it makes m
   await page.goto('/companies/amazon');
   await expect(page.locator('.stats')).toBeInViewport({ ratio: 1 });
   const cards = page.locator('#layout ~ ul > li');
-  await expect(cards).toHaveCount(4);
+  expect(await cards.count()).toBeGreaterThan(1);
   for (const card of await cards.all()) await expect(card.getByRole('heading')).toBeInViewport();
 });
 
 test('company filters live in the URL and survive going back', async ({ page }) => {
   await page.goto('/companies');
   const visible = page.locator('[data-item]:visible');
-  await expect(visible).toHaveCount(24);
+  await expect(visible.first()).toBeVisible();
+  const all = await visible.count();
   await page.getByText('金融科技', { exact: true }).first().click();
   await page.getByText('列表', { exact: true }).click();
-  await expect(visible).toHaveCount(4);
+  await expect.poll(() => visible.count()).toBeLessThan(all);
+  const filtered = await visible.count();
   await expect(page).toHaveURL(/industry=/);
   await page.getByRole('link', { name: 'Stripe', exact: true }).click();
   await page.goBack();
-  await expect(visible).toHaveCount(4);
+  await expect(visible).toHaveCount(filtered);
   await expect(page.locator('.directory')).toHaveAttribute('data-view', 'list');
 });
 

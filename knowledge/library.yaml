@@ -6,11 +6,13 @@
 categories:
   - id: dsa
     name: Data Structures & Algorithms
-    note: 现在在做 LeetCode 75，用 NeetCode 理解 Pattern。练独立解题、复杂度分析、边写边讲和错题复盘。
+    note: 练独立解题、复杂度分析、边写边讲和错题复盘。
+    slots: [我的错题与复盘笔记]
     groups: [{key: sets, name: 题单与练习}, {key: method, name: 讲解与方法}, {key: later, name: 后续备选}]
   - id: python
     name: Python & Coding
-    note: 恢复 Python 熟练度，练独立实现、读代码、调试、测试和 Review AI 写的代码。
+    note: 练独立实现、读代码、调试、测试和 Review AI 写的代码。
+    slots: [Python for LeetCode Cheat Sheet, 我的代码练习]
     groups: [{key: lang, name: Python 语言}, {key: quality, name: 测试与代码质量}, {key: tools, name: Git、Linux 与工具}, {key: web, name: Web 与数据}]
   - id: cs
     name: CS Fundamentals
@@ -19,13 +21,16 @@ categories:
   - id: projects
     name: Projects & AI Systems
     note: 读优秀 Agent 项目的源码和取舍，独立复现核心模块，再试着提 Issue 和 PR。不必全部学，标记正在看的即可。
+    slots: [Mac 老师的 Agentic Systems 材料, Mac 老师的 Distributed Systems 材料]
     groups: [{key: runtime, name: Agent Runtime & Harness}, {key: orchestration, name: Orchestration & Frameworks}, {key: eval, name: Evaluation & Observability}, {key: backend, name: 可靠后端与权限}, {key: mine, name: 我的项目}]
   - id: interview
     name: Interview & Communication
+    aux: true
     note: 技术面试、Behavioral、英文表达和简历。
     groups: [{key: tech, name: 技术面试}, {key: talk, name: 沟通与英文}, {key: apply, name: 简历与求职}]
   - id: industry
     name: Industry Intelligence
+    aux: true
     note: 新闻、深度文章和开源项目发现。
     groups: [{key: daily, name: 每日技术新闻}, {key: ai, name: AI 与 LLM}, {key: se, name: 软件工程}]
 

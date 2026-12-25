@@ -1,0 +1,8 @@
+# What to study now. Resources live in library.yaml; progress lives in progress.yaml (filled by hand) and the browser.
+# Change this file when the plan changes (for example after talking with the mentor). No dates or hours are required.
+current:            # resource ids from library.yaml shown under 继续学习 until unstarred
+  - leetcode-75
+  - neetcode-roadmap
+focus:              # optional one-line "right now" note per category id
+  dsa: 现在在做 LeetCode 75，用 NeetCode 理解 Pattern。
+  python: 恢复 Python 熟练度。

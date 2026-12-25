@@ -17,6 +17,10 @@
 | [company-resources.yaml](company-resources.yaml) | 公司级学习资源 | `RES-CO-` |
 | [comparisons.yaml](comparisons.yaml) | 产品横向比较表 | `CMP-` |
 | [progress.yaml](progress.yaml) | 本人的学习进度，agent 不得代填 | 引用上述 ID |
+| [library.yaml](library.yaml) | 网站 Learning 的资料库和招聘快捷入口 | 自定 id |
+| [learning-plan.yaml](learning-plan.yaml) | 当前学习重点（与资料、进度分开） | 引用 library 的 id |
+| [strategy.yaml](strategy.yaml) | 网站 Strategy 页的简版 | — |
+| [financials.yaml](financials.yaml) | 公司财务图数据 | `CO-` |
 | [index.json](index.json) | 生成物：全部实体与反向链接，网站读这一个文件 | — |
 
 产品与其资源、Lab 的 metadata 在 [products/](../products/README.md)，岗位原始字段在 [data/](../data/README.md)，这里只引用 ID。

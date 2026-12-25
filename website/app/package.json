@@ -12,7 +12,8 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "check:ids": "node scripts/check-visible-text.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "astro": "^6.4.8",

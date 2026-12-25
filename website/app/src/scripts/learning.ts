@@ -7,8 +7,27 @@ const write = (key: string, value: unknown) => localStorage.setItem(key, JSON.st
 
 const home = document.querySelector<HTMLElement>('[data-home]');
 const activeList = document.querySelector<HTMLElement>('[data-active]');
-const defaults = () => (activeList?.dataset.default ?? 'leetcode-75 neetcode-roadmap').split(' ');
-const active = () => read<string[]>('learning:active', defaults());
+// The plan (learning-plan.yaml) comes from the site; the browser stores only what was added or removed,
+// so editing the plan still reaches a reader who has starred things.
+const planned = () => (document.body.dataset.plan ? (JSON.parse(document.body.dataset.plan) as string[]) : []);
+const marks = () => read<{ add: string[]; drop: string[] }>('learning:marks', { add: [], drop: [] });
+const active = () => {
+  const { add, drop } = marks();
+  return [...new Set([...planned(), ...add])].filter((id) => !drop.includes(id));
+};
+// Marks saved by the first version of the hub held the whole list.
+const old = read<string[] | null>('learning:active', null);
+if (old && planned().length) {
+  write('learning:marks', { add: old.filter((id) => !planned().includes(id)), drop: planned().filter((id) => !old.includes(id)) });
+  localStorage.removeItem('learning:active');
+}
+function toggle(id: string) {
+  const { add, drop } = marks();
+  const on = active().includes(id);
+  write('learning:marks', on
+    ? { add: add.filter((x) => x !== id), drop: [...drop.filter((x) => x !== id), id] }
+    : { add: [...add.filter((x) => x !== id), id], drop: drop.filter((x) => x !== id) });
+}
 
 function paint() {
   const on = new Set(active());
@@ -23,7 +42,7 @@ function paint() {
   const cards = [...on].flatMap((id) => {
     const card = home.querySelector(`[data-library] [data-id="${CSS.escape(id)}"]`);
     if (card) return [card.cloneNode(true) as HTMLElement];
-    const lab = read<Record<string, Item>>('learning:labs', {})[id];
+    const lab = read<Record<string, Item>>('learning:labs', {})[id] ?? JSON.parse(activeList.dataset.labs ?? '{}')[id];
     if (!lab) return [];
     const li = document.createElement('li');
     li.className = 'lib';
@@ -46,8 +65,7 @@ document.addEventListener('click', (e) => {
   const star = target.closest<HTMLButtonElement>('[data-star]');
   if (star) {
     const id = star.dataset.star!;
-    const now = active();
-    write('learning:active', now.includes(id) ? now.filter((x) => x !== id) : [...now, id]);
+    toggle(id);
     const lab = star.closest('.lab-card')?.querySelector<HTMLAnchorElement>('h3 a');
     if (lab) write('learning:labs', { ...read('learning:labs', {}), [id]: { id, name: `Lab：${lab.textContent}`, url: lab.getAttribute('href')! } });
     paint();

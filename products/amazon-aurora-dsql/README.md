@@ -3,6 +3,7 @@ type: product
 id: PRD-175
 slug: amazon-aurora-dsql
 name: Amazon Aurora DSQL
+aliases: [Aurora DSQL]
 company_id: CO-002
 company: Amazon
 category: [distributed-database, serverless-oltp]

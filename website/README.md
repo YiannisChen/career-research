@@ -45,3 +45,5 @@
 - “正在学”标记、最近打开、个人链接都存在浏览器 localStorage。
 - Jobs 页顶部有招聘网站快捷入口。
 - Strategy 改读 `knowledge/strategy.yaml`，是 `CAREER-THESIS.md` 的简版，两者要一起改。
+
+维护方式见根目录 [AGENTS.md](../AGENTS.md) 的“更新内容”。学习资源、计划、进度分别在 `library.yaml`、`learning-plan.yaml`、`progress.yaml`。

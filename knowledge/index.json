@@ -9,6 +9,10 @@
    "site": "https://about.google/",
    "docs": "https://cloud.google.com/docs",
    "blog": "https://research.google/blog/",
+   "aliases": [
+    "Google Cloud",
+    "BigQuery"
+   ],
    "products": [],
    "roles": [],
    "segments": [],
@@ -23,6 +27,10 @@
    "site": "https://www.aboutamazon.com/",
    "docs": "https://docs.aws.amazon.com/",
    "blog": "https://aws.amazon.com/builders-library/",
+   "aliases": [
+    "AWS",
+    "Redshift"
+   ],
    "products": [
     "PRD-175",
     "PRD-174"
@@ -58,6 +66,10 @@
    "site": "https://www.microsoft.com/",
    "docs": "https://learn.microsoft.com/en-us/azure/",
    "blog": "https://devblogs.microsoft.com/engineering-at-microsoft/",
+   "aliases": [
+    "Azure",
+    "Fabric"
+   ],
    "products": [
     "PRD-019"
    ],
@@ -244,6 +256,9 @@
    "report": "research/companies/tiktok-bytedance.md",
    "industry": "消费互联网",
    "site": "https://www.tiktok.com/about",
+   "aliases": [
+    "ByteDance"
+   ],
    "products": [],
    "roles": [],
    "segments": [],
@@ -596,6 +611,9 @@
    "id": "PRD-175",
    "slug": "amazon-aurora-dsql",
    "name": "Amazon Aurora DSQL",
+   "aliases": [
+    "Aurora DSQL"
+   ],
    "company_id": "CO-002",
    "company": "Amazon",
    "category": [
@@ -732,6 +750,9 @@
    "id": "PRD-174",
    "slug": "aws-bedrock-agentcore",
    "name": "Amazon Bedrock AgentCore",
+   "aliases": [
+    "AgentCore"
+   ],
    "company_id": "CO-002",
    "company": "Amazon",
    "category": [
@@ -1383,6 +1404,10 @@
    "id": "PRD-040",
    "slug": "snowflake-cortex",
    "name": "Snowflake Cortex",
+   "aliases": [
+    "Cortex Agents",
+    "Cortex"
+   ],
    "company_id": "CO-010",
    "company": "Snowflake",
    "category": [

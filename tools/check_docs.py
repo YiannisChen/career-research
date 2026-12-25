@@ -15,9 +15,14 @@ FROZEN = {
 }
 
 
+SNAPSHOT = "2026-12-24"  # the figures in docs/ describe the data as of this date
+
+
 def table(name):
     with open(ROOT / "data" / name, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    # postings added after the snapshot are tracked on the website but are not part of the analysis
+    return [r for r in rows if (r.get("accessed") or "") <= SNAPSHOT] if name.startswith("jobs-") else rows
 
 
 def broken_links():
@@ -64,10 +69,20 @@ def expected():
                    f"算法 {share['Data structures & algorithms']}%（{req['n']} 份）")
 
 
+def strategy_figures():
+    """knowledge/strategy.yaml is a short version of CAREER-THESIS.md; its numbers must appear there."""
+    text = (ROOT / "knowledge/strategy.yaml").read_text(encoding="utf-8")
+    thesis = (ROOT / "CAREER-THESIS.md").read_text(encoding="utf-8")
+    for n in sorted(set(re.findall(r"\d+(?:\.\d+)?%", text))):
+        if n not in thesis:
+            yield f"knowledge/strategy.yaml: {n} is not in CAREER-THESIS.md"
+
+
 def main():
     pages = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in [ROOT / "README.md", ROOT / "CAREER-THESIS.md", *sorted((ROOT / "docs").glob("*.md"))]}
     figures = list(expected())
     errors = [*broken_links(), *unknown_jobs(pages)]
+    errors += list(strategy_figures())
     errors += [f"figure not found: {page}: {text}" for page, text in figures if text not in pages[page]]
     errors += [f"frozen file changed: {f}" for f, h in FROZEN.items() if hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != h]
     print("\n".join(errors) or f"ok: links, job ids, {len(figures)} figures, {len(FROZEN)} frozen files")

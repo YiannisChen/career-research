@@ -3,6 +3,7 @@ type: product
 id: PRD-040
 slug: snowflake-cortex
 name: Snowflake Cortex
+aliases: [Cortex Agents, Cortex]
 company_id: CO-010
 company: Snowflake
 category: [data-agent, text-to-sql, enterprise-search, ai-governance]

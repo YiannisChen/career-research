@@ -1,7 +1,7 @@
-export interface Company { id: string; slug: string; name: string; industry: string; site?: string; docs?: string; blog?: string; report: string; products: string[]; segments: string[]; resources: string[] }
+export interface Company { id: string; slug: string; name: string; industry: string; site?: string; docs?: string; blog?: string; aliases?: string[]; report: string; products: string[]; segments: string[]; resources: string[] }
 export interface EntryLink { kind: string; label: string; url: string; account?: string; note?: string }
 export interface Screenshot { file?: string; url?: string; source?: string; caption: string }
-export interface Product {
+export interface Product { aliases?: string[];
   id: string; slug: string; name: string; company_id: string; company: string; summary: string;
   official_url?: string; demo_url?: string; screenshots?: Screenshot[]; entry_links?: EntryLink[];
   related_jobs?: string[]; labs?: string[]; checked?: string; page: string;

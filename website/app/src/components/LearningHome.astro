@@ -4,7 +4,9 @@ import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
 const { categories, entries } = library();
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
-const core = categories.slice(0, 4);
+const core = categories.filter((c) => !c.aux);
+// Plan items that are labs have no library card, so the script needs their names.
+const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, { name: `Lab：${l.product.name}`, url: `/products/${l.product.slug}/lab` }]));
 ---
 <h1>Learning</h1>
 <div data-home>
@@ -14,7 +16,7 @@ const core = categories.slice(0, 4);
   <div data-browse>
     <section id="continue">
       <h2>继续学习</h2>
-      <ul class="lib-grid" data-active data-default="leetcode-75 neetcode-roadmap"></ul>
+      <ul class="lib-grid" data-active data-labs={JSON.stringify(planLabs)}></ul>
       <p class="muted small" data-active-empty hidden>还没有标记。点资料右侧的 ☆ 加到这里。</p>
       <p class="small muted" data-recent hidden>最近打开：<span></span></p>
     </section>
@@ -25,7 +27,7 @@ const core = categories.slice(0, 4);
         {categories.map((c) => (
           <li class="card">
             <h3><a class="stretched" href={`/learning/${c.id}`}>{c.name}</a></h3>
-            <p class="muted small">{c.note}</p>
+            <p class="muted small">{c.focus} {c.note}</p>
           </li>
         ))}
       </ul>

@@ -110,21 +110,12 @@ export function profileOf(company: Company): Profile {
   return p;
 }
 
-const ALIASES: Record<string, string> = { AWS: 'amazon', Azure: 'microsoft', 'Google Cloud': 'google', BigQuery: 'google', ByteDance: 'tiktok-bytedance', Fabric: 'microsoft', Redshift: 'amazon' };
-const PRODUCT_NAMES: Record<string, string> = {
-  AgentCore: 'aws-bedrock-agentcore', 'Aurora DSQL': 'amazon-aurora-dsql', Lakebase: 'databricks-lakebase', MLflow: 'databricks-mlflow',
-  'Cortex Agents': 'snowflake-cortex', Cortex: 'snowflake-cortex', 'Microsoft Foundry': 'microsoft-foundry', Moveworks: 'servicenow-moveworks', 'Notion AI': 'notion-ai',
-};
-
+/** Other names a report may use, from `aliases` in companies.yaml and product front matter. */
 function targets(self: string) {
   const own = companies().find((c) => c.slug === self)?.id;
   const out = new Map<string, string>();
-  for (const [name, slug] of Object.entries(PRODUCT_NAMES)) {
-    const found = products().find((p) => p.slug === slug);
-    if (found && found.company_id !== own) out.set(name, `/products/${slug}`);
-  }
-  for (const c of companies()) if (c.slug !== self) out.set(c.name, `/companies/${c.slug}`);
-  for (const [name, slug] of Object.entries(ALIASES)) if (slug !== self) out.set(name, `/companies/${slug}`);
+  for (const p of products()) if (p.company_id !== own) for (const name of [p.name, ...(p.aliases ?? [])]) out.set(name, `/products/${p.slug}`);
+  for (const c of companies()) if (c.slug !== self) for (const name of [c.name, ...(c.aliases ?? [])]) out.set(name, `/companies/${c.slug}`);
   return out;
 }
 
