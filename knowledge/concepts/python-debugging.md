@@ -112,7 +112,7 @@ print(len(minimal), [o["amount"] for o in minimal])
 |---|---|---|
 | `print(f"{x=!r}")` | 同时打印名字和值的 `repr` | 快速验证一个假设 |
 | `breakpoint()` | 停在此处进入 `pdb`：`n` 下一行、`s` 进入、`p x` 打印、`w` 看调用栈、`c` 继续 | 状态复杂、想临时多问几句 |
-| `python -m pdb script.py` | 异常时停在现场 | 崩溃复现稳定 |
+| `python -m pdb script.py` | 启动后按 `c` 运行，未捕获的异常会停在现场 | 崩溃复现稳定 |
 | 日志 | `logger.exception(...)` 在 `except` 里带回溯 | 线上、偶发、无法停下来 |
 
 `repr` 能看出 `print` 看不出的差别，例如 `'1'` 和 `1`、字符串末尾的换行。

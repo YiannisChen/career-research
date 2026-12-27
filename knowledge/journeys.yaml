@@ -7,8 +7,8 @@
   products: [amazon-aurora-dsql, amazon-aurora]
   steps:
     - {title: 一台机器上的表, problem: 两千万行订单里按主键找一行，读几页？, concepts: [page-and-disk-io, b-plus-tree, clustered-index, buffer-pool], build: 写一个按页读取的小模拟，统计全表扫描和走索引各读多少页。, verify: 页数和你手算的结果一致；把缓冲池改小后能看到命中率下降。}
-    - {title: 并发下单不超卖, problem: 两个请求同时扣最后一件库存会怎样？, concepts: [transaction-acid, isolation-levels, locks, mvcc, write-skew], build: 用两个数据库会话复现丢失更新，再分别用行锁和更高隔离级别修好。, verify: 写下数据库和版本；修复后重复跑 100 次库存不为负。}
-    - {title: 崩溃和机器故障, problem: 提交成功后断电，或整台机器没了，数据还在吗？, concepts: [write-ahead-log, redo-log, crash-recovery, replication, failover], build: 实现一个带日志的内存键值库，重启时重放日志。, verify: 在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃。}
+    - {title: 并发下单不超卖, problem: 两个请求同时扣最后一件库存会怎样？, concepts: [transaction-acid, isolation-levels, locks, mvcc, write-skew], build: 用两个数据库会话复现丢失更新（读出库存、在应用里算新值再写回），再分别用行锁和更高隔离级别修好。MySQL 的 REPEATABLE READ 挡不住这种写法；级别高到会中止事务时要重试。, verify: 写下数据库和版本；修复后重复跑 100 次，成功订单数等于库存减少量。只看库存不为负发现不了丢失更新。}
+    - {title: 崩溃和机器故障, problem: 提交成功后断电，或整台机器没了，数据还在吗？, concepts: [write-ahead-log, redo-log, crash-recovery, replication, failover], build: 实现一个带日志的内存键值库，重启时重放日志。, verify: 在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃；能说清它挡不住整台机器丢失，那要靠复制。}
     - {title: 计算和存储拆开, problem: 为什么可以只把日志发给存储？, concepts: [quorum, rds-and-aurora, aurora-storage], build: 模拟 6 副本、写 4 读 3，随机让副本失败。, verify: 能指出哪些故障组合下写会停、读还能恢复，并说明模拟没有覆盖什么。}
     - {title: 多地区都能写, problem: 不在事务中途互相加锁，冲突的写怎样只有一个成功？, concepts: [optimistic-concurrency-control, two-phase-commit, aurora-dsql-architecture, retries-backoff, idempotency], build: 给扣款操作加冲突重试和幂等键，做完 DSQL Lab。, verify: 制造提交冲突和“提交成功但响应丢失”，账户只扣一次。}
 - id: task-runner-to-agent-runtime
@@ -55,7 +55,7 @@
   failures: [执行成功但结果没记下就崩溃, 租约过期后旧 worker 继续写, 下游超时但其实已成功, 审批期间进程重启]
   decisions: [自己写状态机还是用 Temporal, 租约多长, 不能幂等的工具怎么处理, 事件日志保留什么]
   steps:
-    - {title: 状态与步骤, problem: 一次运行有哪些状态，什么时候落库？, concepts: [durable-execution, agent-workflow-graph, transaction-acid], build: 用数据库保存 run、step、event，画出状态迁移。, verify: 非法迁移被拒绝；完成 V16。}
+    - {title: 状态与步骤, problem: 一次运行有哪些状态，什么时候落库？, concepts: [durable-execution, agent-workflow-graph, transaction-acid], build: 用数据库保存 run、step、event，画出状态迁移。, verify: 非法迁移被拒绝；把 V16 的循环接到这套表上，重启后能读出每一步。}
     - {title: 多 worker, problem: 两个 worker 同时拿到同一个任务会怎样？, concepts: [leader-lease-fencing, synchronization, message-queues], build: 租约抢占加 fencing token。, verify: 完成 V19，再在主项目里重做一遍。}
     - {title: 副作用, problem: 不知道上一次调用成没成功时做什么？, concepts: [idempotency, retries-backoff, saga-outbox], build: 幂等键；无法幂等的工具先查状态再决定。, verify: 完成 V10 和 V18。}
     - {title: 查得清, problem: 用户说结果不对，从哪开始查？, concepts: [agent-testing-replay, agent-observability, agent-evaluation], build: 事件回放和 trace，故障用例进 CI。, verify: 完成 V20；回放不产生新的副作用。}
@@ -68,12 +68,12 @@
   competencies: [检索与排序评测, 索引, 缓存, API 设计, 延迟与成本, 失败处理]
   independent: [评测集和期望值, 检索指标的实现, 一次失败归因]
   ai_allowed: [数据清洗脚本, 接口样板, 生成候选测试问题（逐条人工确认）]
-  acceptance: [固定数据上报告 recall@k 和拒答的对错两个方向, 改一处检索后能说出指标变化和原因, 检索或模型超时时接口有明确的降级行为]
+  acceptance: [固定数据上报告 recall@k 和拒答的对错两个方向, 改一处检索后能说出指标变化和原因, 检索或模型超时时接口有明确的降级行为, 测试覆盖无权限和已删除文档不被召回、引用编号都在本次资料里]
   failures: [检索到过期或无权限的文档, 模型编造引用, 重排超时, 缓存返回旧答案]
   decisions: [要不要重排, 缓存键怎么定, 拒答阈值, 什么时候不用向量检索]
   steps:
     - {title: 先有尺子, problem: 现在到底好不好？, concepts: [rag, llm-evaluation], build: 30 到 50 条带期望依据的问题，跑出基线。, verify: 期望值不是被测系统自己生成的。}
-    - {title: 检索, problem: 没答对是没找到还是没用好？, concepts: [embeddings, composite-and-covering-index, rag], build: 分开测检索和生成。, verify: 每条失败归到一类。}
+    - {title: 检索, problem: 没答对是没找到还是没用好？, concepts: [embeddings, rag, llm-evaluation], build: 分开测检索和生成。, verify: 每条失败归到一类。}
     - {title: 上线要面对的, problem: 慢、贵、超时怎么办？, concepts: [caching, api-design, circuit-breaker, context-window-kv-cache], build: 加缓存、超时和降级。, verify: 注入超时，接口在期限内返回并说明降级。}
 - id: distributed-job-execution
   title: 分布式任务执行系统
@@ -84,7 +84,7 @@
   competencies: [消息队列与投递语义, worker 管理与调度, 分布式锁, 背压, 容错]
   independent: [投递与确认逻辑, 租约和过期处理, 背压策略, 故障注入测试]
   ai_allowed: [部署脚本, 监控面板配置, 队列客户端样板]
-  acceptance: [杀掉任意 worker 任务最终完成或进死信, 同一任务的外部副作用只发生一次, 生产速度超过消费时内存有上限]
+  acceptance: [杀掉任意 worker 任务最终完成或进死信, 下游支持按业务 ID 去重时同一任务的外部副作用只发生一次, 生产速度超过消费时内存有上限]
   failures: [消息重复投递, worker 假死后恢复, 下游限流, 毒消息反复重试]
   decisions: [队列还是数据库当队列, 至少一次下怎样去重, 重试几次进死信, 按什么扩 worker]
   steps:

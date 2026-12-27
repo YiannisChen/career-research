@@ -13,6 +13,8 @@ related: [python-collections, python-functions-closures, python-classes]
 capabilities: [CAP-01, CAP-02]
 refs: []
 sources:
+  - https://docs.python.org/3/reference/datamodel.html
+  - https://docs.python.org/3/library/copy.html
   - https://docs.python.org/3/howto/free-threading-python.html
 checked: 2026-12-27
 ---

@@ -62,6 +62,8 @@ class PaymentClientTest(unittest.TestCase):
         second = self.client(g).pay("o1", 30)
         self.assertEqual(first, second)
         self.assertEqual(len(g.charges), 1)
+        self.client(g).pay("o1", 35)  # same order, however it is priced now
+        self.assertEqual(len(g.charges), 1)
 
     def test_different_orders_are_both_charged(self):
         g = FakeGateway()
@@ -93,6 +95,18 @@ class PaymentClientTest(unittest.TestCase):
     def test_declined_card_is_not_retried(self):
         g = FakeGateway("declined")
         with self.assertRaises(CardDeclined):
+            self.client(g).pay("o1", 30)
+        self.assertEqual(len(g.calls), 1)
+        self.assertEqual(self.slept, [])
+
+    def test_unexpected_error_is_not_retried(self):
+        class Broken(FakeGateway):
+            def charge(self, order_id, amount, idempotency_key=None):
+                self.calls.append(idempotency_key)
+                raise ValueError("bug")
+
+        g = Broken()
+        with self.assertRaises(ValueError):
             self.client(g).pay("o1", 30)
         self.assertEqual(len(g.calls), 1)
         self.assertEqual(self.slept, [])

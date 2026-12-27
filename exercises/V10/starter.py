@@ -37,7 +37,7 @@ class PaymentClient:
     - TimeoutError and GatewayUnavailable are retried, at most max_attempts calls in total;
     - before retry number n (n = 1, 2, ...) call sleep(jitter(min(max_delay, base_delay * 2 ** (n - 1))));
       do not sleep after the last attempt;
-    - CardDeclined is passed to the caller at once;
+    - CardDeclined, and any other exception, is passed to the caller at once without retrying;
     - when attempts run out raise PaymentUnknown carrying the order id and the key used.
     """
 

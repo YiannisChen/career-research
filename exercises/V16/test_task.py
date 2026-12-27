@@ -69,6 +69,24 @@ class AgentLoopTest(unittest.TestCase):
         self.assertEqual([m["ok"] for m in self.tool_messages(out)], [False] * 4)
         self.assertEqual((self.refunds, self.asked), ([], []))
 
+    def test_bad_arguments_do_not_run_a_read_only_tool_either(self):
+        ran = []
+        self.tools["find"] = Tool(lambda order_id=0, extra=0: ran.append(order_id), {"order_id": int})
+        bad = [call("find"), call("find", order_id="7"), call("find", order_id=7, extra=1)]
+        out = self.run_with(scripted(*bad, FINAL), max_steps=10)
+        self.assertEqual([m["ok"] for m in self.tool_messages(out)], [False] * 3)
+        self.assertEqual(ran, [])
+
+    def test_error_results_are_strings(self):
+        bad = [call("delete_all"), call("refund", order_id=7), call("broken"),
+               call("refund", order_id=7, amount=1)]
+        out = self.run_with(scripted(*bad, FINAL), allow=False, max_steps=10)
+        self.assertEqual([type(m["content"]) for m in self.tool_messages(out)], [str] * 4)
+
+    def test_final_answer_on_the_last_allowed_call_counts(self):
+        out = self.run_with(scripted(call("get_order", order_id=7), FINAL), max_steps=2)
+        self.assertEqual((out["status"], out["answer"]), ("done", "ok"))
+
     def test_tool_exception_becomes_an_error_result(self):
         out = self.run_with(scripted(call("broken"), FINAL))
         self.assertFalse(self.tool_messages(out)[0]["ok"])

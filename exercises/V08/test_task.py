@@ -63,6 +63,12 @@ class TokenBucketTest(unittest.TestCase):
         self.now += 1
         self.assertTrue(b.allow("a"))
 
+    def test_retry_after_counts_the_time_the_clock_has_to_catch_up(self):
+        b = self.bucket(capacity=2, rate=1.0)
+        b.allow("a", cost=2)
+        self.now -= 10
+        self.assertAlmostEqual(b.retry_after("a"), 11.0)
+
     def test_invalid_arguments(self):
         for capacity, rate in ((0, 1), (1, 0), (-1, 1)):
             with self.assertRaises(ValueError):

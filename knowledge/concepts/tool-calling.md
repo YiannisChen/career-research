@@ -116,7 +116,8 @@ ORDERS = {1042: {"owner": "alice", "status": "shipped"},
 def get_order(user, order_id):
     order = ORDERS.get(order_id)
     if order is None or order["owner"] != user:      # 不区分“不存在”和“不是你的”
-        raise LookupError(f"没有订单 {order_id}")
+        mine = [i for i, o in ORDERS.items() if o["owner"] == user]
+        raise LookupError(f"没有订单 {order_id}；当前用户的订单有 {mine}")
     return {"order_id": order_id, "status": order["status"]}
 
 TOOLS = {"get_order": (get_order, {"order_id": int})}
@@ -147,7 +148,7 @@ for call in [{"name": "get_order", "args": {"order_id": 1042}},
 ```text
 False {"order_id": 1042, "status": "shipped"}
 True 参数应为 {'order_id': 'int'}
-True 没有订单 2001
+True 没有订单 2001；当前用户的订单有 [1042]
 True 没有工具 drop_table
 ```
 

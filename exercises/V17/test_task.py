@@ -53,7 +53,7 @@ class CausalAttentionTest(unittest.TestCase):
         self.assertNotEqual(before[-1], after[-1])
 
     def test_scores_are_scaled_by_sqrt_of_key_dimension(self):
-        Q = [[0.0] * 4, [2 * math.log(3), 0.0, 0.0, 0.0]]
+        Q = [[5.0, 0.0, 0.0, 0.0], [2 * math.log(3), 0.0, 0.0, 0.0]]  # Q[0] matters only if Q and K are swapped
         K = [[0.0] * 4, [1.0, 0.0, 0.0, 0.0]]
         V = [[4.0], [8.0]]
         out, w = causal_attention(Q, K, V)

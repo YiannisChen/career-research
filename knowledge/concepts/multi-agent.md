@@ -17,7 +17,7 @@ sources:
   - https://www.anthropic.com/engineering/building-effective-agents
   - https://github.com/openai/openai-agents-python
   - https://github.com/langchain-ai/langgraph
-  - https://docs.langchain.com/oss/javascript/langgraph/checkpointers
+  - https://docs.langchain.com/oss/python/langgraph/checkpointers
   - https://docs.langchain.com/oss/python/langgraph/interrupts
   - https://openai.github.io/openai-agents-python/sessions/
   - https://openai.github.io/openai-agents-python/human_in_the_loop/
@@ -154,7 +154,7 @@ GPL-3.0 | 冲突或无证据, 交给人 | 熔断于第 3 次交接: triage->refu
 
 | 问题 | LangGraph | OpenAI Agents SDK |
 |---|---|---|
-| 存什么 | checkpointer 在[每个 super-step 边界](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)存图状态，按 `thread_id` 区分（super-step：一轮里被调度的节点一起执行） | [session](https://openai.github.io/openai-agents-python/sessions/) 存对话历史（消息、工具调用与结果）；[`RunState`](https://openai.github.io/openai-agents-python/human_in_the_loop/) 是可序列化的运行快照 |
+| 存什么 | checkpointer 在[每个 super-step 边界](https://docs.langchain.com/oss/python/langgraph/checkpointers)存图状态，按 `thread_id` 区分（super-step：一轮里被调度的节点一起执行） | [session](https://openai.github.io/openai-agents-python/sessions/) 存对话历史（消息、工具调用与结果）；[`RunState`](https://openai.github.io/openai-agents-python/human_in_the_loop/) 是可序列化的运行快照 |
 | 部分失败 | 同一 super-step 里已成功节点的写入保留，恢复时不重跑 | 上述两页没有描述 |
 | 等人审批 | `interrupt` 暂停；恢复时[整个节点从头执行](https://docs.langchain.com/oss/python/langgraph/interrupts) | 暂停后 `to_json`/`to_string` 存起来，批准或拒绝后用原来的顶层 agent 继续 |
 | 要自己保证 | `interrupt` 之前的副作用幂等；生产用持久化的 checkpointer（内存版重启即丢） | 快照只从可信存储反序列化（加载时不做认证）、给快照记版本、别把密钥放进 context |

@@ -98,7 +98,8 @@ class Call:
 
 def parse(raw: str) -> Call:
     data = json.loads(raw)
-    if not isinstance(data.get("tool"), str) or type(data.get("limit")) is not int:
+    if (not isinstance(data, dict) or not isinstance(data.get("tool"), str)
+            or type(data.get("limit")) is not int):
         raise ValueError(f"invalid call: {data}")
     return Call(data["tool"], data["limit"])
 

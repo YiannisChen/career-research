@@ -54,7 +54,8 @@ flowchart TB
   C -->|"是"| E["执行工具"]
   E --> O["结果追加到消息"]
   O --> M
-  V --> DONE["结束"]
+  V -->|"通过"| DONE["结束"]
+  V -->|"失败"| O
 ```
 
 ### 状态就是那个消息列表
@@ -76,70 +77,80 @@ flowchart TB
 
 ### “完成”要验证
 
-模型回答“已修复”只是一句话。能用代码检查的就用代码：测试是否通过、记录是否真的写入。验证失败就把失败信息作为新消息放回循环。[Agent 评测](agent-evaluation.md)里这叫区分 transcript（它说了什么、做了什么）和 outcome（环境最后变成什么样）。
+模型回答“已修复”只是一句话。能用代码检查的就用代码：测试是否通过、记录是否真的写入。验证失败就把失败信息作为新消息放回循环，让模型接着改；这一圈同样算在预算里。[Agent 评测](agent-evaluation.md)里这叫区分 transcript（它说了什么、做了什么）和 outcome（环境最后变成什么样）。
 
 ### 写出来
 
-假模型 `model()` 只看消息历史来决定下一步；换成真实 API，循环本身几乎不用改。
+假模型 `model()` 只看最新一条消息来决定下一步。它故意犯一个常见错误：第一次改错了，没跑测试就说“已修复”。
 
 ```python
-FILES = {"calc.py": "def add(a, b): return a - b"}
+FILES = {}
 
 def run_tests():
     ns = {}
-    exec(FILES["calc.py"], ns)
+    exec(FILES["calc.py"], ns)                 # 演示用；真实系统要在沙箱里跑
     return "PASS" if ns["add"](2, 3) == 5 else "FAIL: add(2, 3) 应为 5"
 
-TOOLS = {"run_tests": lambda: run_tests(),
-         "read": lambda path: FILES[path],
-         "replace": lambda path, old, new: FILES.update({path: FILES[path].replace(old, new)}) or "ok"}
+def replace(path, old, new):
+    FILES[path] = FILES[path].replace(old, new)
+    return "ok"
 
-def model(messages):                       # 假模型：根据看到的结果选下一步
-    seen = [m for m in messages if m["role"] == "tool"]
-    if not seen:
-        return {"tool": "run_tests", "args": {}}
-    last = seen[-1]
-    if last["name"] == "run_tests" and last["content"] == "PASS":
-        return {"text": "已修复"}
-    if last["name"] == "run_tests":
+TOOLS = {"read": lambda path: FILES[path], "replace": replace}
+
+def model(messages):                           # 假模型：只看最新一条消息
+    last = messages[-1]
+    if last["role"] == "user":                 # 任务，或验证失败的反馈
         return {"tool": "read", "args": {"path": "calc.py"}}
     if last["name"] == "read":
-        return {"tool": "replace", "args": {"path": "calc.py", "old": "a - b", "new": "a + b"}}
-    return {"tool": "run_tests", "args": {}}
+        if "a - b" in last["content"]:
+            old, new = "a - b", "a * b"        # 第一次改错了
+        else:
+            old, new = "a * b", "a + b"
+        return {"tool": "replace", "args": {"path": "calc.py", "old": old, "new": new}}
+    return {"text": "已修复"}                   # 改完就自称完成，没跑测试
 
 def agent(task, max_steps=8):
     messages = [{"role": "user", "content": task}]
-    for step in range(1, max_steps + 1):
+    for step in range(1, max_steps + 1):       # 一圈 = 一次模型调用
         out = model(messages)
-        if "text" in out:
-            ok = run_tests() == "PASS"     # 不信自述，自己验证
-            return f"{out['text']}（验证{'通过' if ok else '失败'}，{step} 次模型调用）"
         messages.append({"role": "assistant", "content": out})
+        if "text" in out:
+            verdict = run_tests()              # 不信自述，自己验证
+            if verdict == "PASS":
+                return f"{out['text']}（验证通过，{step} 次模型调用）"
+            print(step, "验证 ->", verdict)
+            messages.append({"role": "user", "content": f"验证失败，继续修: {verdict}"})
+            continue                           # 失败信息回到循环
         try:
             result = TOOLS[out["tool"]](**out["args"])
         except Exception as e:
-            result = f"ERROR: {e!r}"       # 错误也回给模型
+            result = f"ERROR: {e!r}"           # 错误也回给模型
         print(step, out["tool"], "->", result)
         messages.append({"role": "tool", "name": out["tool"], "content": result})
-    return "超出步数上限"
+    return f"超出步数上限（当前验证：{run_tests()}）"
 
-print(agent("测试挂了，帮我修好"))
-print(agent("测试挂了，帮我修好", max_steps=1))
+for limit in (8, 2):
+    FILES["calc.py"] = "def add(a, b): return a - b"
+    print(agent("测试挂了，帮我修好", max_steps=limit))
 ```
 
 输出：
 
 ```text
-1 run_tests -> FAIL: add(2, 3) 应为 5
-2 read -> def add(a, b): return a - b
-3 replace -> ok
-4 run_tests -> PASS
-已修复（验证通过，5 次模型调用）
-1 run_tests -> PASS
-超出步数上限
+1 read -> def add(a, b): return a - b
+2 replace -> ok
+3 验证 -> FAIL: add(2, 3) 应为 5
+4 read -> def add(a, b): return a * b
+5 replace -> ok
+已修复（验证通过，6 次模型调用）
+1 read -> def add(a, b): return a - b
+2 replace -> ok
+超出步数上限（当前验证：FAIL: add(2, 3) 应为 5）
 ```
 
-第二次运行时文件已经改好了，但 `max_steps=1` 只够一次模型调用：工具跑完、结果是 PASS，循环却没有下一圈让模型据此收尾。预算耗尽不等于任务没做成，所以停止时应当报告环境的真实状态。
+第 3 次模型调用返回了“已修复”，但验证没过，循环没有结束，而是把失败信息交回去继续改。第二次运行只给 2 圈，停在改错的状态上；停止时再验证一次，返回值如实说明环境现在是什么样。预算耗尽也不一定代表没做成，所以要查环境，而不是猜。
+
+这个玩具版只有步数一个预算，没有权限检查、重复调用检测和超时，消息格式也是简化的；接真实 API 时要按它的字段组织调用和结果。
 
 ## 取舍
 
@@ -156,7 +167,7 @@ Anthropic 把两者分别叫 workflow 和 agent，建议先用能解决问题的
 
 ## 工业应用
 
-- **[mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent)**：值得通读的最小实现。只有 bash 一个工具，历史是一条只追加的线性消息列表（发给模型的部分在接近窗口上限时默认会做[摘要压缩](context-engineering.md)），每个命令用独立的 `subprocess.run` 执行。
+- **[mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent)**：值得通读的最小实现。只有 bash 一个工具，历史是一条只追加的线性消息列表（发给模型的部分在接近窗口上限时默认会做[摘要压缩](context-engineering.md)），每个命令在独立的子进程里执行。
 - 同样的结构出现在编码助手、客服、运维排查里；差别主要在工具、权限和验证方式。[AgentCore](../../products/aws-bedrock-agentcore/README.md) 这类托管服务负责“把你的循环跑起来并隔离”，循环里的恢复语义仍归应用。
 
 ## 理解检查
@@ -167,8 +178,8 @@ Anthropic 把两者分别叫 workflow 和 agent，建议先用能解决问题的
    答：单圈可能很大（一次读进几十万字符），费用按 token 算。要同时限制 token 或费用。
 3. 把“每天把这三张报表导出并发邮件”做成 Agent 合适吗？
    答：不合适。步骤固定、要求可预期，用定时脚本即可；Agent 增加成本和不确定性。
-4. 上面第二次运行里测试其实已经通过，为什么返回“超出步数上限”？怎样让返回更有用？
-   答：唯一的一次模型调用用在了请求 run_tests 上，没有第二次调用给出结论。停止时也可以跑一遍验证，返回“已到上限，当前验证通过/失败”和已做过的步骤。
+4. 如果 `max_steps=5`，上面的运行会返回什么？这说明停止原因和任务结果是什么关系？
+   答：返回“超出步数上限（当前验证：PASS）”。第 5 圈已经改对，只是没有第 6 次模型调用来收尾。停止原因和环境结果是两件事，要分别报告。
 
 ## 练习
 

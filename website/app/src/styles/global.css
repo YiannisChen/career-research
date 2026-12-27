@@ -226,6 +226,7 @@ a[data-term] { text-decoration:underline dashed; text-underline-offset:3px; }
 .mark i { font-style:normal; color:var(--muted); } .mark[data-read=done] i { color:var(--good); font-weight:700; }
 .mark b { font-weight:600; padding:0 5px; border-radius:4px; background:var(--good); color:var(--page); }
 .kmap-chips a:has(.mark[data-read=done]), .concept-list li:has(> .mark[data-read=done]), .tree a:has(.mark[data-read=done]) { background:color-mix(in srgb, var(--good) 12%, var(--card)); }
+.study-bar .mark[data-read=done] i { display:none; }
 .read-toggle[aria-pressed=true] { color:var(--good); border-color:var(--good); }
 .read-end { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:24px 0 0; }
 .needs-box { border:1px solid var(--line-strong); border-radius:var(--r-l); padding:14px 16px; margin:0 0 20px; background:var(--card); }

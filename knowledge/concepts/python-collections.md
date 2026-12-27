@@ -13,6 +13,9 @@ related: [hash-table, heap, stack-and-queue, complexity-analysis]
 capabilities: [CAP-01]
 refs: []
 sources:
+  - https://docs.python.org/3/library/stdtypes.html
+  - https://docs.python.org/3/library/collections.html
+  - https://docs.python.org/3/library/heapq.html
   - https://docs.python.org/3/howto/free-threading-python.html
 checked: 2026-12-27
 ---

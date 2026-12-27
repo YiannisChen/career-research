@@ -60,6 +60,35 @@ class JobStoreTest(unittest.TestCase):
             self.store.complete("j", lease.token, "late")
         self.assertIsNone(self.store.result("j"))
 
+    def test_expired_lease_cannot_heartbeat_or_fail(self):
+        self.store.add("j")
+        lease = self.store.claim("w1")
+        self.now += 10
+        with self.assertRaises(StaleLease):
+            self.store.heartbeat("j", lease.token)
+        self.store.add("k")
+        self.store.claim("w1")  # "j", redelivered or not, is still unfinished
+        other = self.store.claim("w1")
+        self.now += 10
+        with self.assertRaises(StaleLease):
+            self.store.fail(other.job_id, other.token)
+
+    def test_every_write_is_rejected_after_expiry_without_a_status_call(self):
+        for name in ("heartbeat", "fail"):
+            self.store.add(name)
+            lease = self.store.claim("w")
+            self.now += 10
+            with self.assertRaises(StaleLease):
+                getattr(self.store, name)(name, lease.token)
+
+    def test_token_is_useless_once_the_job_was_given_back(self):
+        self.store.add("j")
+        lease = self.store.claim("w")
+        self.store.fail("j", lease.token)
+        with self.assertRaises(StaleLease):
+            self.store.complete("j", lease.token, "late")
+        self.assertEqual((self.store.status("j"), self.store.result("j")), ("pending", None))
+
     def test_heartbeat_extends_from_now(self):
         self.store.add("j")
         lease = self.store.claim("w1")

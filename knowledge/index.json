@@ -5168,7 +5168,7 @@
     "https://www.anthropic.com/engineering/building-effective-agents",
     "https://github.com/openai/openai-agents-python",
     "https://github.com/langchain-ai/langgraph",
-    "https://docs.langchain.com/oss/javascript/langgraph/checkpointers",
+    "https://docs.langchain.com/oss/python/langgraph/checkpointers",
     "https://docs.langchain.com/oss/python/langgraph/interrupts",
     "https://openai.github.io/openai-agents-python/sessions/",
     "https://openai.github.io/openai-agents-python/human_in_the_loop/"
@@ -6075,6 +6075,9 @@
    ],
    "refs": [],
    "sources": [
+    "https://docs.python.org/3/library/stdtypes.html",
+    "https://docs.python.org/3/library/collections.html",
+    "https://docs.python.org/3/library/heapq.html",
     "https://docs.python.org/3/howto/free-threading-python.html"
    ],
    "checked": "2026-12-27",
@@ -6164,6 +6167,8 @@
    ],
    "refs": [],
    "sources": [
+    "https://docs.python.org/3/reference/datamodel.html",
+    "https://docs.python.org/3/library/copy.html",
     "https://docs.python.org/3/howto/free-threading-python.html"
    ],
    "checked": "2026-12-27",
@@ -10510,7 +10515,7 @@
       },
       {
        "q": "未训练的 GPT 初始损失应约是多少？",
-       "a": "ln(词表大小)；明显偏高说明初始化或标签有问题。"
+       "a": "ln(词表大小)；明显偏高多半是初始化或输出尺度太大。标签是否错位靠这个数看不出来。"
       }
      ]
     },
@@ -10714,7 +10719,7 @@
        "a": "回答是自述；要检查环境最终状态和不可违反的过程规则。"
       },
       {
-       "q": "单次成功率 75%，3 次全部成功的概率是多少？和至少一次成功有什么区别？",
+       "q": "单次成功率 75%（假设各次独立），3 次全部成功的概率是多少？和至少一次成功有什么区别？",
        "a": "全部成功约 42%，至少一次约 98%；每次都要对的场景看前者。"
       },
       {
@@ -10999,8 +11004,8 @@
       "mvcc",
       "write-skew"
      ],
-     "build": "用两个数据库会话复现丢失更新，再分别用行锁和更高隔离级别修好。",
-     "verify": "写下数据库和版本；修复后重复跑 100 次库存不为负。"
+     "build": "用两个数据库会话复现丢失更新（读出库存、在应用里算新值再写回），再分别用行锁和更高隔离级别修好。MySQL 的 REPEATABLE READ 挡不住这种写法；级别高到会中止事务时要重试。",
+     "verify": "写下数据库和版本；修复后重复跑 100 次，成功订单数等于库存减少量。只看库存不为负发现不了丢失更新。"
     },
     {
      "title": "崩溃和机器故障",
@@ -11013,7 +11018,7 @@
       "failover"
      ],
      "build": "实现一个带日志的内存键值库，重启时重放日志。",
-     "verify": "在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃。"
+     "verify": "在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃；能说清它挡不住整台机器丢失，那要靠复制。"
     },
     {
      "title": "计算和存储拆开",
@@ -11278,7 +11283,7 @@
       "transaction-acid"
      ],
      "build": "用数据库保存 run、step、event，画出状态迁移。",
-     "verify": "非法迁移被拒绝；完成 V16。"
+     "verify": "非法迁移被拒绝；把 V16 的循环接到这套表上，重启后能读出每一步。"
     },
     {
      "title": "多 worker",
@@ -11348,7 +11353,8 @@
    "acceptance": [
     "固定数据上报告 recall@k 和拒答的对错两个方向",
     "改一处检索后能说出指标变化和原因",
-    "检索或模型超时时接口有明确的降级行为"
+    "检索或模型超时时接口有明确的降级行为",
+    "测试覆盖无权限和已删除文档不被召回、引用编号都在本次资料里"
    ],
    "failures": [
     "检索到过期或无权限的文档",
@@ -11378,8 +11384,8 @@
      "problem": "没答对是没找到还是没用好？",
      "concepts": [
       "embeddings",
-      "composite-and-covering-index",
-      "rag"
+      "rag",
+      "llm-evaluation"
      ],
      "build": "分开测检索和生成。",
      "verify": "每条失败归到一类。"
@@ -11428,7 +11434,7 @@
    ],
    "acceptance": [
     "杀掉任意 worker 任务最终完成或进死信",
-    "同一任务的外部副作用只发生一次",
+    "下游支持按业务 ID 去重时同一任务的外部副作用只发生一次",
     "生产速度超过消费时内存有上限"
    ],
    "failures": [
@@ -11649,7 +11655,7 @@
     "没有后台线程，也没有 sleep",
     "能说出 token bucket 和滑动窗口日志在突发行为上的区别"
    ],
-   "answer": "对照这些点：\n\n- 只存剩余令牌和上次更新时间，读取时惰性补充，补后截到容量上限。\n- 令牌是小数；被拒绝时不扣。\n- 时钟回退时，经过时间按 0 算，且记录的更新时间不往回走，否则同一段时间会被算两次。\n- `retry_after` = 缺口除以速率，下限 0。\n- `cost > capacity` 永远无法满足，应直接报错而不是让调用者一直等。\n- 突发：token bucket 允许一次用掉容量，之后按速率；滑动窗口日志保证任意窗口内不超过上限，内存随上限增长。\n- 没覆盖的：多线程下“读、算、写”要加锁；长期不用的 key 要清理。\n",
+   "answer": "对照这些点：\n\n- 只存剩余令牌和上次更新时间，读取时惰性补充，补后截到容量上限。\n- 令牌是小数；被拒绝时不扣。\n- 时钟回退时，经过时间按 0 算，且记录的更新时间不往回走，否则同一段时间会被算两次。\n- `retry_after` = 缺口除以速率，下限 0；时钟回退期间还要加上时钟追回来所需的时间。\n- `cost > capacity` 永远无法满足，应直接报错而不是让调用者一直等。\n- 突发：token bucket 允许一次用掉容量，之后按速率；滑动窗口日志保证任意窗口内不超过上限，内存随上限增长。\n- 没覆盖的：多线程下“读、算、写”要加锁；长期不用的 key 要清理。\n",
    "code": true
   },
   "V09": {

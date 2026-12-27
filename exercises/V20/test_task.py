@@ -95,6 +95,34 @@ class RecoverTest(unittest.TestCase):
         again = recover("run1", log, {"sms": Tool(w.call), "mail": Tool(w.call)})
         self.assertEqual((again["status"], w.calls), ("needs_human", []))
 
+    def test_tracing_after_the_start_does_not_make_the_outcome_known(self):
+        log = [planned("s1", "sms", to="a"), started("s1"), {"type": "span_closed", "step_id": "s1"}]
+        w = World(log, dedupe=False)
+        out = recover("run1", log, {"sms": Tool(w.call)})
+        self.assertEqual((out["status"], w.calls), ("needs_human", []))
+
+    def test_lookup_uses_the_key_on_record(self):
+        log = [planned("s1", "ticket", title="x"), started("s1", "old-key")]
+        w = World(log, dedupe=False)
+        w.call({"title": "x"}, "old-key")
+        w.calls.clear()
+        recover("run1", log, {"ticket": Tool(w.call, lookup=w.lookup)})
+        self.assertEqual(w.calls, [])
+
+    def test_a_retry_after_a_failure_is_itself_on_record(self):
+        log = [planned("s1", "sms", to="a"), started("s1"),
+               {"type": "tool_failed", "step_id": "s1", "error": "rejected"}]
+        w = World(log, dedupe=False)
+
+        def lose_reply(args, key):
+            w.call(args, key)
+            raise TimeoutError("reply lost")
+
+        with self.assertRaises(TimeoutError):
+            recover("run1", log, {"sms": Tool(lose_reply)})
+        out = recover("run1", log, {"sms": Tool(w.call)})
+        self.assertEqual((out["status"], len(w.applied)), ("needs_human", 1))
+
     def test_recorded_failure_is_safe_to_run_again(self):
         log = [planned("s1", "sms", to="a"), started("s1"),
                {"type": "tool_failed", "step_id": "s1", "error": "rejected"}]
