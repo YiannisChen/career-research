@@ -15,7 +15,7 @@ refs: []
 sources:
   - https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
   - https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html
-  - https://debezium.io/documentation/reference/2.4/transformations/outbox-event-router.html
+  - https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html
 checked: 2026-12-27
 ---
 
@@ -145,7 +145,7 @@ Saga 中间状态对外可见：机票订上了、还没扣款时，别人看到
 
 - AWS 的 [Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) 指南给了订航班的例子，提醒处理重复消息和发送顺序。
 - [Saga 模式指南](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html)区分 choreography 和 orchestration。
-- 开源的 [Debezium outbox event router](https://debezium.io/documentation/reference/2.4/transformations/outbox-event-router.html) 从变更日志读取 outbox 表并转发。
+- 开源的 [Debezium outbox event router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html) 从变更日志读取 outbox 表并转发。
 - 工作流引擎替你持久化协调者的进度，见[状态持久化与可靠执行](durable-execution.md)。Agent 执行多步带副作用的任务时，是同样的问题。
 
 ## 理解检查

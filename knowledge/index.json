@@ -503,7 +503,7 @@
     "RES-CO-002-07"
    ],
    "sources": [
-    "https://pdos.csail.mit.edu/6.824/papers/aurora.pdf",
+    "https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases",
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
     "https://github.com/neondatabase/neon"
    ],
@@ -2221,7 +2221,7 @@
     "RES-GEN-12"
    ],
    "sources": [
-    "https://dsf.berkeley.edu/cs262/Aries.pdf",
+    "https://doi.org/10.1145/128765.128770",
     "https://www.postgresql.org/docs/current/wal-configuration.html",
     "https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/log/log0recv.cc",
     "https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/trx/trx0roll.cc",
@@ -6122,7 +6122,7 @@
    "sources": [
     "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
     "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga.html",
-    "https://debezium.io/documentation/reference/2.4/transformations/outbox-event-router.html"
+    "https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/saga-outbox.md",

@@ -13,7 +13,7 @@ related: [write-ahead-log, failover]
 capabilities: [CAP-11, CAP-05]
 refs: [RES-GEN-12]
 sources:
-  - https://dsf.berkeley.edu/cs262/Aries.pdf
+  - https://doi.org/10.1145/128765.128770
   - https://www.postgresql.org/docs/current/wal-configuration.html
   - https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/log/log0recv.cc
   - https://github.com/mysql/mysql-server/blob/trunk/storage/innobase/trx/trx0roll.cc
@@ -43,7 +43,7 @@ checked: 2026-12-27
 
 ## 怎么工作
 
-经典算法是 **ARIES**（Algorithm for Recovery and Isolation Exploiting Semantics，[Mohan 等人 1992 年的论文](https://dsf.berkeley.edu/cs262/Aries.pdf)），分三步：
+经典算法是 **ARIES**（Algorithm for Recovery and Isolation Exploiting Semantics，[Mohan 等人 1992 年的论文](https://doi.org/10.1145/128765.128770)），分三步：
 
 ```mermaid
 flowchart TB

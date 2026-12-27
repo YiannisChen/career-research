@@ -13,7 +13,7 @@ related: [redo-log, write-ahead-log, buffer-pool]
 capabilities: [CAP-11, CAP-12]
 refs: [RES-CO-002-07]
 sources:
-  - https://pdos.csail.mit.edu/6.824/papers/aurora.pdf
+  - https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html
   - https://github.com/neondatabase/neon
 checked: 2026-12-27
@@ -21,7 +21,7 @@ checked: 2026-12-27
 
 ## 是什么
 
-[Aurora](rds-and-aurora.md) 的存储层是一组专门的存储节点。数据库实例**只向它发送 redo log 记录**，不发数据页；存储节点自己把日志应用成页。以下机制来自 AWS 作者的 [SIGMOD 2017 论文](https://pdos.csail.mit.edu/6.824/papers/aurora.pdf)，现在的实现可能已经变化。
+[Aurora](rds-and-aurora.md) 的存储层是一组专门的存储节点。数据库实例**只向它发送 redo log 记录**，不发数据页；存储节点自己把日志应用成页。以下机制来自 AWS 作者的 [SIGMOD 2017 论文](https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases)，现在的实现可能已经变化。
 
 ## 为什么需要
 
