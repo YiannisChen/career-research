@@ -1,5 +1,6 @@
 ---
 import { concept, conceptHref } from '../../lib/concepts';
+import Mark from './Mark.astro';
 import type { LearningPath } from '../../lib/types';
 interface Props { path: LearningPath; current: string }
 const { path, current } = Astro.props;
@@ -10,7 +11,7 @@ const { path, current } = Astro.props;
     <summary>{m.title}</summary>
     <ul>
       {[...m.concepts, ...m.deep].map((s) => (
-        <li><a href={`${conceptHref(s)}?path=${path.id}`} aria-current={s === current ? 'page' : undefined}>{concept(s).zh}{m.deep.includes(s) && <span class="tag">选读</span>}<span class="mark" data-mark-of={s}></span></a></li>
+        <li><a href={`${conceptHref(s)}?path=${path.id}`} aria-current={s === current ? 'page' : undefined}>{concept(s).zh}{m.deep.includes(s) && <span class="tag">选读</span>}<Mark slug={s} /></a></li>
       ))}
     </ul>
   </details>

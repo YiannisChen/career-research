@@ -1,4 +1,5 @@
 ---
+import Mark from '../../../components/learning/Mark.astro';
 import Base from '../../../layouts/Base.astro';
 import { concept, conceptHref, journeys, positions, productName } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
@@ -29,7 +30,7 @@ const roles = j.roles.map((id) => index.roles[id]).filter((r) => jobById.has(r.j
           <p class="stage">{i + 1}. {s.title}</p>
           <div class="kmap-module">
             <p class="kmap-title">{s.problem}</p>
-            <ul class="kmap-chips">{s.concepts.map((c) => <li><a href={`${conceptHref(c)}?path=${positions(c)[0].path.id}`}>{concept(c).zh}<span class="mark" data-mark-of={c}></span></a></li>)}</ul>
+            <ul class="kmap-chips">{s.concepts.map((c) => <li><a href={`${conceptHref(c)}?path=${positions(c)[0].path.id}`}>{concept(c).zh}<Mark slug={c} /></a></li>)}</ul>
             <p class="small"><span class="muted">实现：</span>{s.build}</p>
             <p class="small"><span class="muted">验证：</span>{s.verify.split(/(V\d\d)/).map((part) => /^V\d\d$/.test(part) ? <a href={`/learning/tasks/${part}`}>{part}</a> : part)}</p>
           </div>

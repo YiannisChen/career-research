@@ -57,18 +57,57 @@ test('search on the hub finds concepts', async ({ page }) => {
   await expect(page.locator('[data-results] a[href="/learning/concepts/red-black-tree"]')).toBeVisible();
 });
 
-test('answers start folded, and a self mark reaches the prompt and the path', async ({ page, context }) => {
+test('reading state: visiting is not reading; a mark is shared across paths and survives export', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const mark = (slug: string) => page.locator(`[data-mark-of="${slug}"]`).first();
   await page.goto('/learning/concepts/b-plus-tree');
   await expect(page.locator('#check details[open]')).toHaveCount(0);
-  await page.locator('[data-mastery]').selectOption('built');
+  await expect(mark('b-plus-tree')).toHaveAttribute('data-read', 'reading');
+  await page.locator('[data-read-toggle]').first().click();
+  await expect(mark('b-plus-tree')).toHaveAttribute('data-read', 'done');
+  await page.reload();
+  await expect(page.locator('[data-read-toggle]').last()).toHaveText('✓ 已读 · 撤销');
+  for (const path of ['database', 'dsa']) {
+    await page.goto(`/learning/paths/${path}`);
+    await expect(mark('b-plus-tree')).toHaveAttribute('data-read', 'done');
+    await expect(page.locator('.concept-list [data-mark-of="b-plus-tree"] i')).toHaveText('✓');
+    await expect(mark('b-plus-tree').locator('b')).toHaveCount(0);
+  }
+  await page.goto('/learning');
+  await expect(page.locator('[data-recent-concepts] .mark')).toHaveAttribute('data-read', 'done');
+
   await page.goto('/learning/concepts/clustered-index');
   await page.getByRole('button', { name: '复制学习提示词' }).click();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('B+ 树：跟做过');
-  expect(copied).not.toContain('{{marks}}');
-  await page.goto('/learning/paths/database');
-  await expect(page.locator('[data-mark-of="b-plus-tree"]').first()).toHaveText('跟做过');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('B+ 树：读过');
+
+  await page.goto('/learning/records');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '导出学习数据' }).click()]);
+  const file = await download.path();
+  await page.evaluate(() => localStorage.clear());
+  await page.locator('[data-import]').setInputFiles(file);
+  await page.goto('/learning/concepts/b-plus-tree');
+  await expect(mark('b-plus-tree')).toHaveAttribute('data-read', 'done');
+  // Undo goes back to "opened", not to never seen.
+  await page.locator('[data-read-toggle]').first().click();
+  await expect(mark('b-plus-tree')).toHaveAttribute('data-read', 'reading');
+});
+
+test('the end of a long read only suggests marking it; evidence shows as its own badge', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/learning/concepts/class-design-warmup');
+  const hint = page.locator('[data-read-hint]');
+  await page.locator('[data-read-end]').scrollIntoViewIfNeeded();
+  await expect(hint).toBeHidden();
+  await page.clock.fastForward('01:00');
+  await page.clock.runFor(2000);
+  for (let i = 0; i < 50; i++) await page.clock.runFor(1000);
+  await expect(hint).toBeVisible();
+  const mark = page.locator('.study-bar [data-mark-of]');
+  await expect(mark).toHaveAttribute('data-read', 'reading');
+  await page.evaluate(() => localStorage.setItem('learning:attempts', JSON.stringify([{ id: '1', task: 'V02', date: '2026-12-01', mode: 'independent', result: 'pass', counts: true }])));
+  await page.reload();
+  await expect(mark.locator('b')).toHaveText('已验证');
+  await expect(mark).toHaveAttribute('data-read', 'reading');
 });
 
 test('own notes survive an export and import', async ({ page }) => {

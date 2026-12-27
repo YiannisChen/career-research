@@ -11987,7 +11987,6 @@
    "python-collections",
    "python-functions-basics",
    "python-oop-basics",
-   "class-design-warmup",
    "class-design-queue",
    "rate-limiter",
    "lru-cache",
@@ -12006,12 +12005,14 @@
    "heap",
    "graph-traversal",
    "coding-interview",
-   "explaining-in-english"
+   "explaining-in-english",
+   "agent-loop",
+   "idempotency"
   ],
   "p1": [
+   "class-design-warmup",
    "partial-failure",
    "retries-backoff",
-   "idempotency",
    "durable-execution",
    "write-ahead-log",
    "crash-recovery",
@@ -12044,7 +12045,6 @@
    "authn-authz",
    "reading-codebases",
    "tool-calling",
-   "agent-loop",
    "agent-harness",
    "structured-output",
    "agent-testing-replay",

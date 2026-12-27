@@ -2,6 +2,7 @@
 import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
 import JourneyCards from './learning/JourneyCards.astro';
+import Mark from './learning/Mark.astro';
 import { concepts, conceptHref, domains, tasks } from '../lib/concepts';
 const { categories, entries } = library();
 // Order of the domains on the hub.
@@ -19,7 +20,7 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
     <section id="continue">
       <h2>继续学习</h2>
       <p class="small" data-due hidden><a href="/learning/records"></a></p>
-      <p class="small" data-recent-concepts hidden><span class="muted">最近读过：</span><span></span></p>
+      <p class="small" data-recent-concepts hidden><span class="muted">最近打开：</span><span></span></p>
       <ul class="lib-grid" data-active data-labs={JSON.stringify(planLabs)}></ul>
       <p class="muted small" data-active-empty hidden>还没有标记。点资料右侧的 ☆ 加到这里。</p>
       <p class="small muted" data-recent hidden>最近打开的资料：<span></span></p>
@@ -49,7 +50,7 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
 
   <section data-results hidden>
     <p class="muted small"><b data-count>0</b> 条结果</p>
-    <ul class="rows">{concepts().map((c) => <li data-entry data-text={`${c.zh} ${c.title} ${c.short}`.toLowerCase()} hidden><a href={conceptHref(c.slug)}>{c.zh}</a><p class="muted small">{c.short}</p></li>)}</ul>
+    <ul class="rows">{concepts().map((c) => <li data-entry data-text={`${c.zh} ${c.title} ${c.short}`.toLowerCase()} hidden><a href={conceptHref(c.slug)}>{c.zh}</a><Mark slug={c.slug} /><p class="muted small">{c.short}</p></li>)}</ul>
     <ul class="lib-grid" data-library>{entries.map((e) => <LibraryCard entry={e} area={nameOf(e.cat)} />)}</ul>
   </section>
 </div>

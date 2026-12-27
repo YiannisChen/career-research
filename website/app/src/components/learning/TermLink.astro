@@ -1,6 +1,7 @@
 ---
+import Mark from './Mark.astro';
 import { concept, termLink } from '../../lib/concepts';
 interface Props { slug: string; mark?: boolean }
 const { slug, mark } = Astro.props;
 ---
-<a {...termLink(slug)}>{concept(slug).zh}</a>{mark && <span class="mark" data-mark-of={slug}></span>}
+<a {...termLink(slug)}>{concept(slug).zh}</a>{mark && <Mark slug={slug} />}

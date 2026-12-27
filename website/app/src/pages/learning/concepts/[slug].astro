@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/learning/Mark.astro';
 import TermLink from '../../../components/learning/TermLink.astro';
 import PathTree from '../../../components/learning/PathTree.astro';
 import { concept, conceptHref, conceptPage, concepts, journeysWith, priority, PRIORITY, tasksFor, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
@@ -27,11 +28,8 @@ const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => 
     <p class="small">{c.depth_why}。</p>
     {c.prerequisites.length > 0 && <p class="needs"><span class="muted">先要懂：</span>{c.prerequisites.map((s) => <span class="need"><TermLink slug={s} mark /></span>)}</p>}
     <div class="study-bar">
-      <label class="small">阅读进度：
-        <select data-mastery={c.slug}>
-          <option value="">没看过</option><option value="read">看过</option><option value="built">跟做过</option>
-        </select>
-      </label>
+      <button type="button" class="read-toggle" data-read-toggle={c.slug} aria-pressed="false">标记已读</button>
+      <span data-read-state><Mark slug={c.slug} /></span>
       <button type="button" data-copy-prompt>复制学习提示词</button>
       <span class="small muted" data-copied hidden>已复制，粘贴给 Claude 或 ChatGPT</span>
     </div>
@@ -56,6 +54,11 @@ const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => 
     )}
 
     {x.parts.filter((p) => p.fold).map((p) => <details id={p.id}><summary>{p.fold}</summary><div class="prose" set:html={p.html} /></details>)}
+
+    <p class="read-end" data-read-end>
+      <span class="small muted" data-read-hint hidden>看起来读完了：</span>
+      <button type="button" class="read-toggle" data-read-toggle={c.slug} aria-pressed="false">标记已读</button>
+    </p>
 
     {places.map((p, i) => (
       <div data-path={p.path.id} hidden={i > 0} data-step>

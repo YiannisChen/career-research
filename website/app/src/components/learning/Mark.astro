@@ -1,0 +1,6 @@
+---
+// Reading state and evidence badge of one concept, filled in by scripts/concepts.ts.
+import { tasksFor } from '../../lib/concepts';
+const { slug } = Astro.props as { slug: string };
+---
+<span class="mark" data-mark-of={slug} data-tasks={tasksFor(slug).map((t) => t.id).join(' ') || undefined}></span>

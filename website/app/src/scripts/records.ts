@@ -1,3 +1,5 @@
+import { mergeReading } from './reading-core';
+
 /** Own notes per concept, and export/import of everything this site keeps in localStorage. */
 interface Note { note?: string; questions?: string; links?: string; title?: string }
 const KEY = 'learning:concept-notes';
@@ -74,9 +76,10 @@ if (list) {
       for (const [key, value] of entries) {
         const incoming = JSON.parse(value);
         // Per-concept records merge so that importing an older file does not drop newer pages; the file wins on the same page.
-        const merge = key === KEY || key === 'learning:mastery' || key === 'learning:drafts' || key === 'learning:revealed';
+        const merge = key === KEY || key === 'learning:drafts' || key === 'learning:revealed';
         const next = key === 'learning:attempts'
           ? [...new Map([...read<{ id: string }[]>(key, []), ...(incoming as { id: string }[])].map((a) => [a.id, a])).values()].sort((a, b) => a.id.localeCompare(b.id))
+          : key === 'learning:mastery' ? mergeReading(read(key, {}), incoming)
           : merge ? { ...read(key, {}), ...incoming } : incoming;
         localStorage.setItem(key, JSON.stringify(next));
       }
