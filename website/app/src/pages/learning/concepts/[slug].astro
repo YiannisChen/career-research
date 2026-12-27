@@ -1,0 +1,97 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Mark from '../../../components/learning/Mark.astro';
+import TermLink from '../../../components/learning/TermLink.astro';
+import PathTree from '../../../components/learning/PathTree.astro';
+import { concept, conceptHref, conceptPage, concepts, journeysWith, priority, PRIORITY, tasksFor, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
+import { db } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return concepts().map((c) => ({ params: { slug: c.slug } }));
+}
+const x = conceptPage(Astro.params.slug!);
+const { c, places } = x;
+const at = places[0];
+const { index } = db();
+const productName = (slug: string) => Object.values(index.products).find((p) => p.slug === slug)?.name
+  ?? Object.values(index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
+const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => ({ id: p.id, label: p.title })), { id: 'check', label: '理解检查' }, ...x.parts.filter((p) => p.fold).map((p) => ({ id: p.id, label: p.fold! }))] : [];
+---
+<Base title={c.zh} section="learning" description={c.short} toc={toc}
+  crumbs={[{ label: 'Learning', href: '/learning' }, ...(at ? [{ label: at.path.title, href: `/learning/paths/${at.path.id}` }, { label: at.module.title, href: `/learning/paths/${at.path.id}#${at.module.id}` }] : []), { label: c.zh }]}>
+  {at && <nav slot="side" class="sidenav tree" aria-label="知识地图">{places.map((p, i) => <div data-path={p.path.id} data-title={p.path.title} data-module={p.module.title} data-module-id={p.module.id} hidden={i > 0}><PathTree path={p.path} current={c.slug} /></div>)}</nav>}
+  <article class="concept" data-concept={c.slug} data-title={c.zh}>
+    {places.map((p, i) => <details class="tree-fold" data-path={p.path.id} hidden={i > 0}><summary>知识地图：{p.path.title} · {p.module.title}</summary><PathTree path={p.path} current={c.slug} /></details>)}
+    <h1>{c.zh}</h1>
+    <p class="muted small"><span class={`prio ${priority(c.slug).toLowerCase()}`} title={PRIORITY[priority(c.slug)]}>{priority(c.slug)}</span> {c.title} · {IMPORTANCE[c.importance]} · 难度 {c.difficulty}/3 · 建议学到 {c.depth}（{DEPTH[c.depth]}）</p>
+    <p class="summary">{c.short}</p>
+    <p class="small">{c.depth_why}。</p>
+    {c.prerequisites.length > 0 && <p class="needs"><span class="muted">先要懂：</span>{c.prerequisites.map((s) => <span class="need"><TermLink slug={s} mark /></span>)}</p>}
+    <div class="study-bar">
+      <button type="button" class="read-toggle" data-read-toggle={c.slug} aria-pressed="false">标记已读</button>
+      <span data-read-state><Mark slug={c.slug} /></span>
+      <button type="button" data-copy-prompt>复制学习提示词</button>
+      <span class="small muted" data-copied hidden>已复制，粘贴给 Claude 或 ChatGPT</span>
+    </div>
+    <details class="prompt-preview"><summary>看看提示词内容</summary>
+      <textarea readonly rows="12" data-prompt data-template={learningPrompt(c, x.questions.map((q) => q.text))}
+        data-prereqs={JSON.stringify(c.prerequisites.map((s) => [s, concept(s).zh]))}>{learningPrompt(c, x.questions.map((q) => q.text)).replace('{{marks}}\n\n', '')}</textarea>
+    </details>
+
+    <div class="prose" set:html={x.intro} />
+    {x.parts.filter((p) => !p.fold).map((p) => <section id={p.id}>{c.kind === 'lesson' && <h2>{p.title}</h2>}<div class="prose" set:html={p.html} /></section>)}
+
+    {x.questions.length > 0 && (
+      <section id="check">
+        <h2>理解检查</h2>
+        <p class="muted small">先自己答，再点开对照。</p>
+        <ol class="checks">{x.questions.map((q) => <li><p set:html={q.q} /><details><summary>看答案</summary><p set:html={q.a} /></details></li>)}</ol>
+      </section>
+    )}
+
+    {tasksFor(c.slug).length > 0 && (
+      <p class="small verify-line" data-evidence={JSON.stringify(tasksFor(c.slug).map((t) => t.id))}><b>动手验证：</b>{tasksFor(c.slug).map((t) => <span class="need"><a href={`/learning/tasks/${t.id}`}>{t.title}</a></span>)}<span class="muted" data-evidence-summary></span></p>
+    )}
+
+    {x.parts.filter((p) => p.fold).map((p) => <details id={p.id}><summary>{p.fold}</summary><div class="prose" set:html={p.html} /></details>)}
+
+    <p class="read-end" data-read-end>
+      <span class="small muted" data-read-hint hidden>看起来读完了：</span>
+      <button type="button" class="read-toggle" data-read-toggle={c.slug} aria-pressed="false">标记已读</button>
+    </p>
+
+    {places.map((p, i) => (
+      <div data-path={p.path.id} hidden={i > 0} data-step>
+        {p.next
+          ? <a class="card next-step" href={`${conceptHref(p.next)}?path=${p.path.id}`}><span class="muted small">下一步 · {p.path.title}</span><strong>{concept(p.next).zh} →</strong></a>
+          : <a class="card next-step" href={`/learning/paths/${p.path.id}`}><span class="muted small">这条路径到头了</span><strong>回到 {p.path.title} →</strong></a>}
+        {p.prev && <p class="small"><a href={`${conceptHref(p.prev)}?path=${p.path.id}`}>← 上一个：{concept(p.prev).zh}</a></p>}
+      </div>
+    ))}
+    {places.length > 1 && <p class="small muted">也出现在：{places.map((p, i) => <Fragment>{i > 0 && ' · '}<a href={`?path=${p.path.id}`} data-switch={p.path.id}>{p.path.title}</a></Fragment>)}</p>}
+
+    <details class="my-notes" data-notes-for={c.slug}>
+      <summary>我的笔记 <span class="small muted" data-note-state></span></summary>
+      <label class="small">我自己的理解<textarea rows="4" data-field="note" placeholder="用自己的话写：它解决什么问题，什么时候不适用"></textarea></label>
+      <label class="small">还没解决的问题<textarea rows="3" data-field="questions" placeholder="一行一个"></textarea></label>
+      <label class="small">我独立写的代码或实验（链接，一行一个）<textarea rows="2" data-field="links" placeholder="https://github.com/…"></textarea></label>
+      <ul class="small" data-note-links></ul>
+      <p class="small muted">只保存在这个浏览器里。在 Learning 首页可以导出和导入。</p>
+    </details>
+
+    <h2>用在哪里</h2>
+    {journeysWith(c.slug).length > 0 && <p><span class="muted">工程案例：</span>{journeysWith(c.slug).map((j, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/journeys/${j.id}`}>{j.title}</a></Fragment>)}</p>}
+    {c.products.length > 0 && <p><span class="muted">相关产品：</span>{c.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{productName(s)}</a></Fragment>)}</p>}
+    <p><span class="muted">能力：</span>{c.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}</p>
+    {x.roles.length > 0 && <p><span class="muted">要这些能力的代表岗位：</span>{x.roles.map((r, i) => <Fragment>{i > 0 && '、'}<a href={`/jobs/${r.job_id}`}>{r.label}</a></Fragment>)}</p>}
+    {(c.related.length > 0 || c.unlocks.length > 0) && <p><span class="muted">接着可以看：</span>{[...new Set([...c.unlocks, ...c.related])].map((s) => <span class="need"><TermLink slug={s} /></span>)}</p>}
+    <details class="source-notes">
+      <summary>来源与延伸阅读</summary>
+      <ul>
+        {c.refs.map((id) => index.resources[id] && <li><a class="ext" href={index.resources[id].url} target="_blank" rel="noopener noreferrer">{index.resources[id].title}</a></li>)}
+        {c.sources.map((url) => <li><a class="ext" href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https:\/\//, '')}</a></li>)}
+      </ul>
+      <p>核对日期：{String(c.checked).slice(0, 10)}</p>
+    </details>
+  </article>
+</Base>

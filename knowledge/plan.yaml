@@ -1,0 +1,32 @@
+# Optional starting order for four weeks. Nothing is locked: any week, task or domain can be done at any time.
+# Tasks are in knowledge/tasks.yaml.
+start: 2026-12-28
+rules:
+  - 这是建议顺序，不是门槛。可以跳周、换领域，或只挑一个任务做。
+  - 卡住时回到任务列出的知识点页，做完页内练习再来。
+  - LeetCode 75 照常做，作为这些任务之外的量；每题记是否独立写出。
+weeks:
+  - id: 1
+    title: 写得出来，并知道现在在哪
+    goal: 合上资料能写出带状态的小类和两类基础题，能自己定位 bug。这一周同时就是基线测试。
+    focus: Python 基础与类、哈希与滑动窗口、测试与调试
+    required: [V01, V02, V03, V04, V05]
+    optional: [V06, V07]
+  - id: 2
+    title: 类设计和“超时以后怎么办”
+    goal: 能写限流器和 LRU，能解释并修好重试导致的重复扣款。
+    focus: 类设计、链表与栈、超时、重试、幂等
+    required: [V08, V09, V10, V11]
+    optional: [V12, V13, V06]
+  - id: 3
+    title: 崩溃以后数据还在，Agent 循环能停下
+    goal: 自己写出带恢复的 KV 存储和一个有预算、有审批的 Agent loop。
+    focus: 预写日志与恢复、并发、Agent loop、attention
+    required: [V14, V15, V16]
+    optional: [V17, V18]
+  - id: 4
+    title: 接成可靠执行系统
+    goal: 租约加 fencing 的任务存储、从事件日志定位重复副作用，并做一次限时模拟面试。主项目 M1 的设计文档开个头。
+    focus: 租约与 fencing、回放与排障、开源代码阅读、模拟面试
+    required: [V19, V20, V23]
+    optional: [V21, V22]

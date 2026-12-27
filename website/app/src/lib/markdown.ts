@@ -26,6 +26,8 @@ export function siteUrl(repoPath: string): string {
   const lab = /^products\/([^/]+)\/lab\.md$/.exec(repoPath);
   if (lab) return `/products/${lab[1]}/lab`;
   if (/^products\/[^/]+\/images\//.test(repoPath)) return `/media/${repoPath.slice('products/'.length)}`;
+  const concept = /^knowledge\/concepts\/([a-z0-9-]+)\.md$/.exec(repoPath);
+  if (concept && db().index.concepts[concept[1]]) return `/learning/concepts/${concept[1]}`;
   const company = companies().find((c) => c.report === repoPath);
   if (company) return `/companies/${company.slug}`;
   return GITHUB + repoPath;
@@ -102,6 +104,10 @@ export function media(src: string, alt: string): string {
   return `<a class="shot zoomable" href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" width="1600" height="900"></a>`;
 }
 
+/** A link carrying these opens a short explanation first; without scripts it is an ordinary link. */
+export const termAttrs = (c: { title: string; zh: string; short: string }) =>
+  ({ 'data-term': c.zh === c.title ? c.title : `${c.title} · ${c.zh}`, 'data-short': c.short });
+
 const slugify = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 
 function renderer(from: string, slugs: Map<string, number>): Md {
@@ -124,6 +130,8 @@ function renderer(from: string, slugs: Map<string, number>): Md {
           inLink++;
           const href = resolveHref(decodeURI(String(child.attrGet('href') ?? '')), from);
           child.attrSet('href', href);
+          const term = db().index.concepts[/^\/learning\/concepts\/([a-z0-9-]+)/.exec(href)?.[1] ?? ''];
+          if (term) for (const [k, v] of Object.entries(termAttrs(term))) child.attrSet(k, v);
           if (/^https?:/.test(href)) { child.attrSet('target', '_blank'); child.attrSet('rel', 'noopener noreferrer'); child.attrSet('class', 'ext'); }
         }
         if (child.type === 'link_close') inLink--;

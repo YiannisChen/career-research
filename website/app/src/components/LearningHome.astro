@@ -1,54 +1,56 @@
 ---
-import LearningTabs from './LearningTabs.astro';
 import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
+import JourneyCards from './learning/JourneyCards.astro';
+import Mark from './learning/Mark.astro';
+import { concepts, conceptHref, domains, tasks } from '../lib/concepts';
 const { categories, entries } = library();
+// Order of the domains on the hub.
+const ORDER = ['dsa', 'python', 'database', 'os', 'networking', 'distributed', 'agentic', 'llm', 'software-engineering', 'cloud', 'open-source', 'interview'];
+const areas = domains().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
-const core = categories.filter((c) => !c.aux);
-// Plan items that are labs have no library card, so the script needs their names.
+// Items in the default list that are labs have no library card, so the script needs their names.
 const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, { name: `Lab：${l.product.name}`, url: `/products/${l.product.slug}/lab` }]));
 ---
 <h1>Learning</h1>
 <div data-home>
-  <LearningTabs />
-  <div class="filters"><input type="search" data-search placeholder="搜索全部资料" aria-label="搜索全部资料" /></div>
+  <div class="filters"><input type="search" data-search placeholder="搜索知识点和资料" aria-label="搜索全部资料" /></div>
 
   <div data-browse>
     <section id="continue">
       <h2>继续学习</h2>
+      <p class="small" data-due hidden><a href="/learning/records"></a></p>
+      <p class="small" data-recent-concepts hidden><span class="muted">最近打开：</span><span></span></p>
       <ul class="lib-grid" data-active data-labs={JSON.stringify(planLabs)}></ul>
       <p class="muted small" data-active-empty hidden>还没有标记。点资料右侧的 ☆ 加到这里。</p>
-      <p class="small muted" data-recent hidden>最近打开：<span></span></p>
+      <p class="small muted" data-recent hidden>最近打开的资料：<span></span></p>
     </section>
 
-    <section id="areas">
-      <h2>分类</h2>
-      <ul class="cards">
-        {categories.map((c) => (
+    <section id="knowledge">
+      <h2>知识库</h2>
+      <ul class="cards three">
+        {areas.map((p) => (
           <li class="card">
-            <h3><a class="stretched" href={`/learning/${c.id}`}>{c.name}</a></h3>
-            <p class="muted small">{c.focus} {c.note}</p>
+            <h3><a class="stretched" href={`/learning/paths/${p.id}`}>{p.title}</a></h3>
+            <p class="muted small">{p.goal}。</p>
           </li>
         ))}
       </ul>
+      <p class="small"><span class="muted">课程、书和链接：</span>{categories.map((c, i) => <Fragment>{i > 0 && ' · '}<a href={`/learning/${c.id}`}>{c.name}</a></Fragment>)}</p>
     </section>
 
-    <section id="core">
-      <h2>核心资源</h2>
-      {core.map((c) => (
-        <div class="core-row">
-          <a href={`/learning/${c.id}`}>{c.name}</a>
-          <ul class="chip-links">{entries.filter((e) => e.cat === c.id && e.level === 'core').slice(0, 5).map((e) => (
-            <li><a href={e.url} target={e.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" data-open data-id={e.id}>{e.icon && <img src={e.icon} alt="" width="16" height="16" />}{e.name}</a></li>
-          ))}</ul>
-        </div>
-      ))}
-      <p class="small"><a href="/learning/projects#labs">{labs().length} 个产品 Hands-on Lab →</a></p>
+    <section id="practice">
+      <h2>工程实践</h2>
+      <JourneyCards />
+      <p class="small"><a href="/learning/practice">全部练习任务（{tasks().length}）→</a></p>
     </section>
+
+    <p class="small muted"><a href="/learning/records">学习记录、复测和数据导出</a></p>
   </div>
 
   <section data-results hidden>
     <p class="muted small"><b data-count>0</b> 条结果</p>
+    <ul class="rows">{concepts().map((c) => <li data-entry data-text={`${c.zh} ${c.title} ${c.short}`.toLowerCase()} hidden><a href={conceptHref(c.slug)}>{c.zh}</a><Mark slug={c.slug} /><p class="muted small">{c.short}</p></li>)}</ul>
     <ul class="lib-grid" data-library>{entries.map((e) => <LibraryCard entry={e} area={nameOf(e.cat)} />)}</ul>
   </section>
 </div>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tasks } from '../../lib/concepts';
+const titles = Object.fromEntries(tasks().map((t) => [t.id, t.title]));
+---
+<Base title="学习记录" section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '学习记录' }]}>
+  <h1>学习记录</h1>
+  <p class="small muted">记录只在这个浏览器里。不记也不影响阅读和练习。</p>
+  <h2>练习与复测</h2>
+  <ul class="rows" data-attempts={JSON.stringify(titles)}></ul>
+  <p class="small muted" data-attempts-empty>还没有记录。做完一个练习任务后，在任务页保存结果。</p>
+  <h2>笔记和未解决的问题</h2>
+  <ul class="rows" data-records></ul>
+  <p class="small muted" data-records-empty>还没有笔记。在任意知识点页的“我的笔记”里写。</p>
+  <h2>导出和导入</h2>
+  <p class="actions">
+    <button type="button" data-export>导出学习数据</button>
+    <label class="button">导入<input type="file" accept="application/json,.json" data-import hidden /></label>
+    <span class="small muted" data-import-state role="status"></span>
+  </p>
+  <p class="small muted">包括阅读标记、练习记录、笔记和收藏。换设备或清缓存前先导出。导出的文件可能含个人内容，不要放进公开仓库。</p>
+</Base>

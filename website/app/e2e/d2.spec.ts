@@ -49,11 +49,11 @@ test('a role previews beside the list, and a modified click is left to the brows
   await expect(page.locator('dialog.drawer')).not.toBeVisible();
 });
 
-test('Learning is the front page and lists six categories with their own URLs', async ({ page }) => {
+test('Learning is the front page and lists its categories with their own URLs', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Learning');
   await expect(page.locator('[data-active] .lib')).toHaveCount(plan.length);
-  for (const id of ['dsa', 'python', 'cs', 'projects', 'interview', 'industry']) {
+  for (const id of ['dsa', 'python', 'cs', 'eng', 'projects', 'interview', 'industry']) {
     await page.goto(`/learning/${id}`);
     await expect(page.locator('.tabs a[aria-current=page]')).toHaveAttribute('href', `/learning/${id}`);
     expect(await page.locator('[data-entry]').count()).toBeGreaterThan(3);

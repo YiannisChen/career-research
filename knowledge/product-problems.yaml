@@ -1,0 +1,80 @@
+# Product -> engineering question -> concepts. Shown near the top of a product page; concept pages link back.
+# basis: public = the vendor or its docs describe this; inference = our reading.
+# product: slug of a deep product page or a brief product in segments.yaml.
+# concepts: [] with later: the module is not written yet.
+- product: amazon-aurora-dsql
+  plain: 一个像 PostgreSQL 那样用 SQL 访问的数据库，但不用自己管服务器，可以在多个地区同时写。代价是两个请求撞在一起时，它让其中一个失败，由应用重试。
+  path: database
+  problems:
+    - {q: 海量行里怎么找到一行？DSQL 为什么建议随机主键？, concepts: [b-plus-tree, clustered-index], basis: public}
+    - {q: 一组写入怎样整体成功或失败？, concepts: [transaction-acid], basis: public}
+    - {q: 两个事务同时改数据会出什么错？, concepts: [isolation-levels, write-skew], basis: public}
+    - {q: 不加锁等待，怎样保证冲突的写只有一个成功？, concepts: [mvcc, optimistic-concurrency-control], basis: public}
+    - {q: "COMMIT 超时，能直接重试吗？", concepts: [retries-backoff, idempotency], basis: inference}
+    - {q: 某个地区故障，已提交的数据为什么不丢？, concepts: [replication, quorum], basis: public}
+- product: amazon-aurora
+  plain: AWS 托管的关系数据库，用法和 MySQL 或 PostgreSQL 一样，备份、扩存储和故障切换由 AWS 处理。
+  path: database
+  problems:
+    - {q: 一次查询实际读了哪些数据页？, concepts: [page-and-disk-io, buffer-pool], basis: inference}
+    - {q: 索引为什么能让查询变快？, concepts: [b-plus-tree, clustered-index], basis: inference}
+    - {q: 兼容 MySQL 或 PostgreSQL 时，事务和隔离有什么要注意？, concepts: [isolation-levels, locks, mvcc], basis: inference}
+    - {q: 为什么 Aurora 只把日志发给存储？, concepts: [write-ahead-log, aurora-storage], basis: public}
+- product: databricks-lakebase
+  plain: 一个把计算和存储分开的 Postgres：可以像代码分支一样给数据库开分支，闲置时停掉计算。
+  path: database
+  problems:
+    - {q: "计算停掉以后，数据为什么还在？", concepts: [write-ahead-log, buffer-pool, aurora-storage], basis: inference}
+    - {q: "秒级开一个数据库分支，需要复制全部数据吗？", concepts: [page-and-disk-io, mvcc, write-ahead-log], basis: inference}
+    - {q: "应用端连接很多、计算会启停，连接怎么处理？", concepts: [timeouts-connection-pool, retries-backoff], basis: inference}
+- product: aws-bedrock-agentcore
+  plain: 帮你把自己写的 Agent 放到云上跑：每个会话隔离开，并控制它能调用哪些工具、用谁的身份。
+  path: agentic
+  problems:
+    - {q: "一个 Agent 到底在循环里做什么？", concepts: [agent-loop, tool-calling], basis: inference}
+    - {q: "两个用户的会话怎样互不影响？", concepts: [containers-isolation, agent-permissions-sandbox], basis: public}
+    - {q: "工具怎样用统一协议接进来？", concepts: [mcp, authn-authz], basis: public}
+    - {q: "怎样知道线上的 Agent 哪一步出了错？", concepts: [observability, agent-observability, agent-evaluation], basis: inference}
+- product: servicenow-moveworks
+  plain: 员工在聊天里提问和办事的助手：先搜企业资料，要动别的系统时调用插件，重要操作先让人确认。
+  path: agentic
+  problems:
+    - {q: "回答怎样有依据，而且只用提问者看得到的资料？", concepts: [rag, authn-authz], basis: inference}
+    - {q: "模型怎样调用别的系统办事？", concepts: [tool-calling, agent-loop], basis: inference}
+    - {q: "哪些操作要先问人？", concepts: [agent-permissions-sandbox, prompt-injection], basis: public}
+    - {q: "外部接口超时了，能不能再调一次？", concepts: [retries-backoff, idempotency, durable-execution], basis: inference}
+- product: microsoft-foundry
+  plain: Azure 上构建和运行企业 Agent 的平台：托管运行、接工具、记录过程并做评测。
+  path: agentic
+  problems:
+    - {q: "多个步骤、多个 Agent 怎样编排？", concepts: [agent-loop, multi-agent, durable-execution], basis: inference}
+    - {q: "长对话怎样不超出模型能读的长度？", concepts: [context-engineering, agent-memory], basis: inference}
+    - {q: "怎样在发布前后衡量质量？", concepts: [agent-evaluation, agent-observability], basis: public}
+- product: databricks-mlflow
+  plain: 记录 Agent 每一步做了什么，并用同一批记录反复评测，看改动有没有变差。
+  path: agentic
+  problems:
+    - {q: "一次请求的每一步怎么记录下来？", concepts: [observability, agent-observability], basis: public}
+    - {q: "怎样从失败记录做成回归测试？", concepts: [llm-evaluation, agent-evaluation, testing-strategy], basis: public}
+    - {q: "写入超时后盲目重试，为什么会重复执行？", concepts: [retries-backoff, idempotency], basis: inference}
+- product: servicenow-ai-platform
+  plain: 在企业流程和记录系统上跑 AI Agent：它改的是生产记录，所以权限、审批和审计是核心。
+  path: software-engineering
+  problems:
+    - {q: "Agent 以谁的身份改数据，能改哪一行？", concepts: [authn-authz, agent-permissions-sandbox], basis: public}
+    - {q: "流程跑到一半失败，已经做的步骤怎么办？", concepts: [saga-outbox, durable-execution, idempotency], basis: inference}
+    - {q: "记录里藏着指令，Agent 会照做吗？", concepts: [prompt-injection], basis: inference}
+- product: notion-ai
+  plain: 在团队的页面和数据库里问答和办事，难点是每一步都不能越过权限。
+  path: llm
+  problems:
+    - {q: "怎样从大量页面里找到相关内容？", concepts: [embeddings, rag], basis: inference}
+    - {q: "检索结果怎样按权限过滤？", concepts: [authn-authz, rag], basis: inference}
+    - {q: "定时自动跑的任务怎样限制能做什么和花多少？", concepts: [agent-permissions-sandbox, rate-limiting, cloud-cost], basis: inference}
+- product: snowflake-cortex
+  plain: 在数据仓库里用自然语言查数和检索文档，权限沿用仓库本身的。
+  path: llm
+  problems:
+    - {q: "自然语言怎样变成可靠的 SQL？", concepts: [structured-output, sql-joins-aggregation, llm-evaluation], basis: inference}
+    - {q: "结构化数据和文档怎样一起回答？", concepts: [rag, tool-calling], basis: inference}
+    - {q: "查询跑得慢或很贵，从哪看？", concepts: [query-execution, query-optimizer, cloud-cost], basis: inference}

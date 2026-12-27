@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import LearningTabs from '../../components/LearningTabs.astro';
 import LibraryCard from '../../components/LibraryCard.astro';
 import Star from '../../components/Star.astro';
+import PathCards from '../../components/learning/PathCards.astro';
+import { paths } from '../../lib/concepts';
 import { labs, library, LEVELS, TYPES, type Category } from '../../lib/library';
 
 export function getStaticPaths() {
@@ -10,6 +12,7 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: Category };
 const { entries } = library();
+const own = paths().filter((d) => d.category === c.id);
 const order = { core: 0, deep: 1, reference: 2 };
 const groups = c.groups.map((g) => {
   const at = `${c.id}/${g.key}`;
@@ -22,6 +25,8 @@ const types = [...new Set(groups.flatMap((g) => [...g.main, ...g.reference]).map
   <h1>{c.name}</h1>
   <p class="muted">{c.focus} {c.note}</p>
   <LearningTabs current={c.id} />
+  {own.length > 0 && <section id="paths"><h2>学习路径</h2><PathCards paths={own} /></section>}
+  {own.length > 0 && <h2>资料</h2>}
   <div data-catalog>
     <div class="filters">
       <input type="search" data-search placeholder="在本分类里搜索" aria-label="搜索资料" />
@@ -33,7 +38,7 @@ const types = [...new Set(groups.flatMap((g) => [...g.main, ...g.reference]).map
     <p class="muted" data-empty hidden>没有符合条件的资料。</p>
     {groups.map((g) => (
       <section id={g.key} data-group>
-        <h2>{g.name}</h2>
+        <h3>{g.name}</h3>
         <ul class="lib-grid">{g.main.map((e) => <LibraryCard entry={e} />)}</ul>
         {g.reference.length > 0 && <details open={g.main.length === 0}><summary>Reference（{g.reference.length}）</summary><ul class="lib-grid">{g.reference.map((e) => <LibraryCard entry={e} />)}</ul></details>}
       </section>

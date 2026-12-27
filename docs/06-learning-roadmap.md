@@ -1,5 +1,7 @@
 # 学习路线：现在到 2027 年 6 月底
 
+开头四周有一条可选的参考路径，在网站 Learning 的“工程实践”里（数据在 [plan.yaml](../knowledge/plan.yaml) 和 [tasks.yaml](../knowledge/tasks.yaml)），不设进周门槛；下面是更长周期的月度安排。
+
 **目标：2027-06-30 可以投递 2028 暑期实习。** 能力和优先级见[能力地图](03-skills-capabilities.md)，项目里程碑见[项目路线](04-project-roadmap.md)，投递节奏见[招聘策略](05-recruiting-strategy.md)。
 
 ## 时间怎么分
@@ -24,8 +26,8 @@
 | 1 月：基线 | 无 AI 基线测试；数组、哈希、双指针、栈；第 1 次英文 mock | asyncio、pytest；事务隔离入门 | MLflow Lab（L3）；复盘 Catalyst 的 run 与事件重放 | M0 | 读 MLflow 贡献指南，本地跑通测试 | 基线记录写明题数、通过数、用时；不看资料白板讲清一次 Catalyst run |
 | 2 月：单 worker | 链表、树、堆；写类题 rolling counter；1 次 mock | 幂等 API、超时与重试；第一个 CI | AgentCore（L2）与概念 Lab：状态丢失和重试 | M1 | 挑 3 个可复现的 tracing 或 evaluation issue | 设计文档写明为什么不用 Temporal；朴素重试的重复执行次数有记录 |
 | 3 月：多 worker | 图、BFS/DFS；LRU、KV store；1 次 mock | lease 与 fencing；分布式基础选读；写冲突与热点 | Aurora DSQL（L2）读冲突规则，选做 Lab 的 conflict 和 retry | M2 | 复现 1 个 issue | 不看资料解释 lease 和 fencing 各防什么；学校书面答复 May 2029 能否毕业 |
-| 4 月：故障报告 | 动态规划、区间；1 次 mock | 四个黄金指标、OpenTelemetry | 故障注入：可靠性证据 | M3 | 在 issue 里给出复现步骤或最小修复思路 | 故障报告含分母与环境；检查 Medium 通过率；不稳定就把项目减半 |
-| 5 月：权限与评测 | 混合限时练习；2 次英文 mock | 行级安全、审批与审计 | ServiceNow 概念 Lab（L2）；越权与评测进 CI；Catalyst 只修正确拒答 | M4 | 提交 1 个 PR（能否合并不由自己决定） | 故意配错权限时测试会失败；期望值独立于被测系统 |
+| 4 月：故障报告 | 动态规划、区间；1 次 mock | 四个黄金指标、OpenTelemetry | 故障注入：可靠性证据 | M3 | 在 issue 里给出复现步骤和定位结论（MLflow 的 bug 由维护团队修） | 故障报告含分母与环境；检查 Medium 通过率；不稳定就把项目减半 |
+| 5 月：权限与评测 | 混合限时练习；2 次英文 mock | 行级安全、审批与审计 | ServiceNow 概念 Lab（L2）；越权与评测进 CI；Catalyst 只修正确拒答 | M4 | 认领到 ready 且 enhancement 的 MLflow feature issue 再提 PR，否则换一个接受 bug 修复的项目（能否合并不由自己决定） | 故意配错权限时测试会失败；期望值独立于被测系统 |
 | 6 月：可投递 | 过关测试：20 道陌生 Medium；补到累计 6 次以上英文 mock | 一次压测与优化；系统设计框架 | 10 分钟英文讲解主项目；按投递方向最多选 1 个选修产品 | M5 | 跟进 PR 评审 | 20 道中至少 14 道在 30 分钟内完成；一页简历每个数字有来源；演示和英文讲解可现场进行 |
 <!-- /knowledge -->
 

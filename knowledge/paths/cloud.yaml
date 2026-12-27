@@ -1,0 +1,60 @@
+id: cloud
+category: eng
+order: 2
+title: Cloud Infrastructure
+goal: 能说清一个服务部署在云上用了什么、坏了怎样、花多少钱
+library:
+- eng/cloud
+products:
+- amazon-aurora
+- snowflake-cortex
+modules:
+- stage: 基本模型
+  id: model
+  title: 租云到底租了什么
+  question: 租来的东西哪些归我管，它坏的时候会一起坏到什么范围？
+  concepts:
+  - cloud-service-models
+  - regions-availability-zones
+  deep: []
+  skip_check:
+  - q: 托管数据库有多可用区副本，误执行的 DELETE 能靠副本恢复吗？
+    a: 不能，删除会复制到副本；要靠备份或时间点恢复，保留期和恢复演练是你的责任。
+  - q: 应用部署在两个 AZ、数据库只在其中一个，那个 AZ 故障时服务还可用吗？
+    a: 不可用。必经依赖仍是单点，应用副本再多也没用。
+  - q: RPO 和 RTO 分别指什么？
+    a: RPO 是最多丢多长时间的数据，RTO 是多久恢复服务。
+- stage: 计算、存储、网络
+  id: resources
+  title: 三类基础资源怎么选
+  question: 一个服务的代码、数据、网络和权限分别放在哪、怎么限制？
+  concepts:
+  - compute-options
+  - cloud-storage
+  - cloud-networking
+  - cloud-iam
+  deep: []
+  skip_check:
+  - q: 一个事件驱动、每次几秒、大部分时间空闲的任务，选虚拟机还是函数？限制是什么？
+    a: 函数更合适；要注意时长上限、并发配额、冷启动和不能依赖本地状态。
+  - q: 数据库文件和用户上传的视频各放哪种存储？
+    a: 数据库放块存储（或托管数据库），视频放对象存储，客户端用预签名 URL 直传。
+  - q: 一条策略 Allow、另一条 Deny 同一操作，结果是什么？服务应怎样拿凭证？
+    a: 显式 Deny 胜出；服务绑定角色取得临时凭证，不在代码里放长期密钥。
+- stage: 运行
+  id: operate
+  title: 怎样部署和扩缩
+  question: 版本怎样上线、负载变化怎样跟上、钱花在哪里？
+  concepts:
+  - kubernetes
+  - autoscaling
+  - infrastructure-as-code
+  - cloud-cost
+  deep: []
+  skip_check:
+  - q: readiness 和 liveness 探针失败分别会怎样？
+    a: readiness 失败会从 Service 后端摘掉，不重启；liveness 连续失败会重启容器。
+  - q: 变更计划显示要重建数据库，意味着什么？
+    a: 旧实例会被删除，数据可能丢失；应停下来改做原地迁移或先备份搬迁。
+  - q: 账单涨了而流量没变，第一步做什么？
+    a: 按服务和标签拆分账单找出增长项，再对照当时的部署和配置变更。

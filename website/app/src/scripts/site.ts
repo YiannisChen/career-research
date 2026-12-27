@@ -100,6 +100,21 @@ if (context) {
   }
 }
 
+// Reading pages (path, concept, product) stay open: what they point to opens beside them.
+// Navigation (top bar, tabs, chapter tree, breadcrumbs, previous/next) stays in the same tab.
+const here = location.pathname;
+const reading = /^\/(learning\/(paths|concepts|journeys|tasks)|products)\//.test(here);
+if (reading) {
+  const product = /^\/products\/[^/]+/.exec(here)?.[0];
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')) {
+    if (a.closest('.crumbs, .sidenav, .tabs, .tree-fold, [data-step], [data-switch], .pager')) continue;
+    if (product && (a.pathname === product || a.pathname.startsWith(`${product}/`))) continue;
+    if (a.pathname === here || /^\/jobs\//.test(a.pathname)) continue;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+}
+
 // A role previews in a side panel. Modified clicks and new tabs behave as the browser normally does.
 const drawer = document.querySelector<HTMLDialogElement>('.drawer')!;
 const panel = drawer.querySelector('.drawer-body')!;

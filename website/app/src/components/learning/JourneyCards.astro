@@ -1,0 +1,11 @@
+---
+import { journeys } from '../../lib/concepts';
+---
+<ul class="cards two">
+  {journeys().map((j) => (
+    <li class="card">
+      <h3><a class="stretched" href={`/learning/journeys/${j.id}`}>{j.title}</a></h3>
+      <p class="muted small">{j.goal}</p>
+    </li>
+  ))}
+</ul>

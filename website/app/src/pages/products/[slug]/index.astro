@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Overview from '../../../components/product/Overview.astro';
+import Needs from '../../../components/learning/Needs.astro';
 import { briefProducts, db, products } from '../../../lib/data';
 
 export function getStaticPaths() {
@@ -18,7 +19,8 @@ const company = brief && index.companies[brief.segment.company_id];
     <p class="small muted"><a href={`/companies/${company!.slug}`}>{company!.name}</a> › <a href={`/companies/${company!.slug}/business#${brief!.segment.slug}`}>{brief!.segment.name}</a> › {brief!.category.name}</p>
     <h1>{brief!.name}</h1>
     <p>{brief!.one_liner}</p>
-    <p class="muted">尚未深入研究。</p>
+    <Needs product={brief!.slug} />
+    <p class="muted">这个产品还没有深入研究。</p>
     <div class="table-wrap"><table><tbody>
       <tr><th>工程问题</th><td>{brief!.category.engineering}</td></tr>
       <tr><th>能力</th><td>{brief!.category.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}</td></tr>

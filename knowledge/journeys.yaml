@@ -1,0 +1,93 @@
+# Cross-domain engineering cases: target role -> product -> engineering problem -> concepts -> implementation -> validation.
+# roles: T1-T6 (knowledge roles). products: product slugs (may be empty). Each step links existing concept pages.
+- id: mysql-to-dsql
+  title: 从 MySQL 到 Aurora DSQL
+  goal: 订单库从一台 MySQL 长到多地区都能写，每一步解决一个新问题、付出一个新代价。
+  roles: [T2]
+  products: [amazon-aurora-dsql, amazon-aurora]
+  steps:
+    - {title: 一台机器上的表, problem: 两千万行订单里按主键找一行，读几页？, concepts: [page-and-disk-io, b-plus-tree, clustered-index, buffer-pool], build: 写一个按页读取的小模拟，统计全表扫描和走索引各读多少页。, verify: 页数和你手算的结果一致；把缓冲池改小后能看到命中率下降。}
+    - {title: 并发下单不超卖, problem: 两个请求同时扣最后一件库存会怎样？, concepts: [transaction-acid, isolation-levels, locks, mvcc, write-skew], build: 用两个数据库会话复现丢失更新（读出库存、在应用里算新值再写回），再分别用行锁和更高隔离级别修好。MySQL 的 REPEATABLE READ 挡不住这种写法；级别高到会中止事务时要重试。, verify: 写下数据库和版本；修复后重复跑 100 次，成功订单数等于库存减少量。只看库存不为负发现不了丢失更新。}
+    - {title: 崩溃和机器故障, problem: 提交成功后断电，或整台机器没了，数据还在吗？, concepts: [write-ahead-log, redo-log, crash-recovery, replication, failover], build: 实现一个带日志的内存键值库，重启时重放日志。, verify: 在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃；能说清它挡不住整台机器丢失，那要靠复制。}
+    - {title: 计算和存储拆开, problem: 为什么可以只把日志发给存储？, concepts: [quorum, rds-and-aurora, aurora-storage], build: 模拟 6 副本、写 4 读 3，随机让副本失败。, verify: 能指出哪些故障组合下写会停、读还能恢复，并说明模拟没有覆盖什么。}
+    - {title: 多地区都能写, problem: 不在事务中途互相加锁，冲突的写怎样只有一个成功？, concepts: [optimistic-concurrency-control, two-phase-commit, aurora-dsql-architecture, retries-backoff, idempotency], build: 给扣款操作加冲突重试和幂等键，做完 DSQL Lab。, verify: 制造提交冲突和“提交成功但响应丢失”，账户只扣一次。}
+- id: task-runner-to-agent-runtime
+  title: 从 Python 任务执行器到 Agent Runtime
+  goal: 一个内存里的任务队列，逐步变成崩溃后能继续、重试不重复执行的 Agent 执行系统。
+  roles: [T3, T4]
+  products: [aws-bedrock-agentcore, servicenow-moveworks]
+  steps:
+    - {title: 内存队列, problem: 任务按什么顺序执行，状态放在哪？, concepts: [python-oop-basics, class-design-warmup, class-design-queue], build: 写 TaskQueue，支持添加、领取、完成和查询状态。, verify: 单元测试覆盖空队列、重复完成和未知任务。}
+    - {title: 失败与重试, problem: 任务失败后立刻重跑会怎样？, concepts: [python-errors-context, retries-backoff, idempotency, rate-limiter], build: 加最大尝试次数、带抖动的退避和幂等键。, verify: 用假时钟测试退避间隔；同一幂等键的副作用只发生一次。}
+    - {title: 崩溃后继续, problem: 进程死在“已经执行、还没记录”之间怎么办？, concepts: [write-ahead-log, message-queues, saga-outbox, durable-execution], build: 把任务状态和步骤结果写进 SQLite，启动时恢复。, verify: 在每个步骤前后强制退出，最终结果相同且下游订单不重复。}
+    - {title: 换成 Agent, problem: 下一步由模型决定后，还能同样恢复和限制吗？, concepts: [tool-calling, agent-loop, agent-harness, agent-permissions-sandbox, agent-testing-replay, agent-observability], build: 用假模型驱动同一个执行器调用工具，写操作需要审批。, verify: 录下一次运行并确定性回放；越权调用被拒绝且有记录。}
+- id: tool-calling-to-multi-agent
+  title: 从 Tool Calling 到 Multi-Agent
+  goal: 从一次工具调用开始，只在单个循环确实不够时才引入规划、编排和多个 Agent。
+  roles: [T4, T5]
+  products: [microsoft-foundry, databricks-mlflow]
+  steps:
+    - {title: 一次工具调用, problem: 模型输出的调用请求，谁检查、谁执行？, concepts: [structured-output, tool-calling], build: 定义一个工具的参数结构并校验模型输出。, verify: 缺参数、类型错和越权参数都被拒绝并回传可读的错误。}
+    - {title: 循环与停止, problem: 什么时候结束？, concepts: [agent-loop, context-engineering, agent-planning], build: 不用框架写循环，带步数和预算上限。, verify: 假模型反复调用同一工具时循环会停下。}
+    - {title: Harness, problem: 循环之外还要什么才能放心运行？, concepts: [agent-harness, mcp, agent-permissions-sandbox, prompt-injection], build: 给循环加权限检查、日志和一个 MCP 工具源。, verify: 工具结果里藏的指令不能触发写操作。}
+    - {title: 多个 Agent, problem: 拆开以后换来什么，又多了哪些故障？, concepts: [agent-workflow-graph, multi-agent, agent-evaluation], build: 同一任务分别用单 Agent 和编排式多 Agent 实现。, verify: 在同一批用例上比较成功率、步数和成本，写出不该拆的情况。}
+- id: deploy-this-site
+  title: 从部署这个网站看网络与云
+  goal: 本站是一组静态文件。跟着一次访问走，从域名一直到服务器上的文件。
+  roles: []
+  products: []
+  steps:
+    - {title: 域名解析, problem: 浏览器怎样知道该连哪台机器？, concepts: [network-layers, ip-routing, dns], build: 用 dig 查一个域名的解析链，记录每一级的回答和 TTL。, verify: 能说清代理型 CDN 后面查到的 IP 为什么不是源站。}
+    - {title: HTTPS, problem: 怎样确认对面是谁、内容没被改？, concepts: [tcp, tls, http], build: 本地起一个自签证书的 HTTPS 服务，用 curl 观察握手。, verify: 能解释不信任自签证书时的报错，以及边缘证书和源站证书各保护哪一段。}
+    - {title: 反向代理, problem: 443 端口已经被别的服务占用，网站放哪？, concepts: [reverse-proxy, load-balancing, caching], build: 用 nginx 在另一个端口提供静态文件，前面再放一层代理。, verify: 响应头和缓存行为符合预期；停掉源站时能说出用户看到什么。}
+    - {title: 发布与回滚, problem: 更新时怎样不出现半新半旧的站点？, concepts: [ci-cd, cloud-service-models, infrastructure-as-code, observability], build: 按版本目录加软链接的方式发布本地静态站，并写冒烟测试。, verify: 故意发布一个坏版本，测试失败后自动切回上一版。}
+# Engineering projects: build one real system that exercises several domains at once.
+- id: reliable-agent-execution
+  title: 可靠的 Agent 执行系统（主项目）
+  kind: project
+  goal: 员工用自然语言申请权限变更或退款，系统要办成，不重复办、不越权办，出错能查清。
+  roles: [T3, T4]
+  products: [aws-bedrock-agentcore, servicenow-moveworks]
+  competencies: [状态与检查点, 幂等与重试, 并发与租约, 事件回放, 可观测性, 评测]
+  independent: [状态迁移与恢复, 租约与 fencing, 幂等键设计, 故障注入测试的断言]
+  ai_allowed: [脚手架和 CI 配置, 样板 API 代码, 解释报错（记录下来）]
+  acceptance: [在任一步骤前、中、后杀掉 worker，重启后结果一致, 重复副作用次数有可核对的数字, 过期 worker 的写入被拒绝, 一条 trace 能串起一次运行]
+  failures: [执行成功但结果没记下就崩溃, 租约过期后旧 worker 继续写, 下游超时但其实已成功, 审批期间进程重启]
+  decisions: [自己写状态机还是用 Temporal, 租约多长, 不能幂等的工具怎么处理, 事件日志保留什么]
+  steps:
+    - {title: 状态与步骤, problem: 一次运行有哪些状态，什么时候落库？, concepts: [durable-execution, agent-workflow-graph, transaction-acid], build: 用数据库保存 run、step、event，画出状态迁移。, verify: 非法迁移被拒绝；把 V16 的循环接到这套表上，重启后能读出每一步。}
+    - {title: 多 worker, problem: 两个 worker 同时拿到同一个任务会怎样？, concepts: [leader-lease-fencing, synchronization, message-queues], build: 租约抢占加 fencing token。, verify: 完成 V19，再在主项目里重做一遍。}
+    - {title: 副作用, problem: 不知道上一次调用成没成功时做什么？, concepts: [idempotency, retries-backoff, saga-outbox], build: 幂等键；无法幂等的工具先查状态再决定。, verify: 完成 V10 和 V18。}
+    - {title: 查得清, problem: 用户说结果不对，从哪开始查？, concepts: [agent-testing-replay, agent-observability, agent-evaluation], build: 事件回放和 trace，故障用例进 CI。, verify: 完成 V20；回放不产生新的副作用。}
+- id: production-rag
+  title: 经得起追问的 RAG 系统
+  kind: project
+  goal: 拿做过的检索问答（例如 Catalyst）当对象：回答有依据、该拒答时拒答、改动后知道有没有退步。
+  roles: [T5]
+  products: [notion-ai, snowflake-cortex]
+  competencies: [检索与排序评测, 索引, 缓存, API 设计, 延迟与成本, 失败处理]
+  independent: [评测集和期望值, 检索指标的实现, 一次失败归因]
+  ai_allowed: [数据清洗脚本, 接口样板, 生成候选测试问题（逐条人工确认）]
+  acceptance: [固定数据上报告 recall@k 和拒答的对错两个方向, 改一处检索后能说出指标变化和原因, 检索或模型超时时接口有明确的降级行为, 测试覆盖无权限和已删除文档不被召回、引用编号都在本次资料里]
+  failures: [检索到过期或无权限的文档, 模型编造引用, 重排超时, 缓存返回旧答案]
+  decisions: [要不要重排, 缓存键怎么定, 拒答阈值, 什么时候不用向量检索]
+  steps:
+    - {title: 先有尺子, problem: 现在到底好不好？, concepts: [rag, llm-evaluation], build: 30 到 50 条带期望依据的问题，跑出基线。, verify: 期望值不是被测系统自己生成的。}
+    - {title: 检索, problem: 没答对是没找到还是没用好？, concepts: [embeddings, rag, llm-evaluation], build: 分开测检索和生成。, verify: 每条失败归到一类。}
+    - {title: 上线要面对的, problem: 慢、贵、超时怎么办？, concepts: [caching, api-design, circuit-breaker, context-window-kv-cache], build: 加缓存、超时和降级。, verify: 注入超时，接口在期限内返回并说明降级。}
+- id: distributed-job-execution
+  title: 分布式任务执行系统
+  kind: project
+  goal: 自动化脚本从“本机跑一下”变成多台 worker 长期运行：任务不丢、不重复造成后果、堆积时不垮。链上交易提交（例如做过的 RubySwap 场景）可以当业务对象。
+  roles: [T1, T2]
+  products: []
+  competencies: [消息队列与投递语义, worker 管理与调度, 分布式锁, 背压, 容错]
+  independent: [投递与确认逻辑, 租约和过期处理, 背压策略, 故障注入测试]
+  ai_allowed: [部署脚本, 监控面板配置, 队列客户端样板]
+  acceptance: [杀掉任意 worker 任务最终完成或进死信, 下游支持按业务 ID 去重时同一任务的外部副作用只发生一次, 生产速度超过消费时内存有上限]
+  failures: [消息重复投递, worker 假死后恢复, 下游限流, 毒消息反复重试]
+  decisions: [队列还是数据库当队列, 至少一次下怎样去重, 重试几次进死信, 按什么扩 worker]
+  steps:
+    - {title: 队列与状态, problem: 领走任务的 worker 消失了怎么办？, concepts: [class-design-queue, message-queues], build: 领取、确认、超时重投。, verify: 完成 V03 和 V19。}
+    - {title: 重复与锁, problem: 为什么分布式锁不等于只执行一次？, concepts: [leader-lease-fencing, idempotency], build: fencing 加下游幂等。, verify: 让旧持有者恢复后写入，被拒绝。}
+    - {title: 过载, problem: 任务来得比处理快会怎样？, concepts: [rate-limiting, circuit-breaker, autoscaling], build: 有界队列、限流和拒绝策略。, verify: 压一波突发，内存和延迟可解释。}

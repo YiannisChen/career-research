@@ -1,0 +1,23 @@
+---
+import TermLink from './TermLink.astro';
+import { problemsFor } from '../../lib/concepts';
+interface Props { product: string }
+const item = problemsFor(Astro.props.product);
+---
+{item && (
+  <aside class="needs-box" id="needs">
+    <p class="eyebrow">先用大白话说</p>
+    <p>{item.plain}</p>
+    <p class="needs-title">想看懂后面的技术内容，先想清楚这几个问题</p>
+    <ul>{item.problems.map((p) => (
+      <li>
+        <span>{p.q}</span>
+        <span class="small">{p.concepts.length
+          ? p.concepts.map((s) => <span class="need"><TermLink slug={s} mark /></span>)
+          : <span class="muted">还没写：{p.later}</span>}</span>
+      </li>
+    ))}</ul>
+    <a class="button" href={`/learning/paths/${item.path}`}>从头按顺序学 →</a>
+    {item.problems.some((p) => p.basis === 'inference') && <p class="muted small">问题和知识点的对应是我的归纳，不是厂商的学习要求。</p>}
+  </aside>
+)}

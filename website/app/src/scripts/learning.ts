@@ -99,7 +99,7 @@ if (home) {
   const run = () => {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     let n = 0;
-    for (const card of home.querySelectorAll<HTMLElement>('[data-library] [data-entry]')) {
+    for (const card of home.querySelectorAll<HTMLElement>('[data-results] [data-entry]')) {
       card.hidden = !words.every((w) => card.dataset.text!.includes(w));
       if (!card.hidden) n++;
     }

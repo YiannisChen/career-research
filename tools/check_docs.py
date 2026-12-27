@@ -29,7 +29,7 @@ def broken_links():
     for p in sorted(ROOT.rglob("*.md")):
         if {".git", ".venv", "raw", "node_modules", "dist", "test-results"} & set(p.parts):
             continue
-        for u in re.findall(r"\]\(([^)\s]+)\)", p.read_text(encoding="utf-8")):
+        for u in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"^```.*?^```|`[^`\n]*`", "", p.read_text(encoding="utf-8"), flags=re.S | re.M)):
             path = u.split("#")[0]
             if path and not re.match(r"[a-z]+:", path) and not (p.parent / path).exists():
                 yield f"broken link: {p.relative_to(ROOT)} -> {u}"

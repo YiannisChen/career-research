@@ -1,0 +1,85 @@
+id: os
+category: cs
+order: 2
+title: Operating Systems
+goal: 能解释程序在机器上怎样运行、并发为什么出错、数据怎样才算落盘
+library:
+- cs/os
+products: []
+modules:
+- stage: 执行
+  id: execution
+  title: 一个程序是怎样跑起来的
+  question: 一个进程和它的线程在 CPU 上是怎样被运行和切换的？
+  concepts:
+  - processes-and-threads
+  - syscalls-context-switch
+  deep:
+  - cpu-scheduling
+  skip_check:
+  - q: 同一进程的两个线程，哪些东西共享，哪些各有一份？
+    a: 共享地址空间（代码、全局变量、堆）和打开的文件；各有自己的栈和寄存器。
+  - q: 系统调用一定会引起线程上下文切换吗？
+    a: 不一定。只是进出内核仍是同一线程；要等待或时间片用完才切换。
+  - q: 为什么逐字节读写比按 64 KB 读写慢很多？
+    a: 每次系统调用都有固定开销，批量能把开销摊到更多数据上。
+- stage: 并发
+  id: sync
+  title: 两个线程改一个变量会怎样
+  question: 为什么加锁能防超卖，又为什么会卡死？
+  concepts:
+  - synchronization
+  - os-deadlock
+  deep: []
+  skip_check:
+  - q: 给“查库存”和“扣库存”分别加同一把锁，够吗？
+    a: 不够。检查和修改必须在同一次持锁里完成。
+  - q: 条件变量的 wait 为什么要放在 while 循环里？
+    a: 被唤醒到重新拿到锁之间条件可能又变了，也可能有虚假唤醒。
+  - q: 两个转账线程互相等对方的账户锁，最简单的预防办法是什么？
+    a: 所有线程按同一顺序加锁，例如按账户编号从小到大。
+- stage: 内存
+  id: memory
+  title: 进程看到的内存是真的吗
+  question: 两个进程的同一个地址为什么能存不同的值，内存又是何时真正分配和回收的？
+  concepts:
+  - virtual-memory
+  - stack-heap-gc
+  deep: []
+  skip_check:
+  - q: 程序申请了 8 GB，常驻内存只有几 MB，为什么？
+    a: 按需分页：页第一次被访问时才缺页分配。
+  - q: TLB 是什么，什么访问方式会让它频繁失效？
+    a: 缓存地址翻译结果；跨很多页跳着访问时失效多。
+  - q: 有垃圾回收的语言为什么还会内存泄漏？
+    a: 对象仍然可达（如只增不删的全局缓存），GC 不会回收。
+- stage: 持久化与 I/O
+  id: io
+  title: 写进文件就安全了吗
+  question: write 返回成功后断电，数据还在吗？一个线程怎样同时等一万个连接？
+  concepts:
+  - file-system
+  - fsync-durability
+  - io-models
+  deep: []
+  skip_check:
+  - q: 对 Python 文件对象调用 flush 之后，断电会丢数据吗？
+    a: 可能会。flush 只到内核页缓存，还要 os.fsync。
+  - q: 用临时文件加改名更新配置，要做哪几次 fsync？
+    a: 改名前 fsync 临时文件，改名后 fsync 所在目录。
+  - q: 事件循环里某个处理函数同步计算 1 秒，会发生什么？
+    a: 所有其他连接都被延迟 1 秒；应交给线程池或进程池。
+- stage: 隔离
+  id: isolation
+  title: 容器隔离了什么
+  question: 容器和虚拟机隔开的东西有什么不同？
+  concepts:
+  - containers-isolation
+  deep: []
+  skip_check:
+  - q: namespace 和 cgroup 分别管什么？
+    a: namespace 管能看见什么，cgroup 管能用多少资源。
+  - q: 容器和虚拟机在内核上的区别意味着什么？
+    a: 容器共享宿主内核，更轻但内核漏洞可能导致逃逸；虚拟机各有内核，隔离更强。
+  - q: 宿主机内存很空，容器却被 OOM 杀掉，可能的原因？
+    a: 达到了该容器 cgroup 的内存上限。

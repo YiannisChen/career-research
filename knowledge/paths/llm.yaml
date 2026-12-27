@@ -1,0 +1,102 @@
+id: llm
+category: projects
+order: 1
+title: LLM Fundamentals
+goal: 知道模型输入输出和推理成本从哪来，能做检索和可靠的评测
+library:
+- projects/llm
+products: []
+modules:
+- stage: 模型原理
+  id: basics
+  title: 模型看到和输出的是什么
+  question: 一段文字怎样变成模型能算的东西，又怎样利用上下文？
+  concepts:
+  - tokens-tokenization
+  - embeddings
+  - attention-transformer
+  deep: []
+  skip_check:
+  - q: 为什么同一段内容换一个模型后 token 数可能不同？
+    a: 各模型的分词词表和合并规则不同，要用实际模型的计数接口重测。
+  - q: 用户搜精确错误码，向量检索返回一堆相近但错误的码，怎么办？
+    a: 精确串用关键词检索，或与向量检索混合；向量对编号的细微差别不敏感。
+  - q: attention 里 query、key、value 各做什么？为什么长度翻倍后完整计算约变 4 倍？
+    a: query 和 key 打分得到权重，按权重混合 value；每个位置都要和之前所有位置打分，对数随长度平方增长。
+- stage: 模型原理
+  id: generation
+  title: 同一个提示为什么答案不同
+  question: 模型只给出下一个 token 的概率时，输出怎样定下来，又怎样让程序可靠使用？
+  concepts:
+  - sampling-decoding
+  - structured-output
+  deep: []
+  skip_check:
+  - q: temperature 和 top-p 分别改了什么？温度设 0 能保证两次结果一致吗？
+    a: temperature 改变概率差距但不改排序，top-p 截掉尾部后重新归一化；温度 0 也不保证一致。
+  - q: 用了按 JSON Schema 约束的输出，程序还要检查什么？
+    a: 是否拒答或因长度截断、服务端不强制的约束、以及内容本身对不对。
+- stage: 从零实现与训练
+  id: build
+  title: 自己写一个小 GPT
+  question: 从字符串到下一个 token 的分数，每一步能不能自己写出来并证明写对了？
+  concepts:
+  - llm-build-roadmap
+  - bpe-tokenizer
+  - implement-attention
+  - implement-gpt
+  deep: []
+  skip_check:
+  - q: BPE 编码时合并规则的顺序为什么重要？怎样保证任何字符串都能编码？
+    a: 后学的规则以先合并出的编号为原料，须按学到的顺序应用；以 UTF-8 字节的 256 个值起步就没有词表外输入。
+  - q: 写一个测试证明你的 attention 没有偷看未来。
+    a: 只改后面位置的输入，断言前面位置的输出完全不变。
+  - q: 未训练的 GPT 初始损失应约是多少？
+    a: ln(词表大小)；明显偏高多半是初始化或输出尺度太大。标签是否错位靠这个数看不出来。
+- stage: 从零实现与训练
+  id: train
+  title: 让它学会东西
+  question: 随机参数怎样变得有用，怎样知道它是学会了而不是记住了或偷看了？
+  concepts:
+  - training-loop
+  - pretraining-posttraining
+  deep:
+  - finetuning-lora
+  skip_check:
+  - q: 训练损失下降而验证损失上升说明什么？
+    a: 过拟合；要用更多数据、早停或更小的模型。
+  - q: 为什么每步要清零梯度？
+    a: 反向传播会累加梯度，不清零就混入之前步骤的梯度。
+  - q: LoRA 里哪些参数被训练，秩 r 限制了什么？
+    a: 原权重冻结，只训练两个小矩阵 A、B；修正量 B·A 的秩不超过 r。
+- stage: 应用工程
+  id: serving
+  title: 钱和延迟花在哪
+  question: 首字延迟、出字速度和账单分别由什么决定？
+  concepts:
+  - context-window-kv-cache
+  - inference-serving
+  deep:
+  - quantization
+  skip_check:
+  - q: 为什么开启 prompt caching 后，在系统提示开头放当前时间会让命中率归零？
+    a: 缓存按完全一致的前缀复用，开头一变，后面全部失效；变化内容应放后面。
+  - q: continuous batching 比凑齐一批再一起结束好在哪？
+    a: 完成的请求立即返回并腾出位置，新请求立即加入，短请求不必等长请求。
+  - q: 上下文很长时，为什么并发数常受显存限制？
+    a: 每个请求的 KV cache 随 token 数线性增长，几万 token 就可能占数十 GiB（取决于模型结构和精度）。
+- stage: 应用工程
+  id: apps
+  title: 怎么让回答有依据且不退步
+  question: 怎样让回答基于自己的资料，并在每次改动后知道有没有退步？
+  concepts:
+  - rag
+  - llm-evaluation
+  deep: []
+  skip_check:
+  - q: RAG 答错时，怎样分清是检索问题还是生成问题？
+    a: 看进入提示的段落：缺关键段落是检索问题，段落齐全仍答错是生成问题。
+  - q: 改提示后总分从 87.5% 升到 90%（40 题），能直接发布吗？
+    a: 不能只看总分：要看逐条和分类别的变化，并考虑样本小、差异可能只是噪声。
+  - q: 用 LLM 当评分器要注意什么偏差？
+    a: 位置、冗长、偏爱自己生成内容；写具体标准、交换顺序，并用人工标注校准。

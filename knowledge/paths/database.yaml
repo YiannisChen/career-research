@@ -1,0 +1,189 @@
+id: database
+category: cs
+order: 1
+title: Database Systems
+goal: 从大学数据库课和 MySQL 出发，读懂存储引擎、事务、分布式数据库和云数据库产品的设计取舍
+library:
+- cs/db
+products:
+- amazon-aurora-dsql
+- amazon-aurora
+- databricks-lakebase
+modules:
+- stage: 数据库基础
+  id: fundamentals
+  title: 表、键和 SQL 到底表达什么
+  question: 一张表靠什么区分每一行、表和表怎么关联、SQL 查出来的到底是什么？
+  concepts:
+  - relational-model
+  - sql-joins-aggregation
+  - mysql-vs-postgresql
+  deep: []
+  skip_check:
+  - q: 主键和外键各保证什么？
+    a: 主键让每一行唯一且非空；外键要求引用的值在被引用表里存在（或为 NULL）。
+  - q: 想列出所有用户及其订单数（没下过单的记 0），用什么 JOIN 和计数写法？
+    a: 用户表 LEFT JOIN 订单表，按用户分组，COUNT(订单表的主键)；COUNT(*) 会把没订单的用户算成 1。
+- stage: 存储引擎
+  id: storage
+  title: 数据在磁盘上是什么样
+  question: 一张表在磁盘上怎样组织，为什么读写以页为单位？
+  concepts:
+  - page-and-disk-io
+  - table-storage
+  - buffer-pool
+  deep: []
+  skip_check:
+  - q: 为什么第二次跑同一个查询常常快得多？
+    a: 需要的页已经在缓冲池里，不用再读磁盘。
+  - q: 堆表和索引组织表查主键有什么不同？
+    a: 堆表先由索引找到行位置再去堆里读；索引组织表的行就在主键索引的叶子里。
+- stage: 索引与数据结构
+  id: index
+  title: 怎么快速找到一行
+  question: 几千万行里找一行，怎样只读几页？
+  concepts:
+  - binary-search-tree
+  - balanced-bst
+  - b-tree
+  - b-plus-tree
+  - clustered-index
+  - composite-and-covering-index
+  deep:
+  - avl-tree
+  - red-black-tree
+  - hash-index
+  - lsm-tree
+  skip_check:
+  - q: 为什么磁盘索引用 B+ 树而不是红黑树？
+    a: 代价主要是读页次数；B+ 树一页分叉很多，树很矮。
+  - q: 联合索引 (a, b) 能直接定位 WHERE b = 1 吗？
+    a: 一般不能，索引先按 a 排序。部分数据库有跳跃扫描等优化。
+  - q: 什么叫覆盖索引？
+    a: 查询要的列都在索引里，不必回表读整行。
+- stage: 查询处理
+  id: query
+  title: 一条 SQL 是怎么跑起来的
+  question: 一条 SQL 从文本到结果经过哪些步骤，优化器凭什么选计划？
+  concepts:
+  - query-execution
+  - query-optimizer
+  deep:
+  - join-algorithms
+  skip_check:
+  - q: 有索引，优化器却全表扫描，可能为什么？
+    a: 条件匹配的行很多，回表代价比顺序扫描高；或统计信息过时、条件写法用不上索引。
+  - q: 怎样确认一条查询实际用了什么计划？
+    a: 用 EXPLAIN（或带实际执行统计的 EXPLAIN ANALYZE），看访问方式、连接算法和行数估计。
+- stage: 事务与并发
+  id: transaction
+  title: 一组操作怎样要么全做要么全不做
+  question: 并发和出错时，一组操作能保证什么、保证不了什么？
+  concepts:
+  - transaction-acid
+  - undo-log
+  - isolation-levels
+  - snapshot-isolation
+  - write-skew
+  deep: []
+  skip_check:
+  - q: 事务里调用支付接口，回滚能撤销扣款吗？
+    a: 不能。事务只管本数据库里的数据，外部动作要靠幂等和补偿。
+  - q: 两个医生同时退出值班，快照隔离下为什么可能无人值班？
+    a: 两人读同一批行、写不同的行，只检查写写冲突发现不了（write skew）。
+- stage: 事务与并发
+  id: concurrency
+  title: 很多人同时改，怎么不出错
+  question: 多人同时读写同一批数据，是排队、看旧版本还是失败重来？
+  concepts:
+  - locks
+  - mvcc
+  - optimistic-concurrency-control
+  deep: []
+  skip_check:
+  - q: MVCC 解决了什么，没解决什么？
+    a: 读和写互不阻塞；写写冲突仍要靠锁或提交时检查。
+  - q: UPDATE ... WHERE version = 7 影响 0 行说明什么？
+    a: 别人已改过。重新读取、重新计算后再写。
+  - q: 怎么避免两笔反向转账死锁？
+    a: 按固定顺序加锁，例如总先锁账户号小的。
+- stage: 持久化与恢复
+  id: durability
+  title: 断电后数据为什么还在
+  question: 提交返回成功后立刻断电，数据靠什么找回来？
+  concepts:
+  - write-ahead-log
+  - redo-log
+  deep:
+  - crash-recovery
+  skip_check:
+  - q: 提交时必须先落盘的是数据页还是日志？为什么？
+    a: 日志。顺序追加、一次刷盘就能记录整个事务；数据页可以以后写。
+  - q: 检查点的作用是什么？
+    a: 标记之前的改动已写进数据文件，恢复从这里开始，更早的日志可回收。
+  - q: 恢复时未提交事务的改动怎么处理？
+    a: ARIES 式做法先重做到崩溃瞬间，再撤销未提交事务，并记补偿日志。
+- stage: 扩展
+  id: scalability
+  title: 一台机器不够或坏了怎么办
+  question: 读不过来、写不过来、机器坏了，分别该加什么？
+  concepts:
+  - replication
+  - sharding-partitioning
+  - failover
+  deep: []
+  skip_check:
+  - q: 异步读副本能提高写入吞吐吗？主库突然损坏会丢数据吗？
+    a: 不能提高写吞吐；可能丢掉还没传到副本的已提交事务。
+  - q: 用自增 id 做范围分片有什么问题？
+    a: 新写入全落在最后一片，形成热点。
+  - q: 自动故障切换为什么要先隔离旧主库？
+    a: 旧主可能只是卡住，醒来继续写会出现两个主库。
+- stage: 分布式数据库
+  id: distributed
+  title: 多台机器怎样当一个数据库
+  question: 数据跨多台机器时，怎样让它们对一次写入达成一致？
+  concepts:
+  - quorum
+  - two-phase-commit
+  - idempotency
+  deep:
+  - consensus-raft
+  skip_check:
+  - q: 5 副本、写 3 份，读几份才能保证读到最新的已确认写？
+    a: 至少 3 份（R + W > N）。还要能靠版本号分辨哪份最新。
+  - q: 2PC 里参与者投了 yes 后协调者失联，能自己回滚吗？
+    a: 不能。协调者可能已决定提交，只能等。
+  - q: 请求超时后重试扣款，怎样避免扣两次？
+    a: 带幂等键，并把幂等键记录和扣款放进同一个事务。
+- stage: 云原生数据库
+  id: cloud-native
+  title: 云厂商把数据库拆成了什么
+  question: 把计算、日志、存储拆开之后，省掉了什么，又多付了什么？
+  concepts:
+  - rds-and-aurora
+  - aurora-storage
+  - aurora-dsql-architecture
+  deep: []
+  skip_check:
+  - q: Aurora 的计算实例向存储发送什么？
+    a: 只发 redo log 记录，数据页由存储节点生成。
+  - q: Aurora 的 4/6 写 quorum 丢一个可用区后还能写吗？再多丢一个节点呢？
+    a: 丢一个可用区剩 4 份，能写；再丢一个剩 3 份，不能写，但能读出并修复。
+  - q: DSQL 里两个事务改同一行，冲突何时发现？
+    a: 后提交者在 COMMIT 时收到 40001，应用要重试整个事务。
+- stage: 工业产品
+  id: products
+  title: 面对一个需求该选哪个
+  question: 拿到一个需求，按什么问题决定用哪类数据库？
+  concepts:
+  - dynamodb
+  - database-landscape
+  deep: []
+  skip_check:
+  - q: 选型时最先要问清什么？
+    a: 访问模式、事务与一致性要求、规模和可用性目标。
+  - q: DynamoDB 适合临时的多维分析查询吗？
+    a: 不适合。它按预先设计的键访问，分析通常导出到仓库。
+  - q: 没有特殊约束的新业务默认选什么？
+    a: 一个托管的关系数据库；遇到它解决不了的具体问题再换。

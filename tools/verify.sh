@@ -13,8 +13,10 @@ python3 tools/build_knowledge.py $write
 python3 tools/check_products.py $write
 python3 tools/check_docs.py
 python3 tools/tests/test_level.py
+python3 tools/tests/test_learning.py
 cd website/app
 [ -d node_modules ] || npm ci
+(cd ../.. && python3 tools/check_concept_code.py && python3 tools/check_exercises.py)
 npm test
 npm run typecheck
 npm run build

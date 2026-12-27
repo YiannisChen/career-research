@@ -1,0 +1,76 @@
+id: software-engineering
+category: eng
+order: 1
+title: Software Engineering
+goal: 能把一个功能从设计、测试、发布一路负责到线上排障
+library:
+- eng/se
+- python/tools
+- python/web
+products:
+- servicenow-ai-platform
+- notion-ai
+modules:
+- stage: 协作与设计
+  id: design
+  title: 代码怎样让别人改得动
+  question: 多人改同一份代码时，怎样让每个改动看得懂、合得上、不把别处弄坏？
+  concepts:
+  - git-code-review
+  - code-design
+  - api-design
+  deep: []
+  skip_check:
+  - q: 两个分支合并没有冲突，为什么合并后的代码仍可能出错？
+    a: 冲突只检查同一处文本；一边改函数名、另一边新增旧名调用，文本不冲突但语义矛盾，要靠测试发现。
+  - q: 怎样判断一个模块边界切得好不好？
+    a: 看一个决定（支付渠道、存储方式）改变时要动几处；好的模块接口小，细节收在内部。
+  - q: 列表接口为什么常用游标分页而不是 offset？
+    a: 翻页途中有插入删除时 offset 会重复或遗漏，深翻页也慢；游标按稳定唯一的排序键续读。
+- stage: 质量与发布
+  id: delivery
+  title: 怎样放心地改
+  question: 改了代码之后，凭什么相信它能上线，出错时又怎样退回来？
+  concepts:
+  - testing-strategy
+  - ci-cd
+  deep: []
+  skip_check:
+  - q: 单元、集成、端到端测试各适合发现什么？
+    a: 单元测规则和边界，快且定位准；集成测数据库等接缝；端到端只覆盖少数关键用户路径。
+  - q: 什么样的改动即使代码能回滚，系统也回不去？
+    a: 新版本写出了旧版本读不懂的数据或消息，例如删列、改格式；应按先扩后缩分步发布。
+  - q: canary 发布应该拿新版本和什么比较？
+    a: 同一时段的旧版本，并且样本量要够；和昨天比会混入流量变化。
+- stage: 后端构件
+  id: building-blocks
+  title: 常见问题的常见组件
+  question: 几乎每个后端都要面对的身份、重复读取和过载问题，通常怎么解？
+  concepts:
+  - authn-authz
+  - caching
+  - rate-limiting
+  deep: []
+  skip_check:
+  - q: 认证正确为什么仍可能越权？
+    a: 认证只确认身份，还要在服务端每次访问对象时检查这个身份能否操作它。
+  - q: 更新数据库后，对缓存常做什么？为什么还要 TTL？
+    a: 删除缓存；删除可能失败或被读写交错绕过，TTL 给旧数据设上限。
+  - q: token bucket 的 rate 和 burst 分别控制什么？
+    a: rate 是长期平均速率，burst 是空闲攒满后允许的瞬时突发量。
+- stage: 运行与设计
+  id: operate
+  title: 上线以后呢
+  question: 系统在生产环境里出了问题，怎样发现、止损，并在设计时就少给自己埋雷？
+  concepts:
+  - observability
+  - incident-debugging
+  - system-design-method
+  deep: []
+  skip_check:
+  - q: metric、trace、log 在一次排障里分别回答什么？
+    a: 指标说明出事和影响范围，trace 指出慢或错在哪一段，日志给出原因细节。
+  - q: 故障开始时间和一次发布吻合，但还没找到原因，先做什么？
+    a: 回滚安全的话先回滚止损，保留证据后再分析。
+  - q: 系统设计里为什么要先做数量级估算？
+    a: 用数字判断单机、缓存、分片哪些需要，避免为不存在的瓶颈加组件。

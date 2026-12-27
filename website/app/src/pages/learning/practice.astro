@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import JourneyCards from '../../components/learning/JourneyCards.astro';
+import { domains, LEVEL, positions, tasks } from '../../lib/concepts';
+import { labs } from '../../lib/library';
+
+// A task sits in the domain that teaches its first concept.
+const groups = domains().map((d) => ({ d, list: tasks().filter((t) => positions(t.concepts[0])[0].path.id === d.id) })).filter((g) => g.list.length);
+---
+<Base title="工程实践" section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '工程实践' }]}>
+  <h1>工程实践</h1>
+  <p class="summary">挑想练的做，不用按顺序。</p>
+  <p class="small"><a href="/learning/plan">想要一个起步顺序：四周参考路径 →</a></p>
+  <h2>工程案例与项目</h2>
+  <JourneyCards />
+  <p class="small"><a href="/learning/projects#labs">{labs().length} 个产品 Hands-on Lab →</a></p>
+  <h2>练习任务</h2>
+  {groups.map(({ d, list }) => (
+    <Fragment>
+      <h3>{d.title}</h3>
+      <ul class="rows">{list.map((t) => <li><a href={`/learning/tasks/${t.id}`}>{t.id} {t.title}</a> <span class="muted small">{LEVEL[t.level]} · 约 {t.minutes} 分钟</span> <span class="state" data-state-of={t.id}></span></li>)}</ul>
+    </Fragment>
+  ))}
+</Base>

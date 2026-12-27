@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Logo from '../Logo.astro';
+import { problemsFor } from '../../lib/concepts';
 import ProductNav from '../ProductNav.astro';
 import { db, GITHUB, placement } from '../../lib/data';
 import { moduleTabs } from '../../lib/product';
@@ -31,6 +32,7 @@ const tab = tabs.find((t) => t.id === module)!;
     </div>
   </header>
   <nav class="tabs" aria-label="产品模块">{tabs.map((t) => <a href={t.href} aria-current={t.id === module ? 'page' : undefined}>{t.label}</a>)}</nav>
+  {module === 'architecture' && problemsFor(p.slug) && <p class="note">术语看不懂？带下划虚线的词可以点开；要从基础补起，走 <a href={`/learning/paths/${problemsFor(p.slug)!.path}`}>数据库学习路径</a>。</p>}
   <slot />
   <details class="source-notes">
     <summary>来源与说明</summary>
