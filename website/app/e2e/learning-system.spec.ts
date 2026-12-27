@@ -29,7 +29,7 @@ for (const width of [390, 1280]) {
   test(`paths and concepts read without sideways scrolling, ${width}px`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 844 });
-    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng', '/learning/journeys/mysql-to-dsql', '/learning/journeys/deploy-this-site', '/learning/journeys/reliable-agent-execution', '/learning/plan', '/learning/tasks/V01', '/learning/tasks/V14']) {
+    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng', '/learning/journeys/mysql-to-dsql', '/learning/journeys/deploy-this-site', '/learning/journeys/reliable-agent-execution', '/learning/plan', '/learning/practice', '/learning/records', '/learning/tasks/V01', '/learning/tasks/V14']) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(width);
     }
@@ -76,7 +76,7 @@ test('own notes survive an export and import', async ({ page }) => {
   await page.locator('.my-notes summary').click();
   await page.locator('[data-field=questions]').fill('W + R > N 之后还缺什么？');
   await page.locator('[data-field=links]').fill('https://example.com/quorum-sim');
-  await page.goto('/learning');
+  await page.goto('/learning/records');
   await expect(page.locator('[data-records]')).toContainText('W + R > N');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '导出学习数据' }).click()]);
   const file = await download.path();
@@ -97,10 +97,11 @@ test('an engineering case links problem, concepts, build and check', async ({ pa
 
 test('only independent, proven work counts, and it comes back for a retest', async ({ page }) => {
   await page.goto('/learning');
-  await expect(page.locator('[data-today-list]')).toContainText('V01');
+  await expect(page.locator('[data-browse] h2')).toHaveText(['继续学习', '知识库', '工程实践']);
   await page.goto('/learning/tasks/V02');
   await expect(page.locator('[data-rubric]')).toBeHidden();
   const record = async (mode: string, proof: string) => {
+    if (!(await page.locator('details.record').getAttribute('open') !== null)) await page.locator('details.record summary').click();
     await page.locator(`[name=mode][value=${mode}]`).check();
     await page.locator('[name=result][value=pass]').check();
     await page.locator('[name=proof]').fill(proof);
@@ -113,8 +114,8 @@ test('only independent, proven work counts, and it comes back for a retest', asy
   await expect(page.locator('[data-record-note]')).toContainText('不计入');
   await record('independent', line);
   await expect(page.locator('[data-task-status]')).toContainText('复测');
-  await page.goto('/learning');
-  await expect(page.locator('[data-verified]')).toContainText('1 个任务独立通过');
+  await page.goto('/learning/records');
+  await expect(page.locator('[data-attempts]')).toContainText('独立通过一次');
 });
 
 test('an answer has to be written before the rubric counts for anything', async ({ page }) => {
@@ -123,7 +124,8 @@ test('an answer has to be written before the rubric counts for anything', async 
   await page.getByRole('button', { name: '提交作答，看评分要点' }).click();
   await expect(page.locator('[data-rubric]')).toBeVisible();
   await page.locator('[data-answer]').fill('先看了要点之后才写的作答，'.repeat(5));
-  for (const box of await page.locator('[data-accept]').all()) await box.check();
+  await page.locator('details.record summary').click();
+  await page.locator('[data-accept]').check();
   await page.locator('[name=mode][value=independent]').check();
   await page.locator('[name=result][value=pass]').check();
   await page.getByRole('button', { name: '保存记录' }).click();

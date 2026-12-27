@@ -1,31 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { concept, conceptHref, plan, planData } from '../../lib/concepts';
+import { concept, conceptHref, plan } from '../../lib/concepts';
 import { db } from '../../lib/data';
 
 const p = plan();
 const { index } = db();
 const reading = (ids: string[]) => [...new Set(ids.flatMap((id) => index.tasks[id].concepts))];
 ---
-<Base title="四周启动计划" section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '四周计划' }]} toc={[...p.weeks.map((w) => ({ id: `week-${w.id}`, label: `第 ${w.id} 周` })), { id: 'rules', label: '怎么调整' }]}>
-  <h1>四周启动计划</h1>
-  <p class="summary">按证据推进，不按日期打卡。当前在哪一周，由必做任务有没有独立通过决定。</p>
-  <div data-plan-page={JSON.stringify(planData())}>
+<Base title="四周参考路径" section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '工程实践', href: '/learning/practice' }, { label: '四周参考路径' }]} toc={[...p.weeks.map((w) => ({ id: `week-${w.id}`, label: `第 ${w.id} 周` })), { id: 'rules', label: '怎么用' }]}>
+  <h1>四周参考路径</h1>
+  <p class="summary">可选。不知道从哪开始时照着做；已经有想学的领域，直接去学就行。</p>
+  <div>
     {p.weeks.map((w) => (
-      <section id={`week-${w.id}`} data-week={w.id}>
-        <h2>第 {w.id} 周：{w.title} <span class="tag" data-week-tag></span></h2>
+      <section id={`week-${w.id}`} >
+        <h2>第 {w.id} 周：{w.title}</h2>
         <p>{w.goal}</p>
         <p class="small muted">重点：{w.focus}</p>
-        {[['必做', w.required], ['选做', w.optional]].map(([label, ids]) => (
+        {[['主要', w.required], ['补充', w.optional]].map(([label, ids]) => (
           <Fragment>
             <h3>{label}</h3>
             <ul class="rows">{(ids as string[]).map((id) => <li><a href={`/learning/tasks/${id}`}>{id} {index.tasks[id].title}</a> <span class="muted small">约 {index.tasks[id].minutes} 分钟</span> <span class="state" data-state-of={id}></span></li>)}</ul>
           </Fragment>
         ))}
-        <p class="small"><b>进入下一周：</b>{w.gate}</p>
         <p class="small"><span class="muted">配套阅读：</span>{reading(w.required).map((s) => <span class="need"><a href={conceptHref(s)}>{concept(s).zh}</a></span>)}</p>
       </section>
     ))}
   </div>
-  <section id="rules"><h2>怎么调整</h2><ul>{p.rules.map((r) => <li>{r}</li>)}</ul></section>
+  <section id="rules"><h2>怎么用</h2><ul>{p.rules.map((r) => <li>{r}</li>)}</ul></section>
 </Base>

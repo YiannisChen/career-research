@@ -1,6 +1,5 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import LearningTabs from '../../../components/LearningTabs.astro';
 import LibraryCard from '../../../components/LibraryCard.astro';
 import { concept, conceptHref, order, paths, positions, priority, taught } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
@@ -34,7 +33,6 @@ const number = (m: PathModule) => path.modules.indexOf(m) + 1;
 <Base title={path.title} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: path.title }]} toc={[{ id: 'map', label: '知识地图' }, ...path.modules.map((m) => ({ id: m.id, label: m.title })), ...(reading.length ? [{ id: 'reading', label: '延伸阅读' }] : [])]}>
   <h1>{path.title}</h1>
   <p class="summary">{path.goal}。</p>
-  <LearningTabs current={path.category} />
   <p class="small muted">{order(path).length} 个知识点。顺序是建议，不是进度要求：会的模块跳过，任何一页都可以先读。</p>
   {path.products.length > 0 && <p class="small"><span class="muted">读完能接上：</span>{path.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{nameOf(s)}</a></Fragment>)}</p>}
 
@@ -62,8 +60,7 @@ const number = (m: PathModule) => path.modules.indexOf(m) + 1;
         </li>
       ))}
     </ol>
-    <p class="small muted">深色底是 P0（必须能独立做到），边框高亮是 P1，其余了解即可；虚线框是选读。</p>
-    <p><label class="small"><input type="checkbox" data-core-only /> 只看 P0 和 P1</label></p>
+    <p class="small muted">深色边框是 P0（要能独立做到），彩色边框是 P1；虚线框是选读。</p>
   </section>
 
   {path.modules.map((m, i) => {

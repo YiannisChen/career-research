@@ -58,13 +58,7 @@ export function label(s: Status) {
   return s.stage === 1 ? `独立通过一次，${s.due} 复测` : `复测通过 ${s.stage - 1} 次，下次 ${s.due}`;
 }
 
-export interface Week { id: number; required: string[] }
-export interface Today { week: Week | undefined; due: string[]; next: string | undefined }
-/** Due retests and redos first (at most two), then one new task from the first week still missing evidence. */
-export function today(weeks: Week[], all: Record<string, Status>, date: string): Today {
-  const due = Object.keys(all).filter((id) => all[id].due && all[id].due! <= date).sort((a, b) => all[a].due!.localeCompare(all[b].due!)).slice(0, 2);
-  const passed = (id: string) => (all[id]?.stage ?? 0) > 0;
-  const week = weeks.find((w) => !w.required.every(passed));
-  const next = week?.required.find((id) => !passed(id) && !due.includes(id) && !(all[id]?.state === 'failed' && all[id].due! > date));
-  return { week, due, next };
+/** Tasks whose retest or redo date has arrived, oldest first. */
+export function due(all: Record<string, Status>, date: string) {
+  return Object.keys(all).filter((id) => all[id].due && all[id].due! <= date).sort((a, b) => all[a].due!.localeCompare(all[b].due!));
 }

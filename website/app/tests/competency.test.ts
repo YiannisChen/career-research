@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { counts, proves, status, today, type Attempt } from '../src/scripts/competency-core';
+import { counts, proves, status, due, type Attempt } from '../src/scripts/competency-core';
 
 const a = (date: string, result: Attempt['result'] = 'pass', counted = result === 'pass', task = 'V02'): Attempt =>
   ({ id: date, task, date, mode: 'independent', result, counts: counted });
@@ -27,13 +27,9 @@ describe('evidence', () => {
     expect(status([{ ...a('2026-12-28'), mode: 'ai', counts: false }])).toMatchObject({ state: 'practice', stage: 0 });
   });
 
-  it('puts due retests first and opens a week only when the one before has evidence', () => {
-    const weeks = [{ id: 1, required: ['V01', 'V02'] }, { id: 2, required: ['V08'] }];
-    expect(today(weeks, {}, '2026-12-28')).toMatchObject({ next: 'V01', due: [] });
-    const done = { V01: status([a('2026-12-28', 'pass', true, 'V01')]), V02: status([a('2026-12-28')]) };
-    const t = today(weeks, done, '2026-12-29');
-    expect(t.week?.id).toBe(2);
-    expect(t.due).toEqual(['V01', 'V02']);
-    expect(t.next).toBe('V08');
+  it('lists what is due, oldest first', () => {
+    const all = { V01: status([a('2026-12-29', 'pass', true, 'V01')]), V02: status([a('2026-12-28')]) };
+    expect(due(all, '2026-12-28')).toEqual([]);
+    expect(due(all, '2026-12-30')).toEqual(['V02', 'V01']);
   });
 });

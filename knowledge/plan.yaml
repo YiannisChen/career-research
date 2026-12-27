@@ -1,12 +1,10 @@
-# Four-week start. Weeks advance by evidence, not by date: the next week opens when every required task
-# has one independent pass. Tasks are in knowledge/tasks.yaml.
+# Optional starting order for four weeks. Nothing is locked: any week, task or domain can be done at any time.
+# Tasks are in knowledge/tasks.yaml.
 start: 2026-12-28
 rules:
-  - 一次只做“今天”里列的东西。到期的复测优先于新任务。
-  - 独立通过要求：没看参考、没用 AI 写、代码任务贴测试通过行，其他任务先写答案再看评分要点。
-  - 一周过不去就停在这一周，不追日期。同一任务两次没过，回到它的知识点页，做完页内练习再来。
-  - 一周内所有必做都很轻松过了，直接进下一周，可选任务按兴趣挑。
-  - LeetCode 75 照常做，作为 V05、V11、V23 之外的量；每题记是否独立写出。
+  - 这是建议顺序，不是门槛。可以跳周、换领域，或只挑一个任务做。
+  - 卡住时回到任务列出的知识点页，做完页内练习再来。
+  - LeetCode 75 照常做，作为这些任务之外的量；每题记是否独立写出。
 weeks:
   - id: 1
     title: 写得出来，并知道现在在哪
@@ -14,25 +12,21 @@ weeks:
     focus: Python 基础与类、哈希与滑动窗口、测试与调试
     required: [V01, V02, V03, V04, V05]
     optional: [V06, V07]
-    gate: 五个必做各有一次独立通过。做不到很正常，记录卡在哪一步就是本周的产出。
   - id: 2
     title: 类设计和“超时以后怎么办”
     goal: 能写限流器和 LRU，能解释并修好重试导致的重复扣款。
     focus: 类设计、链表与栈、超时、重试、幂等
     required: [V08, V09, V10, V11]
     optional: [V12, V13, V06]
-    gate: 四个必做独立通过，且第一周到期的复测没有欠账。
   - id: 3
     title: 崩溃以后数据还在，Agent 循环能停下
     goal: 自己写出带恢复的 KV 存储和一个有预算、有审批的 Agent loop。
     focus: 预写日志与恢复、并发、Agent loop、attention
     required: [V14, V15, V16]
     optional: [V17, V18]
-    gate: 三个必做独立通过；能不看资料说出 V14 的日志半条记录为什么要丢弃。
   - id: 4
     title: 接成可靠执行系统
     goal: 租约加 fencing 的任务存储、从事件日志定位重复副作用，并做一次限时模拟面试。主项目 M1 的设计文档开个头。
     focus: 租约与 fencing、回放与排障、开源代码阅读、模拟面试
     required: [V19, V20, V23]
     optional: [V21, V22]
-    gate: 三个必做独立通过。之后按 docs/06 的月度计划进入主项目 M1。

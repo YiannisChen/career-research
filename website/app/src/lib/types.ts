@@ -42,7 +42,7 @@ export interface Task {
   id: string; title: string; level: 'recognition' | 'understanding' | 'implementation' | 'diagnosis' | 'judgment'; kind: string; minutes: number;
   concepts: string[]; do: string; independent: string; ai_ok: string; accept: string[]; answer: string; code?: boolean;
 }
-export interface Week { id: number; title: string; goal: string; focus: string; required: string[]; optional: string[]; gate: string }
+export interface Week { id: number; title: string; goal: string; focus: string; required: string[]; optional: string[] }
 export interface Journey {
   kind?: string; competencies?: string[]; independent?: string[]; ai_allowed?: string[]; acceptance?: string[]; failures?: string[]; decisions?: string[];
   id: string; title: string; goal: string; roles: string[]; products: string[];

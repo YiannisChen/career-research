@@ -1,6 +1,6 @@
 # 学习路线：现在到 2027 年 6 月底
 
-开头四周的具体任务、通过标准和复测在网站的 Learning 首页（数据在 [plan.yaml](../knowledge/plan.yaml) 和 [tasks.yaml](../knowledge/tasks.yaml)），按证据推进；下面是更长周期的月度安排。
+开头四周有一条可选的参考路径，在网站 Learning 的“工程实践”里（数据在 [plan.yaml](../knowledge/plan.yaml) 和 [tasks.yaml](../knowledge/tasks.yaml)），不设进周门槛；下面是更长周期的月度安排。
 
 **目标：2027-06-30 可以投递 2028 暑期实习。** 能力和优先级见[能力地图](03-skills-capabilities.md)，项目里程碑见[项目路线](04-project-roadmap.md)，投递节奏见[招聘策略](05-recruiting-strategy.md)。
 

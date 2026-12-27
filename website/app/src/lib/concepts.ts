@@ -20,11 +20,6 @@ export const LEVEL = { recognition: '识别', understanding: '理解', implement
 export const priority = (slug: string): 'P0' | 'P1' | 'P2' =>
   db().index.priorities.p0.includes(slug) ? 'P0' : db().index.priorities.p1.includes(slug) ? 'P1' : 'P2';
 export const PRIORITY = { P0: '必须能独立做到', P1: '支撑能力', P2: '了解即可，用到再深入' } as const;
-/** What the browser needs to plan the day: nothing about answers. */
-export const planData = () => ({
-  weeks: plan().weeks,
-  tasks: Object.fromEntries(tasks().map((t) => [t.id, { title: t.title, minutes: t.minutes, level: LEVEL[t.level], concepts: t.concepts.map((s) => [s, concept(s).zh]) }])),
-});
 export const problemsFor = (product: string) => db().index.product_problems.find((p) => p.product === product);
 
 export const DEPTH = { L1: '知道是什么、用在哪', L2: '能解释原理和取舍', L3: '能在代码里用对并定位问题', L4: '能独立实现、测试和调试' } as const;

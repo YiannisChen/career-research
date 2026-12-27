@@ -22,13 +22,10 @@ const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => 
   <article class="concept" data-concept={c.slug} data-title={c.zh}>
     {places.map((p, i) => <details class="tree-fold" data-path={p.path.id} hidden={i > 0}><summary>知识地图：{p.path.title} · {p.module.title}</summary><PathTree path={p.path} current={c.slug} /></details>)}
     <h1>{c.zh}</h1>
-    <p class="muted small"><span class={`prio ${priority(c.slug).toLowerCase()}`}>{priority(c.slug)}</span> {PRIORITY[priority(c.slug)]} · {c.title} · {IMPORTANCE[c.importance]} · 难度 {c.difficulty}/3 · 建议学到 {c.depth}（{DEPTH[c.depth]}）</p>
+    <p class="muted small"><span class={`prio ${priority(c.slug).toLowerCase()}`} title={PRIORITY[priority(c.slug)]}>{priority(c.slug)}</span> {c.title} · {IMPORTANCE[c.importance]} · 难度 {c.difficulty}/3 · 建议学到 {c.depth}（{DEPTH[c.depth]}）</p>
     <p class="summary">{c.short}</p>
     <p class="small">{c.depth_why}。</p>
     {c.prerequisites.length > 0 && <p class="needs"><span class="muted">先要懂：</span>{c.prerequisites.map((s) => <span class="need"><TermLink slug={s} mark /></span>)}</p>}
-    {tasksFor(c.slug).length > 0
-      ? <p class="small verify-line" data-evidence={JSON.stringify(tasksFor(c.slug).map((t) => t.id))}><b>验证：</b>{tasksFor(c.slug).map((t) => <span class="need"><a href={`/learning/tasks/${t.id}`}>{t.id} {LEVEL[t.level]}</a></span>)}<span class="muted" data-evidence-summary>还没有证据</span></p>
-      : <p class="small muted">这一页还没有验证任务：读过只算学习进度。可以用页末的理解检查自测。</p>}
     <div class="study-bar">
       <label class="small">阅读进度：
         <select data-mastery={c.slug}>
@@ -52,6 +49,10 @@ const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => 
         <p class="muted small">先自己答，再点开对照。</p>
         <ol class="checks">{x.questions.map((q) => <li><p set:html={q.q} /><details><summary>看答案</summary><p set:html={q.a} /></details></li>)}</ol>
       </section>
+    )}
+
+    {tasksFor(c.slug).length > 0 && (
+      <p class="small verify-line" data-evidence={JSON.stringify(tasksFor(c.slug).map((t) => t.id))}><b>动手验证：</b>{tasksFor(c.slug).map((t) => <span class="need"><a href={`/learning/tasks/${t.id}`}>{t.title}</a></span>)}<span class="muted" data-evidence-summary></span></p>
     )}
 
     {x.parts.filter((p) => p.fold).map((p) => <details id={p.id}><summary>{p.fold}</summary><div class="prose" set:html={p.html} /></details>)}

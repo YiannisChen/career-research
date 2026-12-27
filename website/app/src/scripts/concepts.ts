@@ -76,10 +76,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop) { close(); from?.focus(); } });
 addEventListener('scroll', () => { if (pop && innerWidth >= 700) close(); }, { passive: true });
-document.querySelector<HTMLInputElement>('[data-core-only]')?.addEventListener('change', (e) => {
-  document.querySelector('main')!.classList.toggle('core-only', (e.target as HTMLInputElement).checked);
-});
-
 // On a concept page, show the path the reader came from (?path=) in the tree and the next/previous links.
 const page = document.querySelector<HTMLElement>('[data-concept]');
 function showPath(id: string | null) {

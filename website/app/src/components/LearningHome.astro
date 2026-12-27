@@ -1,59 +1,50 @@
 ---
-import LearningTabs from './LearningTabs.astro';
 import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
-import PathCards from './learning/PathCards.astro';
 import JourneyCards from './learning/JourneyCards.astro';
-import MyRecords from './learning/MyRecords.astro';
-import Today from './learning/Today.astro';
-import { concepts, conceptHref, paths } from '../lib/concepts';
+import { concepts, conceptHref, domains, tasks } from '../lib/concepts';
 const { categories, entries } = library();
+// Order of the domains on the hub.
+const ORDER = ['dsa', 'python', 'database', 'os', 'networking', 'distributed', 'agentic', 'llm', 'software-engineering', 'cloud', 'open-source', 'interview'];
+const areas = domains().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
-const areas = categories.map((c) => ({ ...c, paths: paths().filter((d) => d.category === c.id) }));
-// Plan items that are labs have no library card, so the script needs their names.
+// Items in the default list that are labs have no library card, so the script needs their names.
 const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, { name: `Lab：${l.product.name}`, url: `/products/${l.product.slug}/lab` }]));
 ---
 <h1>Learning</h1>
 <div data-home>
-  <LearningTabs />
-  <div class="filters"><input type="search" data-search placeholder="搜索全部资料" aria-label="搜索全部资料" /></div>
+  <div class="filters"><input type="search" data-search placeholder="搜索知识点和资料" aria-label="搜索全部资料" /></div>
 
   <div data-browse>
-    <Today />
-
     <section id="continue">
       <h2>继续学习</h2>
+      <p class="small" data-due hidden><a href="/learning/records"></a></p>
       <p class="small" data-recent-concepts hidden><span class="muted">最近读过：</span><span></span></p>
       <ul class="lib-grid" data-active data-labs={JSON.stringify(planLabs)}></ul>
       <p class="muted small" data-active-empty hidden>还没有标记。点资料右侧的 ☆ 加到这里。</p>
       <p class="small muted" data-recent hidden>最近打开的资料：<span></span></p>
     </section>
 
-    {areas.some((c) => c.focus) && (
-      <section id="focus">
-        <h2>当前重点</h2>
-        <ul class="rows">{areas.filter((c) => c.focus).map((c) => <li><a href={`/learning/${c.id}`}>{c.name}</a><p class="muted small">{c.focus}</p></li>)}</ul>
-      </section>
-    )}
+    <section id="knowledge">
+      <h2>知识库</h2>
+      <ul class="cards three">
+        {areas.map((p) => (
+          <li class="card">
+            <h3><a class="stretched" href={`/learning/paths/${p.id}`}>{p.title}</a></h3>
+            <p class="muted small">{p.goal}。</p>
+          </li>
+        ))}
+      </ul>
+      <p class="small"><span class="muted">课程、书和链接：</span>{categories.map((c, i) => <Fragment>{i > 0 && ' · '}<a href={`/learning/${c.id}`}>{c.name}</a></Fragment>)}</p>
+    </section>
 
-    <section id="journeys">
-      <h2>工程案例与实践项目</h2>
-      <p class="small muted">从一个真实问题出发，跨领域走到实现和验证。</p>
+    <section id="practice">
+      <h2>工程实践</h2>
       <JourneyCards />
+      <p class="small"><a href="/learning/practice">全部练习任务（{tasks().length}）→</a></p>
     </section>
 
-    <section id="areas">
-      <h2>学习领域</h2>
-      {areas.filter((c) => c.paths.length > 0).map((c) => (
-        <Fragment>
-          <h3><a href={`/learning/${c.id}`}>{c.name}</a></h3>
-          <PathCards paths={c.paths} />
-        </Fragment>
-      ))}
-      <p class="small">{areas.filter((c) => c.paths.length === 0).map((c) => <a href={`/learning/${c.id}`}>{c.name}：{c.note}</a>)}</p>
-      <p class="small"><a href="/learning/projects#labs">{labs().length} 个产品 Hands-on Lab →</a></p>
-    </section>
-    <MyRecords />
+    <p class="small muted"><a href="/learning/records">学习记录、复测和数据导出</a></p>
   </div>
 
   <section data-results hidden>
