@@ -1,0 +1,14 @@
+---
+import { concept, order } from '../../lib/concepts';
+import type { LearningPath } from '../../lib/types';
+interface Props { paths: LearningPath[] }
+---
+<ul class="cards two">
+  {Astro.props.paths.map((p) => (
+    <li class="card">
+      <h3><a class="stretched" href={`/learning/paths/${p.id}`}>{p.title}</a></h3>
+      <p class="muted small">{p.goal}。</p>
+      <p class="small muted">{order(p).length} 个知识点 · 从{concept(p.modules[0].concepts[0]).zh}到{concept(p.modules.at(-1)!.concepts.at(-1)!).zh}</p>
+    </li>
+  ))}
+</ul>

@@ -177,7 +177,7 @@ def collect():
             errors.append(f"progress {e.get('ref')}: bad status, or passed without evidence")
 
     concepts = load_concepts(ROOT / "knowledge" / "concepts")
-    paths = index_by(load("paths"))
+    paths = load_paths(ROOT / "knowledge" / "paths")
     product_problems = load("product-problems")
     product_slugs = {p["slug"] for p in products.values()} | slugs
     check_learning(concepts, paths, product_problems, caps, resources, product_slugs)
@@ -195,9 +195,25 @@ CONCEPT_FIELDS = {"slug", "title", "zh", "kind", "short", "importance", "difficu
                   "prerequisites", "related", "capabilities", "refs", "sources", "checked"}
 
 
+def check_answers(where, text):
+    """Every numbered question under 理解检查 needs an indented 答： line right after it."""
+    m = re.search(r"^## 理解检查\s*$(.*?)(?=^## |\Z)", text, re.S | re.M)
+    if not m:
+        return
+    lines = [x for x in m.group(1).split("\n") if x.strip()]
+    questions = [i for i, x in enumerate(lines) if re.match(r"\d+\.\s", x)]
+    if not questions or any(i + 1 >= len(lines) or not re.match(r"\s+答[:：]\s*\S", lines[i + 1]) for i in questions):
+        errors.append(f"{where}: each question under 理解检查 needs a 答： line")
+
+
 def headings(text):
     """Level-2 headings outside fenced code."""
     return re.findall(r"^## +(.+?)\s*$", re.sub(r"^```.*?^```", "", text, flags=re.S | re.M), re.M)
+
+
+def load_paths(folder):
+    rows = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*.yaml"))]
+    return {p["id"]: p for p in sorted(rows, key=lambda p: (p["category"], p["order"]))}
 
 
 def load_concepts(folder):
@@ -210,6 +226,7 @@ def load_concepts(folder):
         if missing:
             errors.append(f"concept {page.name}: missing {sorted(missing)}")
             continue
+        check_answers(f"concept {page.stem}", page.read_text(encoding="utf-8"))
         out[meta["slug"]] = {**meta, "page": f"knowledge/concepts/{page.name}", "headings": headings(page.read_text(encoding="utf-8"))}
         if meta["slug"] != page.stem:
             errors.append(f"concept {page.name}: slug differs from the file name")
@@ -220,7 +237,7 @@ def check_learning(concepts, paths, problems, caps, resources, product_slugs):
     """Field values, references, prerequisite cycles and reading order."""
     for slug, c in concepts.items():
         where = f"concept {slug}"
-        if c["kind"] not in {"lesson", "term"} or c["importance"] not in {"core", "useful", "background"} \
+        if c["kind"] not in {"lesson", "term", "guide"} or c["importance"] not in {"core", "useful", "background"} \
                 or c["difficulty"] not in {1, 2, 3} or c["depth"] not in {"L1", "L2", "L3", "L4"}:
             errors.append(f"{where}: bad kind, importance, difficulty or depth")
         check(where, c["prerequisites"] + c["related"], concepts)
@@ -232,6 +249,8 @@ def check_learning(concepts, paths, problems, caps, resources, product_slugs):
             absent = [h for h in LESSON_SECTIONS if h not in c["headings"]]
             if absent:
                 errors.append(f"{where}: missing sections {absent}")
+        if c["kind"] == "guide" and "理解检查" not in c["headings"]:
+            errors.append(f"{where}: missing sections ['理解检查']")
 
     state = {}
 
@@ -248,18 +267,21 @@ def check_learning(concepts, paths, problems, caps, resources, product_slugs):
     for slug in concepts:
         visit(slug, [])
 
+    taught = {c for path in paths.values() for m in path["modules"] for c in m["concepts"] + m.get("deep", [])}
+    errors.extend(f"concept {c}: not in any path" for c in sorted(set(concepts) - taught))
     for path in paths.values():
-        order = [c for m in path["modules"] for c in m["concepts"]]
+        order = [c for m in path["modules"] for c in m["concepts"] + m.get("deep", [])]
         check(f"path {path['id']}", order, concepts)
         check(f"path {path['id']} products", path["products"], product_slugs)
         errors.extend(f"path {path['id']}: {c} listed twice" for c in sorted({c for c in order if order.count(c) > 1}))
         for i, slug in enumerate(order):
+            # A prerequisite taught in the same path comes first; one from another path is shown as a cross-reference.
             for p in concepts.get(slug, {}).get("prerequisites", []):
-                if p not in order[:i]:
+                if p in order and p not in order[:i]:
                     errors.append(f"path {path['id']}: {slug} needs {p} earlier in the path")
         for m in path["modules"]:
-            if len(m["skip_check"]) < 1 or any(not (q.get("q") and q.get("a")) for q in m["skip_check"]):
-                errors.append(f"path {path['id']}/{m['id']}: skip_check needs questions and answers")
+            if not m["skip_check"] or any(not (q.get("q") and q.get("a")) or "TODO" in q["q"] for q in m["skip_check"]) or m["question"] == "TODO":
+                errors.append(f"path {path['id']}/{m['id']}: needs a question and skip_check")
 
     for item in problems:
         where = f"product-problems {item['product']}"
@@ -280,7 +302,7 @@ def backlinks(k):
         c["resources"] = [r for r, v in k["resources"].items() if v.get("company_id") == cid]
     for slug, c in k["concepts"].items():
         c["unlocks"] = [s for s, v in k["concepts"].items() if slug in v["prerequisites"]]
-        c["modules"] = [f"{p['id']}/{m['id']}" for p in k["paths"].values() for m in p["modules"] if slug in m["concepts"]]
+        c["modules"] = [f"{p['id']}/{m['id']}" for p in k["paths"].values() for m in p["modules"] if slug in m["concepts"] + m.get("deep", [])]
         c["products"] = sorted({i["product"] for i in k["product_problems"] for q in i["problems"] if slug in q["concepts"]})
     for cid, c in k["capabilities"].items():
         c["concepts"] = [s for s, v in k["concepts"].items() if cid in v["capabilities"]]

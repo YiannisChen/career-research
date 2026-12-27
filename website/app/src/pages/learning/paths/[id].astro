@@ -1,9 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import TermLink from '../../../components/learning/TermLink.astro';
-import { concept, conceptHref, paths } from '../../../lib/concepts';
+import LearningTabs from '../../../components/LearningTabs.astro';
+import LibraryCard from '../../../components/LibraryCard.astro';
+import { concept, conceptHref, order, paths, positions, taught } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
-import type { LearningPath } from '../../../lib/types';
+import { library } from '../../../lib/library';
+import type { LearningPath, PathModule } from '../../../lib/types';
 
 export function getStaticPaths() {
   return paths().map((path) => ({ params: { id: path.id }, props: { path } }));
@@ -12,28 +14,83 @@ const { path } = Astro.props as { path: LearningPath };
 const { index } = db();
 const nameOf = (slug: string) => Object.values(index.products).find((p) => p.slug === slug)?.name
   ?? Object.values(index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
+
+// What a module builds on, read from the concepts' prerequisites: earlier modules here, or another path.
+const moduleOf = new Map(path.modules.flatMap((m) => taught(m).map((s) => [s, m] as const)));
+const here = new Set(order(path));
+const needs = (m: PathModule) => {
+  const all = m.concepts.flatMap((s) => concept(s).prerequisites);
+  return {
+    modules: path.modules.filter((o) => o !== m && all.some((s) => moduleOf.get(s) === o)),
+    outside: [...new Set(all.filter((s) => !here.has(s)))],
+  };
+};
+const stages = [...new Set(path.modules.map((m) => m.stage))].map((stage) => ({ stage, modules: path.modules.filter((m) => m.stage === stage) }));
+const to = (slug: string) => `${conceptHref(slug)}?path=${path.id}`;
+const { entries } = library();
+const reading = entries.filter((e) => [`${e.cat}/${e.group}`, ...e.also].some((at) => path.library.includes(at)) && e.level !== 'reference');
+const number = (m: PathModule) => path.modules.indexOf(m) + 1;
 ---
-<Base title={path.title} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: path.title }]} toc={path.modules.map((m) => ({ id: m.id, label: m.title }))}>
+<Base title={path.title} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: path.title }]} toc={[{ id: 'map', label: '知识地图' }, ...path.modules.map((m) => ({ id: m.id, label: m.title })), ...(reading.length ? [{ id: 'reading', label: '延伸阅读' }] : [])]}>
   <h1>{path.title}</h1>
   <p class="summary">{path.goal}。</p>
-  <p class="small muted">没有日期和打卡。会的模块直接跳过，任何一页都可以先读。</p>
-  <p class="small">读完能接上：{path.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{nameOf(s)}</a></Fragment>)}</p>
-  {path.modules.map((m, i) => (
-    <section id={m.id} class="module">
-      <h2>{i + 1}. {m.title}</h2>
-      <p>{m.question}</p>
-      <details class="skip"><summary>能答出这 {m.skip_check.length} 题就跳过</summary>
-        <ol class="checks">{m.skip_check.map((q) => <li><p>{q.q}</p><details><summary>看答案</summary><p>{q.a}</p></details></li>)}</ol>
-      </details>
-      <ul class="rows concept-list">{m.concepts.map((s) => (
+  <LearningTabs current={path.category} />
+  <p class="small muted">{order(path).length} 个知识点。顺序是建议，不是进度要求：会的模块跳过，任何一页都可以先读。</p>
+  {path.products.length > 0 && <p class="small"><span class="muted">读完能接上：</span>{path.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{nameOf(s)}</a></Fragment>)}</p>}
+
+  <section id="map">
+    <h2>知识地图</h2>
+    <ol class="kmap">
+      {stages.map(({ stage, modules }) => (
         <li>
-          <a href={conceptHref(s)}>{concept(s).zh}</a>
-          <span class="muted small">{concept(s).kind === 'term' ? '术语' : concept(s).depth}</span>
-          <span class="mark" data-mark-of={s}></span>
-          <p class="muted small">{concept(s).short}</p>
+          <p class="stage">{stage}</p>
+          <div class="kmap-modules">
+            {modules.map((m) => {
+              const n = needs(m);
+              return (
+                <div class="kmap-module">
+                  <a class="kmap-title" href={`#${m.id}`}><span class="muted">{number(m)}</span> {m.title}</a>
+                  {n.modules.length > 0 && <p class="kmap-needs">建立在 {n.modules.map((o) => `${number(o)} ${o.title}`).join('、')} 之上</p>}
+                  <ul class="kmap-chips">
+                    {m.concepts.map((s) => <li><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
+                    {m.deep.map((s) => <li class="deep"><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </li>
-      ))}</ul>
+      ))}
+    </ol>
+    <p class="small muted">虚线框是选读。</p>
+  </section>
+
+  {path.modules.map((m, i) => {
+    const n = needs(m);
+    return (
+      <section id={m.id} class="module">
+        <h2>{i + 1}. {m.title}</h2>
+        <p>{m.question}</p>
+        {n.outside.length > 0 && <p class="small"><span class="muted">用到别的领域：</span>{n.outside.map((s) => <span class="need"><a href={`${conceptHref(s)}?path=${positions(s)[0].path.id}`}>{concept(s).zh}</a></span>)}</p>}
+        <details class="skip"><summary>能答出这 {m.skip_check.length} 题就跳过</summary>
+          <ol class="checks">{m.skip_check.map((q) => <li><p>{q.q}</p><details><summary>看答案</summary><p>{q.a}</p></details></li>)}</ol>
+        </details>
+        <ul class="rows concept-list">{taught(m).map((s) => (
+          <li>
+            <a href={to(s)}>{concept(s).zh}</a>
+            <span class="muted small">{m.deep.includes(s) ? '选读' : concept(s).kind === 'term' ? '术语' : concept(s).depth}</span>
+            <span class="mark" data-mark-of={s}></span>
+            <p class="muted small">{concept(s).short}</p>
+          </li>
+        ))}</ul>
+      </section>
+    );
+  })}
+  {reading.length > 0 && (
+    <section id="reading">
+      <h2>延伸阅读</h2>
+      <p class="small muted">课程、书和官方文档。更多见本分类页。</p>
+      <ul class="lib-grid">{reading.map((e) => <LibraryCard entry={e} />)}</ul>
     </section>
-  ))}
-  {path.later && <Fragment><h2>后续模块（还没写）</h2><ul class="muted">{path.later.map((t) => <li>{t}</li>)}</ul></Fragment>}
+  )}
 </Base>

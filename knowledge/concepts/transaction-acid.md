@@ -53,9 +53,9 @@ COMMIT;
 | Atomicity 原子性 | 全做或全不做 | 不会只扣不加 |
 | Consistency 一致性 | 从一个合法状态到另一个合法状态 | 约束如“余额不为负”仍成立 |
 | Isolation 隔离性 | 并发事务之间互不干扰到什么程度 | 见[隔离级别](isolation-levels.md) |
-| Durability 持久性 | 提交成功后不因崩溃丢失 | 靠日志，第 5 模块（未写） |
+| Durability 持久性 | 提交成功后不因崩溃丢失 | 靠[预写日志](write-ahead-log.md) |
 
-原子性靠记录“改之前是什么”来撤销，见 [Undo Log](undo-log.md)。
+原子性要求能让做了一半的改动作废。InnoDB 记下“改之前是什么”用来撤销（见 [Undo Log](undo-log.md)）；PostgreSQL 则保留旧行版本，让没提交的新版本对别人不可见（见 [MVCC](mvcc.md)）。
 
 注意两点。一致性一部分靠你：数据库只能检查你声明的约束。隔离性不是开关，有强弱之分，很多数据库默认并不是最强的。
 

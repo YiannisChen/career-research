@@ -52,7 +52,7 @@ flowchart TB
 
 InnoDB 的做法是[把链表分成“新”和“旧”两段](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)：从磁盘读入的页先插在旧段的开头（旧段默认占 3/8），之后再被访问才进入新段。只扫一次的页很快从旧段淘汰。
 
-脏页还没写回就断电，改动不就丢了吗？靠日志解决，这是第 5 模块（未写）的内容。
+脏页还没写回就断电，改动不就丢了吗？靠[预写日志](write-ahead-log.md)解决。
 
 ## 取舍
 

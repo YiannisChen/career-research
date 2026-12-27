@@ -1,0 +1,43 @@
+id: interview
+category: interview
+order: 1
+title: Interview & Communication
+goal: 能在面试里把思路、取舍和经历讲清楚
+library:
+- interview/tech
+- interview/talk
+- interview/apply
+products: []
+modules:
+- stage: 技术面试
+  id: technical
+  title: 写代码时面试官在看什么
+  question: "除了代码能不能跑对，面试官还在从你身上收集什么信号？"
+  concepts:
+  - coding-interview
+  - explaining-in-english
+  - system-design-interview
+  deep: []
+  skip_check:
+  - q: "拿到一道编码题，写第一行代码前做哪几件事？"
+    a: "复述并澄清边界，举例，说出暴力解和复杂度，提出优化方案并确认。"
+  - q: "用英文说明你为什么第二遍遍历原数组而不是哈希表。"
+    a: "例如 “Because we care about the original order, I scan the list again and return the first id with count one.”"
+  - q: "系统设计题为什么先给最简单的单机结构？"
+    a: "先确认功能和数据流正确，再按量级估算和故障点说明每个新增组件的理由。"
+- stage: 经历
+  id: experience
+  title: 怎么讲自己做过的事
+  question: "别人凭什么相信项目里的决定是你做的，而且你知道代价？"
+  concepts:
+  - behavioral-interview
+  - project-deep-dive
+  - resume-writing
+  deep: []
+  skip_check:
+  - q: "用两分钟讲一次和队友的分歧，时间主要花在哪里？"
+    a: "花在你本人的行动和理由上，背景一两句，最后给可核对的结果和反思。"
+  - q: "对项目里任一重要组件，能回答哪几类追问？"
+    a: "为什么需要、有什么备选、怎么坏、怎么证明正确或够快、量大十倍先卡在哪。"
+  - q: "“性能提升 40%”写上简历前要补什么？"
+    a: "指标、数据规模和环境、测量方法、用了什么手段；说不出来源就删掉数字。"

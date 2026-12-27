@@ -1,0 +1,76 @@
+id: distributed
+category: cs
+order: 4
+title: Distributed Systems
+goal: 能在“请求可能丢、机器可能死、时钟不准”的前提下设计可靠行为
+library:
+- cs/dist
+products:
+- amazon-aurora-dsql
+- aws-bedrock-agentcore
+modules:
+- stage: 失败
+  id: failure
+  title: 没收到回复说明什么
+  question: 调用超时了，对方到底做没做，重试怎样才安全？
+  concepts:
+  - partial-failure
+  - retries-backoff
+  - idempotency
+  deep: []
+  skip_check:
+  - q: 扣款请求超时，能当作失败处理吗？
+    a: 不能。请求可能已执行、只是回应丢了，也可能还在排队；结果是未知，要查询或带同一 ID 重试。
+  - q: 下游过载时，客户端立刻重试会怎样，怎么避免？
+    a: 请求量放大形成重试风暴。用指数退避加 jitter，限制次数和重试预算，只在一层重试。
+  - q: 怎样让“扣款”接口可以安全重试？
+    a: 客户端为每个意图生成 idempotency key；服务端用唯一约束，在同一事务里记录 key、扣款和回应；重复请求返回原回应。
+- stage: 顺序与一致性
+  id: consistency
+  title: 副本之间读到什么
+  question: 数据有多份副本时，一次读可能看到什么？
+  concepts:
+  - clocks-ordering
+  - consistency-models
+  - quorum
+  deep:
+  - cap-pacelc
+  skip_check:
+  - q: 用户发帖后刷新看不到，缺了什么保证？怎么补？
+    a: 缺 read-your-writes。作者写后短时间读主库，或带版本号读、副本没追上就换节点。
+  - q: N=3、W=2、R=2 能保证线性一致吗？
+    a: 不能只凭这个保证。读写集合相交，但部分失败的写、并发写和进行中的写仍会造成异常。
+  - q: 为什么不能按两台机器的时间戳决定谁后写？
+    a: 时钟有偏差且可能回跳；应靠因果关系、版本号或单一节点分配的序号。
+- stage: 协调
+  id: coordination
+  title: 谁说了算
+  question: 多台机器里谁有权做决定，过期的决定者怎样挡住？
+  concepts:
+  - consensus-raft
+  - leader-lease-fencing
+  deep: []
+  skip_check:
+  - q: Raft 里为什么不会在同一任期选出两个 leader？
+    a: 当选要多数票，任意两个多数派相交，而每个节点每任期只投一票。
+  - q: 5 节点的 Raft 组最多容忍几台故障？分区后少数派能写吗？
+    a: 2 台。少数派凑不够多数，写无法提交。
+  - q: worker 拿到租约后停顿超时，醒来继续写，怎么挡住？
+    a: 租约附带递增的 fencing token，资源端拒绝比已见过的更小的 token（如条件更新）。
+- stage: 数据分布与异步
+  id: async
+  title: 跨服务的工作怎样不丢不重
+  question: 一件事跨多台机器、多个服务时，怎样分布数据并保证不丢不重？
+  concepts:
+  - consistent-hashing
+  - message-queues
+  - saga-outbox
+  deep:
+  - two-phase-commit
+  skip_check:
+  - q: hash % N 从 4 台扩到 5 台会怎样，一致性哈希改善了什么？
+    a: 约 80% 的键换位置；哈希环上只有约 1/N 需要搬，虚拟节点让负载更均匀。
+  - q: 消费者处理完、确认前崩溃，会发生什么？
+    a: 消息会重新投递（至少一次），所以消费者要按业务 ID 幂等处理。
+  - q: 改数据库后发消息，中间崩溃怎么办？跨服务某步失败呢？
+    a: 用 outbox 把消息和业务数据写进同一事务再转发；跨服务流程用 saga，失败时执行补偿。

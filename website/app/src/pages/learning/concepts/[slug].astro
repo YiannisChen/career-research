@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TermLink from '../../../components/learning/TermLink.astro';
+import PathTree from '../../../components/learning/PathTree.astro';
 import { concept, conceptHref, conceptPage, concepts, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
 
@@ -8,16 +9,18 @@ export function getStaticPaths() {
   return concepts().map((c) => ({ params: { slug: c.slug } }));
 }
 const x = conceptPage(Astro.params.slug!);
-const { c, at } = x;
+const { c, places } = x;
+const at = places[0];
 const { index } = db();
 const productName = (slug: string) => Object.values(index.products).find((p) => p.slug === slug)?.name
   ?? Object.values(index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
 const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => ({ id: p.id, label: p.title })), { id: 'check', label: '理解检查' }, ...x.parts.filter((p) => p.fold).map((p) => ({ id: p.id, label: p.fold! }))] : [];
-const next = at?.next ? concept(at.next) : undefined;
 ---
 <Base title={c.zh} section="learning" description={c.short} toc={toc}
   crumbs={[{ label: 'Learning', href: '/learning' }, ...(at ? [{ label: at.path.title, href: `/learning/paths/${at.path.id}` }, { label: at.module.title, href: `/learning/paths/${at.path.id}#${at.module.id}` }] : []), { label: c.zh }]}>
-  <article class="concept">
+  {at && <nav slot="side" class="sidenav tree" aria-label="知识地图">{places.map((p, i) => <div data-path={p.path.id} data-title={p.path.title} data-module={p.module.title} data-module-id={p.module.id} hidden={i > 0}><PathTree path={p.path} current={c.slug} /></div>)}</nav>}
+  <article class="concept" data-concept={c.slug} data-title={c.zh}>
+    {places.map((p, i) => <details class="tree-fold" data-path={p.path.id} hidden={i > 0}><summary>知识地图：{p.path.title} · {p.module.title}</summary><PathTree path={p.path} current={c.slug} /></details>)}
     <h1>{c.zh}</h1>
     <p class="muted small">{c.title} · {IMPORTANCE[c.importance]} · 难度 {c.difficulty}/3 · 建议学到 {c.depth}（{DEPTH[c.depth]}）</p>
     <p class="summary">{c.short}</p>
@@ -50,10 +53,15 @@ const next = at?.next ? concept(at.next) : undefined;
 
     {x.parts.filter((p) => p.fold).map((p) => <details id={p.id}><summary>{p.fold}</summary><div class="prose" set:html={p.html} /></details>)}
 
-    {next
-      ? <a class="card next-step" href={conceptHref(next.slug)}><span class="muted small">下一步</span><strong>{next.zh} →</strong></a>
-      : at && <a class="card next-step" href={`/learning/paths/${at.path.id}`}><span class="muted small">已到当前内容末尾</span><strong>回到 {at.path.title} 路径 →</strong></a>}
-    {at?.prev && <p class="small"><a href={conceptHref(at.prev)}>← 上一个：{concept(at.prev).zh}</a></p>}
+    {places.map((p, i) => (
+      <div data-path={p.path.id} hidden={i > 0} data-step>
+        {p.next
+          ? <a class="card next-step" href={`${conceptHref(p.next)}?path=${p.path.id}`}><span class="muted small">下一步 · {p.path.title}</span><strong>{concept(p.next).zh} →</strong></a>
+          : <a class="card next-step" href={`/learning/paths/${p.path.id}`}><span class="muted small">这条路径到头了</span><strong>回到 {p.path.title} →</strong></a>}
+        {p.prev && <p class="small"><a href={`${conceptHref(p.prev)}?path=${p.path.id}`}>← 上一个：{concept(p.prev).zh}</a></p>}
+      </div>
+    ))}
+    {places.length > 1 && <p class="small muted">也出现在：{places.map((p, i) => <Fragment>{i > 0 && ' · '}<a href={`?path=${p.path.id}`} data-switch={p.path.id}>{p.path.title}</a></Fragment>)}</p>}
 
     <h2>用在哪里</h2>
     {c.products.length > 0 && <p><span class="muted">相关产品：</span>{c.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{productName(s)}</a></Fragment>)}</p>}

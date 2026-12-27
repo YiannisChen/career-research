@@ -56,7 +56,7 @@ flowchart TB
 
 重试要有上限，并加随机退避，否则一群事务会同时重来、再次冲突。
 
-重试的另一个问题：如果提交其实成功了、只是回复丢了，再做一次会重复扣款。这叫幂等问题，是第 6 模块（未写）的内容，[DSQL Lab 第 5 步](../../products/amazon-aurora-dsql/lab.md)可以先看。
+重试的另一个问题：如果提交其实成功了、只是回复丢了，再做一次会重复扣款。这叫[幂等](idempotency.md)问题，[DSQL Lab 第 5 步](../../products/amazon-aurora-dsql/lab.md)可以先看。
 
 ## 取舍
 

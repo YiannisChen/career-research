@@ -1,8 +1,8 @@
-/** Concept pages and learning paths: knowledge/concepts/, paths.yaml, product-problems.yaml. */
+/** Concept pages and learning paths: knowledge/concepts/, paths/, product-problems.yaml. */
 import { db, frontMatter, readRepo } from './data';
 import { createMarkdown, termAttrs } from './markdown';
 import { splitSections } from './validate';
-import type { Concept, LearningPath } from './types';
+import type { Concept, LearningPath, PathModule } from './types';
 
 export const concepts = (): Concept[] => Object.values(db().index.concepts);
 export const paths = (): LearningPath[] => Object.values(db().index.paths);
@@ -14,13 +14,22 @@ export const problemsFor = (product: string) => db().index.product_problems.find
 export const DEPTH = { L1: '知道是什么、用在哪', L2: '能解释原理和取舍', L3: '能在代码里用对并定位问题', L4: '能独立实现、测试和调试' } as const;
 export const IMPORTANCE = { core: '核心', useful: '有用', background: '背景' } as const;
 
-/** Where a concept sits in the first path that teaches it. */
-export function position(slug: string) {
-  for (const path of paths()) {
-    const order = path.modules.flatMap((m) => m.concepts);
-    const i = order.indexOf(slug);
-    if (i >= 0) return { path, module: path.modules.find((m) => m.concepts.includes(slug))!, prev: order[i - 1], next: order[i + 1] };
-  }
+export const taught = (m: PathModule) => [...m.concepts, ...m.deep];
+export const order = (path: LearningPath) => path.modules.flatMap(taught);
+
+/** Domain order, also used to pick a concept's home path: foundations before the systems built on them. */
+const HOME = ['dsa', 'os', 'python', 'networking', 'distributed', 'database', 'llm', 'agentic', 'software-engineering', 'cloud', 'open-source', 'interview'];
+const rank = (id: string) => (HOME.indexOf(id) + 1) || HOME.length + 1;
+export const domains = (): LearningPath[] => paths().sort((a, b) => rank(a.id) - rank(b.id));
+
+/** Every place a concept is taught, home path first: one that needs it before one that only deepens into it. */
+export function positions(slug: string) {
+  const core = (p: LearningPath) => (p.modules.some((m) => m.concepts.includes(slug)) ? 0 : 1);
+  return domains().filter((p) => order(p).includes(slug)).sort((a, b) => core(a) - core(b)).map((path) => {
+    const all = order(path);
+    const i = all.indexOf(slug);
+    return { path, module: path.modules.find((m) => taught(m).includes(slug))!, prev: all[i - 1] as string | undefined, next: all[i + 1] as string | undefined };
+  });
 }
 
 /** Questions are a numbered list; each answer is the indented line starting with 答： */
@@ -55,7 +64,7 @@ export function conceptPage(slug: string) {
   return {
     c, md, intro: md.render(intro.trim()), parts,
     questions: questions.map((x) => ({ q: md.inline(x.q), a: md.inline(x.a), text: x.q })),
-    at: position(slug),
+    places: positions(slug),
     // Benchmark postings with experience requirements are not listed as jobs.
     roles: roles.map((t) => db().index.roles[t]).filter((r) => listed.has(r.job_id)),
   };

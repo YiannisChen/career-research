@@ -1,0 +1,70 @@
+id: llm
+category: projects
+order: 1
+title: LLM Fundamentals
+goal: 知道模型输入输出和推理成本从哪来，能做检索和可靠的评测
+library:
+- projects/llm
+products: []
+modules:
+- stage: 模型基础
+  id: basics
+  title: 模型看到和输出的是什么
+  question: 一段文字怎样变成模型能算的东西，又怎样利用上下文？
+  concepts:
+  - tokens-tokenization
+  - embeddings
+  - attention-transformer
+  deep:
+  - pretraining-posttraining
+  skip_check:
+  - q: 为什么同一段内容换一个模型后 token 数可能不同？
+    a: 各模型的分词词表和合并规则不同，要用实际模型的计数接口重测。
+  - q: 用户搜精确错误码，向量检索返回一堆相近但错误的码，怎么办？
+    a: 精确串用关键词检索，或与向量检索混合；向量对编号的细微差别不敏感。
+  - q: attention 里 query、key、value 各做什么？为什么长度翻倍后完整计算约变 4 倍？
+    a: query 和 key 打分得到权重，按权重混合 value；每个位置都要和之前所有位置打分，对数随长度平方增长。
+- stage: 生成
+  id: generation
+  title: 同一个提示为什么答案不同
+  question: 模型只给出下一个 token 的概率时，输出怎样定下来，又怎样让程序可靠使用？
+  concepts:
+  - sampling-decoding
+  - structured-output
+  deep: []
+  skip_check:
+  - q: temperature 和 top-p 分别改了什么？温度设 0 能保证两次结果一致吗？
+    a: temperature 改变概率差距但不改排序，top-p 截掉尾部后重新归一化；温度 0 也不保证一致。
+  - q: 用了按 JSON Schema 约束的输出，程序还要检查什么？
+    a: 是否拒答或因长度截断、服务端不强制的约束、以及内容本身对不对。
+- stage: 推理成本
+  id: serving
+  title: 钱和延迟花在哪
+  question: 首字延迟、出字速度和账单分别由什么决定？
+  concepts:
+  - context-window-kv-cache
+  - inference-serving
+  deep:
+  - quantization
+  skip_check:
+  - q: 为什么开启 prompt caching 后，在系统提示开头放当前时间会让命中率归零？
+    a: 缓存按完全一致的前缀复用，开头一变，后面全部失效；变化内容应放后面。
+  - q: continuous batching 比凑齐一批再一起结束好在哪？
+    a: 完成的请求立即返回并腾出位置，新请求立即加入，短请求不必等长请求。
+  - q: 上下文很长时，为什么并发数常受显存限制？
+    a: 每个请求的 KV cache 随 token 数线性增长，几万 token 就可能占数十 GiB（取决于模型结构和精度）。
+- stage: 应用与评测
+  id: apps
+  title: 怎么让回答有依据且不退步
+  question: 怎样让回答基于自己的资料，并在每次改动后知道有没有退步？
+  concepts:
+  - rag
+  - llm-evaluation
+  deep: []
+  skip_check:
+  - q: RAG 答错时，怎样分清是检索问题还是生成问题？
+    a: 看进入提示的段落：缺关键段落是检索问题，段落齐全仍答错是生成问题。
+  - q: 改提示后总分从 87.5% 升到 90%（40 题），能直接发布吗？
+    a: 不能只看总分：要看逐条和分类别的变化，并考虑样本小、差异可能只是噪声。
+  - q: 用 LLM 当评分器要注意什么偏差？
+    a: 位置、冗长、偏爱自己生成内容；写具体标准、交换顺序，并用人工标注校准。

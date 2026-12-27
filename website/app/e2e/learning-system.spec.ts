@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
 
-const path = parse(fs.readFileSync('../../knowledge/paths.yaml', 'utf8'))[0];
-const slugs: string[] = path.modules.flatMap((m: { concepts: string[] }) => m.concepts);
+const dir = '../../knowledge/paths';
+const paths = fs.readdirSync(dir).map((f) => parse(fs.readFileSync(`${dir}/${f}`, 'utf8')));
+const slugs = fs.readdirSync('../../knowledge/concepts').filter((f) => f !== 'README.md').map((f) => f.slice(0, -3));
 
 for (const width of [390, 1280]) {
   test(`product → concept → path → product, ${width}px`, async ({ page, context }) => {
@@ -14,22 +15,47 @@ for (const width of [390, 1280]) {
     await page.keyboard.press('Escape');
     await expect(page.locator('.term-pop')).toHaveCount(0);
     await page.locator('#needs a[data-term]').first().click();
-    await page.locator('.term-pop a').click();
-    await expect(page).toHaveURL(/learning\/concepts\//);
-    await page.locator('.crumbs a').nth(1).click();
-    await expect(page).toHaveURL(/learning\/paths\/database$/);
-    const [product] = await Promise.all([context.waitForEvent('page'), page.locator('main a[href="/products/amazon-aurora-dsql"]').click()]);
+    // From a reading page, the concept opens beside it.
+    const [concept] = await Promise.all([context.waitForEvent('page'), page.locator('.term-pop a').click()]);
+    await concept.setViewportSize({ width, height: 844 });
+    await expect(concept).toHaveURL(/learning\/concepts\//);
+    // Breadcrumbs stay in the tab.
+    await concept.locator('.crumbs a').nth(1).click();
+    await expect(concept).toHaveURL(/learning\/paths\/database$/);
+    const [product] = await Promise.all([context.waitForEvent('page'), concept.locator('main a[href="/products/amazon-aurora-dsql"]').first().click()]);
     await expect(product.locator('#needs')).toBeVisible();
   });
 
-  test(`pages read without sideways scrolling, ${width}px`, async ({ page }) => {
+  test(`paths and concepts read without sideways scrolling, ${width}px`, async ({ page }) => {
+    test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 844 });
-    for (const url of [`/learning/paths/${path.id}`, ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning']) {
+    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng']) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(width);
     }
   });
 }
+
+test('the chapter tree follows the path the reader came from, and moves in the same tab', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto('/learning/paths/dsa');
+  const [concept] = await Promise.all([context.waitForEvent('page'), page.locator('#map a', { hasText: 'B+ 树' }).click()]);
+  await concept.setViewportSize({ width: 1280, height: 844 });
+  await expect(concept).toHaveURL(/b-plus-tree\?path=dsa$/);
+  await expect(concept.locator('.tree [data-path=dsa] a[aria-current=page]')).toContainText('B+ 树');
+  await expect(concept.locator('.crumbs a').nth(1)).toHaveText('Data Structures & Algorithms');
+  await concept.locator('.tree [data-path=dsa] a', { hasText: '红黑树' }).click();
+  await expect(concept).toHaveURL(/red-black-tree\?path=dsa$/);
+  await concept.setViewportSize({ width: 390, height: 844 });
+  await expect(concept.locator('.tree')).toBeHidden();
+  await expect(concept.locator('.tree-fold:not([hidden]) summary').first()).toContainText('知识地图');
+});
+
+test('search on the hub finds concepts', async ({ page }) => {
+  await page.goto('/learning');
+  await page.getByRole('searchbox', { name: '搜索全部资料' }).fill('红黑树');
+  await expect(page.locator('[data-results] a[href="/learning/concepts/red-black-tree"]')).toBeVisible();
+});
 
 test('answers start folded, and a self mark reaches the prompt and the path', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

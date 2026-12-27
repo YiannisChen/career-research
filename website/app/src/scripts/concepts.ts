@@ -61,6 +61,8 @@ document.addEventListener('click', (e) => {
   const short = Object.assign(document.createElement('span'), { textContent: a.dataset.short });
   const actions = Object.assign(document.createElement('div'), { className: 'term-actions' });
   const more = Object.assign(document.createElement('a'), { href: a.getAttribute('href')!, textContent: '完整页面 →' });
+  // While reading, the full page opens beside what is being read.
+  if (/^\/(learning\/(concepts|paths)|products)\//.test(location.pathname)) { more.target = '_blank'; more.rel = 'noopener'; }
   const shut = Object.assign(document.createElement('button'), { type: 'button', textContent: '关闭' });
   shut.dataset.close = '';
   actions.append(more, shut);
@@ -74,4 +76,48 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop) { close(); from?.focus(); } });
 addEventListener('scroll', () => { if (pop && innerWidth >= 700) close(); }, { passive: true });
+// On a concept page, show the path the reader came from (?path=) in the tree and the next/previous links.
+const page = document.querySelector<HTMLElement>('[data-concept]');
+function showPath(id: string | null) {
+  const blocks = [...document.querySelectorAll<HTMLElement>('[data-path]')];
+  if (!id || !blocks.some((b) => b.dataset.path === id)) return;
+  for (const b of blocks) b.hidden = b.dataset.path !== id;
+  const at = document.querySelector<HTMLElement>(`.tree [data-path="${CSS.escape(id)}"]`)!.dataset;
+  const [, path, module] = document.querySelectorAll<HTMLAnchorElement>('.crumbs a');
+  path.textContent = at.title!;
+  path.href = `/learning/paths/${id}`;
+  module.textContent = at.module!;
+  module.href = `/learning/paths/${id}#${at.moduleId}`;
+}
+if (page) {
+  showPath(new URLSearchParams(location.search).get('path'));
+  document.querySelector('.tree:not([hidden]) [data-path]:not([hidden]) a[aria-current]')?.scrollIntoView({ block: 'nearest' });
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-switch]');
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(history.state, '', a.getAttribute('href'));
+    showPath(a.dataset.switch!);
+  });
+}
+
+type Seen = { slug: string; zh: string };
+const seen = (): Seen[] => {
+  try { return JSON.parse(localStorage.getItem('learning:concepts') ?? '[]'); } catch { return []; }
+};
+if (page) {
+  const slug = page.dataset.concept!;
+  localStorage.setItem('learning:concepts', JSON.stringify([{ slug, zh: page.dataset.title! }, ...seen().filter((x) => x.slug !== slug)].slice(0, 6)));
+}
+const recentBox = document.querySelector<HTMLElement>('[data-recent-concepts]');
+function recentConcepts() {
+  if (!recentBox) return;
+  const items = seen();
+  recentBox.hidden = items.length === 0;
+  recentBox.querySelector('span:last-child')!.replaceChildren(...items.flatMap((x, i) => {
+    const a = Object.assign(document.createElement('a'), { href: `/learning/concepts/${encodeURIComponent(x.slug)}`, textContent: x.zh });
+    return i ? [' · ', a] : [a];
+  }));
+}
+addEventListener('pageshow', recentConcepts);
 export {};

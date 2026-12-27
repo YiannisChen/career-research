@@ -17,12 +17,16 @@ categories:
   - id: cs
     name: CS Fundamentals
     note: 按知识领域组织，深度自己选。
-    groups: [{key: os, name: 操作系统与分布式系统}, {key: db, name: 数据库系统}, {key: llm, name: LLM 基础}, {key: eng, name: 工程阅读}]
+    groups: [{key: db, name: 数据库系统}, {key: os, name: 操作系统}, {key: net, name: 计算机网络}, {key: dist, name: 分布式系统}]
+  - id: eng
+    name: Software & Cloud
+    note: 软件工程、系统设计和云基础设施。
+    groups: [{key: se, name: 软件工程与系统设计}, {key: cloud, name: 云基础设施}]
   - id: projects
-    name: Projects & AI Systems
+    name: AI Systems & Projects
     note: 读优秀 Agent 项目的源码和取舍，独立复现核心模块，再试着提 Issue 和 PR。不必全部学，标记正在看的即可。
     slots: [Agentic Systems 课程材料, Distributed Systems 课程材料]
-    groups: [{key: runtime, name: Agent Runtime & Harness}, {key: orchestration, name: Orchestration & Frameworks}, {key: eval, name: Evaluation & Observability}, {key: backend, name: 可靠后端与权限}, {key: mine, name: 我的项目}]
+    groups: [{key: llm, name: LLM 基础}, {key: runtime, name: Agent Runtime & Harness}, {key: orchestration, name: Orchestration & Frameworks}, {key: eval, name: Evaluation & Observability}, {key: backend, name: 可靠后端与权限}, {key: mine, name: 我的项目}]
   - id: interview
     name: Interview & Communication
     aux: true
@@ -52,18 +56,18 @@ entries:
   - {id: gh-actions, at: python/quality, level: deep, type: docs, ref: RES-GEN-19}
   - {id: taro-quality, at: python/quality, level: deep, type: course, name: Taro：Code Quality, url: "https://www.jointaro.com/course/level-up-your-code-quality-as-a-software-engineer/", use: 写出更好维护的代码}
   - {id: missing-semester, at: python/tools, level: core, type: course, name: MIT Missing Semester, url: "https://missing.csail.mit.edu/2026/", use: Shell、Git、调试和命令行工具}
-  - {id: docker, at: python/tools, level: reference, type: docs, name: Docker Docs, url: "https://docs.docker.com/", use: 容器和本地环境}
+  - {id: docker, at: python/tools, also: [eng/cloud], level: reference, type: docs, name: Docker Docs, url: "https://docs.docker.com/", use: 容器和本地环境}
   - {id: fastapi, at: python/web, level: core, type: docs, name: FastAPI, url: "https://fastapi.tiangolo.com/", use: 用类型标注写 API}
   - {id: postgres, at: python/web, also: [cs/db], level: reference, type: docs, name: PostgreSQL Docs, url: "https://www.postgresql.org/docs/", use: SQL、索引、事务}
-  - {id: mdn, at: python/web, level: reference, type: docs, name: MDN, url: "https://developer.mozilla.org/", use: Web 标准和 HTTP}
+  - {id: mdn, at: python/web, also: [cs/net], level: reference, type: docs, name: MDN, url: "https://developer.mozilla.org/", use: Web 标准和 HTTP}
   - {id: stackoverflow, at: python/web, level: reference, type: community, name: Stack Overflow, url: "https://stackoverflow.com/", use: 查具体报错}
 
   # CS Fundamentals
   - {id: ostep, at: cs/os, level: core, type: book, ref: RES-GEN-10, name: OSTEP}
-  - {id: mit-ds, at: cs/os, level: core, type: course, ref: RES-GEN-11, name: MIT Distributed Systems, use: 容错、复制、一致性，含 lab}
-  - {id: sd-primer, at: cs/os, also: [interview/tech], level: reference, type: repo, name: System Design Primer, url: "https://github.com/donnemartin/system-design-primer", use: 系统设计常见组件和取舍}
-  - {id: fencing, at: cs/os, level: deep, type: blog, ref: RES-GEN-08}
-  - {id: dynamo, at: cs/os, level: deep, type: paper, ref: RES-CO-002-06}
+  - {id: mit-ds, at: cs/dist, level: core, type: course, ref: RES-GEN-11, name: MIT Distributed Systems, use: 容错、复制、一致性，含 lab}
+  - {id: sd-primer, at: eng/se, also: [interview/tech], level: reference, type: repo, name: System Design Primer, url: "https://github.com/donnemartin/system-design-primer", use: 系统设计常见组件和取舍}
+  - {id: fencing, at: cs/dist, level: deep, type: blog, ref: RES-GEN-08}
+  - {id: dynamo, at: cs/dist, level: deep, type: paper, ref: RES-CO-002-06}
   - {id: firecracker, at: cs/os, level: deep, type: paper, ref: RES-CO-002-08}
   - {id: cmu-db, at: cs/db, level: core, type: course, ref: RES-GEN-12, name: CMU Database Systems}
   - {id: pg-isolation, at: cs/db, level: core, type: docs, ref: RES-GEN-05}
@@ -72,14 +76,14 @@ entries:
   - {id: dsql-research, at: cs/db, level: core, type: research, name: "Aurora DSQL：产品研究与 Lab", url: /products/amazon-aurora-dsql, use: 分布式事务、乐观并发和存储拆分}
   - {id: lakebase-research, at: cs/db, level: core, type: research, name: "Lakebase：产品研究与 Lab", url: /products/databricks-lakebase, use: 计算存储分离的 Postgres}
   - {id: reinvent-ddb, at: cs/db, level: deep, type: video, ref: RES-CO-002-09}
-  - {id: llm-scratch, at: cs/llm, level: core, type: book, name: "Build a Large Language Model (From Scratch)", url: "https://github.com/rasbt/LLMs-from-scratch", use: 从零实现一个 LLM}
-  - {id: zero-to-hero, at: cs/llm, level: core, type: course, name: "Karpathy：Zero to Hero", url: "https://github.com/karpathy/nn-zero-to-hero", use: 从反向传播写到 GPT}
-  - {id: pytorch, at: cs/llm, level: reference, type: docs, name: PyTorch Tutorials, url: "https://pytorch.org/tutorials/", use: 训练和推理的基本操作}
-  - {id: vllm, at: cs/llm, level: deep, type: repo, name: vLLM, url: "https://github.com/vllm-project/vllm", use: 高吞吐推理服务的实现}
-  - {id: builders, at: cs/eng, also: [industry/se], level: core, type: blog, ref: RES-CO-002-03, name: "Amazon Builders' Library", url: "https://aws.amazon.com/builders-library/"}
-  - {id: freecodecamp, at: cs/eng, level: reference, type: video, name: freeCodeCamp, url: "https://www.youtube.com/@freecodecamp", use: 长视频课程}
-  - {id: s3-story, at: cs/eng, level: deep, type: blog, ref: RES-CO-002-04}
-  - {id: reinvent-s3, at: cs/eng, level: deep, type: video, ref: RES-CO-002-10}
+  - {id: llm-scratch, at: projects/llm, level: core, type: book, name: "Build a Large Language Model (From Scratch)", url: "https://github.com/rasbt/LLMs-from-scratch", use: 从零实现一个 LLM}
+  - {id: zero-to-hero, at: projects/llm, level: core, type: course, name: "Karpathy：Zero to Hero", url: "https://github.com/karpathy/nn-zero-to-hero", use: 从反向传播写到 GPT}
+  - {id: pytorch, at: projects/llm, level: reference, type: docs, name: PyTorch Tutorials, url: "https://pytorch.org/tutorials/", use: 训练和推理的基本操作}
+  - {id: vllm, at: projects/llm, level: deep, type: repo, name: vLLM, url: "https://github.com/vllm-project/vllm", use: 高吞吐推理服务的实现}
+  - {id: builders, at: eng/se, also: [industry/se], level: core, type: blog, ref: RES-CO-002-03, name: "Amazon Builders' Library", url: "https://aws.amazon.com/builders-library/"}
+  - {id: freecodecamp, at: eng/cloud, level: reference, type: video, name: freeCodeCamp, url: "https://www.youtube.com/@freecodecamp", use: 长视频课程}
+  - {id: s3-story, at: eng/cloud, level: deep, type: blog, ref: RES-CO-002-04}
+  - {id: reinvent-s3, at: eng/cloud, level: deep, type: video, ref: RES-CO-002-10}
 
   # Projects & AI Systems
   - {id: mini-swe-agent, at: projects/runtime, level: core, type: repo, name: mini-SWE-agent, url: "https://github.com/SWE-agent/mini-swe-agent", use: 代码量小，适合看清 agent loop}

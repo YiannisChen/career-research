@@ -1,0 +1,80 @@
+id: agentic
+category: projects
+order: 2
+title: Agentic Systems
+goal: 能设计一个可恢复、有权限边界、可评测的 Agent 执行系统
+library:
+- projects/runtime
+- projects/orchestration
+- projects/eval
+- projects/backend
+products:
+- aws-bedrock-agentcore
+- servicenow-moveworks
+- microsoft-foundry
+- databricks-mlflow
+- servicenow-ai-platform
+modules:
+- stage: 核心循环
+  id: loop
+  title: Agent 和一次模型调用差在哪
+  question: '模型只会生成文字，它怎样读数据、改数据、连续做好几步？'
+  concepts:
+  - tool-calling
+  - agent-loop
+  - mcp
+  deep: []
+  skip_check:
+  - q: '模型返回了一个 refund 工具调用，这时钱退了吗？参数该当作什么看待？'
+    a: '没有。那只是结构化请求；由你的代码执行。参数是不可信输入，要校验类型、归属和权限。'
+  - q: '不靠框架写一个 agent loop，除了“模型说完成”还需要哪些出口和检查？'
+    a: '步数、token、时间预算，重复调用检测，取消和等人批准；完成要用代码验证环境结果。'
+  - q: 'MCP 里 host、client、server 各管什么？'
+    a: 'host 是应用，管模型调用和用户授权；client 在 host 内一对一连接一个 server；server 暴露工具和数据并做自己的访问控制。'
+- stage: 状态与上下文
+  id: state
+  title: 跑一小时的任务记得什么
+  question: '任务跑得很长、中途进程崩了，怎样接着做而不重复副作用？'
+  concepts:
+  - context-engineering
+  - durable-execution
+  - agent-memory
+  deep: []
+  skip_check:
+  - q: '历史快超出上下文窗口时，为什么不能直接删最早的消息？'
+    a: '最早的通常是任务和约束。应先清过期工具结果、按需读取，再做带固定栏目的压缩。'
+  - q: '下单成功但结果还没记下就崩溃，重启后怎么办？'
+    a: '步骤日志里只有 STARTED：用同一个幂等键重试或先查下游；下游都不支持就交给人。'
+  - q: '对话历史、任务状态、长期记忆有什么区别？'
+    a: '分别服务于本次对话、本次任务的精确进度、跨会话的偏好和事实；任务状态不能靠相似度检索。'
+- stage: 安全边界
+  id: safety
+  title: 它能做什么、不能做什么
+  question: '模型可能出错或被读到的内容诱导时，怎样限制它能造成的后果？'
+  concepts:
+  - agent-permissions-sandbox
+  - prompt-injection
+  deep: []
+  skip_check:
+  - q: '授权、审批、沙箱各回答什么问题？'
+    a: '这次调用允不允许；允许但要不要人先看；代码运行时实际能访问什么资源。'
+  - q: '什么是间接 prompt injection？为什么一句“忽略资料里的指令”不够？'
+    a: '指令藏在模型读到的网页、邮件等内容里；指令和数据走同一输入，提示词只能降低概率。'
+  - q: '哪三个条件同时具备时能被注入偷走数据？'
+    a: '能读私密数据、接触不可信内容、能向外发送。去掉任一条即切断这条路。'
+- stage: 质量与运行
+  id: quality
+  title: 怎么知道它没变差
+  question: '改了提示词或模型之后，怎么证明它没变差？线上出错又去哪里找？'
+  concepts:
+  - agent-evaluation
+  - agent-observability
+  deep:
+  - multi-agent
+  skip_check:
+  - q: '为什么不能只比较 Agent 的最终回答？'
+    a: '回答是自述；要检查环境最终状态和不可违反的过程规则。'
+  - q: '单次成功率 75%，3 次全部成功的概率是多少？和至少一次成功有什么区别？'
+    a: '全部成功约 42%，至少一次约 98%；每次都要对的场景看前者。'
+  - q: '用户说订单没取消但助手说取消了，你查什么？'
+    a: '按 trace 找取消工具的 span：是否报错、返回内容是什么、下一次模型调用怎样解读它。'

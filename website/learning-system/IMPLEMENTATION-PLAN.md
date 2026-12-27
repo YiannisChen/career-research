@@ -80,3 +80,7 @@ Playwright 增加：路径页到概念页的跳转；术语弹层在 1280 和 39
 只实现 M1。按 Step 1–4 做，跑通 verify.sh --e2e，开 PR 后停下，不 merge、不部署。
 与计划不一致的地方在 PR 说明里写出来。
 ```
+
+## 2026-12-27：扩到全部领域
+
+范围从数据库试点扩到 12 个领域。`paths.yaml` 拆成 `knowledge/paths/<id>.yaml`（按分类和顺序排列，模块带 `stage` 和选读 `deep`）；新增 `guide` 类型和 Software & Cloud 分类。现行约定见 [概念页写作标准](../../knowledge/concepts/README.md) 和 `AGENTS.md`，本页前面的结构描述是试点时的。

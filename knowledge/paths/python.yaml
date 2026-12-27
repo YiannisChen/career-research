@@ -1,0 +1,74 @@
+id: python
+category: python
+order: 1
+title: Python & Coding
+goal: 能不靠 AI 写出正确、可测试、可调试的 Python，并能审查 AI 写的代码
+library:
+- python/lang
+- python/quality
+products: []
+modules:
+- stage: 语言模型
+  id: model
+  title: 一个变量到底是什么
+  question: "赋值、传参、复制之后，哪些名字指着同一个对象，每种容器的操作要花多少代价？"
+  concepts:
+  - python-data-model
+  - python-collections
+  deep: []
+  skip_check:
+  - q: "`a = [1]; b = a; b += [2]`，`a` 是什么？换成元组呢？"
+    a: "列表：a 是 [1, 2]，原地扩展。元组：a 不变，b 绑到新元组。"
+  - q: "`def f(x, acc=[])` 往 acc 里追加 x，连续调用 f(1)、f(2)，第二次返回什么？"
+    a: "[1, 2]。默认值在定义时只创建一次，各次调用共用。"
+  - q: "list 当队列用 `pop(0)`、用 `in` 做大量查找，分别该换什么？"
+    a: "前者是 O(n)，换 deque 的 popleft()；后者换 set 或 dict，平均 O(1)。"
+- stage: 抽象
+  id: abstraction
+  title: 怎样组织可复用的代码
+  question: "重复的逻辑、需要保护的状态和会失败的资源，分别用什么装起来？"
+  concepts:
+  - python-functions-closures
+  - python-classes
+  - python-errors-context
+  deep:
+  - python-iterators-generators
+  - python-typing
+  skip_check:
+  - q: "`[lambda: i for i in range(3)]` 里三个函数返回什么，为什么？"
+    a: "都返回 2。闭包引用的是变量 i 本身，调用时循环已结束。"
+  - q: "什么时候用 dataclass，什么时候写普通类？"
+    a: "只装数据的记录用 dataclass；有状态且要靠方法维护不变量时写普通类。"
+  - q: "`with` 块里抛异常，清理还会执行吗？异常去哪了？"
+    a: "会执行 __exit__；除非它返回真值，异常继续向外传。"
+- stage: 质量
+  id: quality
+  title: 怎样知道代码是对的
+  question: "怎样让“代码是对的”可以自动检查，出错时怎样一步步找到根因？"
+  concepts:
+  - python-testing
+  - python-debugging
+  deep: []
+  skip_check:
+  - q: "要测“60 秒后限流恢复”，怎样不等 60 秒？"
+    a: "把时钟作为依赖传入，测试里直接改假时钟的值。"
+  - q: "怎么知道一个测试是有用的？"
+    a: "故意把实现改错（如边界的 < 改成 <=），测试应当失败。"
+  - q: "“上周还对、现在错了”，手上有几百个提交，怎么定位？"
+    a: "固定一个可自动判定的复现，用 git bisect（可配 git bisect run）二分。"
+- stage: 并发
+  id: concurrency
+  title: 怎样同时做很多事
+  question: "很多任务要同时推进时，该用线程、进程还是协程？"
+  concepts:
+  - processes-and-threads
+  - python-concurrency-gil
+  - python-asyncio
+  deep: []
+  skip_check:
+  - q: "默认构建的 CPython 上，8 线程跑纯 Python 计算能快近 8 倍吗？"
+    a: "不能，GIL 让同一时刻只有一个线程执行字节码。CPU 密集用多进程。"
+  - q: "有 GIL 时多个线程 `count += 1` 是否安全？"
+    a: "不安全，它是读、加、写多步，可能在中间切换，要加锁。"
+  - q: "在 async 函数里直接调用 `time.sleep(1)` 会怎样？"
+    a: "整个事件循环停 1 秒，所有任务都不能推进；用 await asyncio.sleep，阻塞函数放 asyncio.to_thread。"

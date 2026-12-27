@@ -1,0 +1,40 @@
+id: open-source
+category: projects
+order: 3
+title: Projects & Open Source
+goal: 能读懂优秀项目、复现一个模块、提交可被合并的改动
+library:
+- projects/mine
+products: []
+modules:
+- stage: 读与复现
+  id: read
+  title: 从哪里下手
+  question: "陌生仓库那么大，怎样只读该读的部分，并证明自己真的读懂了？"
+  concepts:
+  - reading-codebases
+  - reproducing-a-module
+  deep: []
+  skip_check:
+  - q: "接手一个陌生仓库要改某个行为，你从哪里开始？"
+    a: "从可观察的行为进入（报错字符串、命令、测试），追一条调用链，读相关测试，再用先预测后改动的方式验证。"
+  - q: "怎样发现自己复现的模块有错，而不只靠手写几个用例？"
+    a: "和可信的参照实现做随机对照测试，或在故障注入下检查不变量；固定随机种子保证可重现。"
+  - q: "为什么复现时先写规格再看实现？"
+    a: "规格迫使你说清外部行为和边界决定；照着源码写会跳过这些决定。"
+- stage: 贡献与记录
+  id: contribute
+  title: 怎样让别人接受你的改动
+  question: "维护者凭什么花时间审你的改动，你又凭什么说它更好？"
+  concepts:
+  - open-source-contribution
+  - design-docs
+  - benchmarking
+  deep: []
+  skip_check:
+  - q: "动手修一个开源 bug 前要确认什么？"
+    a: "读 CONTRIBUTING：是否接受外部修复、是否要先认领、测试和签署要求；本地复现并和维护者对齐。"
+  - q: "设计文档里的非目标和备选方案各起什么作用？"
+    a: "非目标挡住范围膨胀；备选方案写清取舍和何时改选，让评审能指出问题。"
+  - q: "压测里服务卡住 0.5 秒，为什么闭环压测可能看不出来？"
+    a: "客户端等响应时停止发请求，漏掉了本该发出的请求（coordinated omission）；应按固定速率并从计划时间计时。"

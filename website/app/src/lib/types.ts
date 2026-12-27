@@ -32,8 +32,8 @@ export interface Concept {
   capabilities: string[]; refs: string[]; sources: string[]; checked: string; page: string;
   unlocks: string[]; modules: string[]; products: string[];
 }
-export interface PathModule { id: string; title: string; question: string; concepts: string[]; skip_check: { q: string; a: string }[] }
-export interface LearningPath { id: string; title: string; goal: string; products: string[]; modules: PathModule[]; later?: string[] }
+export interface PathModule { id: string; title: string; question: string; concepts: string[]; deep: string[]; stage: string; skip_check: { q: string; a: string }[] }
+export interface LearningPath { id: string; title: string; goal: string; category: string; order: number; library: string[]; products: string[]; modules: PathModule[]; later?: string[] }
 export interface ProductProblems {
   product: string; plain: string; path: string;
   problems: { q: string; concepts: string[]; basis: 'public' | 'inference'; later?: string }[];
