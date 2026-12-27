@@ -51,6 +51,54 @@
     "microsoft-foundry"
    ]
   },
+  "agent-harness": {
+   "slug": "agent-harness",
+   "title": "Agent Harness",
+   "zh": "Agent Harness",
+   "kind": "lesson",
+   "short": "包在模型外面的那层程序：管工具、权限、上下文、进度保存和完成验证",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能指出一个失败的长任务缺了 harness 的哪一部分，并给最小循环补上权限、进度记录和验证",
+   "prerequisites": [
+    "agent-loop"
+   ],
+   "related": [
+    "tool-calling",
+    "context-engineering",
+    "durable-execution",
+    "multi-agent"
+   ],
+   "capabilities": [
+    "CAP-05",
+    "CAP-07",
+    "CAP-08"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "https://github.com/SWE-agent/mini-swe-agent"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/agent-harness.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "agentic/loop"
+   ],
+   "products": []
+  },
   "agent-loop": {
    "slug": "agent-loop",
    "title": "Agent Loop",
@@ -95,8 +143,12 @@
    ],
    "unlocks": [
     "agent-evaluation",
+    "agent-harness",
     "agent-observability",
     "agent-permissions-sandbox",
+    "agent-planning",
+    "agent-testing-replay",
+    "agent-workflow-graph",
     "context-engineering",
     "durable-execution",
     "prompt-injection"
@@ -238,6 +290,8 @@
    "refs": [],
    "sources": [
     "https://code.claude.com/docs/en/sandboxing",
+    "https://www.anthropic.com/engineering/claude-code-sandboxing",
+    "https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md",
     "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
     "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
     "https://github.com/google/gvisor",
@@ -268,6 +322,153 @@
     "servicenow-ai-platform",
     "servicenow-moveworks"
    ]
+  },
+  "agent-planning": {
+   "slug": "agent-planning",
+   "title": "Planning, Replanning and Reflection",
+   "zh": "任务规划、动态重规划与反思纠错",
+   "kind": "lesson",
+   "short": "先把长任务拆成带验收条件的步骤，按执行结果修改剩余计划，并限制自我纠错的次数",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能给一个长任务设计可检查的计划结构，写出重规划触发条件和上限，并说清什么时候反思没有用",
+   "prerequisites": [
+    "agent-loop"
+   ],
+   "related": [
+    "agent-harness",
+    "agent-workflow-graph",
+    "durable-execution",
+    "agent-evaluation"
+   ],
+   "capabilities": [
+    "CAP-05",
+    "CAP-07"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.anthropic.com/engineering/building-effective-agents",
+    "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "https://arxiv.org/abs/2303.11366",
+    "https://arxiv.org/abs/2310.01798"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/agent-planning.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "agentic/loop"
+   ],
+   "products": []
+  },
+  "agent-testing-replay": {
+   "slug": "agent-testing-replay",
+   "title": "Agent Test Harness, Replay and Fault Injection",
+   "zh": "Agent 测试治具、确定性回放与故障注入",
+   "kind": "lesson",
+   "short": "用假模型和假工具搭可控的测试环境，录下调用后原样重放，再故意制造超时和崩溃检查程序行为",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白写出带脚本化模型、录制回放和故障注入的测试治具，并用断言证明没有重复副作用",
+   "prerequisites": [
+    "agent-loop",
+    "python-testing"
+   ],
+   "related": [
+    "agent-evaluation",
+    "agent-observability",
+    "durable-execution",
+    "idempotency"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-04",
+    "CAP-07"
+   ],
+   "refs": [],
+   "sources": [
+    "https://vcrpy.readthedocs.io/en/latest/usage.html",
+    "https://docs.temporal.io/workflow-definition"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/agent-testing-replay.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "agentic/quality"
+   ],
+   "products": []
+  },
+  "agent-workflow-graph": {
+   "slug": "agent-workflow-graph",
+   "title": "Graph Workflows for Agents",
+   "zh": "状态图工作流编排",
+   "kind": "lesson",
+   "short": "用节点、边和一份共享状态描述多步流程，支持分支、扇出扇入、暂停恢复和版本升级",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能把一个有分支和并行的流程画成状态图，定义并发写入的合并规则，并处理在途任务的版本升级",
+   "prerequisites": [
+    "agent-loop",
+    "durable-execution"
+   ],
+   "related": [
+    "agent-planning",
+    "multi-agent",
+    "topological-sort",
+    "message-queues"
+   ],
+   "capabilities": [
+    "CAP-05",
+    "CAP-06"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "https://docs.temporal.io/patching"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/agent-workflow-graph.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "agentic/state"
+   ],
+   "products": []
   },
   "api-design": {
    "slug": "api-design",
@@ -360,14 +561,17 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [
     "hash-table",
     "heap",
     "lru-cache",
+    "prefix-sum",
     "stack-and-queue",
-    "two-pointers-sliding-window"
+    "two-pointers-sliding-window",
+    "union-find"
    ],
    "modules": [
     "dsa/linear"
@@ -413,6 +617,8 @@
    ],
    "unlocks": [
     "context-window-kv-cache",
+    "implement-attention",
+    "llm-build-roadmap",
     "pretraining-posttraining"
    ],
    "modules": [
@@ -1013,13 +1219,152 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [
     "binary-search-tree"
    ],
    "modules": [
     "dsa/search"
+   ],
+   "products": []
+  },
+  "binary-tree-traversal": {
+   "slug": "binary-tree-traversal",
+   "title": "Binary Tree Traversal",
+   "zh": "二叉树遍历",
+   "kind": "lesson",
+   "short": "按前序、中序、后序或逐层访问每个节点，多数树题就是决定信息往下传还是往上返",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白写出递归、显式栈和按层三种遍历，并据此解深度、路径、祖先类问题",
+   "prerequisites": [
+    "recursion-backtracking",
+    "stack-and-queue"
+   ],
+   "related": [
+    "binary-search-tree",
+    "graph-traversal",
+    "trie"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/ast.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/binary-tree-traversal.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [
+    "trie"
+   ],
+   "modules": [
+    "dsa/trees"
+   ],
+   "products": []
+  },
+  "bit-manipulation": {
+   "slug": "bit-manipulation",
+   "title": "Bit Manipulation",
+   "zh": "位运算",
+   "kind": "lesson",
+   "short": "直接操作整数的二进制位，用一个整数表示一组开关或一个子集",
+   "importance": "background",
+   "difficulty": 1,
+   "depth": "L2",
+   "depth_why": "能读懂掩码代码，会置位、清位、测试位，知道异或抵消的用法",
+   "prerequisites": [
+    "complexity-analysis"
+   ],
+   "related": [
+    "hash-table",
+    "authn-authz"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://redis.io/docs/latest/develop/data-types/strings/bitmaps/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/bit-manipulation.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/search"
+   ],
+   "products": []
+  },
+  "bpe-tokenizer": {
+   "slug": "bpe-tokenizer",
+   "title": "Implementing BPE",
+   "zh": "手写 BPE 分词器",
+   "kind": "lesson",
+   "short": "从字节开始反复合并最常见的相邻对，得到能编码任何字符串的词表",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白写出 train、encode、decode，任意字符串往返一致，并用测试覆盖边界情况",
+   "prerequisites": [
+    "tokens-tokenization"
+   ],
+   "related": [
+    "implement-gpt",
+    "embeddings",
+    "llm-build-roadmap"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-04"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/1508.07909",
+    "https://github.com/karpathy/minbpe"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/bpe-tokenizer.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "llm/build"
    ],
    "products": []
   },
@@ -1114,6 +1459,7 @@
     "练习"
    ],
    "unlocks": [
+    "redis",
     "system-design-method"
    ],
    "modules": [
@@ -1219,6 +1565,150 @@
    ],
    "products": []
   },
+  "circuit-breaker": {
+   "slug": "circuit-breaker",
+   "title": "Circuit Breaker, Bulkhead and Cascading Failure",
+   "zh": "熔断、舱壁隔离与级联故障",
+   "kind": "lesson",
+   "short": "下游持续失败时先停止调用，并给不同依赖分开配额，避免一个慢服务拖垮整条链路",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能画出熔断器状态机并实现它，给依赖分配独立的并发额度，从现象认出级联故障",
+   "prerequisites": [
+    "retries-backoff"
+   ],
+   "related": [
+    "rate-limiting",
+    "partial-failure",
+    "timeouts-connection-pool"
+   ],
+   "capabilities": [
+    "CAP-05",
+    "CAP-09"
+   ],
+   "refs": [],
+   "sources": [
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+    "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/circuit-breaker.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/failure"
+   ],
+   "products": []
+  },
+  "class-design-queue": {
+   "slug": "class-design-queue",
+   "title": "TaskQueue",
+   "zh": "Class Design：TaskQueue",
+   "kind": "lesson",
+   "short": "一步步做出带去重、确认和重试的任务队列，学会同时维护多份状态",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空文件实现带状态流转和重试上限的队列，并用测试守住不变量",
+   "prerequisites": [
+    "class-design-warmup"
+   ],
+   "related": [
+    "rate-limiter",
+    "message-queues",
+    "python-testing"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/collections.html",
+    "https://docs.python.org/3/library/queue.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/class-design-queue.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "rate-limiter"
+   ],
+   "modules": [
+    "python/class-design"
+   ],
+   "products": []
+  },
+  "class-design-warmup": {
+   "slug": "class-design-warmup",
+   "title": "Counter and RecentCounter",
+   "zh": "Class Design 热身：Counter 与 RecentCounter",
+   "kind": "lesson",
+   "short": "两道最小的设计题：一个只存一个数，一个要存时间戳并丢掉过期的",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L4",
+   "depth_why": "能从空文件写出两个类和测试，测试失败时自己定位原因",
+   "prerequisites": [
+    "python-oop-basics"
+   ],
+   "related": [
+    "class-design-queue",
+    "python-testing",
+    "stack-and-queue"
+   ],
+   "capabilities": [
+    "CAP-01",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/unittest.html",
+    "https://docs.python.org/3/library/collections.html",
+    "https://leetcode.com/problems/number-of-recent-calls/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/class-design-warmup.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "class-design-queue"
+   ],
+   "modules": [
+    "python/class-design"
+   ],
+   "products": []
+  },
   "clocks-ordering": {
    "slug": "clocks-ordering",
    "title": "Clocks and Ordering",
@@ -1261,6 +1751,7 @@
    ],
    "unlocks": [
     "consensus-raft",
+    "crdt-multi-leader",
     "leader-lease-fencing"
    ],
    "modules": [
@@ -1717,7 +2208,10 @@
     "array-and-linked-list",
     "benchmarking",
     "binary-search",
-    "coding-interview"
+    "bit-manipulation",
+    "coding-interview",
+    "greedy",
+    "intervals"
    ],
    "modules": [
     "dsa/linear"
@@ -1860,7 +2354,8 @@
     "https://raft.github.io/raft.pdf",
     "https://etcd.io/docs/v3.5/learning/api_guarantees/",
     "https://github.com/etcd-io/raft",
-    "https://pdos.csail.mit.edu/6.824/"
+    "https://pdos.csail.mit.edu/6.824/",
+    "https://etcd.io/docs/v3.5/learning/design-learner/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/consensus-raft.md",
@@ -1873,7 +2368,8 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：成员变更与快照"
    ],
    "unlocks": [],
    "modules": [
@@ -1928,6 +2424,7 @@
    ],
    "unlocks": [
     "cap-pacelc",
+    "crdt-multi-leader",
     "quorum"
    ],
    "modules": [
@@ -1978,6 +2475,8 @@
     "练习"
    ],
    "unlocks": [
+    "distributed-storage",
+    "redis",
     "sharding-partitioning"
    ],
    "modules": [
@@ -2246,6 +2745,53 @@
    ],
    "products": []
   },
+  "crdt-multi-leader": {
+   "slug": "crdt-multi-leader",
+   "title": "Multi-Leader Conflicts and CRDTs",
+   "zh": "多主冲突与 CRDT",
+   "kind": "lesson",
+   "short": "多个副本各自接受写入就会出现并发修改；CRDT 是能保证按任意顺序合并都收敛的数据结构",
+   "importance": "background",
+   "difficulty": 3,
+   "depth": "L2",
+   "depth_why": "能说清 last-writer-wins 丢了什么，手算一个 G-Counter 合并，并指出 CRDT 保证不了的业务约束",
+   "prerequisites": [
+    "clocks-ordering",
+    "consistency-models"
+   ],
+   "related": [
+    "replication",
+    "quorum",
+    "cap-pacelc",
+    "regions-availability-zones"
+   ],
+   "capabilities": [
+    "CAP-12"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/1806.10254",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/crdt-multi-leader.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/consistency"
+   ],
+   "products": []
+  },
   "database-landscape": {
    "slug": "database-landscape",
    "title": "Database Product Landscape",
@@ -2344,6 +2890,101 @@
    ],
    "products": []
   },
+  "distributed-computation": {
+   "slug": "distributed-computation",
+   "title": "Distributed Computation and Data Skew",
+   "zh": "分布式计算与数据倾斜",
+   "kind": "lesson",
+   "short": "把大数据任务切成小任务并行做，再按键把中间结果汇总；慢在搬数据和少数超大的键",
+   "importance": "background",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能画出 map、shuffle、reduce 的数据流，从任务耗时认出倾斜，并选一种处理办法",
+   "prerequisites": [
+    "sharding-partitioning"
+   ],
+   "related": [
+    "stream-processing",
+    "distributed-storage",
+    "join-algorithms"
+   ],
+   "capabilities": [
+    "CAP-12",
+    "CAP-10"
+   ],
+   "refs": [],
+   "sources": [
+    "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/distributed-computation.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/async"
+   ],
+   "products": []
+  },
+  "distributed-storage": {
+   "slug": "distributed-storage",
+   "title": "Distributed Storage and Erasure Coding",
+   "zh": "分布式存储与纠删码",
+   "kind": "lesson",
+   "short": "把文件切块放到多台机器上；用整份副本或纠删码换取丢盘后仍能读出数据",
+   "importance": "background",
+   "difficulty": 3,
+   "depth": "L2",
+   "depth_why": "能算出副本和纠删码的空间开销与可容忍故障数，说清修复代价和适用数据",
+   "prerequisites": [
+    "replication",
+    "quorum",
+    "consistent-hashing"
+   ],
+   "related": [
+    "cloud-storage",
+    "aurora-storage",
+    "distributed-computation"
+   ],
+   "capabilities": [
+    "CAP-12",
+    "CAP-10"
+   ],
+   "refs": [],
+   "sources": [
+    "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf",
+    "https://docs.ceph.com/en/latest/rados/operations/erasure-code/",
+    "https://www.usenix.org/conference/atc12/technical-sessions/presentation/huang"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/distributed-storage.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/async"
+   ],
+   "products": []
+  },
   "dns": {
    "slug": "dns",
    "title": "DNS",
@@ -2389,6 +3030,47 @@
    "unlocks": [],
    "modules": [
     "networking/basics"
+   ],
+   "products": []
+  },
+  "dsa-pattern-index": {
+   "slug": "dsa-pattern-index",
+   "title": "DSA Pattern Index",
+   "zh": "按 Pattern 找题",
+   "kind": "guide",
+   "short": "从题面的信号反查解法类别、对应页面、代表题和工程用途",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L2",
+   "depth_why": "读完题能在几分钟内说出候选 Pattern 和排除其他 Pattern 的理由",
+   "prerequisites": [],
+   "related": [
+    "coding-interview",
+    "complexity-analysis"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [
+    "RES-GEN-02"
+   ],
+   "sources": [
+    "https://leetcode.com/studyplan/leetcode-75/",
+    "https://github.com/iamBelugax/neetcode-250"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/dsa-pattern-index.md",
+   "headings": [
+    "怎么用这一页",
+    "总表",
+    "Math & Geometry：三个常用动作",
+    "一个示范（虚构的对话）",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/index"
    ],
    "products": []
   },
@@ -2442,6 +3124,7 @@
     "深入：重放与确定性"
    ],
    "unlocks": [
+    "agent-workflow-graph",
     "multi-agent"
    ],
    "modules": [
@@ -2490,7 +3173,8 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [],
    "modules": [
@@ -2754,6 +3438,51 @@
    ],
    "products": []
   },
+  "finetuning-lora": {
+   "slug": "finetuning-lora",
+   "title": "Finetuning and LoRA",
+   "zh": "微调与 LoRA",
+   "kind": "lesson",
+   "short": "冻结原权重，只训练两个小矩阵相乘得到的修正量，用很少参数改变模型行为",
+   "importance": "background",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能解释 LoRA 省在哪、限制在哪，判断一个需求是否值得微调；不要求训练大模型",
+   "prerequisites": [
+    "training-loop",
+    "pretraining-posttraining"
+   ],
+   "related": [
+    "rag",
+    "llm-evaluation",
+    "quantization"
+   ],
+   "capabilities": [
+    "CAP-07"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/2106.09685",
+    "https://github.com/huggingface/peft"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/finetuning-lora.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查"
+   ],
+   "unlocks": [],
+   "modules": [
+    "llm/train"
+   ],
+   "products": []
+  },
   "fsync-durability": {
    "slug": "fsync-durability",
    "title": "fsync and Durability",
@@ -2855,6 +3584,53 @@
    ],
    "products": []
   },
+  "gossip-failure-detection": {
+   "slug": "gossip-failure-detection",
+   "title": "Gossip, Failure Detection and Chaos Experiments",
+   "zh": "Gossip、成员故障检测与混沌实验",
+   "kind": "lesson",
+   "short": "节点随机互相探测和转告，让大集群在没有中心的情况下逐渐知道谁还活着；混沌实验用来验证这套反应是否成立",
+   "importance": "background",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能解释为什么故障检测只能是猜测、间接探测和 suspect 状态解决什么，并设计一个有停止条件的故障注入实验",
+   "prerequisites": [
+    "partial-failure"
+   ],
+   "related": [
+    "consensus-raft",
+    "leader-lease-fencing",
+    "failover"
+   ],
+   "capabilities": [
+    "CAP-12",
+    "CAP-09"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf",
+    "https://pkg.go.dev/github.com/hashicorp/memberlist",
+    "https://principlesofchaos.org/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/gossip-failure-detection.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/failure"
+   ],
+   "products": []
+  },
   "graph-traversal": {
    "slug": "graph-traversal",
    "title": "Graph Traversal",
@@ -2864,16 +3640,16 @@
    "importance": "core",
    "difficulty": 2,
    "depth": "L3",
-   "depth_why": "能把题目建成图，写对 BFS、DFS、拓扑排序，知道何时要 Dijkstra",
+   "depth_why": "能把题目建成图，写对 BFS 和 DFS，知道何时要拓扑排序或 Dijkstra",
    "prerequisites": [
     "stack-and-queue",
     "recursion-backtracking",
     "hash-table"
    ],
    "related": [
-    "heap",
-    "dynamic-programming",
-    "os-deadlock"
+    "topological-sort",
+    "shortest-path",
+    "union-find"
    ],
    "capabilities": [
     "CAP-01"
@@ -2895,11 +3671,63 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [
+    "shortest-path",
+    "topological-sort",
+    "union-find"
+   ],
+   "modules": [
+    "dsa/graph-dp"
+   ],
+   "products": []
+  },
+  "greedy": {
+   "slug": "greedy",
+   "title": "Greedy",
+   "zh": "贪心",
+   "kind": "lesson",
+   "short": "每步取当前最好的选择且不回头，只有能证明这样不吃亏时才正确",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能用交换论证说明一个贪心为什么对，或给出反例说明它错",
+   "prerequisites": [
+    "intervals",
+    "complexity-analysis"
+   ],
+   "related": [
+    "dynamic-programming",
+    "heap"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [
+    "RES-GEN-02"
+   ],
+   "sources": [
+    "https://www.rfc-editor.org/rfc/rfc1951.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/greedy.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [],
    "modules": [
-    "dsa/graph-dp"
+    "dsa/search"
    ],
    "products": []
   },
@@ -2976,7 +3804,8 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [
     "caching",
@@ -2984,6 +3813,8 @@
     "graph-traversal",
     "hash-index",
     "lru-cache",
+    "prefix-sum",
+    "trie",
     "two-pointers-sliding-window"
    ],
    "modules": [
@@ -3030,9 +3861,12 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
-   "unlocks": [],
+   "unlocks": [
+    "shortest-path"
+   ],
    "modules": [
     "dsa/trees"
    ],
@@ -3086,6 +3920,7 @@
     "caching",
     "load-balancing",
     "observability",
+    "reverse-proxy",
     "rpc-and-rest",
     "streaming-sse-websocket",
     "timeouts-connection-pool",
@@ -3155,6 +3990,102 @@
     "servicenow-ai-platform",
     "servicenow-moveworks"
    ]
+  },
+  "implement-attention": {
+   "slug": "implement-attention",
+   "title": "Implementing Self-Attention",
+   "zh": "手写 Self-Attention",
+   "kind": "lesson",
+   "short": "把打分、掩码、softmax、加权求和、多头拼接写成代码，并用测试证明没有偷看未来",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白实现带因果掩码的多头 attention，写出能抓住漏掩码和维度错误的测试",
+   "prerequisites": [
+    "attention-transformer"
+   ],
+   "related": [
+    "implement-gpt",
+    "context-window-kv-cache",
+    "complexity-analysis"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-04"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/1706.03762"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/implement-attention.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "implement-gpt"
+   ],
+   "modules": [
+    "llm/build"
+   ],
+   "products": []
+  },
+  "implement-gpt": {
+   "slug": "implement-gpt",
+   "title": "Implementing a GPT",
+   "zh": "手写 GPT 前向计算",
+   "kind": "lesson",
+   "short": "查表、加位置、堆叠 attention 和前馈层、输出词表分数，就是一个解码器语言模型",
+   "importance": "useful",
+   "difficulty": 3,
+   "depth": "L3",
+   "depth_why": "能对着空白画出数据流和每步形状，能装出可运行的前向并用性质测试排错",
+   "prerequisites": [
+    "implement-attention"
+   ],
+   "related": [
+    "bpe-tokenizer",
+    "training-loop",
+    "sampling-decoding",
+    "context-window-kv-cache"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-04"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://github.com/rasbt/LLMs-from-scratch"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/implement-gpt.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "training-loop"
+   ],
+   "modules": [
+    "llm/build"
+   ],
+   "products": []
   },
   "incident-debugging": {
    "slug": "incident-debugging",
@@ -3300,6 +4231,53 @@
    "unlocks": [],
    "modules": [
     "cloud/operate"
+   ],
+   "products": []
+  },
+  "intervals": {
+   "slug": "intervals",
+   "title": "Intervals",
+   "zh": "区间问题",
+   "kind": "lesson",
+   "short": "把区间按端点排序后扫描，合并、查重叠和数并发量都变成一次遍历",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能先确认端点是否算重叠，能说出该按起点还是终点排序",
+   "prerequisites": [
+    "complexity-analysis"
+   ],
+   "related": [
+    "greedy",
+    "heap",
+    "prefix-sum"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.postgresql.org/docs/current/rangetypes.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/intervals.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [
+    "greedy"
+   ],
+   "modules": [
+    "dsa/search"
    ],
    "products": []
   },
@@ -3556,6 +4534,52 @@
    ],
    "products": []
   },
+  "kv-store": {
+   "slug": "kv-store",
+   "title": "In-Memory KV Store",
+   "zh": "Class Design：带 TTL 和事务的 KVStore",
+   "kind": "lesson",
+   "short": "从 set/get/delete 起步，依次加过期时间和可嵌套的回滚，练习改需求不推倒重来",
+   "importance": "core",
+   "difficulty": 3,
+   "depth": "L4",
+   "depth_why": "能从空文件实现 TTL 和嵌套事务，测试覆盖两者的组合，并解释回滚日志记了什么",
+   "prerequisites": [
+    "rate-limiter"
+   ],
+   "related": [
+    "lru-cache",
+    "undo-log",
+    "transaction-acid"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-11"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/time.html",
+    "https://leetcode.com/problems/time-based-key-value-store/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/kv-store.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "python/class-design"
+   ],
+   "products": []
+  },
   "leader-lease-fencing": {
    "slug": "leader-lease-fencing",
    "title": "Leases and Fencing Tokens",
@@ -3607,6 +4631,49 @@
    ],
    "modules": [
     "distributed/coordination"
+   ],
+   "products": []
+  },
+  "llm-build-roadmap": {
+   "slug": "llm-build-roadmap",
+   "title": "Building an LLM Roadmap",
+   "zh": "从零实现 LLM：三条线别混在一起",
+   "kind": "guide",
+   "short": "分清模型原理、模型训练、AI 应用工程，并把本路径对到一本从零实现 LLM 的书",
+   "importance": "useful",
+   "difficulty": 1,
+   "depth": "L1",
+   "depth_why": "遇到一个问题能说出它属于哪一层、该去读哪一页",
+   "prerequisites": [
+    "attention-transformer"
+   ],
+   "related": [
+    "bpe-tokenizer",
+    "implement-gpt",
+    "training-loop",
+    "rag",
+    "llm-evaluation"
+   ],
+   "capabilities": [
+    "CAP-04"
+   ],
+   "refs": [],
+   "sources": [
+    "https://github.com/rasbt/LLMs-from-scratch"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/llm-build-roadmap.md",
+   "headings": [
+    "同一个抱怨，三种工作",
+    "这条路径和书怎样对应",
+    "三种代码别混淆",
+    "怎么用这条路径",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "llm/build"
    ],
    "products": []
   },
@@ -3807,7 +4874,8 @@
    ],
    "unlocks": [],
    "modules": [
-    "dsa/design"
+    "dsa/design",
+    "python/class-design"
    ],
    "products": []
   },
@@ -3889,6 +4957,11 @@
     "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
     "https://modelcontextprotocol.io/specification/2026-07-28/basic",
     "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+    "https://theagentrouter.ai/docs/capabilities/mcp/",
     "https://github.com/modelcontextprotocol/python-sdk",
     "https://github.com/modelcontextprotocol/servers"
    ],
@@ -3900,6 +4973,8 @@
     "最简单的办法",
     "它哪里不够",
     "怎么工作",
+    "深入：resources 与 prompts",
+    "深入：远程传输、网关与授权",
     "取舍",
     "工业应用",
     "理解检查",
@@ -3939,7 +5014,8 @@
    "refs": [],
    "sources": [
     "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html",
-    "https://docs.confluent.io/kafka/design/delivery-semantics.html"
+    "https://docs.confluent.io/kafka/design/delivery-semantics.html",
+    "https://kafka.apache.org/43/design/design/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/message-queues.md",
@@ -3952,13 +5028,60 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：分区日志的存储、确认与事务"
    ],
    "unlocks": [
-    "saga-outbox"
+    "saga-outbox",
+    "stream-processing"
    ],
    "modules": [
     "distributed/async"
+   ],
+   "products": []
+  },
+  "monotonic-stack": {
+   "slug": "monotonic-stack",
+   "title": "Monotonic Stack and Monotonic Queue",
+   "zh": "单调栈与单调队列",
+   "kind": "lesson",
+   "short": "把永远不可能再成为答案的元素丢掉，让剩下的自然有序",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能认出“下一个更大”和“窗口最值”，说清为什么弹掉的元素不会再用到",
+   "prerequisites": [
+    "stack-and-queue"
+   ],
+   "related": [
+    "two-pointers-sliding-window",
+    "heap"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://github.com/torvalds/linux/blob/master/lib/win_minmax.c",
+    "https://github.com/python/cpython/blob/main/Doc/library/collections.rst"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/monotonic-stack.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/linear"
    ],
    "products": []
   },
@@ -4463,6 +5586,7 @@
    "unlocks": [
     "clocks-ordering",
     "consistency-models",
+    "gossip-failure-detection",
     "leader-lease-fencing",
     "message-queues",
     "retries-backoff",
@@ -4470,6 +5594,54 @@
    ],
    "modules": [
     "distributed/failure"
+   ],
+   "products": []
+  },
+  "prefix-sum": {
+   "slug": "prefix-sum",
+   "title": "Prefix Sum",
+   "zh": "前缀和",
+   "kind": "lesson",
+   "short": "预先累加一次，任意一段连续区间的和就变成两个数相减",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能写对下标，能用前缀和加哈希表数子数组，知道数据会修改时要换结构",
+   "prerequisites": [
+    "array-and-linked-list",
+    "hash-table"
+   ],
+   "related": [
+    "two-pointers-sliding-window",
+    "dynamic-programming"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [
+    "RES-GEN-02"
+   ],
+   "sources": [
+    "https://prometheus.io/docs/concepts/metric_types/",
+    "https://github.com/python/cpython/blob/main/Doc/library/itertools.rst"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/prefix-sum.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/search"
    ],
    "products": []
   },
@@ -4513,9 +5685,11 @@
     "工业应用",
     "理解检查"
    ],
-   "unlocks": [],
+   "unlocks": [
+    "finetuning-lora"
+   ],
    "modules": [
-    "llm/basics"
+    "llm/train"
    ],
    "products": []
   },
@@ -4724,6 +5898,52 @@
    "unlocks": [],
    "modules": [
     "python/concurrency"
+   ],
+   "products": []
+  },
+  "python-cheatsheet": {
+   "slug": "python-cheatsheet",
+   "title": "Python Cheatsheet",
+   "zh": "常用语法与标准库速查",
+   "kind": "guide",
+   "short": "写小类和刷题时最常用的语法、容器操作和标准库，按“我想做什么”查",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L3",
+   "depth_why": "不查资料能写出循环、切片、字典计数和排序这些常用操作，知道其余的去哪查",
+   "prerequisites": [],
+   "related": [
+    "python-functions-basics",
+    "python-oop-basics",
+    "python-collections"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/stdtypes.html",
+    "https://docs.python.org/3/library/collections.html",
+    "https://docs.python.org/3/library/heapq.html",
+    "https://docs.python.org/3/library/bisect.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/python-cheatsheet.md",
+   "headings": [
+    "怎么用这一页",
+    "基本语法",
+    "字符串和列表",
+    "字典和集合",
+    "常用标准库",
+    "报错对照",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "python-functions-basics"
+   ],
+   "modules": [
+    "python/syntax"
    ],
    "products": []
   },
@@ -5006,6 +6226,53 @@
    ],
    "products": []
   },
+  "python-functions-basics": {
+   "slug": "python-functions-basics",
+   "title": "Functions Basics",
+   "zh": "函数、参数和返回值",
+   "kind": "lesson",
+   "short": "把一段逻辑起个名字，说清输入和输出；分清 return 与 print、改对象与换名字",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L3",
+   "depth_why": "能把一段脚本拆成有参数和返回值的函数并写 assert 测试，不再靠 print 和全局变量传结果",
+   "prerequisites": [
+    "python-cheatsheet"
+   ],
+   "related": [
+    "python-oop-basics",
+    "python-functions-closures",
+    "python-data-model"
+   ],
+   "capabilities": [
+    "CAP-01",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/tutorial/controlflow.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/python-functions-basics.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "python-oop-basics"
+   ],
+   "modules": [
+    "python/syntax"
+   ],
+   "products": []
+  },
   "python-functions-closures": {
    "slug": "python-functions-closures",
    "title": "Functions, Closures, Decorators",
@@ -5100,6 +6367,52 @@
    ],
    "products": []
   },
+  "python-oop-basics": {
+   "slug": "python-oop-basics",
+   "title": "Classes from Zero",
+   "zh": "类、self、__init__ 与实例状态",
+   "kind": "lesson",
+   "short": "类是造对象的模板；__init__ 给每个实例建立自己的状态，self 指当前这个实例",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L3",
+   "depth_why": "能从空文件写出带 __init__ 和两三个方法的类，说清哪些东西要放在 self 上",
+   "prerequisites": [
+    "python-functions-basics"
+   ],
+   "related": [
+    "class-design-warmup",
+    "python-classes",
+    "python-data-model"
+   ],
+   "capabilities": [
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/tutorial/classes.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/python-oop-basics.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "class-design-warmup"
+   ],
+   "modules": [
+    "python/class-design"
+   ],
+   "products": []
+  },
   "python-testing": {
    "slug": "python-testing",
    "title": "Testing with pytest",
@@ -5143,6 +6456,7 @@
     "练习"
    ],
    "unlocks": [
+    "agent-testing-replay",
     "python-debugging"
    ],
    "modules": [
@@ -5389,7 +6703,8 @@
    ],
    "unlocks": [
     "aurora-storage",
-    "consensus-raft"
+    "consensus-raft",
+    "distributed-storage"
    ],
    "modules": [
     "database/distributed",
@@ -5454,6 +6769,54 @@
     "servicenow-moveworks",
     "snowflake-cortex"
    ]
+  },
+  "rate-limiter": {
+   "slug": "rate-limiter",
+   "title": "Rate Limiter Class",
+   "zh": "Class Design：Rate Limiter",
+   "kind": "lesson",
+   "short": "写一个按用户限制“任意 N 秒内最多 K 次”的类，时钟可注入、边界可测",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空文件实现固定窗口和滑动窗口，写出暴露两者差别的测试，并应对需求变化",
+   "prerequisites": [
+    "class-design-queue"
+   ],
+   "related": [
+    "rate-limiting",
+    "lru-cache",
+    "kv-store"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/time.html",
+    "https://docs.python.org/3/library/collections.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/rate-limiter.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "kv-store"
+   ],
+   "modules": [
+    "python/class-design"
+   ],
+   "products": []
   },
   "rate-limiting": {
    "slug": "rate-limiting",
@@ -5644,10 +7007,12 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [
     "binary-search-tree",
+    "binary-tree-traversal",
     "dynamic-programming",
     "graph-traversal"
    ],
@@ -5699,6 +7064,56 @@
    "modules": [
     "database/index",
     "dsa/trees"
+   ],
+   "products": []
+  },
+  "redis": {
+   "slug": "redis",
+   "title": "Redis Data Structures, Cluster, Eviction and Memory",
+   "zh": "Redis：数据结构、集群、淘汰与内存",
+   "kind": "lesson",
+   "short": "数据主要放在内存里的键值存储，值是可直接操作的数据结构；要自己想清楚内存上限、持久化和故障时会丢什么",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能按访问模式选数据结构和键设计，设好内存上限与淘汰策略，并说出故障转移时可能丢哪些写",
+   "prerequisites": [
+    "caching",
+    "consistent-hashing"
+   ],
+   "related": [
+    "rate-limiting",
+    "lru-cache",
+    "replication",
+    "fsync-durability"
+   ],
+   "capabilities": [
+    "CAP-10",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
+    "https://redis.io/docs/latest/develop/reference/eviction/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+    "https://redis.io/docs/latest/develop/using-commands/transactions/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/redis.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/async"
    ],
    "products": []
   },
@@ -5780,7 +7195,9 @@
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
     "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
     "https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html",
-    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html"
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/regions-availability-zones.md",
@@ -5793,7 +7210,8 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：多区域多活"
    ],
    "unlocks": [],
    "modules": [
@@ -5893,6 +7311,7 @@
     "练习"
    ],
    "unlocks": [
+    "distributed-storage",
     "failover",
     "rds-and-aurora",
     "system-design-method"
@@ -6036,6 +7455,7 @@
     "深入：hedged request"
    ],
    "unlocks": [
+    "circuit-breaker",
     "idempotency",
     "rate-limiting"
    ],
@@ -6048,6 +7468,55 @@
     "databricks-mlflow",
     "servicenow-moveworks"
    ]
+  },
+  "reverse-proxy": {
+   "slug": "reverse-proxy",
+   "title": "Reverse Proxy",
+   "zh": "反向代理",
+   "kind": "lesson",
+   "short": "站在服务端前面的中间人：接收客户端请求，按规则转给内部服务，再把响应带回去",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能配出一个终止 TLS 并按路径转发的代理，能解释转发头、缓冲和超时引起的常见故障",
+   "prerequisites": [
+    "http",
+    "tls"
+   ],
+   "related": [
+    "load-balancing",
+    "timeouts-connection-pool",
+    "streaming-sse-websocket",
+    "dns"
+   ],
+   "capabilities": [
+    "CAP-09",
+    "CAP-12"
+   ],
+   "refs": [],
+   "sources": [
+    "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+    "https://nginx.org/en/docs/http/websocket.html",
+    "https://www.rfc-editor.org/rfc/rfc7239"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/reverse-proxy.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "networking/practice"
+   ],
+   "products": []
   },
   "rpc-and-rest": {
    "slug": "rpc-and-rest",
@@ -6223,7 +7692,8 @@
     "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html",
     "https://arxiv.org/abs/2607.13276",
     "https://github.com/vitessio/vitess",
-    "https://github.com/citusdata/citus"
+    "https://github.com/citusdata/citus",
+    "https://www.rfc-editor.org/rfc/rfc9562.html"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/sharding-partitioning.md",
@@ -6236,13 +7706,63 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：分布式 ID"
    ],
    "unlocks": [
+    "distributed-computation",
     "dynamodb"
    ],
    "modules": [
     "database/scalability"
+   ],
+   "products": []
+  },
+  "shortest-path": {
+   "slug": "shortest-path",
+   "title": "Shortest Path",
+   "zh": "最短路",
+   "kind": "lesson",
+   "short": "边带权重时按代价从小到大扩展节点；有负权或跳数限制时要换算法",
+   "importance": "useful",
+   "difficulty": 3,
+   "depth": "L3",
+   "depth_why": "能写对堆版 Dijkstra，说清非负权前提，知道何时用 Bellman-Ford",
+   "prerequisites": [
+    "graph-traversal",
+    "heap"
+   ],
+   "related": [
+    "ip-routing",
+    "dynamic-programming",
+    "union-find"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [
+    "RES-GEN-02"
+   ],
+   "sources": [
+    "https://www.rfc-editor.org/rfc/rfc2328.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/shortest-path.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/graph-dp"
    ],
    "products": []
   },
@@ -6340,7 +7860,7 @@
    "importance": "core",
    "difficulty": 1,
    "depth": "L3",
-   "depth_why": "能认出题目里的“最近未完成”和“先来先办”，会用单调栈和 deque",
+   "depth_why": "能认出题目里的“最近未完成”和“先来先办”，会用栈处理嵌套、用 deque 做队列",
    "prerequisites": [
     "array-and-linked-list"
    ],
@@ -6367,10 +7887,13 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [
+    "binary-tree-traversal",
     "graph-traversal",
+    "monotonic-stack",
     "recursion-backtracking"
    ],
    "modules": [
@@ -6425,6 +7948,54 @@
    "unlocks": [],
    "modules": [
     "os/memory"
+   ],
+   "products": []
+  },
+  "stream-processing": {
+   "slug": "stream-processing",
+   "title": "Stream Processing",
+   "zh": "流处理：时间、窗口、状态与检查点",
+   "kind": "lesson",
+   "short": "对不断到来的事件持续计算，难点是迟到和乱序、要记住的状态，以及故障后怎样接着算不重不漏",
+   "importance": "useful",
+   "difficulty": 3,
+   "depth": "L2",
+   "depth_why": "能区分事件时间和处理时间、解释 watermark 是推测而非保证、说清 exactly-once 成立的前提",
+   "prerequisites": [
+    "message-queues"
+   ],
+   "related": [
+    "distributed-computation",
+    "saga-outbox",
+    "idempotency"
+   ],
+   "capabilities": [
+    "CAP-12",
+    "CAP-09"
+   ],
+   "refs": [],
+   "sources": [
+    "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+    "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/",
+    "https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/",
+    "https://kafka.apache.org/43/design/design/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/stream-processing.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "distributed/async"
    ],
    "products": []
   },
@@ -6964,7 +8535,9 @@
     "工业应用",
     "理解检查"
    ],
-   "unlocks": [],
+   "unlocks": [
+    "reverse-proxy"
+   ],
    "modules": [
     "networking/application"
    ],
@@ -7010,6 +8583,7 @@
     "练习"
    ],
    "unlocks": [
+    "bpe-tokenizer",
     "embeddings",
     "sampling-decoding"
    ],
@@ -7072,6 +8646,100 @@
     "snowflake-cortex"
    ]
   },
+  "topological-sort": {
+   "slug": "topological-sort",
+   "title": "Topological Sort",
+   "zh": "拓扑排序",
+   "kind": "lesson",
+   "short": "把有依赖关系的任务排成一个每项都在其依赖之后的顺序，排不出来就说明有环",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白写 Kahn 算法，处理环、孤立点和重复边，并能分批并行",
+   "prerequisites": [
+    "graph-traversal"
+   ],
+   "related": [
+    "os-deadlock",
+    "ci-cd",
+    "infrastructure-as-code"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://github.com/python/cpython/blob/main/Doc/library/graphlib.rst",
+    "https://developer.hashicorp.com/terraform/internals/graph"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/topological-sort.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/graph-dp"
+   ],
+   "products": []
+  },
+  "training-loop": {
+   "slug": "training-loop",
+   "title": "The Training Loop",
+   "zh": "训练循环",
+   "kind": "lesson",
+   "short": "前向算损失、反向算梯度、优化器改参数，反复进行并用没见过的数据检查",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能写出并排查一个训练循环，看损失曲线能判断没学到、发散还是过拟合",
+   "prerequisites": [
+    "implement-gpt"
+   ],
+   "related": [
+    "pretraining-posttraining",
+    "finetuning-lora",
+    "llm-evaluation"
+   ],
+   "capabilities": [
+    "CAP-04",
+    "CAP-07"
+   ],
+   "refs": [],
+   "sources": [
+    "https://arxiv.org/abs/1711.05101",
+    "https://github.com/karpathy/micrograd"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/training-loop.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "finetuning-lora"
+   ],
+   "modules": [
+    "llm/train"
+   ],
+   "products": []
+  },
   "transaction-acid": {
    "slug": "transaction-acid",
    "title": "Transaction and ACID",
@@ -7125,6 +8793,52 @@
    "products": [
     "amazon-aurora-dsql"
    ]
+  },
+  "trie": {
+   "slug": "trie",
+   "title": "Trie",
+   "zh": "Trie 前缀树",
+   "kind": "lesson",
+   "short": "把字符串按字符逐层存进树，公共前缀只存一份，按前缀查询的代价只和长度有关",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白实现插入、查找、前缀枚举和删除，并说出它比哈希表多解决了什么",
+   "prerequisites": [
+    "binary-tree-traversal",
+    "hash-table"
+   ],
+   "related": [
+    "ip-routing",
+    "tokens-tokenization"
+   ],
+   "capabilities": [
+    "CAP-01",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.kernel.org/networking/fib_trie.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/trie.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/trees"
+   ],
+   "products": []
   },
   "two-phase-commit": {
    "slug": "two-phase-commit",
@@ -7218,7 +8932,8 @@
     "取舍",
     "工业应用",
     "理解检查",
-    "练习"
+    "练习",
+    "深入：代表题目与工程应用"
    ],
    "unlocks": [],
    "modules": [
@@ -7303,6 +9018,51 @@
    ],
    "modules": [
     "database/transaction"
+   ],
+   "products": []
+  },
+  "union-find": {
+   "slug": "union-find",
+   "title": "Union-Find (Disjoint Set Union)",
+   "zh": "并查集",
+   "kind": "lesson",
+   "short": "不断合并分组并查询两个元素是否同组，均摊代价几乎是常数",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空白写出带路径压缩和按大小合并的版本，并用于连通性和最小生成树",
+   "prerequisites": [
+    "graph-traversal",
+    "array-and-linked-list"
+   ],
+   "related": [
+    "shortest-path",
+    "topological-sort"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.DisjointSet.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/union-find.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习",
+    "深入：代表题目与工程应用"
+   ],
+   "unlocks": [],
+   "modules": [
+    "dsa/graph-dp"
    ],
    "products": []
   },
@@ -8005,6 +9765,7 @@
      "title": "线上连接为什么超时",
      "question": "连接超时、连接耗尽、网关报错时，问题出在哪一步？",
      "concepts": [
+      "reverse-proxy",
       "load-balancing",
       "timeouts-connection-pool"
      ],
@@ -8048,9 +9809,12 @@
      "concepts": [
       "partial-failure",
       "retries-backoff",
-      "idempotency"
+      "idempotency",
+      "circuit-breaker"
      ],
-     "deep": [],
+     "deep": [
+      "gossip-failure-detection"
+     ],
      "skip_check": [
       {
        "q": "扣款请求超时，能当作失败处理吗？",
@@ -8077,7 +9841,8 @@
       "quorum"
      ],
      "deep": [
-      "cap-pacelc"
+      "cap-pacelc",
+      "crdt-multi-leader"
      ],
      "skip_check": [
       {
@@ -8127,10 +9892,14 @@
      "concepts": [
       "consistent-hashing",
       "message-queues",
-      "saga-outbox"
+      "saga-outbox",
+      "redis"
      ],
      "deep": [
-      "two-phase-commit"
+      "two-phase-commit",
+      "stream-processing",
+      "distributed-computation",
+      "distributed-storage"
      ],
      "skip_check": [
       {
@@ -8162,6 +9931,26 @@
    "products": [],
    "modules": [
     {
+     "stage": "入口",
+     "id": "index",
+     "title": "按 Pattern 找题",
+     "question": "拿到一道陌生题，从哪些信号判断该用哪类解法？",
+     "concepts": [
+      "dsa-pattern-index"
+     ],
+     "deep": [],
+     "skip_check": [
+      {
+       "q": "数组长度 10⁵，O(n²) 还值得写吗？",
+       "a": "约 10¹⁰ 次基本操作，通常超时。应找 O(n) 或 O(n log n) 的办法。"
+      },
+      {
+       "q": "含负数的数组，数和恰好为 k 的子数组，用哪个 Pattern，为什么不是滑动窗口？",
+       "a": "前缀和加哈希表。有负数时扩大窗口和不单调，左端无法决定何时收缩。"
+      }
+     ]
+    },
+    {
      "stage": "基础",
      "id": "linear",
      "title": "数据怎样摆放决定了快慢",
@@ -8170,7 +9959,8 @@
       "complexity-analysis",
       "array-and-linked-list",
       "stack-and-queue",
-      "hash-table"
+      "hash-table",
+      "monotonic-stack"
      ],
      "deep": [],
      "skip_check": [
@@ -8195,9 +9985,14 @@
      "question": "能利用哪条单调性或顺序，一次排除掉一批候选？",
      "concepts": [
       "binary-search",
-      "two-pointers-sliding-window"
+      "two-pointers-sliding-window",
+      "prefix-sum",
+      "intervals",
+      "greedy"
      ],
-     "deep": [],
+     "deep": [
+      "bit-manipulation"
+     ],
      "skip_check": [
       {
        "q": "写出第一个大于等于 target 的位置时，循环条件和两个分支怎么定？",
@@ -8216,9 +10011,11 @@
      "question": "怎样在数据不断变化时，仍然很快地查找、取最值和按顺序遍历？",
      "concepts": [
       "recursion-backtracking",
+      "binary-tree-traversal",
       "binary-search-tree",
       "balanced-bst",
-      "heap"
+      "heap",
+      "trie"
      ],
      "deep": [
       "avl-tree",
@@ -8248,9 +10045,13 @@
      "question": "怎样表示多对多的关系，又怎样避免重复计算同一个子问题？",
      "concepts": [
       "graph-traversal",
+      "topological-sort",
+      "union-find",
       "dynamic-programming"
      ],
-     "deep": [],
+     "deep": [
+      "shortest-path"
+     ],
      "skip_check": [
       {
        "q": "无权图最短步数用什么？有向图判环要几种访问状态？",
@@ -8581,7 +10382,7 @@
    "products": [],
    "modules": [
     {
-     "stage": "模型基础",
+     "stage": "模型原理",
      "id": "basics",
      "title": "模型看到和输出的是什么",
      "question": "一段文字怎样变成模型能算的东西，又怎样利用上下文？",
@@ -8590,9 +10391,7 @@
       "embeddings",
       "attention-transformer"
      ],
-     "deep": [
-      "pretraining-posttraining"
-     ],
+     "deep": [],
      "skip_check": [
       {
        "q": "为什么同一段内容换一个模型后 token 数可能不同？",
@@ -8609,7 +10408,7 @@
      ]
     },
     {
-     "stage": "生成",
+     "stage": "模型原理",
      "id": "generation",
      "title": "同一个提示为什么答案不同",
      "question": "模型只给出下一个 token 的概率时，输出怎样定下来，又怎样让程序可靠使用？",
@@ -8630,7 +10429,61 @@
      ]
     },
     {
-     "stage": "推理成本",
+     "stage": "从零实现与训练",
+     "id": "build",
+     "title": "自己写一个小 GPT",
+     "question": "从字符串到下一个 token 的分数，每一步能不能自己写出来并证明写对了？",
+     "concepts": [
+      "llm-build-roadmap",
+      "bpe-tokenizer",
+      "implement-attention",
+      "implement-gpt"
+     ],
+     "deep": [],
+     "skip_check": [
+      {
+       "q": "BPE 编码时合并规则的顺序为什么重要？怎样保证任何字符串都能编码？",
+       "a": "后学的规则以先合并出的编号为原料，须按学到的顺序应用；以 UTF-8 字节的 256 个值起步就没有词表外输入。"
+      },
+      {
+       "q": "写一个测试证明你的 attention 没有偷看未来。",
+       "a": "只改后面位置的输入，断言前面位置的输出完全不变。"
+      },
+      {
+       "q": "未训练的 GPT 初始损失应约是多少？",
+       "a": "ln(词表大小)；明显偏高说明初始化或标签有问题。"
+      }
+     ]
+    },
+    {
+     "stage": "从零实现与训练",
+     "id": "train",
+     "title": "让它学会东西",
+     "question": "随机参数怎样变得有用，怎样知道它是学会了而不是记住了或偷看了？",
+     "concepts": [
+      "training-loop",
+      "pretraining-posttraining"
+     ],
+     "deep": [
+      "finetuning-lora"
+     ],
+     "skip_check": [
+      {
+       "q": "训练损失下降而验证损失上升说明什么？",
+       "a": "过拟合；要用更多数据、早停或更小的模型。"
+      },
+      {
+       "q": "为什么每步要清零梯度？",
+       "a": "反向传播会累加梯度，不清零就混入之前步骤的梯度。"
+      },
+      {
+       "q": "LoRA 里哪些参数被训练，秩 r 限制了什么？",
+       "a": "原权重冻结，只训练两个小矩阵 A、B；修正量 B·A 的秩不超过 r。"
+      }
+     ]
+    },
+    {
+     "stage": "应用工程",
      "id": "serving",
      "title": "钱和延迟花在哪",
      "question": "首字延迟、出字速度和账单分别由什么决定？",
@@ -8657,7 +10510,7 @@
      ]
     },
     {
-     "stage": "应用与评测",
+     "stage": "应用工程",
      "id": "apps",
      "title": "怎么让回答有依据且不退步",
      "question": "怎样让回答基于自己的资料，并在每次改动后知道有没有退步？",
@@ -8711,6 +10564,8 @@
      "concepts": [
       "tool-calling",
       "agent-loop",
+      "agent-planning",
+      "agent-harness",
       "mcp"
      ],
      "deep": [],
@@ -8737,6 +10592,7 @@
      "concepts": [
       "context-engineering",
       "durable-execution",
+      "agent-workflow-graph",
       "agent-memory"
      ],
      "deep": [],
@@ -8786,6 +10642,7 @@
      "title": "怎么知道它没变差",
      "question": "改了提示词或模型之后，怎么证明它没变差？线上出错又去哪里找？",
      "concepts": [
+      "agent-testing-replay",
       "agent-evaluation",
       "agent-observability"
      ],
@@ -8885,6 +10742,60 @@
    ],
    "products": [],
    "modules": [
+    {
+     "stage": "基础训练",
+     "id": "syntax",
+     "title": "写得出来：语法、函数和容器",
+     "question": "不查资料，能不能把一个小需求写成几个有参数、有返回值的函数？",
+     "concepts": [
+      "python-cheatsheet",
+      "python-functions-basics"
+     ],
+     "deep": [],
+     "skip_check": [
+      {
+       "q": "`def f(x): print(x * 2)`，`y = f(3)` 之后 `y` 是什么？",
+       "a": "None。print 只显示，没有 return 就返回 None。"
+      },
+      {
+       "q": "`grid = [[0] * 2] * 3; grid[0][0] = 1` 之后 `grid` 是什么？",
+       "a": "[[1, 0], [1, 0], [1, 0]]，三行是同一个列表。应用列表推导建每一行。"
+      },
+      {
+       "q": "统计一个字符串里各字符出现次数，并取最多的那个，怎么写？",
+       "a": "collections.Counter(s).most_common(1)；手写则用 d[c] = d.get(c, 0) + 1。"
+      }
+     ]
+    },
+    {
+     "stage": "基础训练",
+     "id": "class-design",
+     "title": "类和实例状态：Class Design 题",
+     "question": "给你几个方法名和行为，内部该记住什么、怎样证明边界是对的？",
+     "concepts": [
+      "python-oop-basics",
+      "class-design-warmup",
+      "class-design-queue",
+      "rate-limiter",
+      "lru-cache",
+      "kv-store"
+     ],
+     "deep": [],
+     "skip_check": [
+      {
+       "q": "`ana.deposit(5)` 里的 `self` 是谁？方法里写 `total += n` 而不是 `self.total += n` 会怎样？",
+       "a": "self 是 ana。total 被当作未赋值的局部变量，报 UnboundLocalError，实例状态不变。"
+      },
+      {
+       "q": "“任意 60 秒最多 K 次”为什么不能每分钟清零一次？",
+       "a": "跨分钟边界的 1 秒内可放行 2K 次。要存放行时刻做滑动窗口，并注入时钟来测边界。"
+      },
+      {
+       "q": "要让 KVStore 支持回滚，为什么同一键只记第一次修改前的值？",
+       "a": "回滚要回到事务开始时的状态；后面修改前的值已经是事务内的中间值。"
+      }
+     ]
+    },
     {
      "stage": "语言模型",
      "id": "model",
@@ -8989,6 +10900,261 @@
        "a": "整个事件循环停 1 秒，所有任务都不能推进；用 await asyncio.sleep，阻塞函数放 asyncio.to_thread。"
       }
      ]
+    }
+   ]
+  }
+ },
+ "journeys": {
+  "mysql-to-dsql": {
+   "id": "mysql-to-dsql",
+   "title": "从 MySQL 到 Aurora DSQL",
+   "goal": "订单库从一台 MySQL 长到多地区都能写，每一步解决一个新问题、付出一个新代价。",
+   "roles": [
+    "T2"
+   ],
+   "products": [
+    "amazon-aurora-dsql",
+    "amazon-aurora"
+   ],
+   "steps": [
+    {
+     "title": "一台机器上的表",
+     "problem": "两千万行订单里按主键找一行，读几页？",
+     "concepts": [
+      "page-and-disk-io",
+      "b-plus-tree",
+      "clustered-index",
+      "buffer-pool"
+     ],
+     "build": "写一个按页读取的小模拟，统计全表扫描和走索引各读多少页。",
+     "verify": "页数和你手算的结果一致；把缓冲池改小后能看到命中率下降。"
+    },
+    {
+     "title": "并发下单不超卖",
+     "problem": "两个请求同时扣最后一件库存会怎样？",
+     "concepts": [
+      "transaction-acid",
+      "isolation-levels",
+      "locks",
+      "mvcc",
+      "write-skew"
+     ],
+     "build": "用两个数据库会话复现丢失更新，再分别用行锁和更高隔离级别修好。",
+     "verify": "写下数据库和版本；修复后重复跑 100 次库存不为负。"
+    },
+    {
+     "title": "崩溃和机器故障",
+     "problem": "提交成功后断电，或整台机器没了，数据还在吗？",
+     "concepts": [
+      "write-ahead-log",
+      "redo-log",
+      "crash-recovery",
+      "replication",
+      "failover"
+     ],
+     "build": "实现一个带日志的内存键值库，重启时重放日志。",
+     "verify": "在写入中途杀掉进程，重启后只看得到已提交的数据；日志末尾半条记录被丢弃。"
+    },
+    {
+     "title": "计算和存储拆开",
+     "problem": "为什么可以只把日志发给存储？",
+     "concepts": [
+      "quorum",
+      "rds-and-aurora",
+      "aurora-storage"
+     ],
+     "build": "模拟 6 副本、写 4 读 3，随机让副本失败。",
+     "verify": "能指出哪些故障组合下写会停、读还能恢复，并说明模拟没有覆盖什么。"
+    },
+    {
+     "title": "多地区都能写",
+     "problem": "不在事务中途互相加锁，冲突的写怎样只有一个成功？",
+     "concepts": [
+      "optimistic-concurrency-control",
+      "two-phase-commit",
+      "aurora-dsql-architecture",
+      "retries-backoff",
+      "idempotency"
+     ],
+     "build": "给扣款操作加冲突重试和幂等键，做完 DSQL Lab。",
+     "verify": "制造提交冲突和“提交成功但响应丢失”，账户只扣一次。"
+    }
+   ]
+  },
+  "task-runner-to-agent-runtime": {
+   "id": "task-runner-to-agent-runtime",
+   "title": "从 Python 任务执行器到 Agent Runtime",
+   "goal": "一个内存里的任务队列，逐步变成崩溃后能继续、重试不重复执行的 Agent 执行系统。",
+   "roles": [
+    "T3",
+    "T4"
+   ],
+   "products": [
+    "aws-bedrock-agentcore",
+    "servicenow-moveworks"
+   ],
+   "steps": [
+    {
+     "title": "内存队列",
+     "problem": "任务按什么顺序执行，状态放在哪？",
+     "concepts": [
+      "python-oop-basics",
+      "class-design-warmup",
+      "class-design-queue"
+     ],
+     "build": "写 TaskQueue，支持添加、领取、完成和查询状态。",
+     "verify": "单元测试覆盖空队列、重复完成和未知任务。"
+    },
+    {
+     "title": "失败与重试",
+     "problem": "任务失败后立刻重跑会怎样？",
+     "concepts": [
+      "python-errors-context",
+      "retries-backoff",
+      "idempotency",
+      "rate-limiter"
+     ],
+     "build": "加最大尝试次数、带抖动的退避和幂等键。",
+     "verify": "用假时钟测试退避间隔；同一幂等键的副作用只发生一次。"
+    },
+    {
+     "title": "崩溃后继续",
+     "problem": "进程死在“已经执行、还没记录”之间怎么办？",
+     "concepts": [
+      "write-ahead-log",
+      "message-queues",
+      "saga-outbox",
+      "durable-execution"
+     ],
+     "build": "把任务状态和步骤结果写进 SQLite，启动时恢复。",
+     "verify": "在每个步骤前后强制退出，最终结果相同且下游订单不重复。"
+    },
+    {
+     "title": "换成 Agent",
+     "problem": "下一步由模型决定后，还能同样恢复和限制吗？",
+     "concepts": [
+      "tool-calling",
+      "agent-loop",
+      "agent-harness",
+      "agent-permissions-sandbox",
+      "agent-testing-replay",
+      "agent-observability"
+     ],
+     "build": "用假模型驱动同一个执行器调用工具，写操作需要审批。",
+     "verify": "录下一次运行并确定性回放；越权调用被拒绝且有记录。"
+    }
+   ]
+  },
+  "tool-calling-to-multi-agent": {
+   "id": "tool-calling-to-multi-agent",
+   "title": "从 Tool Calling 到 Multi-Agent",
+   "goal": "从一次工具调用开始，只在单个循环确实不够时才引入规划、编排和多个 Agent。",
+   "roles": [
+    "T4",
+    "T5"
+   ],
+   "products": [
+    "microsoft-foundry",
+    "databricks-mlflow"
+   ],
+   "steps": [
+    {
+     "title": "一次工具调用",
+     "problem": "模型输出的调用请求，谁检查、谁执行？",
+     "concepts": [
+      "structured-output",
+      "tool-calling"
+     ],
+     "build": "定义一个工具的参数结构并校验模型输出。",
+     "verify": "缺参数、类型错和越权参数都被拒绝并回传可读的错误。"
+    },
+    {
+     "title": "循环与停止",
+     "problem": "什么时候结束？",
+     "concepts": [
+      "agent-loop",
+      "context-engineering",
+      "agent-planning"
+     ],
+     "build": "不用框架写循环，带步数和预算上限。",
+     "verify": "假模型反复调用同一工具时循环会停下。"
+    },
+    {
+     "title": "Harness",
+     "problem": "循环之外还要什么才能放心运行？",
+     "concepts": [
+      "agent-harness",
+      "mcp",
+      "agent-permissions-sandbox",
+      "prompt-injection"
+     ],
+     "build": "给循环加权限检查、日志和一个 MCP 工具源。",
+     "verify": "工具结果里藏的指令不能触发写操作。"
+    },
+    {
+     "title": "多个 Agent",
+     "problem": "拆开以后换来什么，又多了哪些故障？",
+     "concepts": [
+      "agent-workflow-graph",
+      "multi-agent",
+      "agent-evaluation"
+     ],
+     "build": "同一任务分别用单 Agent 和编排式多 Agent 实现。",
+     "verify": "在同一批用例上比较成功率、步数和成本，写出不该拆的情况。"
+    }
+   ]
+  },
+  "deploy-this-site": {
+   "id": "deploy-this-site",
+   "title": "从部署这个网站看网络与云",
+   "goal": "本站是一组静态文件。跟着一次访问走，从域名一直到服务器上的文件。",
+   "roles": [],
+   "products": [],
+   "steps": [
+    {
+     "title": "域名解析",
+     "problem": "浏览器怎样知道该连哪台机器？",
+     "concepts": [
+      "network-layers",
+      "ip-routing",
+      "dns"
+     ],
+     "build": "用 dig 查一个域名的解析链，记录每一级的回答和 TTL。",
+     "verify": "能说清代理型 CDN 后面查到的 IP 为什么不是源站。"
+    },
+    {
+     "title": "HTTPS",
+     "problem": "怎样确认对面是谁、内容没被改？",
+     "concepts": [
+      "tcp",
+      "tls",
+      "http"
+     ],
+     "build": "本地起一个自签证书的 HTTPS 服务，用 curl 观察握手。",
+     "verify": "能解释不信任自签证书时的报错，以及边缘证书和源站证书各保护哪一段。"
+    },
+    {
+     "title": "反向代理",
+     "problem": "443 端口已经被别的服务占用，网站放哪？",
+     "concepts": [
+      "reverse-proxy",
+      "load-balancing",
+      "caching"
+     ],
+     "build": "用 nginx 在另一个端口提供静态文件，前面再放一层代理。",
+     "verify": "响应头和缓存行为符合预期；停掉源站时能说出用户看到什么。"
+    },
+    {
+     "title": "发布与回滚",
+     "problem": "更新时怎样不出现半新半旧的站点？",
+     "concepts": [
+      "ci-cd",
+      "cloud-service-models",
+      "infrastructure-as-code",
+      "observability"
+     ],
+     "build": "按版本目录加软链接的方式发布本地静态站，并写冒烟测试。",
+     "verify": "故意发布一个坏版本，测试失败后自动切回上一版。"
     }
    ]
   }
@@ -14260,18 +16426,32 @@
     "balanced-bst",
     "binary-search-tree",
     "binary-search",
+    "binary-tree-traversal",
+    "bit-manipulation",
+    "class-design-warmup",
     "coding-interview",
     "complexity-analysis",
+    "dsa-pattern-index",
     "dynamic-programming",
     "graph-traversal",
+    "greedy",
     "hash-table",
     "heap",
+    "intervals",
+    "monotonic-stack",
+    "prefix-sum",
+    "python-cheatsheet",
     "python-collections",
     "python-data-model",
+    "python-functions-basics",
     "recursion-backtracking",
     "red-black-tree",
+    "shortest-path",
     "stack-and-queue",
-    "two-pointers-sliding-window"
+    "topological-sort",
+    "trie",
+    "two-pointers-sliding-window",
+    "union-find"
    ],
    "skills": [
     "SKL-01"
@@ -14303,21 +16483,32 @@
    "evidence": "45 分钟写出小类、补测试并改一次需求",
    "practice": "rolling counter、KV store、LRU",
    "concepts": [
+    "agent-testing-replay",
     "api-design",
+    "bpe-tokenizer",
+    "class-design-queue",
+    "class-design-warmup",
     "code-design",
     "http",
+    "implement-attention",
+    "implement-gpt",
+    "kv-store",
     "lru-cache",
     "python-classes",
     "python-data-model",
     "python-errors-context",
+    "python-functions-basics",
     "python-functions-closures",
     "python-iterators-generators",
+    "python-oop-basics",
     "python-testing",
     "python-typing",
+    "rate-limiter",
     "reproducing-a-module",
     "rpc-and-rest",
     "streaming-sse-websocket",
-    "testing-strategy"
+    "testing-strategy",
+    "trie"
    ],
    "skills": [
     "SKL-01",
@@ -14376,17 +16567,23 @@
    "evidence": "失败记录：AI 错在哪，怎样发现",
    "practice": "先预测会坏在哪里，再运行",
    "concepts": [
+    "agent-testing-replay",
+    "bpe-tokenizer",
     "ci-cd",
     "git-code-review",
+    "implement-attention",
+    "implement-gpt",
     "incident-debugging",
     "infrastructure-as-code",
+    "llm-build-roadmap",
     "llm-evaluation",
     "open-source-contribution",
     "prompt-injection",
     "python-debugging",
     "python-testing",
     "reading-codebases",
-    "testing-strategy"
+    "testing-strategy",
+    "training-loop"
    ],
    "skills": [
     "SKL-03"
@@ -14425,7 +16622,12 @@
    "evidence": "故障注入报告，重复副作用次数为可核对的数字",
    "practice": "主项目 M1–M3",
    "concepts": [
+    "agent-harness",
     "agent-loop",
+    "agent-planning",
+    "agent-workflow-graph",
+    "circuit-breaker",
+    "class-design-queue",
     "context-engineering",
     "crash-recovery",
     "durable-execution",
@@ -14443,7 +16645,9 @@
     "python-asyncio",
     "python-concurrency-gil",
     "python-errors-context",
+    "rate-limiter",
     "rate-limiting",
+    "redis",
     "retries-backoff",
     "saga-outbox",
     "structured-output",
@@ -14508,6 +16712,7 @@
    "evidence": "两页设计文档，写明放弃的方案和原因",
    "practice": "每个里程碑一份",
    "concepts": [
+    "agent-workflow-graph",
     "api-design",
     "caching",
     "cap-pacelc",
@@ -14554,12 +16759,17 @@
    "practice": "主项目 M4",
    "concepts": [
     "agent-evaluation",
+    "agent-harness",
+    "agent-planning",
+    "agent-testing-replay",
+    "finetuning-lora",
     "llm-evaluation",
     "pretraining-posttraining",
     "rag",
     "sampling-decoding",
     "structured-output",
-    "tokens-tokenization"
+    "tokens-tokenization",
+    "training-loop"
    ],
    "skills": [
     "SKL-09",
@@ -14601,6 +16811,7 @@
    "evidence": "越权测试集，包含故意配错权限时应当失败的用例",
    "practice": "ServiceNow 概念 Lab、PostgreSQL 行级安全、主项目 M4",
    "concepts": [
+    "agent-harness",
     "agent-permissions-sandbox",
     "authn-authz",
     "cloud-iam",
@@ -14648,13 +16859,17 @@
     "agent-observability",
     "benchmarking",
     "ci-cd",
+    "circuit-breaker",
     "dns",
     "durable-execution",
+    "gossip-failure-detection",
     "incident-debugging",
     "kubernetes",
     "message-queues",
     "observability",
     "python-debugging",
+    "reverse-proxy",
+    "stream-processing",
     "tcp",
     "timeouts-connection-pool"
    ],
@@ -14722,6 +16937,8 @@
     "context-engineering",
     "context-window-kv-cache",
     "cpu-scheduling",
+    "distributed-computation",
+    "distributed-storage",
     "dynamodb",
     "inference-serving",
     "io-models",
@@ -14730,6 +16947,7 @@
     "quantization",
     "query-optimizer",
     "rate-limiting",
+    "redis",
     "sharding-partitioning",
     "stack-heap-gc"
    ],
@@ -14786,6 +17004,7 @@
     "hash-index",
     "isolation-levels",
     "join-algorithms",
+    "kv-store",
     "locks",
     "lsm-tree",
     "mvcc",
@@ -14864,10 +17083,14 @@
     "consistent-hashing",
     "containers-isolation",
     "cpu-scheduling",
+    "crdt-multi-leader",
+    "distributed-computation",
+    "distributed-storage",
     "dns",
     "failover",
     "file-system",
     "fsync-durability",
+    "gossip-failure-detection",
     "http",
     "io-models",
     "ip-routing",
@@ -14882,8 +17105,10 @@
     "rds-and-aurora",
     "regions-availability-zones",
     "replication",
+    "reverse-proxy",
     "sharding-partitioning",
     "stack-heap-gc",
+    "stream-processing",
     "synchronization",
     "syscalls-context-switch",
     "tcp",

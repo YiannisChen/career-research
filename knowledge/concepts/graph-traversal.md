@@ -7,9 +7,9 @@ short: 用点和边表示关系；广度优先按距离一层层找，深度优�
 importance: core
 difficulty: 2
 depth: L3
-depth_why: 能把题目建成图，写对 BFS、DFS、拓扑排序，知道何时要 Dijkstra
+depth_why: 能把题目建成图，写对 BFS 和 DFS，知道何时要拓扑排序或 Dijkstra
 prerequisites: [stack-and-queue, recursion-backtracking, hash-table]
-related: [heap, dynamic-programming, os-deadlock]
+related: [topological-sort, shortest-path, union-find]
 capabilities: [CAP-01]
 refs: [RES-GEN-02]
 sources:
@@ -94,23 +94,9 @@ print(has_cycle({"a": ["b", "c"], "b": ["c"]}), has_cycle({"a": ["b"], "b": ["a"
 
 输出 `False True`。
 
-### 拓扑排序
+### 依赖顺序和带权最短路
 
-有向无环图上排出一个顺序，使每个依赖都排在使用者前面。做法：反复取出“没有未完成依赖”的点（Kahn 算法）；若最后还有点取不出来，说明有环。
-
-```python
-from graphlib import TopologicalSorter
-
-deps = {"app": {"api", "ui"}, "api": {"db"}}   # 键依赖值
-order = list(TopologicalSorter(deps).static_order())
-print(order.index("db") < order.index("api") < order.index("app"))
-```
-
-输出 `True`。
-
-### 带权最短路
-
-边有不同耗时，BFS 的“层数最少”不再等于“总耗时最少”。**Dijkstra** 算法改用[堆](heap.md)：每次取当前已知距离最小的点，用它更新邻居。前提是权重非负；复杂度 O((V+E) log V)。
+两个常见的延伸各有一页：按依赖关系排出执行顺序见[拓扑排序](topological-sort.md)；边带有不同耗时时，BFS 的“边数最少”不再等于“总耗时最少”，见[最短路](shortest-path.md)。
 
 ### 网格就是图
 
@@ -170,3 +156,16 @@ print(minutes([[2, 1, 1], [1, 1, 0], [0, 1, 1]]))
 ## 练习
 
 “岛屿数量”和“课程表”各写一版 BFS 和 DFS。完成标准：能说出两题的点和边各是什么，并处理空图、不连通图。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 点和边 |
+|---|---|
+| Keys and Rooms | 房间；钥匙指向的房间 |
+| Number of Provinces | 城市；直接相连 |
+| Reorder Routes to Make All Paths Lead to the City Zero | 按无向图遍历，同时记原方向 |
+| Evaluate Division | 变量；带比值的双向边 |
+| Nearest Exit from Entrance in Maze、Rotting Oranges | 网格；BFS |
+| Clone Graph | 哈希表记旧节点到新节点 |
+
+工程上：依赖分析（改一个模块影响谁）是在反向边上遍历；权限系统里“用户经由组能访问什么”是可达性问题。

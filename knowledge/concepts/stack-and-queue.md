@@ -7,7 +7,7 @@ short: 栈后进先出，适合处理嵌套和撤回；队列先进先出，适�
 importance: core
 difficulty: 1
 depth: L3
-depth_why: 能认出题目里的“最近未完成”和“先来先办”，会用单调栈和 deque
+depth_why: 能认出题目里的“最近未完成”和“先来先办”，会用栈处理嵌套、用 deque 做队列
 prerequisites: [array-and-linked-list]
 related: [recursion-backtracking, graph-traversal, message-queues]
 capabilities: [CAP-01]
@@ -65,55 +65,18 @@ print(balanced("{[()]}"), balanced("([)]"), balanced("(("))
 
 队列是[广度优先遍历](graph-traversal.md)的核心：先发现的节点先展开，于是按距离一层层推进。
 
-### 单调栈：丢掉不再有用的元素
+### 单调栈与单调队列
 
-问题：给一组每日价格，求每一天要等几天才出现更高价。
-
-暴力做法对每天向后扫，O(n²)。观察：从左到右读，还没等到更高价的那些天，价格从栈底到栈顶一定不会上升。新价格来了，就把栈顶所有比它低的日子“结算”掉。
-
-```python
-def wait_days(prices):
-    ans, stack = [0] * len(prices), []     # 栈里放下标
-    for i, p in enumerate(prices):
-        while stack and prices[stack[-1]] < p:
-            j = stack.pop()
-            ans[j] = i - j
-        stack.append(i)
-    return ans
-
-print(wait_days([73, 74, 75, 71, 69, 72, 76, 73]))
-```
-
-输出 `[1, 1, 4, 2, 1, 1, 0, 0]`。虽然有嵌套的 `while`，每个下标最多进栈一次、出栈一次，总共 O(n)。
+求“下一个更高价”“窗口内最大值”时，可以在放入新元素前弹掉再也用不到的旧元素，让栈或队列保持有序，总代价 O(n)。推导和代码见[单调栈与单调队列](monotonic-stack.md)。
 
 ### 怎样认出该用哪一个
 
 读题时留意“下一个该处理谁”：
 
 - “最近的、还没结束的那个”：嵌套的括号、标签、函数调用、撤销操作。用栈。
-- “左边或右边第一个比它大或小的元素”：单调栈。
+- “左边或右边第一个比它大或小的元素”：[单调栈](monotonic-stack.md)。
 - “按发现顺序一层层扩展”或“公平排队”：队列。
-- “滑动窗口里的最大值”：**单调双端队列**。队尾放新下标前，弹掉所有不比它大的旧下标（它们再也不可能是最大值）；队头过期时弹出。队头永远是当前最大值。
-
-```python
-from collections import deque
-
-def window_max(a, k):
-    q, out = deque(), []
-    for i, x in enumerate(a):
-        while q and a[q[-1]] <= x:
-            q.pop()
-        q.append(i)
-        if q[0] <= i - k:
-            q.popleft()
-        if i >= k - 1:
-            out.append(a[q[0]])
-    return out
-
-print(window_max([1, 3, -1, -3, 5, 3, 6, 7], 3))
-```
-
-输出 `[3, 3, 5, 5, 6, 7]`。和单调栈一样，每个下标最多进出一次，总共 O(n)。
+- “滑动窗口里的最大值”：[单调队列](monotonic-stack.md)。
 
 ## 取舍
 
@@ -135,11 +98,23 @@ print(window_max([1, 3, -1, -3, 5, 3, 6, 7], 3))
    答：计数不能发现交错，如 `([)]` 个数都对但顺序错。
 2. 用两个栈怎么实现队列？
    答：进队压入栈 A；出队时若栈 B 空，把 A 全部倒进 B 再弹。每个元素最多搬一次，均摊 O(1)。
-3. 上面的单调栈里有两层循环，为什么不是 O(n²)？
-   答：`while` 每执行一次就弹出一个元素，全程最多弹 n 次。
+3. `deque(maxlen=3)` 依次 `append` 1 到 5，里面剩什么？
+   答：`3, 4, 5`；满了以后从另一端丢掉最旧的。
 4. 迁移：浏览器的后退和前进按钮怎么做？
    答：两个栈。后退时把当前页压入“前进栈”并从“后退栈”弹出；访问新页面时清空前进栈。
 
 ## 练习
 
 实现一个支持 `+ - * /` 和括号的表达式求值器。完成标准：能说出两个栈（数字、运算符）各自何时弹出，并通过含优先级和嵌套括号的测试。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 要点 |
+|---|---|
+| Valid Parentheses、Min Stack | 匹配；每层同时记当前最小值 |
+| Removing Stars From a String、Asteroid Collision | 新元素和栈顶结算 |
+| Decode String | 嵌套时把外层状态压栈 |
+| Number of Recent Calls | 队头弹出过期时间 |
+| Dota2 Senate | 两个队列轮转 |
+
+工程上：解析器用栈匹配嵌套结构；撤销功能是操作栈；固定大小的环形缓冲区常用来保存“最近 N 条日志”，满了覆盖最旧的。

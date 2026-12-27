@@ -2,13 +2,17 @@
 import { db, frontMatter, readRepo } from './data';
 import { createMarkdown, termAttrs } from './markdown';
 import { splitSections } from './validate';
-import type { Concept, LearningPath, PathModule } from './types';
+import type { Concept, Journey, LearningPath, PathModule } from './types';
 
 export const concepts = (): Concept[] => Object.values(db().index.concepts);
 export const paths = (): LearningPath[] => Object.values(db().index.paths);
 export const concept = (slug: string): Concept => db().index.concepts[slug];
 export const conceptHref = (slug: string) => `/learning/concepts/${slug}`;
 export const termLink = (slug: string) => ({ href: conceptHref(slug), ...termAttrs(concept(slug)) });
+export const journeys = (): Journey[] => Object.values(db().index.journeys);
+export const journeysWith = (slug: string) => journeys().filter((j) => j.steps.some((s) => s.concepts.includes(slug)));
+export const productName = (slug: string): string => Object.values(db().index.products).find((p) => p.slug === slug)?.name
+  ?? Object.values(db().index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
 export const problemsFor = (product: string) => db().index.product_problems.find((p) => p.product === product);
 
 export const DEPTH = { L1: '知道是什么、用在哪', L2: '能解释原理和取舍', L3: '能在代码里用对并定位问题', L4: '能独立实现、测试和调试' } as const;

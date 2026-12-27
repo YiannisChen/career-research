@@ -8,80 +8,102 @@ library:
 - dsa/method
 products: []
 modules:
+- stage: 入口
+  id: index
+  title: 按 Pattern 找题
+  question: 拿到一道陌生题，从哪些信号判断该用哪类解法？
+  concepts:
+  - dsa-pattern-index
+  deep: []
+  skip_check:
+  - q: 数组长度 10⁵，O(n²) 还值得写吗？
+    a: 约 10¹⁰ 次基本操作，通常超时。应找 O(n) 或 O(n log n) 的办法。
+  - q: 含负数的数组，数和恰好为 k 的子数组，用哪个 Pattern，为什么不是滑动窗口？
+    a: 前缀和加哈希表。有负数时扩大窗口和不单调，左端无法决定何时收缩。
 - stage: 基础
   id: linear
   title: 数据怎样摆放决定了快慢
-  question: '元素怎样摆放和编号，决定了哪种操作便宜、哪种昂贵？'
+  question: 元素怎样摆放和编号，决定了哪种操作便宜、哪种昂贵？
   concepts:
   - complexity-analysis
   - array-and-linked-list
   - stack-and-queue
   - hash-table
+  - monotonic-stack
   deep: []
   skip_check:
-  - q: '两层嵌套循环处理 20 万条数据，为什么不可接受？怎么改？'
-    a: '约 10¹⁰ 量级的操作。用哈希表或排序换掉内层循环，降到 O(n) 或 O(n log n)。'
-  - q: '动态数组的 append 为什么是均摊 O(1)？链表中间插入在什么前提下是 O(1)？'
-    a: '按比例扩容使复制总量是 O(n)；链表要已经拿着插入位置的节点。'
-  - q: '哈希表查找最坏情况是什么？什么需求它做不了？'
-    a: '全部冲突时 O(n)；不支持范围查询和按顺序遍历键。'
+  - q: 两层嵌套循环处理 20 万条数据，为什么不可接受？怎么改？
+    a: 约 10¹⁰ 量级的操作。用哈希表或排序换掉内层循环，降到 O(n) 或 O(n log n)。
+  - q: 动态数组的 append 为什么是均摊 O(1)？链表中间插入在什么前提下是 O(1)？
+    a: 按比例扩容使复制总量是 O(n)；链表要已经拿着插入位置的节点。
+  - q: 哈希表查找最坏情况是什么？什么需求它做不了？
+    a: 全部冲突时 O(n)；不支持范围查询和按顺序遍历键。
 - stage: 核心技巧
   id: search
   title: 怎样少看一些数据
-  question: '能利用哪条单调性或顺序，一次排除掉一批候选？'
+  question: 能利用哪条单调性或顺序，一次排除掉一批候选？
   concepts:
   - binary-search
   - two-pointers-sliding-window
-  deep: []
+  - prefix-sum
+  - intervals
+  - greedy
+  deep:
+  - bit-manipulation
   skip_check:
-  - q: '写出第一个大于等于 target 的位置时，循环条件和两个分支怎么定？'
-    a: '区间 [lo,hi)，lo<hi 时循环；a[mid]<target 则 lo=mid+1，否则 hi=mid。'
-  - q: '和恰好为 k 的子数组含负数，还能用滑动窗口吗？'
-    a: '不能，扩大窗口和不单调。用前缀和加哈希表计数。'
+  - q: 写出第一个大于等于 target 的位置时，循环条件和两个分支怎么定？
+    a: 区间 [lo,hi)，lo<hi 时循环；a[mid]<target 则 lo=mid+1，否则 hi=mid。
+  - q: 和恰好为 k 的子数组含负数，还能用滑动窗口吗？
+    a: 不能，扩大窗口和不单调。用前缀和加哈希表计数。
 - stage: 递归与树
   id: trees
   title: 分而治之与有序结构
-  question: '怎样在数据不断变化时，仍然很快地查找、取最值和按顺序遍历？'
+  question: 怎样在数据不断变化时，仍然很快地查找、取最值和按顺序遍历？
   concepts:
   - recursion-backtracking
+  - binary-tree-traversal
   - binary-search-tree
   - balanced-bst
   - heap
+  - trie
   deep:
   - avl-tree
   - red-black-tree
   - b-tree
   - b-plus-tree
   skip_check:
-  - q: '普通二叉搜索树在什么输入下退化？平衡树怎样避免？'
-    a: '按有序顺序插入会成链；插入删除时旋转或变色，保证高度 O(log n)。'
-  - q: '为什么磁盘索引用多叉的 B+ 树而不是红黑树？'
-    a: '一个节点占一页，分叉多、层数少；数据只在叶子且叶子相连，范围扫描顺序读。'
-  - q: '从流里找最大的 K 个数用什么结构，复杂度多少？'
-    a: '大小为 K 的最小堆，O(n log K) 时间、O(K) 空间。'
+  - q: 普通二叉搜索树在什么输入下退化？平衡树怎样避免？
+    a: 按有序顺序插入会成链；插入删除时旋转或变色，保证高度 O(log n)。
+  - q: 为什么磁盘索引用多叉的 B+ 树而不是红黑树？
+    a: 一个节点占一页，分叉多、层数少；数据只在叶子且叶子相连，范围扫描顺序读。
+  - q: 从流里找最大的 K 个数用什么结构，复杂度多少？
+    a: 大小为 K 的最小堆，O(n log K) 时间、O(K) 空间。
 - stage: 图与动态规划
   id: graph-dp
   title: 关系和重复子问题
-  question: '怎样表示多对多的关系，又怎样避免重复计算同一个子问题？'
+  question: 怎样表示多对多的关系，又怎样避免重复计算同一个子问题？
   concepts:
   - graph-traversal
+  - topological-sort
+  - union-find
   - dynamic-programming
-  deep: []
+  deep:
+  - shortest-path
   skip_check:
-  - q: '无权图最短步数用什么？有向图判环要几种访问状态？'
-    a: 'BFS；三种：未访问、在当前路径上、已完成。'
-  - q: '写 DP 前必须先说清什么？什么时候用不着 DP？'
-    a: '状态的含义和转移；子问题不重叠时普通分治即可。'
+  - q: 无权图最短步数用什么？有向图判环要几种访问状态？
+    a: BFS；三种：未访问、在当前路径上、已完成。
+  - q: 写 DP 前必须先说清什么？什么时候用不着 DP？
+    a: 状态的含义和转移；子问题不重叠时普通分治即可。
 - stage: 设计题
   id: design
   title: 把结构组合成组件
-  question: '怎样组合两种结构，让每个操作都是 O(1)？'
+  question: 怎样组合两种结构，让每个操作都是 O(1)？
   concepts:
   - lru-cache
   deep:
   - consistent-hashing
   skip_check:
-  - q: 'LRU Cache 用哪两个结构？节点里为什么要存 key？'
-    a: '哈希表加双向链表；淘汰尾节点时要用 key 删掉哈希表项。'
-  - q: 'LRU 在什么访问模式下很差？'
-    a: '一次性扫描大量冷数据会把热点挤出去。'
+  - q: LRU Cache 用哪两个结构？节点里为什么要存 key？
+    a: 哈希表加双向链表；淘汰尾节点时要用 key 删掉哈希表项。
+  - q: LRU 在什么访问模式下很差？
+    a: 一次性扫描大量冷数据会把热点挤出去。

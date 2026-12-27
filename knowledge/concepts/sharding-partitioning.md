@@ -20,8 +20,10 @@ sources:
   - https://arxiv.org/abs/2607.13276
   - https://github.com/vitessio/vitess
   - https://github.com/citusdata/citus
+  - https://www.rfc-editor.org/rfc/rfc9562.html
 checked: 2026-12-27
 ---
+
 
 ## 是什么
 
@@ -149,3 +151,46 @@ for name, place in (("取模", modulo), ("一致性哈希", ring)):
 ```
 
 输出是取模搬了 80%，一致性哈希搬了 20%。再把一个键的访问量设成占 30%，观察任何放置方法都无法让单片负载均匀。
+
+## 深入：分布式 ID
+
+分片后单个自增计数器成了全局瓶颈和单点，需要各节点能独立生成不重复的 ID。
+
+| 方案 | 做法 | 好处 | 代价 |
+|---|---|---|---|
+| 号段 | 中心一次发给节点一段号 | 短、实现简单 | 中心仍要高可用；节点重启浪费号段 |
+| 随机 UUID（v4） | 大量随机位 | 无需协调 | 长；插入位置随机，索引局部性差 |
+| 时间有序 UUID（v7） | 高位是毫秒时间戳，其余随机或计数 | 大致按时间排序 | 仍是 128 位；暴露创建时间 |
+| 时间 + 机器号 + 序号（Snowflake 式） | 三段拼成 64 位整数 | 短、大致有序 | 要分配唯一机器号；怕时钟回拨 |
+
+UUIDv7 的布局见 [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html)，它指出时间有序值有更好的索引局部性。这和上面的热点是一对矛盾：有序 ID 对单机 [B+ 树](b-plus-tree.md)友好，但用它做**范围分片键**会让写入都落在最后一片。
+
+下面是 Snowflake 式的教学实现，位数是示例：
+
+```python
+class IdGen:
+    def __init__(self, machine):
+        assert 0 <= machine < 1024
+        self.machine, self.last, self.seq = machine, -1, 0
+
+    def next(self, ms):
+        if ms < self.last:
+            raise RuntimeError("时钟回拨")
+        if ms == self.last:
+            self.seq += 1
+            if self.seq >= 4096:
+                raise RuntimeError("本毫秒序号用完")
+        else:
+            self.last, self.seq = ms, 0
+        return (ms << 22) | (self.machine << 12) | self.seq
+
+a, b = IdGen(1), IdGen(2)
+ids = [a.next(1000), a.next(1000), b.next(1000), a.next(1001)]
+assert len(set(ids)) == 4 and ids[-1] > max(ids[:3])
+try:
+    a.next(999)
+except RuntimeError as e:
+    print(e)
+```
+
+输出 `时钟回拨`。唯一性依赖两个前提：同一时刻机器号不重复；时间不倒退。这个版本重启后忘了 `last`，若时钟在重启期间回拨仍会重复。ID 大小也不能当作跨机器的先后顺序，见[时钟与顺序](clocks-ordering.md)。

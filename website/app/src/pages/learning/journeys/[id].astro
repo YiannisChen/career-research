@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { concept, conceptHref, journeys, positions, productName } from '../../../lib/concepts';
+import { db } from '../../../lib/data';
+import type { Journey } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return journeys().map((journey) => ({ params: { id: journey.id }, props: { journey } }));
+}
+const { journey: j } = Astro.props as { journey: Journey };
+const { index, jobById } = db();
+const roles = j.roles.map((id) => index.roles[id]).filter((r) => jobById.has(r.job_id));
+---
+<Base title={j.title} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '工程案例' }, { label: j.title }]} toc={j.steps.map((s, i) => ({ id: `step-${i + 1}`, label: s.title }))}>
+  <article data-journey>
+    <h1>{j.title}</h1>
+    <p class="summary">{j.goal}</p>
+    {roles.length > 0 && <p class="small"><span class="muted">目标岗位：</span>{roles.map((r, i) => <Fragment>{i > 0 && '、'}<a href={`/jobs/${r.job_id}`}>{r.label}</a></Fragment>)}</p>}
+    {j.products.length > 0 && <p class="small"><span class="muted">真实产品：</span>{j.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{productName(s)}</a></Fragment>)}</p>}
+    <p class="small muted">每一步：遇到什么工程问题 → 需要哪些基础 → 动手做什么 → 怎样验证做对了。练习是学习用的简化实现，不是产品的实现方式。</p>
+    <ol class="kmap">
+      {j.steps.map((s, i) => (
+        <li id={`step-${i + 1}`}>
+          <p class="stage">{i + 1}. {s.title}</p>
+          <div class="kmap-module">
+            <p class="kmap-title">{s.problem}</p>
+            <ul class="kmap-chips">{s.concepts.map((c) => <li><a href={`${conceptHref(c)}?path=${positions(c)[0].path.id}`}>{concept(c).zh}<span class="mark" data-mark-of={c}></span></a></li>)}</ul>
+            <p class="small"><span class="muted">实现：</span>{s.build}</p>
+            <p class="small"><span class="muted">验证：</span>{s.verify}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>

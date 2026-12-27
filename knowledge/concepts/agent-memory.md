@@ -94,6 +94,53 @@ pnpm None
 
 真实系统的难点恰恰是这里被省掉的部分：从自由文本里判断两句话是不是同一个主题。通常靠模型提取，会出错，所以用户应该能看到和删除记忆。
 
+### 删除与隐私
+
+用户说“忘掉我家住哪”。只删记忆表里那一行不够：同一信息还可能在向量索引、原始对话、由它生成的摘要和画像、trace 日志、缓存和备份里。下次后台提取任务扫到旧对话，还会把它**重新写回来**。
+
+做法：
+
+- 写入时记**来源**（哪条消息），派生数据记它依赖的来源，删除时才能顺着找到。
+- 删除时留一条不含原文的墓碑（tombstone），提取任务跳过被删来源。
+- 备份通常没法逐条改，要写明保留期限，并保证从备份恢复后重放删除记录。
+- 更省事的是少存：敏感信息默认不写，设过期时间，按用户隔离。
+
+法律要求（能否保留、多久内删完）因地区而异，这里不展开。
+
+```python
+messages = {"m1": "我住在示例路 1 号", "m2": "回答请简短"}
+facts = {"address": {"value": "示例路 1 号", "src": "m1"},
+         "style": {"value": "简短", "src": "m2"}}
+summary = {"text": "住示例路 1 号; 喜欢简短", "src": {"m1", "m2"}}
+tombstones = set()
+
+def extract():                                     # 后台提取任务
+    for mid, text in messages.items():
+        if mid not in tombstones and "住在" in text:
+            facts["address"] = {"value": text.split("住在")[1], "src": mid}
+
+def forget(key):
+    global summary
+    src = facts.pop(key)["src"]
+    tombstones.add(src)
+    messages.pop(src, None)
+    if summary and src in summary["src"]:
+        summary = None                             # 派生内容作废, 之后从剩余来源重建
+
+forget("address")
+messages["m1"] = "我住在示例路 1 号"              # 模拟从旧备份恢复了原始对话
+extract()                                          # 墓碑让它不被重新记住
+del messages["m1"]                                 # 恢复流程重放删除
+print(sorted(facts), summary, sorted(tombstones))
+assert "示例路" not in str((messages, facts, summary))
+```
+
+输出：
+
+```text
+['style'] None ['m1']
+```
+
 ## 取舍
 
 | 得到 | 付出和风险 |

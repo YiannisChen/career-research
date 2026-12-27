@@ -181,8 +181,9 @@ def collect():
     product_problems = load("product-problems")
     product_slugs = {p["slug"] for p in products.values()} | slugs
     check_learning(concepts, paths, product_problems, caps, resources, product_slugs)
+    journeys = index_by(load("journeys"))
 
-    return dict(concepts=concepts, paths=paths, product_problems=product_problems, companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
+    return dict(concepts=concepts, paths=paths, journeys=journeys, product_problems=product_problems, companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
                 skills=skills, problems=problems, roles=roles, projects=projects, roadmap=roadmap,
                 progress=progress, signals=roles_file["signals"], segments=segments, teams=teams, comparisons=comparisons,
                 jobs={j: jobs[j] for j in sorted({*(r["job_id"] for r in roles.values()), *roles_file["alternates"],
@@ -403,6 +404,14 @@ def main():
     errors.extend(f"table not used by any page: {n}" for n in set(generated) - used)
     if stale and not write:
         errors.extend(f"out of date: {p.relative_to(ROOT)} (run tools/build_knowledge.py --write)" for p in stale)
+    for j in k["journeys"].values():
+        where = f"journey {j['id']}"
+        check(f"{where} roles", j["roles"], k["roles"])
+        slugs = {p["slug"] for p in k["products"].values()} | {p["slug"] for s in k["segments"].values() for c in s["categories"] for p in c["products"]}
+        check(f"{where} products", j["products"], slugs)
+        for step in j["steps"]:
+            check(f"{where} concepts", step["concepts"], k["concepts"])
+            errors.extend(f"{where}: step missing {f}" for f in ("title", "problem", "build", "verify") if not step.get(f))
     print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("concepts", "paths", "companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects", "segments", "teams", "comparisons")))
     return bool(errors)
 

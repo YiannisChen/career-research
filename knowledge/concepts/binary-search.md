@@ -138,3 +138,15 @@ print(min_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5))
 ## 练习
 
 不看上文写出 `lower_bound` 和 `upper_bound`，用随机数组对照 `bisect` 测 1,000 组。完成标准：全部一致，且能对每一行说出它维护了哪条不变式。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 类型 |
+|---|---|
+| Guess Number Higher or Lower、Search Insert Position | 基本边界 |
+| Successful Pairs of Spells and Potions | 排序后对每个元素找分界 |
+| Find Peak Element | 不要求整体有序，只要能判断往哪边走 |
+| Koko Eating Bananas | 对答案二分 |
+| Search in Rotated Sorted Array | 先判断哪一半有序 |
+
+工程上：在按时间排序的日志或索引文件里定位起点；用版本二分定位回归（git bisect）；对单机可承受的并发或批大小二分压测。

@@ -17,8 +17,11 @@ sources:
   - https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html
   - https://docs.aws.amazon.com/ram/latest/userguide/working-with-az-ids.html
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html
 checked: 2026-12-27
 ---
+
 
 ## 是什么
 
@@ -125,3 +128,21 @@ Region 之间相距远，往返延迟常是几十到上百毫秒（光在光纤�
 ## 练习
 
 为一个虚构的预约系统（网页、API、数据库、定时发提醒的任务）画部署图，然后依次划掉“一台应用机”“一个 AZ”“整个 Region”，写出每次划掉后什么还能用、丢多少数据、谁来切换。**做完的标准**：每种故障都有明确的 RPO 和 RTO 目标（可以是“接受停机一天”）；找出了至少一个单点（常见的是定时任务只能有一个在跑）。
+
+## 深入：多区域多活
+
+**多活（active-active）**指多个 Region 同时接收流量。先分清“读多活”和“写多活”，难度差很多。
+
+| 形态 | 写在哪 | 主要代价 |
+|---|---|---|
+| 主备 | 只有主 Region，备用不接流量 | 切换慢，备用平时闲置 |
+| 读多活 | 写回主 Region，各地本地读 | 写延迟高；本地读可能旧 |
+| 按用户归属（分单元） | 每个用户固定一个 Region 写 | 跨单元操作、归属迁移复杂 |
+| 异步写多活 | 任意 Region 写 | 并发修改冲突；故障时未复制的写可能丢 |
+| 同步跨 Region 写 | 提交前等另一个 Region | 每次写付跨区往返；分区时部分请求被拒 |
+
+异步写多活必须回答冲突怎么解决，见[多主冲突与 CRDT](crdt-multi-leader.md)。余额、库存这类约束通常让它们按归属单写。要守住“已确认的写不丢且各处读到最新”，就得同步确认，见 [CAP 与 PACELC](cap-pacelc.md)。两个 Region 在彼此失联时无法安全地互相裁决，常需要第三处的投票者。
+
+切换时还有三件事容易漏：流量怎么导过去（[DNS](dns.md) 缓存使切换不是瞬时的）；旧主恢复后怎样阻止它继续写（[fencing](leader-lease-fencing.md)）；剩下的 Region 容量是否够。
+
+产品例子：[Aurora Global Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html) 只有主 Region 执行写，次级只读（可选写转发回主），复制通常在 1 秒内，计划内 switchover 无数据丢失，故障 failover 是另一套操作。DynamoDB global tables 则提供[异步的 MREC 和强一致的 MRSC 两种模式](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)。

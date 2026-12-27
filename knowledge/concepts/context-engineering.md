@@ -55,6 +55,46 @@ flowchart TB
 
 从代价最小的手段开始用。
 
+### 先分预算
+
+裁剪之前先决定窗口怎么分，否则谁先来谁占满。下面是假设 200,000 token 窗口的一种分法，数字要按自己的任务实测调整：
+
+| 部分 | 预算 | 超了怎么办 |
+|---|---|---|
+| 输出预留 | 16,000 | 不可挪用，否则回答被截断 |
+| 指令、约束、工具定义 | 12,000 | 减少挂载的工具 |
+| 任务状态与记忆 | 6,000 | 只注入当前步骤相关项 |
+| 检索和文件内容 | 60,000 | 按相关度取前几项 |
+| 历史和工具结果 | 余下 106,000 | 按下面的手段清理 |
+
+分配顺序：先扣不可压缩的部分（输出预留、指令），其余按优先级给，各设上限；没用完的额度可以流给后面。若固定部分已超窗口，应当直接报错，而不是悄悄删约束。单条工具结果也设上限，免得一条日志吃掉整个历史区。
+
+```python
+def allocate(window, fixed, wants, caps):
+    left = window - sum(fixed.values())
+    if left < 0:
+        raise ValueError("固定部分超过窗口")
+    out = {}
+    for name, want in wants.items():              # 字典顺序即优先级
+        out[name] = min(want, caps.get(name, left), left)
+        left -= out[name]
+    return out
+
+got = allocate(200_000, {"output": 16_000, "instructions": 12_000},
+               {"state": 4_000, "retrieved": 90_000, "history": 150_000},
+               {"state": 6_000, "retrieved": 60_000})
+print(got)
+assert got == {"state": 4_000, "retrieved": 60_000, "history": 108_000}
+```
+
+输出：
+
+```text
+{'state': 4000, 'retrieved': 60000, 'history': 108000}
+```
+
+状态只用了 4,000，省下的 2,000 给了历史。
+
 ### 1. 源头少放
 
 工具默认只返回需要的部分：支持过滤、分页、行号范围；太长时截断并说明怎么缩小范围（[工具设计建议](https://www.anthropic.com/engineering/writing-tools-for-agents)）。工具定义本身也占地方，用不到的工具不要挂上。

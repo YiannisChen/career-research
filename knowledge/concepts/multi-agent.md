@@ -104,6 +104,46 @@ print("需补查:", [r["lib"] for r in results if "error" in r])
 
 汇总时必须把“需补查”写进结果，而不是悄悄只报 3 个。
 
+### 死循环熔断
+
+交接型结构容易出现乒乓：分诊转给退款，退款认为不归自己又转回分诊。每个 Agent 单独看都没超步数。所以预算要放在**整条任务**上，由协调代码计数：总交接次数、总 token、以及“同样的（来源, 去向, 任务内容）出现过几次”。超限就停下，把交接链交给人。这和[熔断器](retries-backoff.md)同一思路：发现继续尝试没有进展时切断。
+
+### 结果仲裁
+
+两个子 Agent 结论相反时，多数表决并不可靠：它们常用同一个模型、读同一批材料，错也会一起错。按可靠程度依次用：能用代码验证的直接验证（跑测试、查记录）；否则比较证据，只认带可核对来源的结论；仍分不出就标为“有冲突”交给人。不要让汇总模型把分歧抹平成一句肯定的话。
+
+```python
+def arbitrate(claims, verify):
+    """claims: [(结论, 证据链接或 None)]"""
+    ok = {value for value, src in claims if src and verify(src, value)}
+    return ok.pop() if len(ok) == 1 else "冲突或无证据, 交给人"
+
+def run(handoffs, limit=6):
+    seen = set()
+    for i, hop in enumerate(handoffs, 1):
+        if hop in seen or i > limit:
+            return f"熔断于第 {i} 次交接: {hop[0]}->{hop[1]}"
+        seen.add(hop)
+    return "完成"
+
+PAGES = {"repo/LICENSE": "GPL-3.0"}
+check = lambda src, value: PAGES.get(src) == value
+a = arbitrate([("MIT", None), ("MIT", None), ("GPL-3.0", "repo/LICENSE")], check)
+b = arbitrate([("MIT", None), ("GPL-3.0", None)], check)
+ping = ("triage", "refund", "订单 7")
+pong = ("refund", "triage", "订单 7")
+c = run([ping, pong, ping])
+print(a, "|", b, "|", c)
+assert a == "GPL-3.0"                  # 一条有证据的胜过两条没有的
+assert b.startswith("冲突") and c.startswith("熔断于第 3 次")
+```
+
+输出：
+
+```text
+GPL-3.0 | 冲突或无证据, 交给人 | 熔断于第 3 次交接: triage->refund
+```
+
 ## 取舍
 
 | 得到 | 付出 |
@@ -130,5 +170,7 @@ Anthropic 报告：在他们的数据里，Agent 大约用 chat 4 倍的 token�
    答：要看它查了什么、有没有报错。要求带证据和覆盖范围。
 3. 把权限拆给不同 Agent 就安全了吗？
    答：不一定。能读外部内容的子 Agent 若被注入，它的结论可能驱使有权限的主 Agent。返回值也要当不可信输入。
-4. 换场景：三个 Agent 并行重构同一模块，会怎样？
+4. 三个子 Agent 两个说“安全”、一个说“有漏洞”并附了可复现步骤，听谁的？
+   答：先复现那个步骤。可验证的证据优先于票数；同模型的两票不是两份独立证据。
+5. 换场景：三个 Agent 并行重构同一模块，会怎样？
    答：互相覆盖、接口假设不一致。先定接口再按文件切分，或改为串行。

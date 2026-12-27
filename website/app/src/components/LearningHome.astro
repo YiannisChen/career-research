@@ -3,6 +3,8 @@ import LearningTabs from './LearningTabs.astro';
 import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
 import PathCards from './learning/PathCards.astro';
+import JourneyCards from './learning/JourneyCards.astro';
+import MyRecords from './learning/MyRecords.astro';
 import { concept, concepts, conceptHref, paths } from '../lib/concepts';
 const { categories, entries } = library();
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
@@ -31,6 +33,12 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
       </section>
     )}
 
+    <section id="journeys">
+      <h2>工程案例</h2>
+      <p class="small muted">从一个真实问题出发，跨领域走到实现和验证。</p>
+      <JourneyCards />
+    </section>
+
     <section id="areas">
       <h2>学习领域</h2>
       {areas.filter((c) => c.paths.length > 0).map((c) => (
@@ -42,6 +50,7 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
       <p class="small">{areas.filter((c) => c.paths.length === 0).map((c) => <a href={`/learning/${c.id}`}>{c.name}：{c.note}</a>)}</p>
       <p class="small"><a href="/learning/projects#labs">{labs().length} 个产品 Hands-on Lab →</a></p>
     </section>
+    <MyRecords />
   </div>
 
   <section data-results hidden>

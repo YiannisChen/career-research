@@ -167,3 +167,62 @@ print(unique_subsets([2, 1, 2]))
 ## 练习
 
 实现“组合总和”：给定正整数候选（可重复使用）和目标，列出所有组合且不重复。完成标准：能解释你用什么规则避免 `[2,3]` 和 `[3,2]` 同时出现。
+
+## 深入：代表题目与工程应用
+
+### 三个模板的差别
+
+排列：每层从**所有没用过的**元素里选。组合：只向后选，避免同一组合换顺序重复。网格搜索：进入格子时做标记，离开时撤销。
+
+```python
+def permutations(nums):
+    out, path, used = [], [], set()
+    def go():
+        if len(path) == len(nums):
+            out.append(path.copy())
+            return
+        for i, x in enumerate(nums):
+            if i not in used:
+                used.add(i); path.append(x)
+                go()
+                used.remove(i); path.pop()
+    go()
+    return out
+
+def combination_sum(cands, target):       # 正整数、互不相同、可重复使用
+    cands, out, path = sorted(cands), [], []
+    def go(start, rest):
+        if rest == 0:
+            out.append(path.copy())
+            return
+        for i in range(start, len(cands)):
+            if cands[i] > rest:
+                break                     # 已排序，后面更大
+            path.append(cands[i])
+            go(i, rest - cands[i])        # 传 i：可再次选自己
+            path.pop()
+    go(0, target)
+    return out
+
+def word_in_grid(grid, word):
+    R, C = len(grid), len(grid[0])
+    seen = set()
+    def go(r, c, k):
+        if k == len(word):
+            return True
+        if not (0 <= r < R and 0 <= c < C) or (r, c) in seen or grid[r][c] != word[k]:
+            return False
+        seen.add((r, c))
+        found = any(go(x, y, k + 1) for x, y in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)))
+        seen.remove((r, c))
+        return found
+    return any(go(r, c, 0) for r in range(R) for c in range(C))
+
+assert len(permutations([1, 2, 3])) == 6 and permutations([]) == [[]]
+assert combination_sum([2, 3, 6, 7], 7) == [[2, 2, 3], [7]]
+assert word_in_grid(["ab", "cd"], "abdc") and not word_in_grid(["ab", "cd"], "aba")
+```
+
+代表题：Letter Combinations of a Phone Number、Combination Sum III、Subsets、Permutations、Combination Sum、Word Search、N-Queens。
+
+工程上：依赖版本求解、排班这类约束满足问题，基本思路是“选一个、检查约束、失败撤销”，实际求解器会加大量剪枝与启发式。

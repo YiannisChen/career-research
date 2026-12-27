@@ -261,3 +261,7 @@ a[data-term] { text-decoration:underline dashed; text-underline-offset:3px; }
 .tree-fold ul { list-style:none; padding-left:12px; } .tree-fold summary { cursor:pointer; }
 .tree-fold a[aria-current] { font-weight:650; color:var(--ink); }
 @media (max-width:1199px) { .tree-fold { display:block; } }
+.my-notes label { display:block; margin:10px 0; color:var(--muted); }
+.my-notes textarea { display:block; width:100%; margin-top:4px; font:14px/1.6 var(--font); color:var(--ink); background:var(--card); border:1px solid var(--line-strong); border-radius:var(--r-m); padding:8px 10px; }
+.kmap-module > .kmap-title { margin:0; }
+[data-records] p { margin:2px 0; } [data-note-links], [data-records] ul { overflow-wrap:anywhere; }

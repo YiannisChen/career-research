@@ -38,7 +38,12 @@ export interface ProductProblems {
   product: string; plain: string; path: string;
   problems: { q: string; concepts: string[]; basis: 'public' | 'inference'; later?: string }[];
 }
+export interface Journey {
+  id: string; title: string; goal: string; roles: string[]; products: string[];
+  steps: { title: string; problem: string; concepts: string[]; build: string; verify: string }[];
+}
 export interface Index {
+  journeys: Record<string, Journey>;
   concepts: Record<string, Concept>;
   paths: Record<string, LearningPath>;
   product_problems: ProductProblems[];

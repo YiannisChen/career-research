@@ -17,8 +17,10 @@ sources:
   - https://etcd.io/docs/v3.5/learning/api_guarantees/
   - https://github.com/etcd-io/raft
   - https://pdos.csail.mit.edu/6.824/
+  - https://etcd.io/docs/v3.5/learning/design-learner/
 checked: 2026-12-27
 ---
+
 
 ## 是什么
 
@@ -138,3 +140,32 @@ E 选不上
 ## 练习
 
 按论文只实现选主：节点、随机超时、投票，用模拟时钟和可断开的消息队列。完成标准：固定种子下任意断开和恢复节点 1000 轮，断言同一任期从不出现两个 leader，且多数节点连通时最终一定选出一个。
+
+## 深入：成员变更与快照
+
+### 换机器为什么不能直接改配置
+
+要把 {A,B,C} 换成 {C,D,E}。节点不可能在同一瞬间切换配置：某一刻 A、B 还用旧配置（2 票即多数），C、D、E 已用新配置（2 票即多数），两个多数派**没有交集**，可能同一任期选出两个 leader。
+
+[Raft 论文](https://raft.github.io/raft.pdf)第 6 节用 **joint consensus（联合共识）**：先进入过渡配置，此时选举和提交都要**旧、新两组各自的多数**；过渡配置提交后再切到新配置。实践中另一种常见做法是一次只增删一个节点，使前后多数派必然相交；它需要额外的实现约束，这里不展开。
+
+```python
+from itertools import combinations
+
+def majorities(members):
+    return [set(c) for c in combinations(sorted(members), len(members) // 2 + 1)]
+
+def always_overlap(old, new):
+    return all(a & b for a in majorities(old) for b in majorities(new))
+
+print(always_overlap("ABC", "CDE"))
+print(always_overlap("ABC", "ABCD"))
+```
+
+输出 `False`、`True`。
+
+新节点日志是空的。如果一加入就计票，多数派变大而它帮不上忙，可能让集群停写。所以先让它作为**不投票成员**追日志，追上再转正。etcd 把这种角色叫 [learner](https://etcd.io/docs/v3.5/learning/design-learner/)。另外，被移除的节点收不到心跳，会不断发起选举打扰集群；论文的对策是节点在刚听到现任 leader 后的最小选举超时内忽略拉票。
+
+### 日志不能无限长
+
+每个节点定期把状态机当前内容写成**快照（snapshot）**，记下它覆盖到的最后一条的下标和任期（还有当时的成员配置），然后丢掉这之前的日志。只能对**已提交并已应用**的部分做快照。落后太多的 follower 需要的日志已被丢弃时，leader 直接发快照给它，之后再接着复制日志。快照的下标和任期用于继续做“前一条是否一致”的检查。

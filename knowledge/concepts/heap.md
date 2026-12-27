@@ -138,7 +138,7 @@ print(top_k((i * 7919 % 10007 for i in range(10000)), 3))
 ## 工业应用
 
 - Python 的 [`heapq`](https://github.com/python/cpython/blob/main/Doc/library/heapq.rst) 在列表上实现最小堆，文档还给了优先队列、合并多路有序流、用两个堆求流式中位数的写法。实现很短，值得读：[`heapq.py`](https://github.com/python/cpython/blob/main/Lib/heapq.py)。
-- Dijkstra 最短路径靠它取下一个最近的点（见[图与遍历](graph-traversal.md)）。
+- Dijkstra 最短路径靠它取下一个最近的点（见[最短路](shortest-path.md)）。
 - 定时器、任务调度和外部排序的多路归并都是同一模式。
 
 ## 理解检查
@@ -155,3 +155,16 @@ print(top_k((i * 7919 % 10007 for i in range(10000)), 3))
 ## 练习
 
 用 `heapq` 实现支持添加、取消、取最早到期的定时器队列。完成标准：同一到期时间按添加顺序返回；取消用惰性删除，且能说出它的内存问题。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 要点 |
+|---|---|
+| Kth Largest Element in an Array | 大小为 k 的最小堆 |
+| Smallest Number in Infinite Set | 堆加集合防重复 |
+| Maximum Subsequence Score | 按一个维度排序，堆维护另一维的前 k 大 |
+| Total Cost to Hire K Workers | 两端各一个堆 |
+| Merge k Sorted Lists | 堆里放各路当前元素 |
+| Find Median from Data Stream | 大顶堆和小顶堆各一半 |
+
+工程上：定时器队列按到期时间出堆；多个有序段的归并（见 [LSM Tree](lsm-tree.md)）；带优先级的任务调度。

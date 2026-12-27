@@ -29,7 +29,7 @@ for (const width of [390, 1280]) {
   test(`paths and concepts read without sideways scrolling, ${width}px`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 844 });
-    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng']) {
+    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng', '/learning/journeys/mysql-to-dsql', '/learning/journeys/deploy-this-site']) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(width);
     }
@@ -69,4 +69,28 @@ test('answers start folded, and a self mark reaches the prompt and the path', as
   expect(copied).not.toContain('{{marks}}');
   await page.goto('/learning/paths/database');
   await expect(page.locator('[data-mark-of="b-plus-tree"]').first()).toHaveText('能讲');
+});
+
+test('own notes survive an export and import', async ({ page }) => {
+  await page.goto('/learning/concepts/quorum');
+  await page.locator('.my-notes summary').click();
+  await page.locator('[data-field=questions]').fill('W + R > N 之后还缺什么？');
+  await page.locator('[data-field=links]').fill('https://example.com/quorum-sim');
+  await page.goto('/learning');
+  await expect(page.locator('[data-records]')).toContainText('W + R > N');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '导出学习数据' }).click()]);
+  const file = await download.path();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator('[data-records] li')).toHaveCount(0);
+  await page.locator('[data-import]').setInputFiles(file);
+  await expect(page.locator('[data-records]')).toContainText('W + R > N');
+});
+
+test('an engineering case links problem, concepts, build and check', async ({ page, context }) => {
+  await page.goto('/learning');
+  await page.getByRole('link', { name: '从 MySQL 到 Aurora DSQL' }).click();
+  await expect(page.locator('[data-journey]')).toContainText('验证：');
+  const [concept] = await Promise.all([context.waitForEvent('page'), page.locator('[data-journey] a[href*="/concepts/b-plus-tree"]').click()]);
+  await expect(concept.locator('main')).toContainText('工程案例：');
 });

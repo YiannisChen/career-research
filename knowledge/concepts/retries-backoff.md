@@ -137,7 +137,7 @@ sequenceDiagram
 
 ## 工业应用
 
-- AWS 那篇 [超时、重试与抖动](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) 是上面几条的一手依据，也讨论了为什么他们对 circuit breaker（熔断器：错误率高时暂时停止调用）持保留态度。
+- AWS 那篇 [超时、重试与抖动](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) 是上面几条的一手依据，也讨论了为什么他们对 circuit breaker（熔断器：错误率高时暂时停止调用）持保留态度。熔断器、舱壁和级联故障见[熔断与舱壁隔离](circuit-breaker.md)。
 - 许多云 SDK 默认就会重试。自己在外面再包一层之前，先查它的默认次数（我推断这是叠加放大的常见来源）。
 - LLM（Large Language Model，大语言模型）API 调用常见限流和超时错误，同一套退避规则适用，重试还要算上费用。
 

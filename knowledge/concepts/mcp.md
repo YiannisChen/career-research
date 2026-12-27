@@ -17,6 +17,11 @@ sources:
   - https://modelcontextprotocol.io/specification/2026-07-28/architecture
   - https://modelcontextprotocol.io/specification/2026-07-28/basic
   - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  - https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  - https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+  - https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
+  - https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+  - https://theagentrouter.ai/docs/capabilities/mcp/
   - https://github.com/modelcontextprotocol/python-sdk
   - https://github.com/modelcontextprotocol/servers
 checked: 2026-12-27
@@ -26,7 +31,7 @@ checked: 2026-12-27
 
 **MCP**（Model Context Protocol，模型上下文协议）是一套约定：一个程序怎样告诉 AI 应用“我有哪些工具和数据”，AI 应用又怎样调用它们。消息格式是 JSON-RPC 2.0（用 JSON 写的一种“方法名 + 参数”的远程调用格式）。
 
-本页按 **2026-07-28 版规范**写。MCP 改得快，读旧教程时先看它依据哪一版。
+本页按 **2026-07-28 版规范**写，这一版的协议是无状态的。**更早的版本（例如 2025-11-25）是另一种生命周期**：连接先做 `initialize` 请求和 `notifications/initialized` 握手、协商能力，Streamable HTTP 上服务端还可以用 `Mcp-Session-Id` 头维持会话（[2025-11-25 Lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)）。很多现有 server 和教程仍是旧写法，读之前先看它依据哪一版。
 
 ## 为什么需要
 
@@ -135,6 +140,30 @@ missing _meta
 
 用过旧版的话，主要变化是（[Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)）：去掉了 `initialize` 握手和 HTTP 会话头，新增 `server/discover`；server 主动向 client 发请求改成上面的多轮往返；Roots、Sampling、Logging 和旧的 HTTP+SSE 传输被标为弃用。
 
+## 深入：resources 与 prompts
+
+三类能力的区别在于**谁决定用它**（[Server concepts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts)）：
+
+| 能力 | 谁控制 | 主要方法 | 例子 |
+|---|---|---|---|
+| tools | 模型 | `tools/list`、`tools/call` | 建工单 |
+| resources | 应用 | `resources/list`、`resources/templates/list`、`resources/read` | 数据库表结构、文件内容 |
+| prompts | 用户 | `prompts/list`、`prompts/get` | 斜杠命令“总结本周工单” |
+
+resource 用 URI 标识，模板如 `ticket://{id}`。内容要不要放进上下文、放哪一段由应用决定。需要变更通知时发 `subscriptions/listen`。读到的 resource 和 prompt 内容同样来自别人，按不可信输入处理。
+
+## 深入：远程传输、网关与授权
+
+**Streamable HTTP**（[规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)）：一个端点接收 POST，每条请求单独一个 POST；响应是一个 JSON，或只属于这条请求的 SSE 流。请求带 `MCP-Protocol-Version`、`Mcp-Method` 头，调工具、读资源、取 prompt 还带 `Mcp-Name`，让网关不解析正文就能路由和限流；server 必须核对头和正文一致。响应流中断等于这次请求丢了，要用新的请求 ID 重发，所以写操作仍需要[幂等](idempotency.md)。server 必须校验 `Origin` 头以防 DNS rebinding（恶意网页借浏览器访问你本机服务），本地运行应只绑定 localhost。
+
+**网关**不是协议里的角色，而是部署上常见的一层：对 client 表现为一个 server，对后面连多个 server，统一做认证、工具过滤、限流和审计。例如 Envoy AI Gateway 原文档地址现在跳转到的[这份 MCP 网关文档](https://theagentrouter.ai/docs/capabilities/mcp/)，描述的做法是用“后端名__工具名”避免重名，并按后端筛选工具；它还处理旧版的会话，读时注意版本。代价是多一跳，网关也成了集中保管凭证的高价值目标。
+
+**授权**（[规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)）是可选的；HTTP 传输要做就按它，stdio 则从环境变量等处取凭证。要点：
+
+- MCP server 是 OAuth 2.1 的资源服务器；未授权时回 401，client 据其 Protected Resource Metadata 找到授权服务器。权限不够回 403 并指出需要的 scope。
+- client 申请令牌时用 `resource` 参数写明给哪个 server；server 必须验证令牌确实发给自己（audience）。
+- server **不得接受或转交别的令牌**。它调下游 API 要用另外取得的凭证，不能把 client 的令牌原样传下去，否则下游分不清是谁在调用，审计和限制都被绕过。网关同理。
+
 ## 取舍
 
 | 用 MCP | 直接写工具函数 |
@@ -166,6 +195,9 @@ missing _meta
    答：下一个请求可能落到别的副本，找不到会话。改为句柄加共享存储，任何副本都能处理。
 4. 换场景：同事让你装一个“帮忙整理桌面”的第三方本地 MCP server，你看什么？
    答：它是本机任意代码：看来源和源码、要哪些目录和网络权限、是否能放进沙箱、工具说明里有没有异常指令、哪些工具需要确认。
+
+5. 网关收到用户的令牌后原样转给后端工单 API，为什么不行？
+   答：那个令牌是发给网关的，后端不该接受；转交会绕过按受众做的限制和审计。网关应为下游另取凭证。
 
 ## 练习
 

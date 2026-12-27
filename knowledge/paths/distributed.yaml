@@ -17,7 +17,9 @@ modules:
   - partial-failure
   - retries-backoff
   - idempotency
-  deep: []
+  - circuit-breaker
+  deep:
+  - gossip-failure-detection
   skip_check:
   - q: 扣款请求超时，能当作失败处理吗？
     a: 不能。请求可能已执行、只是回应丢了，也可能还在排队；结果是未知，要查询或带同一 ID 重试。
@@ -35,6 +37,7 @@ modules:
   - quorum
   deep:
   - cap-pacelc
+  - crdt-multi-leader
   skip_check:
   - q: 用户发帖后刷新看不到，缺了什么保证？怎么补？
     a: 缺 read-your-writes。作者写后短时间读主库，或带版本号读、副本没追上就换节点。
@@ -65,8 +68,12 @@ modules:
   - consistent-hashing
   - message-queues
   - saga-outbox
+  - redis
   deep:
   - two-phase-commit
+  - stream-processing
+  - distributed-computation
+  - distributed-storage
   skip_check:
   - q: hash % N 从 4 台扩到 5 台会怎样，一致性哈希改善了什么？
     a: 约 80% 的键换位置；哈希环上只有约 1/N 需要搬，虚拟节点让负载更均匀。

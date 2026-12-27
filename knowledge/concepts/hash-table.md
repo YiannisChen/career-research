@@ -150,3 +150,16 @@ print(list(groups.values()))
 ## 练习
 
 给上面的 `HashMap` 加 `delete`，再改成开放寻址版本。完成标准：插入、删除、再插入的随机操作序列下，结果始终和内置 `dict` 一致。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 键是什么 |
+|---|---|
+| Two Sum | 已经见过的值 → 下标 |
+| Unique Number of Occurrences、Find the Difference of Two Arrays | 值、次数 |
+| Determine if Two Strings Are Close | 字符集合与次数的多重集合 |
+| Equal Row and Column Pairs | 把整行转成 `tuple` |
+| Longest Consecutive Sequence | 集合里只从序列起点往后数 |
+| Insert Delete GetRandom O(1) | 哈希表记下标，配合数组 |
+
+工程上：请求去重与[幂等](idempotency.md)键、内存缓存、按键分区，本质都是“用什么当键”。

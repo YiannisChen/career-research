@@ -171,3 +171,57 @@ print(edit_distance("kitten", "sitting"))
 ## 练习
 
 做“最长公共子序列”：先写暴力递归，再加缓存，再改填表，最后还原出子序列本身。完成标准：三个版本在随机短串上结果一致。
+
+## 深入：代表题目与工程应用
+
+### 二维 DP：网格、双序列、容量
+
+网格走法：只能向右或向下，`dp[i][j] = dp[i-1][j] + dp[i][j-1]`。双序列：最长公共子序列（LCS），末字符相同则 `dp[i-1][j-1] + 1`，否则舍掉其中一个末字符取大。0/1 背包：每件物品选或不选，压成一维时容量要**倒序**，否则同一件会被用多次。
+
+```python
+def unique_paths(rows, cols):
+    row = [1] * cols
+    for _ in range(rows - 1):
+        for j in range(1, cols):
+            row[j] += row[j - 1]          # 上方 + 左方
+    return row[-1]
+
+def lcs(a, b):                            # 返回子序列本身
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            dp[i][j] = dp[i-1][j-1] + 1 if x == y else max(dp[i-1][j], dp[i][j-1])
+    i, j, out = len(a), len(b), []
+    while i and j:                        # 从右下角倒推
+        if a[i-1] == b[j-1]:
+            out.append(a[i-1])
+            i, j = i - 1, j - 1
+        elif dp[i-1][j] >= dp[i][j-1]:
+            i -= 1
+        else:
+            j -= 1
+    return "".join(reversed(out))
+
+def knapsack(items, cap):                 # items: (重量, 价值)
+    dp = [0] * (cap + 1)
+    for w, v in items:
+        for c in range(cap, w - 1, -1):   # 倒序
+            dp[c] = max(dp[c], dp[c - w] + v)
+    return dp[cap]
+
+assert unique_paths(3, 7) == 28 and unique_paths(1, 1) == 1
+assert lcs("abcde", "ace") == "ace" and lcs("abc", "") == ""
+assert knapsack([(6, 7), (5, 5), (5, 5)], 10) == 10
+```
+
+还有一类是“位置 × 状态”：股票买卖带手续费，每天只有两种状态（持股、空仓），`cash = max(cash, hold + p - fee)`，`hold = max(hold, cash - p)`。
+
+| 题目 | 类型 |
+|---|---|
+| N-th Tribonacci Number、Min Cost Climbing Stairs、House Robber | 一维 |
+| Domino and Tromino Tiling | 一维，先手推几项找递推 |
+| Unique Paths、Longest Common Subsequence、Edit Distance | 二维 |
+| Best Time to Buy and Sell Stock with Transaction Fee | 状态机 |
+| Partition Equal Subset Sum、Coin Change II | 背包 |
+
+工程上：文本 diff 与编辑距离同类；在多种分段或批处理方案里求总代价最小，也常能写成 DP。

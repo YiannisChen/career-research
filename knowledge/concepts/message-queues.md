@@ -15,8 +15,10 @@ refs: []
 sources:
   - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html
   - https://docs.confluent.io/kafka/design/delivery-semantics.html
+  - https://kafka.apache.org/43/design/design/
 checked: 2026-12-27
 ---
+
 
 ## 是什么
 
@@ -167,7 +169,60 @@ print("死信:", [m["id"] for m in dead])
    答：不一定。瓶颈在下游数据库时会把它压垮；分区日志的并行度还受分区数限制。
 4. 换场景：“账户创建”和“账户删除”两条消息乱序到达，怎么办？
    答：消息带递增版本或序号，删除后保留墓碑记录，旧版本的创建被忽略。
+5. 3 副本、`acks=all`、`min.insync.replicas=2`，挂两台会怎样？
+   答：ISR 只剩 1，`acks=all` 的写被拒绝。已提交的数据还在幸存副本上的前提是它当时在 ISR 里。
 
 ## 练习
 
 用 SQLite 实现一个带 `visible_at` 和 `tries` 列的队列：`send`、`receive`、`ack`，时间用参数传入。完成标准：测试覆盖超时重投、超过次数进死信、两个消费者不会同时领到同一条（用条件更新抢占）。
+
+## 深入：分区日志的存储、确认与事务
+
+以 Kafka 为例，前面说的“分区日志”内部是这样的。
+
+### 日志怎么存
+
+每个分区是一个只追加的日志，切成多个**段文件（segment）**。写入是顺序追加；过期数据按整段删除，不用逐条删。另一种保留方式是**日志压缩（compaction）**：至少保留每个 key 的最新值，删除用墓碑（值为空的记录）表示，适合“当前状态”类数据。写入先进操作系统的页缓存，不要求每条立即 [fsync](fsync-durability.md)，耐久性主要靠多机[复制](replication.md)。
+
+### 确认级别
+
+每个分区有一个 leader 和若干副本。跟得上 leader 的那组叫 **ISR**（in-sync replicas，同步副本集合）。一条消息被 ISR 中所有副本写入日志后才算已提交，消费者只读已提交的。
+
+| 生产者 `acks` | 何时算成功 | 什么时候会丢 |
+|---|---|---|
+| `0` | 发出就算 | 网络或 broker 出错都不知道 |
+| `1` | leader 写入 | leader 在副本复制前宕机 |
+| `all` | 当前 ISR 全部写入 | ISR 中所有副本都失效 |
+
+`acks=all` 单独并不够：ISR 可能缩到只剩 leader 一个。要配合 `min.insync.replicas`（例如 3 副本设 2），ISR 不足时拒绝写入，这是用可用性换安全。另外若开启 unclean leader election（允许落后的副本当选），已提交的消息可能丢失。
+
+### 幂等生产者与事务
+
+发送超时后重发会写两条。**幂等生产者**给每个生产者分配 ID、给消息编序号，broker 按（生产者, 分区, 序号）丢掉重复。它只覆盖生产者自己的自动重试；应用重启后自己再发一遍，是另一个生产者会话，不会被认出。
+
+**事务**让写多个分区和提交消费位移要么全部生效、要么全部不生效。消费者设 `isolation.level=read_committed` 才会跳过被中止事务的消息。这样“读 Kafka、处理、写回 Kafka”可以做到恰好一次；写数据库、发邮件不在事务里，仍要靠幂等或让对方参与。
+
+```python
+log, last_seq = [], {}
+
+def append(pid, seq, value):               # 教学模型：单分区的去重
+    if seq <= last_seq.get(pid, -1):
+        return "重复，忽略"
+    if seq != last_seq.get(pid, -1) + 1:
+        return "序号跳跃，拒绝"
+    last_seq[pid] = seq
+    log.append(value)
+    return "写入"
+
+print(append("p1", 0, "a"), append("p1", 0, "a"), append("p1", 2, "c"), append("p1", 1, "b"))
+print(append("p2", 0, "a"), log)
+```
+
+输出：
+
+```text
+写入 重复，忽略 序号跳跃，拒绝 写入
+写入 ['a', 'b', 'a']
+```
+
+换了生产者身份的 `p2` 又写了一次 `a`，所以业务 ID 去重仍然需要。细节见 [Kafka 设计文档](https://kafka.apache.org/43/design/design/)。在这些日志上做持续计算见[流处理](stream-processing.md)。

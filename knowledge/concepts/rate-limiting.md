@@ -36,6 +36,54 @@ checked: 2026-12-27
 
 ## 怎么工作
 
+### 滑动窗口的两种做法
+
+**滑动日志**保存窗口内每次请求的时间，精确，内存随限额增长。**滑动窗口计数**只存当前和上一个固定窗口的计数，按时间重叠比例估算：`上一窗口数 × 剩余比例 + 当前窗口数`。它假设上一窗口的请求是均匀分布的，因此是近似值。
+
+```python
+from collections import deque
+
+class SlidingLog:
+    def __init__(self, limit, window):
+        self.limit, self.window, self.times = limit, window, deque()
+    def allow(self, now):
+        while self.times and now - self.times[0] >= self.window:
+            self.times.popleft()
+        if len(self.times) < self.limit:
+            self.times.append(now)
+            return True
+        return False
+
+class SlidingCounter:
+    def __init__(self, limit, window):
+        self.limit, self.window, self.index, self.cur, self.prev = limit, window, 0, 0, 0
+    def allow(self, now):
+        index = int(now // self.window)
+        if index != self.index:
+            self.prev = self.cur if index == self.index + 1 else 0
+            self.index, self.cur = index, 0
+        overlap = 1 - (now % self.window) / self.window
+        if self.prev * overlap + self.cur < self.limit:
+            self.cur += 1
+            return True
+        return False
+
+for cls in (SlidingLog, SlidingCounter):
+    lim = cls(10, 60)
+    first = sum(lim.allow(59) for _ in range(20))
+    second = sum(lim.allow(61) for _ in range(20))
+    print(cls.__name__, first, second)
+```
+
+输出：
+
+```text
+SlidingLog 10 0
+SlidingCounter 10 1
+```
+
+固定窗口在同样输入下会放过 10 + 10。计数版多放了 1 个，这就是近似误差。只有被放行的请求计入；两个类都假设 `now` 不倒退，也没有加锁。
+
 ### Token bucket
 
 一个桶最多装 `burst` 个令牌，以固定速率 `rate` 补充，每个请求取一个，取不到就拒绝。它只需存两个数，同时表达两件事：**长期速率**和**允许的突发**。

@@ -123,7 +123,7 @@ print(remove_zeros([0, 1, 0, 0, 3, 12]))
 
 输出 `[1, 3, 12]`，O(n) 时间、O(1) 额外空间。写指针永远不超过读指针，所以不会覆盖还没读的数据。
 
-另一个常用技巧是**前缀和**：先算 `p[i]` 为前 i 个元素之和，之后任意区间和就是 `p[r] - p[l]`，一次 O(n) 预处理换来每次查询 O(1)。
+反复查询某段元素之和时，用[前缀和](prefix-sum.md)预处理。
 
 ## 取舍
 
@@ -159,3 +159,57 @@ print(remove_zeros([0, 1, 0, 0, 3, 12]))
 ## 练习
 
 实现带哨兵节点的双向链表，支持 `push_front`、`remove(node)`、`pop_back`。完成标准：空链表、只有一个节点、删头删尾都通过断言，且代码里没有判断“是不是头节点”的分支。
+
+## 深入：代表题目与工程应用
+
+链表题几乎都由三个动作组合：**哨兵节点**、**快慢指针**、**反转**。删除中间节点和合并两个有序链表：
+
+```python
+class Node:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+def build(xs):
+    head = None
+    for x in reversed(xs):
+        head = Node(x, head)
+    return head
+
+def values(h):
+    out = []
+    while h:
+        out.append(h.val)
+        h = h.next
+    return out
+
+def delete_middle(head):                # 删掉下标 n // 2
+    dummy = Node(None, head)
+    prev, fast = dummy, head
+    while fast and fast.next:
+        prev, fast = prev.next, fast.next.next
+    if prev.next:
+        prev.next = prev.next.next
+    return dummy.next
+
+def merge(a, b):
+    dummy = tail = Node(None)
+    while a and b:
+        if a.val <= b.val:
+            tail.next, a = a, a.next
+        else:
+            tail.next, b = b, b.next
+        tail = tail.next
+    tail.next = a or b                  # 剩下的整段接上
+    return dummy.next
+
+assert values(delete_middle(build([1, 3, 4, 7, 1, 2, 6]))) == [1, 3, 4, 1, 2, 6]
+assert values(delete_middle(build([1]))) == [] and values(delete_middle(None)) == []
+assert values(merge(build([1, 4]), build([2, 3, 9]))) == [1, 2, 3, 4, 9]
+assert values(merge(None, None)) == []
+```
+
+找环的入口：快慢指针相遇后，让一个指针回到头，两者都每次走一步，再次相遇处就是入口。原因是头到入口的距离，与相遇点继续走到入口的距离相差整数圈。
+
+代表题：Reverse Linked List、Delete the Middle Node of a Linked List、Odd Even Linked List、Maximum Twin Sum of a Linked List（找中点后反转后半段）、Linked List Cycle II、Merge k Sorted Lists。
+
+工程上：链表节点常嵌在别的结构里，例如 [LRU Cache](lru-cache.md) 的使用顺序、内存分配器的空闲链表。

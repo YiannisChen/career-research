@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import TermLink from '../../../components/learning/TermLink.astro';
 import PathTree from '../../../components/learning/PathTree.astro';
-import { concept, conceptHref, conceptPage, concepts, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
+import { concept, conceptHref, conceptPage, concepts, journeysWith, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
 
 export function getStaticPaths() {
@@ -63,7 +63,17 @@ const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => 
     ))}
     {places.length > 1 && <p class="small muted">也出现在：{places.map((p, i) => <Fragment>{i > 0 && ' · '}<a href={`?path=${p.path.id}`} data-switch={p.path.id}>{p.path.title}</a></Fragment>)}</p>}
 
+    <details class="my-notes" data-notes-for={c.slug}>
+      <summary>我的笔记 <span class="small muted" data-note-state></span></summary>
+      <label class="small">我自己的理解<textarea rows="4" data-field="note" placeholder="用自己的话写：它解决什么问题，什么时候不适用"></textarea></label>
+      <label class="small">还没解决的问题<textarea rows="3" data-field="questions" placeholder="一行一个"></textarea></label>
+      <label class="small">我独立写的代码或实验（链接，一行一个）<textarea rows="2" data-field="links" placeholder="https://github.com/…"></textarea></label>
+      <ul class="small" data-note-links></ul>
+      <p class="small muted">只保存在这个浏览器里。在 Learning 首页可以导出和导入。</p>
+    </details>
+
     <h2>用在哪里</h2>
+    {journeysWith(c.slug).length > 0 && <p><span class="muted">工程案例：</span>{journeysWith(c.slug).map((j, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/journeys/${j.id}`}>{j.title}</a></Fragment>)}</p>}
     {c.products.length > 0 && <p><span class="muted">相关产品：</span>{c.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{productName(s)}</a></Fragment>)}</p>}
     <p><span class="muted">能力：</span>{c.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}</p>
     {x.roles.length > 0 && <p><span class="muted">要这些能力的代表岗位：</span>{x.roles.map((r, i) => <Fragment>{i > 0 && '、'}<a href={`/jobs/${r.job_id}`}>{r.label}</a></Fragment>)}</p>}

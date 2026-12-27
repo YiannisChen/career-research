@@ -14,6 +14,8 @@ capabilities: [CAP-08]
 refs: []
 sources:
   - https://code.claude.com/docs/en/sandboxing
+  - https://www.anthropic.com/engineering/claude-code-sandboxing
+  - https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
   - https://modelcontextprotocol.io/specification/2026-07-28/server/tools
   - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
   - https://github.com/google/gvisor
@@ -129,6 +131,54 @@ deny
 
 沙箱管不了**通过合法通道做的坏事**：它有权调退款 API，沙箱不知道这笔退款该不该退。所以三层缺一不可。
 
+### 出口代理与凭证隔离
+
+“装依赖需要联网、推代码需要令牌”怎么办？把令牌放进沙箱，任意代码就能读走它。做法是让沙箱**只能连到沙箱外的一个代理**：代理检查目标和操作是否在允许清单里，通过后由代理补上真实凭证再转发。沙箱里只有一个权限很小、只对代理有效的身份。
+
+```python
+REAL_TOKEN = {"git.example.com": "real-secret"}                 # 只存在代理进程里
+ALLOW = {("git.example.com", "push", "refs/heads/agent/fix")}
+
+def proxy(session, host, action, ref, sent):
+    if session != "sandbox-42" or (host, action, ref) not in ALLOW:
+        return 403, None
+    sent.append((host, ref, REAL_TOKEN[host]))                  # 代理代为认证
+    return 200, "ok"
+
+sent = []
+r1 = proxy("sandbox-42", "git.example.com", "push", "refs/heads/agent/fix", sent)
+r2 = proxy("sandbox-42", "git.example.com", "push", "refs/heads/main", sent)
+r3 = proxy("sandbox-42", "evil.example.net", "push", "refs/heads/agent/fix", sent)
+print(r1[0], r2[0], r3[0], len(sent))
+assert (r1[0], r2[0], r3[0]) == (200, 403, 403)
+assert "real-secret" not in str((r1, r2, r3))                   # 返回值不带凭证
+```
+
+输出：
+
+```text
+200 403 403 1
+```
+
+代理挡不住发往**允许目标**的数据外带（例如把秘密写进允许推送的分支），清单要尽量窄，推送内容也要审查。
+
+### microVM 生命周期
+
+一个任务一台 microVM 时，要管理：创建（从干净镜像启动，只挂载本任务需要的文件）→ 运行（CPU、内存、磁盘、时长上限）→ 暂停或快照（长时间等人时释放资源）→ 恢复 → 销毁（取走结果后删除磁盘，回收凭证；超时未归还的由清理进程强制销毁，避免泄漏）。不同租户、不同任务不复用同一台脏环境。
+
+快照有两个坑（以 Firecracker 为例，[文档](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md)）：恢复后网络连接不保证还在，程序要能重连；同一份快照恢复多次，会复制出相同的 ID、随机种子和令牌，文档认为这样做不安全。快照里还有整块内存，本身要按敏感数据保护。
+
+### 人工审批之后恢复
+
+审批可能几小时后才来，进程不该挂着等。把待批动作落盘（[持久化](durable-execution.md)），状态机是 `PENDING → APPROVED / DENIED / EXPIRED → EXECUTING → DONE`。恢复时按顺序：
+
+1. 用条件更新把 `APPROVED` 改成 `EXECUTING`，只有一个 worker 能成功，批准只用一次。
+2. 重新检查权限、参数摘要、过期时间，以及目标数据是否已变化。
+3. 带[幂等键](idempotency.md)执行；中途崩溃则查结果，不重新申请也不盲目重做。
+4. 被拒绝时把原因作为工具结果交回模型，让它换办法，而不是悄悄重提同一请求。
+
+图式框架里的暂停恢复见[状态图工作流编排](agent-workflow-graph.md)。
+
 ## 取舍
 
 | 更严 | 代价 |
@@ -142,6 +192,7 @@ deny
 ## 工业应用
 
 - **Claude Code** 的 Bash 沙箱默认关闭，打开后由操作系统限制命令可写的目录和可连的域名；权限规则决定命令能否运行，沙箱限制运行中能做什么。文档明确说它**不是安全边界**（命令可能在沙箱外重跑），需要限制整个程序时用容器或虚拟机（[文档](https://code.claude.com/docs/en/sandboxing)）。读“挡不住什么”比读功能列表更有用。
+- Anthropic 描述的做法：沙箱只能经由沙箱外的代理联网；网页版里 git 凭证和签名密钥不进沙箱，由代理检查操作后附上真实令牌（[文章](https://www.anthropic.com/engineering/claude-code-sandboxing)）。
 - **[Codex CLI](https://github.com/openai/codex)**：开源的终端编码 Agent，可以读它怎么处理沙箱与审批。
 - **MCP** 规范建议敏感操作始终能被人拒绝，server 必须做访问控制（[Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)）。OWASP 也把最小权限和高风险操作人工批准列为缓解手段（[LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)）。
 - **审批建立在身份之上**：ServiceNow 的一个漏洞（CVE-2025-12420）里，攻击者能冒充用户，确认步骤也由攻击者自己点（[AppOmni 分析](https://appomni.com/ao-labs/bodysnatcher-agentic-ai-security-vulnerability-in-servicenow/)；仓库的[产品页](../../products/servicenow-ai-platform/README.md)有中文说明）。
@@ -157,9 +208,13 @@ deny
    答：有。回复内容、写入的文件、会被别人读到的工单，甚至 Markdown 里自动加载的图片链接，都可能把数据带出去。
 4. 换场景：让 Agent 帮学生批改并运行提交的作业代码，怎么隔离？
    答：每份单独的强隔离环境、无网络、无凭证、限时限内存、运行后销毁；评分结果经结构化通道取回，不信任代码打印的“我得满分”。
+5. 在拿到会话令牌之后做快照，再从它恢复出 10 台 microVM，问题在哪？
+   答：10 台带着同一个令牌和相同的随机状态，审计分不清是谁在操作。应在领取凭证之前做快照，恢复后各自领取。
 
 ## 练习
 
 给上面的 `gate` 加路径规范化、批准过期和审计日志。
 
-完成标准：`/srv/test/../prod/x` 被拒；过期的批准要求重新批准；每次决定（含拒绝）都有一条带用户、工具、参数摘要和结果的记录。
+再把审批改成落盘的状态机，并发两个 worker 恢复同一个批准。
+
+完成标准：只有一个执行成功；`/srv/test/../prod/x` 被拒；过期的批准要求重新批准；每次决定（含拒绝）都有一条带用户、工具、参数摘要和结果的记录。

@@ -87,21 +87,7 @@ print(two_sum_sorted([1, 3, 4, 8, 11], 12))
 
 ### 什么时候不成立
 
-窗口要求单调性：扩大只会让约束更难（或更容易）满足。反例：求和恰好为 k 的子数组，如果有**负数**，扩大窗口和可能变小，左指针何时移动就无从判断。这时改用前缀和加哈希表：
-
-```python
-def count_sum_k(a, k):
-    seen, prefix, count = {0: 1}, 0, 0
-    for x in a:
-        prefix += x
-        count += seen.get(prefix - k, 0)   # 以当前位置结尾的子数组个数
-        seen[prefix] = seen.get(prefix, 0) + 1
-    return count
-
-print(count_sum_k([1, -1, 1, 1], 2))
-```
-
-输出 `2`。
+窗口要求单调性：扩大只会让约束更难（或更容易）满足。反例：求和恰好为 k 的子数组，如果有**负数**，扩大窗口和可能变小，左指针何时移动就无从判断。这时改用[前缀和](prefix-sum.md)加哈希表。
 
 ### 快慢指针
 
@@ -158,3 +144,15 @@ print(before, has_cycle(a))
 ## 练习
 
 写“包含给定所有字符的最短子串”。完成标准：能说出“窗口满足条件”用什么计数判断，并与 O(n³) 暴力版本在随机短字符串上对拍一致。
+
+## 深入：代表题目与工程应用
+
+| 题目 | 类型 |
+|---|---|
+| Move Zeroes、Is Subsequence | 同向读写指针 |
+| Container With Most Water、Max Number of K-Sum Pairs、3Sum | 对撞指针 |
+| Maximum Average Subarray I、Maximum Number of Vowels in a Substring of Given Length | 定长窗口 |
+| Max Consecutive Ones III、Longest Substring Without Repeating Characters | 变长窗口求最长 |
+| Minimum Window Substring | 变长窗口求最短 |
+
+工程上：归并两个按时间排序的事件流是两个指针各走各的；[限流](rate-limiting.md)和监控里的“最近 N 秒”是按时间推进的窗口。
