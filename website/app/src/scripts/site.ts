@@ -103,7 +103,7 @@ if (context) {
 // Reading pages (path, concept, product) stay open: what they point to opens beside them.
 // Navigation (top bar, tabs, chapter tree, breadcrumbs, previous/next) stays in the same tab.
 const here = location.pathname;
-const reading = /^\/(learning\/(paths|concepts|journeys)|products)\//.test(here);
+const reading = /^\/(learning\/(paths|concepts|journeys|tasks)|products)\//.test(here);
 if (reading) {
   const product = /^\/products\/[^/]+/.exec(here)?.[0];
   for (const a of document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')) {

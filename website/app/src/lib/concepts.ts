@@ -2,7 +2,7 @@
 import { db, frontMatter, readRepo } from './data';
 import { createMarkdown, termAttrs } from './markdown';
 import { splitSections } from './validate';
-import type { Concept, Journey, LearningPath, PathModule } from './types';
+import type { Concept, Journey, LearningPath, PathModule, Task } from './types';
 
 export const concepts = (): Concept[] => Object.values(db().index.concepts);
 export const paths = (): LearningPath[] => Object.values(db().index.paths);
@@ -13,6 +13,18 @@ export const journeys = (): Journey[] => Object.values(db().index.journeys);
 export const journeysWith = (slug: string) => journeys().filter((j) => j.steps.some((s) => s.concepts.includes(slug)));
 export const productName = (slug: string): string => Object.values(db().index.products).find((p) => p.slug === slug)?.name
   ?? Object.values(db().index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
+export const tasks = (): Task[] => Object.values(db().index.tasks);
+export const tasksFor = (slug: string) => tasks().filter((t) => t.concepts.includes(slug));
+export const plan = () => db().index.plan;
+export const LEVEL = { recognition: '识别', understanding: '理解', implementation: '实现', diagnosis: '调试诊断', judgment: '工程判断' } as const;
+export const priority = (slug: string): 'P0' | 'P1' | 'P2' =>
+  db().index.priorities.p0.includes(slug) ? 'P0' : db().index.priorities.p1.includes(slug) ? 'P1' : 'P2';
+export const PRIORITY = { P0: '必须能独立做到', P1: '支撑能力', P2: '了解即可，用到再深入' } as const;
+/** What the browser needs to plan the day: nothing about answers. */
+export const planData = () => ({
+  weeks: plan().weeks,
+  tasks: Object.fromEntries(tasks().map((t) => [t.id, { title: t.title, minutes: t.minutes, level: LEVEL[t.level], concepts: t.concepts.map((s) => [s, concept(s).zh]) }])),
+});
 export const problemsFor = (product: string) => db().index.product_problems.find((p) => p.product === product);
 
 export const DEPTH = { L1: '知道是什么、用在哪', L2: '能解释原理和取舍', L3: '能在代码里用对并定位问题', L4: '能独立实现、测试和调试' } as const;
@@ -84,7 +96,8 @@ export function learningPrompt(c: Concept, questions: string[]) {
     c.prerequisites.length ? `前置知识：\n${c.prerequisites.map((s) => `- ${concept(s).zh}：${concept(s).short}`).join('\n')}` : '前置知识：无。',
     '{{marks}}',
     questions.length ? `学完应能回答（先别告诉我答案）：\n${questions.map((q, i) => `${i + 1}. ${plain(q)}`).join('\n')}` : '',
-    '请这样教我：先问我 2 个问题判断起点；从一个具体场景讲起，说明最简单的办法为什么不够，再引出这个机制；一次只讲一步，用小例子和图；讲完让我用自己的话回答上面的问题，再指出漏洞。',
+    '请这样教我：先问我 2 个问题判断起点；从“没有它会坏在哪”讲起，说明最简单的办法为什么不够，再引出机制；一次只讲一步，讲完停下让我复述。我复述含糊或跑偏时，即使我说懂了，也按没懂处理。',
+    '考我时：一次一题，我作答前不要透露答案；反馈分“对、部分对、不对”，指出具体漏了什么。最后列出我需要回读的点。',
     '请区分通用原理、具体产品公开说明过的实现和你的推断或类比；不确定的地方直接说不确定。',
   ].filter(Boolean).join('\n\n');
 }

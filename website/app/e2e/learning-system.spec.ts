@@ -29,7 +29,7 @@ for (const width of [390, 1280]) {
   test(`paths and concepts read without sideways scrolling, ${width}px`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 844 });
-    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng', '/learning/journeys/mysql-to-dsql', '/learning/journeys/deploy-this-site']) {
+    for (const url of [...paths.map((p) => `/learning/paths/${p.id}`), ...slugs.map((s) => `/learning/concepts/${s}`), '/products/amazon-aurora-dsql', '/products/amazon-aurora', '/learning', '/learning/cs', '/learning/eng', '/learning/journeys/mysql-to-dsql', '/learning/journeys/deploy-this-site', '/learning/journeys/reliable-agent-execution', '/learning/plan', '/learning/tasks/V01', '/learning/tasks/V14']) {
       await page.goto(url);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(width);
     }
@@ -61,14 +61,14 @@ test('answers start folded, and a self mark reaches the prompt and the path', as
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/learning/concepts/b-plus-tree');
   await expect(page.locator('#check details[open]')).toHaveCount(0);
-  await page.locator('[data-mastery]').selectOption('explain');
+  await page.locator('[data-mastery]').selectOption('built');
   await page.goto('/learning/concepts/clustered-index');
   await page.getByRole('button', { name: '复制学习提示词' }).click();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('B+ 树：能讲');
+  expect(copied).toContain('B+ 树：跟做过');
   expect(copied).not.toContain('{{marks}}');
   await page.goto('/learning/paths/database');
-  await expect(page.locator('[data-mark-of="b-plus-tree"]').first()).toHaveText('能讲');
+  await expect(page.locator('[data-mark-of="b-plus-tree"]').first()).toHaveText('跟做过');
 });
 
 test('own notes survive an export and import', async ({ page }) => {
@@ -93,4 +93,39 @@ test('an engineering case links problem, concepts, build and check', async ({ pa
   await expect(page.locator('[data-journey]')).toContainText('验证：');
   const [concept] = await Promise.all([context.waitForEvent('page'), page.locator('[data-journey] a[href*="/concepts/b-plus-tree"]').click()]);
   await expect(concept.locator('main')).toContainText('工程案例：');
+});
+
+test('only independent, proven work counts, and it comes back for a retest', async ({ page }) => {
+  await page.goto('/learning');
+  await expect(page.locator('[data-today-list]')).toContainText('V01');
+  await page.goto('/learning/tasks/V02');
+  await expect(page.locator('[data-rubric]')).toBeHidden();
+  const record = async (mode: string, proof: string) => {
+    await page.locator(`[name=mode][value=${mode}]`).check();
+    await page.locator('[name=result][value=pass]').check();
+    await page.locator('[name=proof]').fill(proof);
+    await page.getByRole('button', { name: '保存记录' }).click();
+  };
+  const line = 'PASS V02 2026-12-28 tests=8/8 solution=0123abcd';
+  await record('ai', line);
+  await expect(page.locator('[data-task-status]')).toContainText('还没有独立证据');
+  await record('independent', 'it works');
+  await expect(page.locator('[data-record-note]')).toContainText('不计入');
+  await record('independent', line);
+  await expect(page.locator('[data-task-status]')).toContainText('复测');
+  await page.goto('/learning');
+  await expect(page.locator('[data-verified]')).toContainText('1 个任务独立通过');
+});
+
+test('an answer has to be written before the rubric counts for anything', async ({ page }) => {
+  await page.goto('/learning/tasks/V01');
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: '提交作答，看评分要点' }).click();
+  await expect(page.locator('[data-rubric]')).toBeVisible();
+  await page.locator('[data-answer]').fill('先看了要点之后才写的作答，'.repeat(5));
+  for (const box of await page.locator('[data-accept]').all()) await box.check();
+  await page.locator('[name=mode][value=independent]').check();
+  await page.locator('[name=result][value=pass]').check();
+  await page.getByRole('button', { name: '保存记录' }).click();
+  await expect(page.locator('[data-record-note]')).toContainText('不计入');
 });

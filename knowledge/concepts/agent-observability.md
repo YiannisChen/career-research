@@ -16,6 +16,7 @@ sources:
   - https://github.com/open-telemetry/semantic-conventions-genai
   - https://github.com/mlflow/mlflow
   - https://github.com/langfuse/langfuse
+  - https://www.w3.org/TR/trace-context/
 checked: 2026-12-27
 ---
 
@@ -129,6 +130,39 @@ run 9.0s
 ### 从单条到整体
 
 单条 trace 用来排错。聚合后看指标：任务成功率、每任务费用和延迟分位数、平均步数、工具错误率、达到步数上限的比例。步数突然变多往往是某个工具开始返回模型看不懂的东西。
+
+### Agent 的 SLI
+
+SLI（Service Level Indicator，服务水平指标）是用来判断服务好不好的少数几个比率或分位数。普通接口看可用性和延迟就够一大半；Agent 返回 200 也可能没办成事，所以要加按**任务**算的指标：
+
+| SLI | 怎么算 | 注意 |
+|---|---|---|
+| 任务成功率 | 经核对真正完成的任务 / 总任务 | 用业务状态核对，不信模型自述 |
+| 端到端延迟 p95 | 从接到任务到完成 | 等人审批的时间单独算 |
+| 每成功任务费用 | 总费用 / 成功任务数 | 失败任务的钱也算进去 |
+| 工具错误率 | 失败的工具调用 / 总调用 | 按工具分开 |
+| 越界停止率 | 触达步数、时间或预算上限的任务 / 总任务 | 上升常预示循环 |
+
+每个指标配一个目标和告警时的下一步动作。
+
+### 跨服务传播 trace
+
+通用格式是 [W3C Trace Context](https://www.w3.org/TR/trace-context/) 的 `traceparent` 请求头：`版本-traceID-父spanID-标志`。下游沿用 trace ID，用自己的新 span ID 作为再下一跳的父节点。
+
+```python
+def inject(trace_id, span_id):
+    return {"traceparent": f"00-{trace_id}-{span_id}-01"}
+
+def extract(headers):
+    _, trace_id, parent_id, _ = headers["traceparent"].split("-")
+    return trace_id, parent_id
+
+job = {"order": 7, **inject("4bf92f3577b34da6a3ce929d0e0e4736", "00f067aa0ba902b7")}
+trace_id, parent = extract(job)          # worker 从队列取出后接上同一棵树
+assert (len(trace_id), parent) == (32, "00f067aa0ba902b7")
+```
+
+HTTP 放请求头；经过[消息队列](message-queues.md)要写进消息元数据；暂停几天再恢复的任务要把它和检查点一起存。漏掉任何一跳，树就断成两棵。这里省略了格式校验，实际用 OpenTelemetry 的传播器。来自外部的头不要无条件信任，里面也不要放个人信息。
 
 ## 取舍
 

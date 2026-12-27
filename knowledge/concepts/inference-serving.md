@@ -18,6 +18,7 @@ sources:
   - https://arxiv.org/abs/2211.17192
   - https://docs.vllm.ai/en/v0.8.5/_sources/index.md
   - https://github.com/vllm-project/vllm
+  - https://docs.litellm.ai/docs/proxy/reliability
 checked: 2026-12-27
 ---
 
@@ -99,6 +100,48 @@ continuous 总步数 100 平均完成步 20.0
 | 吞吐 | 整机每秒 token 数 | 批次大小、显存 |
 
 批次越大吞吐越高，但每步变慢。报延迟要报分位数（如 p95），平均值会掩盖长尾，测法见[性能测量](benchmarking.md)。
+
+### 备用模型、路由与降级
+
+调用模型 API 的应用还要决定：发给谁、失败了怎么办。**路由**按任务选模型（简单分类用小模型，复杂推理用大模型）；**fallback** 在主模型限流、超时或出错时换下一个。开源网关如 LiteLLM 把它做成配置：[按顺序的备用列表、重试、冷却，以及上下文超长和内容策略各自的备用链](https://docs.litellm.ai/docs/proxy/reliability)。
+
+```python
+class Retryable(Exception):
+    pass
+
+def complete(prompt, chain, deadline):
+    """chain: [(名字, 调用函数, 估计秒数)]"""
+    spent, errors = 0.0, []
+    for name, call, cost in chain:
+        if spent + cost > deadline:
+            errors.append(f"{name}: 时间不够")
+            continue
+        spent += cost
+        try:
+            return name, call(prompt), errors
+        except Retryable as e:
+            errors.append(f"{name}: {e}")
+    return None, "暂时无法回答，已转人工", errors
+
+def limited(prompt):
+    raise Retryable("429")
+
+def small(prompt):
+    return "简要回答"
+
+used, text, errors = complete("q", [("large", limited, 0.1), ("small", small, 1.0)], deadline=5)
+assert (used, errors) == ("small", ["large: 429"])
+assert complete("q", [("large", limited, 0.1)], deadline=5)[0] is None
+```
+
+容易漏的地方：
+
+- 只对限流、超时、5xx 这类切换；请求本身非法（400）换模型也没用。
+- 备用模型的质量、输出格式、工具调用行为可能不同，每条链上的模型都要过[评测集](llm-evaluation.md)。
+- 记录实际用了哪个模型，否则降级后质量变差查不出原因。
+- [重试与退避](retries-backoff.md)和 fallback 会相乘：3 个模型各试 3 次就是 9 次，要有总时限。
+- 流式输出到一半失败时，不能直接接上另一个模型的续写。
+- 工具已经执行过写操作后换模型重跑，要靠[幂等](idempotency.md)防重复。
 
 ## 取舍
 

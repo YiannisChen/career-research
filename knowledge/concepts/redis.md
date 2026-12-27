@@ -17,6 +17,7 @@ sources:
   - https://redis.io/docs/latest/develop/reference/eviction/
   - https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
   - https://redis.io/docs/latest/develop/using-commands/transactions/
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/
 checked: 2026-12-27
 ---
 
@@ -90,6 +91,8 @@ print(b.top(2), b.rank("bob"))
 - `volatile-*`：只淘汰设了 TTL（存活时间）的 key；没有这样的 key 时等同 `noeviction`。
 
 它的 LRU 是抽样近似，见 [LRU Cache](lru-cache.md)。不要把缓存和必须保存的数据混在一个实例里，一种策略无法同时满足两者。
+
+内存用量不能按“数据有多少字节”估。小的集合类型用[紧凑编码](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/)，超过阈值自动转成普通结构，占用明显变大；7.0 起默认阈值例如 hash 为 512 个字段、值 64 字节，sorted set 为 128 个成员、64 字节。删掉 key 后进程占的物理内存（RSS）也不一定归还操作系统，所以机器要按**峰值**配。估算办法：按真实的 key 形状灌一批样本，量增量再外推，并给复制缓冲、持久化和碎片留余量（余量多少需实测）。
 
 ### 持久化
 

@@ -82,6 +82,7 @@ modules:
   concepts:
   - python-testing
   - python-debugging
+  - ai-assisted-engineering
   deep: []
   skip_check:
   - q: 要测“60 秒后限流恢复”，怎样不等 60 秒？

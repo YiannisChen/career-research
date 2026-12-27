@@ -1,6 +1,6 @@
 /** Term popovers, the reader's own mastery marks and the copyable learning prompt. Marks stay in this browser. */
 const KEY = 'learning:mastery';
-const LABEL: Record<string, string> = { read: '看过', explain: '能讲', built: '做过' };
+const LABEL: Record<string, string> = { read: '看过', explain: '看过', built: '跟做过' };
 const marks = (): Record<string, string> => {
   try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; }
 };
@@ -12,7 +12,7 @@ function paint() {
   const box = document.querySelector<HTMLTextAreaElement>('[data-prompt]');
   if (box) {
     const known = (JSON.parse(box.dataset.prereqs!) as [string, string][]).map(([slug, name]) => `- ${name}：${LABEL[m[slug]] ?? '没看过或没标记'}`);
-    box.value = box.dataset.template!.replace('{{marks}}\n\n', known.length ? `我对前置知识的自评：\n${known.join('\n')}\n\n` : '');
+    box.value = box.dataset.template!.replace('{{marks}}\n\n', known.length ? `我对前置知识的阅读情况（自报，不代表掌握）：\n${known.join('\n')}\n\n` : '');
   }
 }
 addEventListener('pageshow', paint);
@@ -76,6 +76,10 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop) { close(); from?.focus(); } });
 addEventListener('scroll', () => { if (pop && innerWidth >= 700) close(); }, { passive: true });
+document.querySelector<HTMLInputElement>('[data-core-only]')?.addEventListener('change', (e) => {
+  document.querySelector('main')!.classList.toggle('core-only', (e.target as HTMLInputElement).checked);
+});
+
 // On a concept page, show the path the reader came from (?path=) in the tree and the next/previous links.
 const page = document.querySelector<HTMLElement>('[data-concept]');
 function showPath(id: string | null) {

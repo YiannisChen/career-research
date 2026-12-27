@@ -1,0 +1,69 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { concept, conceptHref, LEVEL, plan, tasks } from '../../../lib/concepts';
+import { createMarkdown } from '../../../lib/markdown';
+import type { Task } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return tasks().map((task) => ({ params: { id: task.id }, props: { task } }));
+}
+const { task: t } = Astro.props as { task: Task };
+const md = createMarkdown('knowledge/tasks.yaml');
+const week = plan().weeks.find((w) => [...w.required, ...w.optional].includes(t.id));
+const grading = [
+  `你是严格的考官。下面是一道能力验证任务和评分要点，最后是我独立写的作答。`,
+  `任务：${t.title}\n${t.do}`, `通过标准：\n${t.accept.map((a) => `- ${a}`).join('\n')}`, `评分要点：\n${t.answer}`,
+  `请不要直接给我完整答案。先按每条通过标准给“达到、部分达到、没达到”和依据，然后针对最弱的一点追问，一次一个问题，每次只改一个前提。最后告诉我该回读什么。`,
+  `我的作答：\n{{answer}}`,
+].join('\n\n');
+---
+<Base title={`${t.id} ${t.title}`} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: '四周计划', href: '/learning/plan' }, { label: t.id }]}>
+  <article class="concept task" data-task={t.id} data-code={t.code ? '1' : ''} data-grading={grading}>
+    <h1>{t.title}</h1>
+    <p class="muted small">{t.id} · 验证“{LEVEL[t.level]}” · 约 {t.minutes} 分钟{week && ` · 第 ${week.id} 周${week.required.includes(t.id) ? '必做' : '选做'}`}</p>
+    <p class="needs"><span class="muted">相关知识点（没底可以先读）：</span>{t.concepts.map((s) => <span class="need"><a href={conceptHref(s)}>{concept(s).zh}</a></span>)}</p>
+    <p class="status-line" data-task-status></p>
+
+    <h2>做什么</h2>
+    <div class="prose" set:html={md.render(t.do)} />
+    {t.code && (
+      <Fragment>
+        <p class="small">在仓库根目录运行。第一次会生成你的 <code>exercises/workspace/{t.id}/solution.py</code>，改它，再运行同一条命令。</p>
+        <pre><code>python3 exercises/check.py {t.id}</code></pre>
+      </Fragment>
+    )}
+    <p class="small"><b>必须自己完成：</b>{t.independent}</p>
+    <p class="small"><b>AI 可以帮：</b>{t.ai_ok}</p>
+
+    <h2>通过标准</h2>
+    <ul class="accept">{t.accept.map((a, i) => <li><label><input type="checkbox" data-accept={i} /> <span set:html={md.inline(a)} /></label></li>)}</ul>
+
+    <h2>{t.code ? '思路与卡点（可选）' : '我的作答'}</h2>
+    <textarea rows={t.code ? 4 : 10} data-answer placeholder={t.code ? '写下你的思路、卡在哪、怎么发现的' : '合上资料，先写完再看评分要点'}></textarea>
+    <p class="actions">
+      <button type="button" data-reveal>{t.code ? '看参考要点' : '提交作答，看评分要点'}</button>
+      <button type="button" data-grade>复制考官提示词</button>
+      <span class="small muted" role="status" data-task-note></span>
+    </p>
+    <div class="prose rubric" data-rubric hidden set:html={md.render(t.answer)} />
+
+    <h2>记录这一次</h2>
+    <form data-record>
+      <fieldset><legend>怎么完成的</legend>
+        <label><input type="radio" name="mode" value="independent" required /> 独立完成</label>
+        <label><input type="radio" name="mode" value="open" /> 查了资料或参考</label>
+        <label><input type="radio" name="mode" value="ai" /> 有 AI 帮忙写或想</label>
+      </fieldset>
+      <fieldset><legend>结果</legend>
+        <label><input type="radio" name="result" value="pass" required /> 通过</label>
+        <label><input type="radio" name="result" value="partial" /> 部分通过</label>
+        <label><input type="radio" name="result" value="fail" /> 没过</label>
+      </fieldset>
+      {t.code && <label class="block">测试通过行<input type="text" name="proof" placeholder={`PASS ${t.id} 2026-12-28 tests=8/8 solution=…`} /></label>}
+      <label class="block">没过或卡住的原因、还缺什么（会显示在下次复测时）<textarea rows="2" name="gap"></textarea></label>
+      <p><button type="submit">保存记录</button> <span class="small" role="status" data-record-note></span></p>
+    </form>
+    <ul class="rows small" data-history></ul>
+    <p class="small muted">记录只在这个浏览器里，Learning 首页可以导出。{t.code ? '' : '这类任务是你对照要点自评，证据强度低于测试通过。'}</p>
+  </article>
+</Base>

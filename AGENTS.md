@@ -39,6 +39,7 @@ sh tools/verify.sh --e2e    # 再跑浏览器测试，改了页面或脚本时�
 | 业务线和简要产品 | `knowledge/segments.yaml`、`teams.yaml` | 有团队表的公司（如 Amazon），新岗位要归入某个团队 |
 | 新增岗位 | `python3 tools/add_job.py level=intern company=... title=... url=...` | 下架就把 CSV 里的 `status` 改为 `Closed`。`role` 沿用现有取值。不要为增量更新重跑快照脚本 |
 | 学习资源、分类、快捷入口 | `knowledge/library.yaml` | 删掉一行即删除。`id` 不改（浏览器标记按它记录）。已有资料用 `ref` 引用 |
+| 验证任务与四周计划 | `knowledge/tasks.yaml`、`exercises/<ID>/`、`knowledge/plan.yaml`、`knowledge/priorities.yaml` | 代码任务要有 starter、test、reference，`tools/check_exercises.py` 检查可解且未预先解出。agent 不得替本人生成 `exercises/workspace/` 或学习记录 |
 | 学习计划 | `knowledge/learning-plan.yaml` | `current` 是默认的“继续学习”，`focus` 是分类的当前重点 |
 | 学习进度 | `knowledge/progress.yaml`（本人填）和浏览器 localStorage | agent 不代填 |
 | Strategy | `CAREER-THESIS.md` 和简版 `knowledge/strategy.yaml` | 两处一起改；简版里的百分比必须能在 Thesis 找到 |

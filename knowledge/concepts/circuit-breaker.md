@@ -16,6 +16,9 @@ sources:
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
   - https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+  - https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581
+  - https://github.com/Netflix/concurrency-limits
+  - https://sre.google/sre-book/handling-overload/
 checked: 2026-12-27
 ---
 
@@ -113,7 +116,7 @@ print(b.state, b.allow(10.0))
 
 输出 `closed True`。`min_calls` 很重要：没有它，凌晨只有一个请求且失败时，失败率就是 100%。
 
-这是单线程的教学版本：没有加锁，窗口按“最近 N 次”而不是按时间，半开只需一次成功就关闭。生产库通常更细。另外，如果试探请求永远不返回，这个版本会一直停在半开，所以试探调用必须带超时，超时记为失败。
+这是单线程的教学版本：没有加锁，窗口按“最近 N 次”而不是按时间，半开只需一次成功就关闭。生产库通常更细。另外，如果试探请求永远不返回，这个版本会一直停在半开，所以试探调用必须带超时，超时记为失败。还有一处漏洞：它只忽略打开期间迟到的结果；进入半开后，打开前发出的旧请求如果这时才返回，会被当成试探结果。要修就在放行时给每个请求记一个代次（状态每切换一次加 1），旧代次的结果丢弃。
 
 ### 熔断的范围
 
@@ -122,6 +125,34 @@ print(b.state, b.allow(10.0))
 ### 打开时返回什么
 
 熔断只是“快速失败”，业务还要决定失败后给什么：缓存的旧结果、默认值、隐藏这个模块，或明确报错。扣款、权限检查不能用默认值糊过去。
+
+### 自适应并发限制与优雅降级
+
+舱壁的上限定多少？下游扩缩容、变慢后，固定值要么浪费，要么太松。**自适应并发限制**让调用方根据观测自己调：请求快且成功就慢慢加，超时或明显变慢就快速减。最简单的规则是 AIMD（Additive Increase Multiplicative Decrease，加性增、乘性减）：
+
+```python
+class Limit:
+    def __init__(self, start=10, low=1, high=100, slow=0.2):
+        self.value, self.low, self.high, self.slow = float(start), low, high, slow
+
+    def record(self, ok, seconds):
+        if not ok or seconds > self.slow:
+            self.value = max(self.low, self.value * 0.5)
+        else:
+            self.value = min(self.high, self.value + 1 / self.value)   # 约一轮加 1
+
+lim = Limit()
+for _ in range(100):
+    lim.record(True, 0.05)
+grown = lim.value
+lim.record(False, 2.0)
+assert 15 < grown < 18 and lim.value == grown / 2
+print(int(grown), int(lim.value))
+```
+
+输出 `17 8`。真实实现更细：Netflix 的做法是[用无排队时延迟与当前延迟的比值估计排队](https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581)，算法见其[开源库](https://github.com/Netflix/concurrency-limits)。上例的固定阈值 `slow` 在延迟本身差异大（例如长短不一的模型调用）时会误判。完整实现还要在拿不到名额时立即拒绝或短时排队。
+
+超出上限的请求要有去处，这就是**优雅降级**：返回不那么完整但仍有用的结果（少查一些候选、用缓存、关掉非核心模块），并按重要性[先丢可丢的流量](https://sre.google/sre-book/handling-overload/)，例如批处理先于用户请求。降级路径平时很少走，要定期演练，并在指标里单独计数，否则长期降级没人发现。
 
 ### 认出级联故障
 

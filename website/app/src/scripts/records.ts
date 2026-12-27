@@ -74,8 +74,11 @@ if (list) {
       for (const [key, value] of entries) {
         const incoming = JSON.parse(value);
         // Per-concept records merge so that importing an older file does not drop newer pages; the file wins on the same page.
-        const merge = key === KEY || key === 'learning:mastery';
-        localStorage.setItem(key, merge ? JSON.stringify({ ...read(key, {}), ...incoming }) : value);
+        const merge = key === KEY || key === 'learning:mastery' || key === 'learning:drafts' || key === 'learning:revealed';
+        const next = key === 'learning:attempts'
+          ? [...new Map([...read<{ id: string }[]>(key, []), ...(incoming as { id: string }[])].map((a) => [a.id, a])).values()].sort((a, b) => a.id.localeCompare(b.id))
+          : merge ? { ...read(key, {}), ...incoming } : incoming;
+        localStorage.setItem(key, JSON.stringify(next));
       }
       state.textContent = `已导入 ${entries.length} 项`;
       dispatchEvent(new PageTransitionEvent('pageshow'));

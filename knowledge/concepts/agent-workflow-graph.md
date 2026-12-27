@@ -172,7 +172,7 @@ assert load(new) == new and "finding" in old      # 可重复执行, 不改原�
 
 ## 工业应用
 
-- **LangGraph**：节点返回部分更新，状态字段可指定 reducer，未指定时新值覆盖旧值；同一轮（super-step）内并行节点的运行和按运行时数量扇出（`Send`）见 [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)。同页写明：在途（中断中的）线程不能改名或删掉它即将进入的节点，改状态字段名会丢掉旧值。暂停恢复时整个节点重新执行（[Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)）。注意上面的小引擎对无 reducer 的并发写选择报错，是教学实现。
+- **LangGraph**：节点返回部分更新，状态字段可指定 reducer，未指定时后面步骤写的新值覆盖旧值；同一轮（super-step）内并行节点的运行和按运行时数量扇出（`Send`）见 [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)。同页写明：在途（中断中的）线程不能改名或删掉它即将进入的节点，改状态字段名会丢掉旧值。暂停恢复时整个节点重新执行（[Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)）。同一轮里两个并行节点写同一个没有 reducer 的字段，LangGraph 会抛 `InvalidUpdateError`，和上面小引擎的选择一样。
 - **Temporal** 用代码而不是图描述流程，升级靠 patching：在历史里打标记，让旧执行走旧分支、新执行走新分支（[Patching](https://docs.temporal.io/patching)）。同一个问题的另一种解法。
 
 ## 理解检查

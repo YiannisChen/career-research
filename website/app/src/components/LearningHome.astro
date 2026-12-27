@@ -5,7 +5,8 @@ import { labs, library } from '../lib/library';
 import PathCards from './learning/PathCards.astro';
 import JourneyCards from './learning/JourneyCards.astro';
 import MyRecords from './learning/MyRecords.astro';
-import { concept, concepts, conceptHref, paths } from '../lib/concepts';
+import Today from './learning/Today.astro';
+import { concepts, conceptHref, paths } from '../lib/concepts';
 const { categories, entries } = library();
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
 const areas = categories.map((c) => ({ ...c, paths: paths().filter((d) => d.category === c.id) }));
@@ -18,6 +19,8 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
   <div class="filters"><input type="search" data-search placeholder="搜索全部资料" aria-label="搜索全部资料" /></div>
 
   <div data-browse>
+    <Today />
+
     <section id="continue">
       <h2>继续学习</h2>
       <p class="small" data-recent-concepts hidden><span class="muted">最近读过：</span><span></span></p>
@@ -34,7 +37,7 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
     )}
 
     <section id="journeys">
-      <h2>工程案例</h2>
+      <h2>工程案例与实践项目</h2>
       <p class="small muted">从一个真实问题出发，跨领域走到实现和验证。</p>
       <JourneyCards />
     </section>

@@ -117,6 +117,47 @@ None
 
 注意 `leave-1` 单独拿出来会得出“有 15 天年假”的错误结论，两块必须一起看。
 
+### 重排序与排序指标
+
+检索常分两段：便宜的召回从几百万块里取几十到几百个，reranker 只对这批逐对打分，取前几个进提示。reranker 救不回召回阶段漏掉的块，所以两段要分开量：
+
+| 指标 | 问的问题 | 看不见什么 |
+|---|---|---|
+| recall@k | 该找到的块，前 k 个里找到几成 | 前 k 内部的顺序 |
+| MRR（Mean Reciprocal Rank，平均倒数排名） | 第一个正确结果排多前：得分 1/名次，对所有问题取平均 | 第二个以后的正确结果 |
+| nDCG@k（归一化折损累计增益） | 有分级相关性时，高分块是否排在前面：每个结果的增益除以 `log2(名次+1)` 后求和，再除以理想顺序的值 | 依赖人工分级标注 |
+
+```python
+import math
+
+def recall_at_k(ranked, rel, k):
+    return len(set(ranked[:k]) & set(rel)) / len(rel)
+
+def reciprocal_rank(ranked, rel):
+    return next((1 / i for i, d in enumerate(ranked, 1) if d in rel), 0.0)
+
+def ndcg_at_k(ranked, rel, k):                 # rel: {块: 相关等级}
+    dcg = lambda gains: sum(g / math.log2(i + 1) for i, g in enumerate(gains, 1))
+    ideal = dcg(sorted(rel.values(), reverse=True)[:k])
+    return dcg([rel.get(d, 0) for d in ranked[:k]]) / ideal
+
+rel = {"a": 3, "b": 1}                         # a 是主要答案，b 是补充条件
+before = ["x", "b", "y", "a"]
+after = ["a", "x", "b", "y"]                   # 模拟 rerank 之后
+for name, r in (("召回", before), ("重排", after)):
+    print(name, recall_at_k(r, rel, 3), round(reciprocal_rank(r, rel), 2), round(ndcg_at_k(r, rel, 3), 2))
+assert recall_at_k(after, rel, 4) == recall_at_k(before, rel, 4) == 1.0
+```
+
+输出：
+
+```text
+召回 0.5 0.5 0.17
+重排 1.0 1.0 0.96
+```
+
+重排没有多找到任何块（recall@4 不变），只是把它们提进了进提示的前 3 个。评估 reranker 时同时记延迟：候选数越多越准的可能越大，也越慢。增益也有用指数形式 `2^等级-1` 的定义，比较分数前要确认算法一致。
+
 ### 生成与引用
 
 提示里给每段编号，要求答案标注出处、资料不足时明说。用[结构化输出](structured-output.md)让引用成为字段，程序可以核对编号是否真的在本次资料里。引用存在**不代表**内容支持这句话，要另外评测。

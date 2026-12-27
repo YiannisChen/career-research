@@ -59,7 +59,7 @@ flowchart LR
 | Catalyst 的正确拒答（45.5%） | 只修这一项，把方法带入主项目 M4 |
 | Catalyst 的检索与 Agent 角色 | 停止增加 |
 | Catalyst 的指标 | 投递前核实分母，按场景计算不确定性 |
-| 开源 | [MLflow](https://github.com/mlflow/mlflow) 的 tracing 或 evaluation 优先；目标是复现一个问题并提交一个 PR |
+| 开源 | [MLflow](https://github.com/mlflow/mlflow) 的 tracing 或 evaluation 优先；目标是复现问题、读懂实现。按 [MLflow 当前贡献规则](https://github.com/mlflow/mlflow/blob/master/CONTRIBUTING.md)（2026-12-27 查看），bug 修复由维护团队做，社区 PR 限已标 `ready` 和 `enhancement` 且指派给自己的 feature issue；认领到了才提 PR，认领不到就换一个接受 bug 修复 PR 的项目 |
 
 ## 入学之后（2027 秋起）
 

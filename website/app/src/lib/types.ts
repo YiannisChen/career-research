@@ -38,11 +38,20 @@ export interface ProductProblems {
   product: string; plain: string; path: string;
   problems: { q: string; concepts: string[]; basis: 'public' | 'inference'; later?: string }[];
 }
+export interface Task {
+  id: string; title: string; level: 'recognition' | 'understanding' | 'implementation' | 'diagnosis' | 'judgment'; kind: string; minutes: number;
+  concepts: string[]; do: string; independent: string; ai_ok: string; accept: string[]; answer: string; code?: boolean;
+}
+export interface Week { id: number; title: string; goal: string; focus: string; required: string[]; optional: string[]; gate: string }
 export interface Journey {
+  kind?: string; competencies?: string[]; independent?: string[]; ai_allowed?: string[]; acceptance?: string[]; failures?: string[]; decisions?: string[];
   id: string; title: string; goal: string; roles: string[]; products: string[];
   steps: { title: string; problem: string; concepts: string[]; build: string; verify: string }[];
 }
 export interface Index {
+  tasks: Record<string, Task>;
+  priorities: { p0: string[]; p1: string[] };
+  plan: { start: string; rules: string[]; weeks: Week[] };
   journeys: Record<string, Journey>;
   concepts: Record<string, Concept>;
   paths: Record<string, LearningPath>;

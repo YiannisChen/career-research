@@ -17,6 +17,7 @@ sources:
   - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
   - https://arxiv.org/html/2506.08837v3
   - https://github.com/google-research/camel-prompt-injection
+  - https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
 checked: 2026-12-27
 ---
 
@@ -122,6 +123,35 @@ send boss@corp.example
 | 出口控制 | 网络和收件人白名单 | 经允许的通道泄露 |
 | 人工确认 | 展示真实参数 | 疲劳点击 |
 | 记录和测试 | 审计、红队用例进[评测集](agent-evaluation.md) | 事前阻止 |
+
+### 输出护栏与敏感信息清洗
+
+输入侧挡不住时，还能在**输出离开系统之前**检查。模型输出[按不可信输入处理](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/)：进数据库用参数化查询，进网页做转义，要执行的动作按结构和白名单校验（见[结构化输出](structured-output.md)）。发给用户、写进日志和 trace 之前，再清洗密钥和个人信息。
+
+```python
+import re
+
+RULES = [("EMAIL", r"[\w.+-]+@[\w-]+\.[\w.]+"),
+         ("KEY", r"\bsk-[A-Za-z0-9]{16,}\b")]        # 虚构的密钥格式
+
+def redact(text):
+    for label, pattern in RULES:
+        text = re.sub(pattern, f"[{label}]", text)
+    return text
+
+print(redact("联系 a.li@corp.example，密钥 sk-abcdefgh12345678"))
+print(redact("邮箱是 a.li at corp.example，密钥倒着写 87654321hgfedcba-ks"))
+assert "@" not in redact("x@y.example")
+```
+
+输出：
+
+```text
+联系 [EMAIL]，密钥 [KEY]
+邮箱是 a.li at corp.example，密钥倒着写 87654321hgfedcba-ks
+```
+
+第二行就是这类护栏的上限：换个写法、编码或拆成两次输出就绕过了。它主要防**无意**泄露，对蓄意的注入只是增加难度。根本措施是不让模型拿到它不该输出的数据。另外两点：流式输出要先缓冲到能判断的长度，否则检查完时内容已经发出；误伤也要量，正常的订单号被打码同样是故障。
 
 ## 取舍
 

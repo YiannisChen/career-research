@@ -57,7 +57,7 @@ months:
     agentic: 故障注入：可靠性证据
     refs: [RES-GEN-13, RES-GEN-14]
     project: M3
-    opensource: 在 issue 里给出复现步骤或最小修复思路
+    opensource: 在 issue 里给出复现步骤和定位结论（MLflow 的 bug 由维护团队修）
     gate: [故障报告含分母与环境, 检查 Medium 通过率；不稳定就把项目减半]
   - month: 2027-05
     label: 5 月：权限与评测
@@ -66,7 +66,7 @@ months:
     agentic: ServiceNow 概念 Lab（L2）；越权与评测进 CI；Catalyst 只修正确拒答
     refs: [LAB-PRD-176-01, RES-GEN-15, RES-GEN-16]
     project: M4
-    opensource: 提交 1 个 PR（能否合并不由自己决定）
+    opensource: 认领到 ready 且 enhancement 的 MLflow feature issue 再提 PR，否则换一个接受 bug 修复的项目（能否合并不由自己决定）
     gate: [故意配错权限时测试会失败, 期望值独立于被测系统]
   - month: 2027-06
     label: 6 月：可投递

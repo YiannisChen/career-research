@@ -17,6 +17,10 @@ sources:
   - https://www.anthropic.com/engineering/building-effective-agents
   - https://github.com/openai/openai-agents-python
   - https://github.com/langchain-ai/langgraph
+  - https://docs.langchain.com/oss/javascript/langgraph/checkpointers
+  - https://docs.langchain.com/oss/python/langgraph/interrupts
+  - https://openai.github.io/openai-agents-python/sessions/
+  - https://openai.github.io/openai-agents-python/human_in_the_loop/
 checked: 2026-12-27
 ---
 
@@ -106,7 +110,7 @@ print("需补查:", [r["lib"] for r in results if "error" in r])
 
 ### 死循环熔断
 
-交接型结构容易出现乒乓：分诊转给退款，退款认为不归自己又转回分诊。每个 Agent 单独看都没超步数。所以预算要放在**整条任务**上，由协调代码计数：总交接次数、总 token、以及“同样的（来源, 去向, 任务内容）出现过几次”。超限就停下，把交接链交给人。这和[熔断器](retries-backoff.md)同一思路：发现继续尝试没有进展时切断。
+交接型结构容易出现乒乓：分诊转给退款，退款认为不归自己又转回分诊。每个 Agent 单独看都没超步数。所以预算要放在**整条任务**上，由协调代码计数：总交接次数、总 token、以及“同样的（来源, 去向, 任务内容）出现过几次”。超限就停下，把交接链交给人。这和[熔断器](circuit-breaker.md)同一思路：发现继续尝试没有进展时切断。
 
 ### 结果仲裁
 
@@ -143,6 +147,21 @@ assert b.startswith("冲突") and c.startswith("熔断于第 3 次")
 ```text
 GPL-3.0 | 冲突或无证据, 交给人 | 熔断于第 3 次交接: triage->refund
 ```
+
+### 框架怎么存状态、怎么恢复
+
+选编排框架时，先问崩溃或暂停后**从哪里继续、哪段代码会重跑**。两个开源框架的文档给出的模型不同：
+
+| 问题 | LangGraph | OpenAI Agents SDK |
+|---|---|---|
+| 存什么 | checkpointer 在[每个 super-step 边界](https://docs.langchain.com/oss/javascript/langgraph/checkpointers)存图状态，按 `thread_id` 区分（super-step：一轮里被调度的节点一起执行） | [session](https://openai.github.io/openai-agents-python/sessions/) 存对话历史（消息、工具调用与结果）；[`RunState`](https://openai.github.io/openai-agents-python/human_in_the_loop/) 是可序列化的运行快照 |
+| 部分失败 | 同一 super-step 里已成功节点的写入保留，恢复时不重跑 | 上述两页没有描述 |
+| 等人审批 | `interrupt` 暂停；恢复时[整个节点从头执行](https://docs.langchain.com/oss/python/langgraph/interrupts) | 暂停后 `to_json`/`to_string` 存起来，批准或拒绝后用原来的顶层 agent 继续 |
+| 要自己保证 | `interrupt` 之前的副作用幂等；生产用持久化的 checkpointer（内存版重启即丢） | 快照只从可信存储反序列化（加载时不做认证）、给快照记版本、别把密钥放进 context |
+
+LangGraph 文档还区分持久化强度：`exit` 只在运行结束时存，中途崩溃没有记录；`async` 后台存，可能丢最后一个检查点；`sync` 更稳但要等写入。
+
+两个提醒：保存对话历史不等于能从第 7 步续跑；框架的检查点也不能让外部副作用只发生一次，仍需[幂等](idempotency.md)。需要跨天、跨版本的可靠执行时，见[持久化执行](durable-execution.md)。框架行为会随版本变化，以你所用版本的文档为准。
 
 ## 取舍
 

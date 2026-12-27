@@ -238,7 +238,8 @@
    "sources": [
     "https://github.com/open-telemetry/semantic-conventions-genai",
     "https://github.com/mlflow/mlflow",
-    "https://github.com/langfuse/langfuse"
+    "https://github.com/langfuse/langfuse",
+    "https://www.w3.org/TR/trace-context/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/agent-observability.md",
@@ -467,6 +468,52 @@
    "unlocks": [],
    "modules": [
     "agentic/state"
+   ],
+   "products": []
+  },
+  "ai-assisted-engineering": {
+   "slug": "ai-assisted-engineering",
+   "title": "AI-assisted Engineering",
+   "zh": "AI 辅助编程下的验证与独立实现",
+   "kind": "lesson",
+   "short": "用 AI 写代码时，仍由自己先定义“怎样算对”、预测行为、构造反例，并分清哪些成果能证明自己的能力",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能在不看实现的情况下写出能抓住错误的测试，对 AI 写的代码找出并复现缺陷，并能不借助 AI 重新实现核心部分",
+   "prerequisites": [
+    "python-testing"
+   ],
+   "related": [
+    "python-debugging",
+    "testing-strategy",
+    "git-code-review",
+    "reading-codebases"
+   ],
+   "capabilities": [
+    "CAP-04",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/ai-assisted-engineering.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "python/quality"
    ],
    "products": []
   },
@@ -1591,7 +1638,10 @@
    "sources": [
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
-    "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+    "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+    "https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581",
+    "https://github.com/Netflix/concurrency-limits",
+    "https://sre.google/sre-book/handling-overload/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/circuit-breaker.md",
@@ -4162,7 +4212,8 @@
     "https://arxiv.org/abs/2309.06180",
     "https://arxiv.org/abs/2211.17192",
     "https://docs.vllm.ai/en/v0.8.5/_sources/index.md",
-    "https://github.com/vllm-project/vllm"
+    "https://github.com/vllm-project/vllm",
+    "https://docs.litellm.ai/docs/proxy/reliability"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/inference-serving.md",
@@ -4703,7 +4754,8 @@
    "refs": [],
    "sources": [
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
-    "https://arxiv.org/abs/2306.05685"
+    "https://arxiv.org/abs/2306.05685",
+    "https://sre.google/workbook/canarying-releases/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/llm-evaluation.md",
@@ -5115,7 +5167,11 @@
     "https://www.anthropic.com/engineering/multi-agent-research-system",
     "https://www.anthropic.com/engineering/building-effective-agents",
     "https://github.com/openai/openai-agents-python",
-    "https://github.com/langchain-ai/langgraph"
+    "https://github.com/langchain-ai/langgraph",
+    "https://docs.langchain.com/oss/javascript/langgraph/checkpointers",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "https://openai.github.io/openai-agents-python/sessions/",
+    "https://openai.github.io/openai-agents-python/human_in_the_loop/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/multi-agent.md",
@@ -5827,7 +5883,8 @@
     "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
     "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
     "https://arxiv.org/html/2506.08837v3",
-    "https://github.com/google-research/camel-prompt-injection"
+    "https://github.com/google-research/camel-prompt-injection",
+    "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/prompt-injection.md",
@@ -6457,6 +6514,7 @@
    ],
    "unlocks": [
     "agent-testing-replay",
+    "ai-assisted-engineering",
     "python-debugging"
    ],
    "modules": [
@@ -7096,7 +7154,8 @@
     "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/",
     "https://redis.io/docs/latest/develop/reference/eviction/",
     "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
-    "https://redis.io/docs/latest/develop/using-commands/transactions/"
+    "https://redis.io/docs/latest/develop/using-commands/transactions/",
+    "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/"
    ],
    "checked": "2026-12-27",
    "page": "knowledge/concepts/redis.md",
@@ -10857,7 +10916,8 @@
      "question": "怎样让“代码是对的”可以自动检查，出错时怎样一步步找到根因？",
      "concepts": [
       "python-testing",
-      "python-debugging"
+      "python-debugging",
+      "ai-assisted-engineering"
      ],
      "deep": [],
      "skip_check": [
@@ -11157,7 +11217,932 @@
      "verify": "故意发布一个坏版本，测试失败后自动切回上一版。"
     }
    ]
+  },
+  "reliable-agent-execution": {
+   "id": "reliable-agent-execution",
+   "title": "可靠的 Agent 执行系统（主项目）",
+   "kind": "project",
+   "goal": "员工用自然语言申请权限变更或退款，系统要办成，不重复办、不越权办，出错能查清。",
+   "roles": [
+    "T3",
+    "T4"
+   ],
+   "products": [
+    "aws-bedrock-agentcore",
+    "servicenow-moveworks"
+   ],
+   "competencies": [
+    "状态与检查点",
+    "幂等与重试",
+    "并发与租约",
+    "事件回放",
+    "可观测性",
+    "评测"
+   ],
+   "independent": [
+    "状态迁移与恢复",
+    "租约与 fencing",
+    "幂等键设计",
+    "故障注入测试的断言"
+   ],
+   "ai_allowed": [
+    "脚手架和 CI 配置",
+    "样板 API 代码",
+    "解释报错（记录下来）"
+   ],
+   "acceptance": [
+    "在任一步骤前、中、后杀掉 worker，重启后结果一致",
+    "重复副作用次数有可核对的数字",
+    "过期 worker 的写入被拒绝",
+    "一条 trace 能串起一次运行"
+   ],
+   "failures": [
+    "执行成功但结果没记下就崩溃",
+    "租约过期后旧 worker 继续写",
+    "下游超时但其实已成功",
+    "审批期间进程重启"
+   ],
+   "decisions": [
+    "自己写状态机还是用 Temporal",
+    "租约多长",
+    "不能幂等的工具怎么处理",
+    "事件日志保留什么"
+   ],
+   "steps": [
+    {
+     "title": "状态与步骤",
+     "problem": "一次运行有哪些状态，什么时候落库？",
+     "concepts": [
+      "durable-execution",
+      "agent-workflow-graph",
+      "transaction-acid"
+     ],
+     "build": "用数据库保存 run、step、event，画出状态迁移。",
+     "verify": "非法迁移被拒绝；完成 V16。"
+    },
+    {
+     "title": "多 worker",
+     "problem": "两个 worker 同时拿到同一个任务会怎样？",
+     "concepts": [
+      "leader-lease-fencing",
+      "synchronization",
+      "message-queues"
+     ],
+     "build": "租约抢占加 fencing token。",
+     "verify": "完成 V19，再在主项目里重做一遍。"
+    },
+    {
+     "title": "副作用",
+     "problem": "不知道上一次调用成没成功时做什么？",
+     "concepts": [
+      "idempotency",
+      "retries-backoff",
+      "saga-outbox"
+     ],
+     "build": "幂等键；无法幂等的工具先查状态再决定。",
+     "verify": "完成 V10 和 V18。"
+    },
+    {
+     "title": "查得清",
+     "problem": "用户说结果不对，从哪开始查？",
+     "concepts": [
+      "agent-testing-replay",
+      "agent-observability",
+      "agent-evaluation"
+     ],
+     "build": "事件回放和 trace，故障用例进 CI。",
+     "verify": "完成 V20；回放不产生新的副作用。"
+    }
+   ]
+  },
+  "production-rag": {
+   "id": "production-rag",
+   "title": "经得起追问的 RAG 系统",
+   "kind": "project",
+   "goal": "拿做过的检索问答（例如 Catalyst）当对象：回答有依据、该拒答时拒答、改动后知道有没有退步。",
+   "roles": [
+    "T5"
+   ],
+   "products": [
+    "notion-ai",
+    "snowflake-cortex"
+   ],
+   "competencies": [
+    "检索与排序评测",
+    "索引",
+    "缓存",
+    "API 设计",
+    "延迟与成本",
+    "失败处理"
+   ],
+   "independent": [
+    "评测集和期望值",
+    "检索指标的实现",
+    "一次失败归因"
+   ],
+   "ai_allowed": [
+    "数据清洗脚本",
+    "接口样板",
+    "生成候选测试问题（逐条人工确认）"
+   ],
+   "acceptance": [
+    "固定数据上报告 recall@k 和拒答的对错两个方向",
+    "改一处检索后能说出指标变化和原因",
+    "检索或模型超时时接口有明确的降级行为"
+   ],
+   "failures": [
+    "检索到过期或无权限的文档",
+    "模型编造引用",
+    "重排超时",
+    "缓存返回旧答案"
+   ],
+   "decisions": [
+    "要不要重排",
+    "缓存键怎么定",
+    "拒答阈值",
+    "什么时候不用向量检索"
+   ],
+   "steps": [
+    {
+     "title": "先有尺子",
+     "problem": "现在到底好不好？",
+     "concepts": [
+      "rag",
+      "llm-evaluation"
+     ],
+     "build": "30 到 50 条带期望依据的问题，跑出基线。",
+     "verify": "期望值不是被测系统自己生成的。"
+    },
+    {
+     "title": "检索",
+     "problem": "没答对是没找到还是没用好？",
+     "concepts": [
+      "embeddings",
+      "composite-and-covering-index",
+      "rag"
+     ],
+     "build": "分开测检索和生成。",
+     "verify": "每条失败归到一类。"
+    },
+    {
+     "title": "上线要面对的",
+     "problem": "慢、贵、超时怎么办？",
+     "concepts": [
+      "caching",
+      "api-design",
+      "circuit-breaker",
+      "context-window-kv-cache"
+     ],
+     "build": "加缓存、超时和降级。",
+     "verify": "注入超时，接口在期限内返回并说明降级。"
+    }
+   ]
+  },
+  "distributed-job-execution": {
+   "id": "distributed-job-execution",
+   "title": "分布式任务执行系统",
+   "kind": "project",
+   "goal": "自动化脚本从“本机跑一下”变成多台 worker 长期运行：任务不丢、不重复造成后果、堆积时不垮。链上交易提交（例如做过的 RubySwap 场景）可以当业务对象。",
+   "roles": [
+    "T1",
+    "T2"
+   ],
+   "products": [],
+   "competencies": [
+    "消息队列与投递语义",
+    "worker 管理与调度",
+    "分布式锁",
+    "背压",
+    "容错"
+   ],
+   "independent": [
+    "投递与确认逻辑",
+    "租约和过期处理",
+    "背压策略",
+    "故障注入测试"
+   ],
+   "ai_allowed": [
+    "部署脚本",
+    "监控面板配置",
+    "队列客户端样板"
+   ],
+   "acceptance": [
+    "杀掉任意 worker 任务最终完成或进死信",
+    "同一任务的外部副作用只发生一次",
+    "生产速度超过消费时内存有上限"
+   ],
+   "failures": [
+    "消息重复投递",
+    "worker 假死后恢复",
+    "下游限流",
+    "毒消息反复重试"
+   ],
+   "decisions": [
+    "队列还是数据库当队列",
+    "至少一次下怎样去重",
+    "重试几次进死信",
+    "按什么扩 worker"
+   ],
+   "steps": [
+    {
+     "title": "队列与状态",
+     "problem": "领走任务的 worker 消失了怎么办？",
+     "concepts": [
+      "class-design-queue",
+      "message-queues"
+     ],
+     "build": "领取、确认、超时重投。",
+     "verify": "完成 V03 和 V19。"
+    },
+    {
+     "title": "重复与锁",
+     "problem": "为什么分布式锁不等于只执行一次？",
+     "concepts": [
+      "leader-lease-fencing",
+      "idempotency"
+     ],
+     "build": "fencing 加下游幂等。",
+     "verify": "让旧持有者恢复后写入，被拒绝。"
+    },
+    {
+     "title": "过载",
+     "problem": "任务来得比处理快会怎样？",
+     "concepts": [
+      "rate-limiting",
+      "circuit-breaker",
+      "autoscaling"
+     ],
+     "build": "有界队列、限流和拒绝策略。",
+     "verify": "压一波突发，内存和延迟可解释。"
+    }
+   ]
   }
+ },
+ "tasks": {
+  "V01": {
+   "id": "V01",
+   "title": "名字、对象与可变性：预测输出",
+   "level": "understanding",
+   "kind": "recall",
+   "minutes": 30,
+   "concepts": [
+    "python-data-model",
+    "python-functions-basics"
+   ],
+   "do": "合上资料，不运行代码。对下面每一段，先写出你预测的输出，再用一两句话写明**为什么**（画出名字指向哪些对象）。全部写完提交后，才可以运行核对。\n\n```python\n# 1\na = [1, 2]; b = a; a += [3]\nprint(b)\nt = (1, 2); u = t; t += (3,)\nprint(u, t)\n\n# 2\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\np = f(1); q = f(2); r = f(3, []); s = f(4)\nprint(p, q, r, s, p is s)\n\n# 3\ncfg = {\"n\": 1, \"tags\": [\"a\"]}\nc = cfg.copy()\nc[\"n\"] = 2\nc[\"tags\"].append(\"b\")\nc[\"tags\"] = c[\"tags\"] + [\"c\"]\nprint(cfg, c)\n\n# 4\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\ngrid[1] = [5, 5]\ngrid[0][1] = 7\nprint(grid)\n\n# 5\ndef g(items, total):\n    items.append(total)\n    total += 1\n    items = [total]\n    return items\nxs = []; n = 10\nys = g(xs, n)\nprint(xs, n, ys)\n```\n\n最后回答：第 2 段里的函数如果用在一个长期运行的服务里会出什么问题？写出你的改法。\n",
+   "independent": "预测和解释在运行任何代码、打开任何资料之前独立写完。",
+   "ai_ok": "提交并核对之后，可以让 AI 解释答错的那几题；之后的解释不改变本次结果。",
+   "accept": [
+    "5 段里至少 4 段输出完全正确",
+    "每段的解释说出了哪些名字指向同一个对象、哪一步造了新对象",
+    "能指出默认参数在什么时刻创建，并给出可用的改法",
+    "答错的题运行后写下了错误的心智模型是什么"
+   ],
+   "answer": "输出依次为：\n\n1. `[1, 2, 3]`；`(1, 2) (1, 2, 3)`\n2. `[1, 2, 4] [1, 2, 4] [3] [1, 2, 4] True`\n3. `{'n': 1, 'tags': ['a', 'b']} {'n': 2, 'tags': ['a', 'b', 'c']}`\n4. `[[1, 7], [5, 5]]`\n5. `[10] 10 [11]`\n\n要点：\n\n- 列表的 `+=` 原地扩展；元组的 `+=` 造新对象并重绑名字。\n- 默认值在执行 `def` 时创建一次，所有不传该参数的调用共用它。服务里表现为数据跨请求累积和串用。改法是默认 `None`，函数内新建。\n- `copy()` 只复制外层；`append` 改的是共享列表，`+` 造了新列表并只挂到副本上。\n- `[[0]*2]*2` 是同一行的两个引用；给 `grid[1]` 重新赋值后两行才分开。\n- 传参是多贴一个名字：原地修改可见，重新赋值只影响本地。\n\n常见错误：说成“列表按引用传、整数按值传”。赋值规则只有一条，区别在操作是否原地修改对象。\n"
+  },
+  "V02": {
+   "id": "V02",
+   "title": "从空文件写 Counter 与 RecentCounter",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 45,
+   "concepts": [
+    "class-design-warmup"
+   ],
+   "do": "运行 `python3 exercises/check.py V02`，在生成的 `solution.py` 里实现 `Counter`（`increment`、`get`、`reset`）和 `RecentCounter`（`ping`、`__len__`），行为见 docstring。\n\n动手前先在纸上写 3 个调用例子和预期返回值。通过后，再回答一句：`n` 次 `ping` 的总时间复杂度是多少，为什么。\n",
+   "independent": "闭卷从 starter 写到测试通过，期间不看概念页代码、不看 reference.py、不让 AI 写或改代码。",
+   "ai_ok": "第一次提交并记录之后，可以让 AI 解释报错信息或评审写法；看过提示后通过的这次记为 AI 辅助。",
+   "accept": [
+    "check.py 打印 PASS",
+    "过期的时间戳被实际删除，不是只在计数时跳过",
+    "能不看代码说出窗口两端是否包含",
+    "复杂度回答正确并给出理由"
+   ],
+   "answer": "对照这些点：\n\n- `reset` 回到构造时的 `start`，不是 0。\n- 先做参数和时间顺序检查，再改状态；被拒绝的 `ping` 不能留下任何痕迹。\n- 窗口是闭区间，丢弃条件用严格小于。\n- 过期清理要用循环，一次可能过期很多个。\n- 用 `deque` 从左端弹出；`list.pop(0)` 是 O(n)。\n- 复杂度：每个时间戳最多进一次、出一次，总计 O(n)，均摊每次 O(1)。\n\n常见错误：忘记 `return` 新值；把 `while` 写成 `if`。\n",
+   "code": true
+  },
+  "V03": {
+   "id": "V03",
+   "title": "TaskQueue：状态流转与重试上限",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 75,
+   "concepts": [
+    "class-design-queue",
+    "python-oop-basics"
+   ],
+   "do": "运行 `python3 exercises/check.py V03`，实现 `TaskQueue` 的 `add`、`claim`、`complete`、`fail`、`status`。非法操作抛哪种异常见 docstring。\n\n写代码前先画出任务的状态图，并写下一条“任何时候都成立”的不变量。图和这句话随代码一起提交。\n",
+   "independent": "状态图、不变量和代码都闭卷独立完成。",
+   "ai_ok": "第一次提交之后可以请 AI 评审；之前只允许查 Python 官方文档的库用法。",
+   "accept": [
+    "check.py 打印 PASS",
+    "状态图包含全部四种状态和每条转换的触发方法",
+    "不变量能在代码里用一个断言表达",
+    "能说出 worker 领走任务后崩溃时，这个实现会怎样"
+   ],
+   "answer": "对照这些点：\n\n- 一个典型不变量：等待队列里的 id 恰好是状态为 pending 的那些，且不重复。\n- `max_attempts` 指领取次数。领取时计数，失败时比较，注意边界差一。\n- 重试排到队尾。\n- “未知 id”和“状态不对”是两种错误，应当能区分；检查放在任何修改之前。\n- 去重要覆盖 done 和 dead，不只是 pending。\n- 崩溃问题：任务永远停在 running。需要租约或超时重新投递（V19 会做）。\n\n常见错误：用 `list` 做成员检查和 `pop(0)`；在多个容器里维护同一事实却漏改一个。\n",
+   "code": true
+  },
+  "V04": {
+   "id": "V04",
+   "title": "调试一个有问题的任务队列",
+   "level": "diagnosis",
+   "kind": "debug",
+   "minutes": 60,
+   "concepts": [
+    "python-debugging",
+    "python-testing",
+    "python-oop-basics"
+   ],
+   "do": "运行 `python3 exercises/check.py V04`。拿到的实现里有 3 个 bug。修到测试全部通过，但**不要重写整个类**。\n\n每个 bug 在动手修之前先记下：\n\n| 项 | 写什么 |\n|---|---|\n| 现象 | 哪个操作、期望什么、实际什么 |\n| 最小复现 | 不超过 6 行的脚本 |\n| 根因 | 哪一行、为什么会这样 |\n| 定位方法 | 你看了什么、打印了什么、排除了什么 |\n| 验证 | 修后什么证据说明根因没了 |\n",
+   "independent": "定位和解释由自己完成；AI 不能看代码、不能指出问题位置。",
+   "ai_ok": "三条记录都写完之后，可以让 AI 检查根因解释是否准确。",
+   "accept": [
+    "check.py 打印 PASS",
+    "三个 bug 各有一份完整记录",
+    "每个最小复现在改前失败、改后通过",
+    "根因说到语言或逻辑机制，不只是“改了这行就好了”"
+   ],
+   "answer": "三个根因：\n\n1. `_pending` 定义在类体上，所有实例共享同一个队列。单个实例的测试看不出来。应在 `__init__` 里创建。\n2. `history=[]` 默认参数只创建一次，不同任务的历史写进同一个列表。改成 `None`；传入的列表也要复制，否则会改调用者的数据。\n3. 放弃条件用了 `>`，任务会被领取 `max_attempts + 1` 次。应为 `>=`。\n\n好的记录会写出怎样缩小范围，例如用 `id()` 或 `is` 证实两个对象是同一个，或在最小边界 `max_attempts=1` 上手算。常见问题：只改到测试变绿，说不清为什么。\n",
+   "code": true
+  },
+  "V05": {
+   "id": "V05",
+   "title": "限时两题：配对求和与无重复子串",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 60,
+   "concepts": [
+    "hash-table",
+    "two-pointers-sliding-window"
+   ],
+   "do": "运行 `python3 exercises/check.py V05`，实现 `pair_with_sum` 和 `longest_unique_substring`。\n\n每题单独计时 25 分钟。到点没过就停下，记录卡在哪里，改天重做。写代码前先用一两句话写出思路和预期复杂度。记录：每题用时、第一次运行通过几个测试。\n",
+   "independent": "在时限内闭卷完成，不搜题解、不用代码补全。",
+   "ai_ok": "计时结束并记录之后，可以让 AI 讲解更好的做法；超时后看过讲解再写的不计为独立通过。",
+   "accept": [
+    "check.py 打印 PASS，包括大输入的两个测试",
+    "每题 25 分钟内完成",
+    "能说出两题的时间和空间复杂度",
+    "能说出滑动窗口在任一时刻保持的性质"
+   ],
+   "answer": "`pair_with_sum`：单遍扫描加哈希表。先查再存，避免同一元素用两次；同一值只记最早下标，满足并列规则。时间 O(n)，空间 O(n)。\n\n`longest_unique_substring`：窗口内始终无重复。记每个字符最后出现位置，左端只能右移，因此遇到窗口之外的旧位置要忽略（`\"abba\"` 正是查这一点）。时间 O(n)，空间与不同字符数成正比。\n\n边界：空输入、长度 1、负数、重复值、非 ASCII。\n",
+   "code": true
+  },
+  "V06": {
+   "id": "V06",
+   "title": "用英文讲清滑动窗口",
+   "level": "understanding",
+   "kind": "explain",
+   "minutes": 30,
+   "concepts": [
+    "complexity-analysis",
+    "explaining-in-english"
+   ],
+   "do": "针对你在 V05 写的无重复子串解法，合上代码和资料，录一段 3 到 4 分钟的英文讲解，依次覆盖：\n\n1. 题目复述和一个澄清问题\n2. 直接做法及其复杂度\n3. 你的做法，以及循环过程中始终成立的性质（invariant）\n4. 时间和空间复杂度，各给理由\n5. 三个边界情况\n\n只能看一张写了最多 10 个单词的提纲。录完回听一遍，记下停顿超过 5 秒和说不清的地方。可以重录，但保留第一遍。\n",
+   "independent": "不读稿、不看代码；第一遍录音是证据。",
+   "ai_ok": "录完之后可以把文字稿给 AI 挑语法和含糊表达；不能让 AI 事先写讲稿。",
+   "accept": [
+    "录音覆盖全部 5 项",
+    "invariant 是一句可判断真假的话，不是过程描述",
+    "复杂度理由说明了左指针为什么整体只走 O(n)",
+    "回听后写出至少两处具体改进"
+   ],
+   "answer": "强的讲解包含：\n\n- Invariant 例：\"The window from left to right never contains a repeated character.\"\n- 时间：右指针走 n 步；左指针只向右，总移动不超过 n，所以 O(n)。\n- 空间：和窗口里或字符集中不同字符数成正比。\n- 边界：空串、全相同、重复字符出现在当前窗口之外（如 \"abba\"）。\n- 解释为什么，而不是逐行念代码。\n\n常见问题：说 \"there is a loop inside, so O(n squared)\" 或只报结论不给理由；用 \"this thing\" 代替变量的作用。\n"
+  },
+  "V07": {
+   "id": "V07",
+   "title": "一个请求超时后，到底发生了什么",
+   "level": "understanding",
+   "kind": "recall",
+   "minutes": 45,
+   "concepts": [
+    "partial-failure",
+    "idempotency"
+   ],
+   "do": "从你自己做过的项目里选一个会调用外部系统的请求。没有合适的就二选一：向链上提交一笔交易；一个调用外部 API 的自动化任务。\n\n闭卷完成：\n\n1. 画出这个请求从发起到结束经过的参与方和状态。\n2. 在每一步的网络调用或进程边界上回答：这里超时或进程崩溃时，对方可能处于什么状态？我方知道什么？\n3. 每一处写出下一步动作：重试、查询、等待还是找人。为什么安全。\n4. 如果用的是自己的项目，另写一段：代码现在实际怎么做，和你应该做的差在哪。画完之后再打开代码核对。\n",
+   "independent": "状态图和逐步分析闭卷独立完成，然后才对照代码。",
+   "ai_ok": "完成后可以让 AI 扮演评审追问；不能让它生成状态图或分析。",
+   "accept": [
+    "状态里有一个明确的“结果未知”，不只有成功和失败",
+    "每个超时点区分了“请求没到”和“执行了但回应丢了”",
+    "每个重试动作说明了靠什么避免重复生效",
+    "对照代码后列出至少一处差距，或给出没有差距的证据"
+   ],
+   "answer": "好的答案：\n\n- 至少有：未发送、已发送未知、已确认成功、已确认失败。\n- 超时不等于失败。分“没到”“到了在处理”“处理完回应丢了”三种。\n- 重试安全要靠稳定的幂等键、下游唯一约束，或重试前先查询。\n- 意图要在发送之前落盘，否则重启后不知道发过什么。\n- 链上交易例：同一账户的 nonce 限定同一位置只能有一笔上链；提交超时后应按交易哈希查询，而不是换 nonce 重发；“已上链”和“已最终确定”不是一回事。\n- 自动化任务例：外部 API 不支持幂等键时，先按业务字段查询；查不了就停下交给人。\n\n常见错误：写“超时就重试三次”；把幂等键放在每次尝试里重新生成。\n"
+  },
+  "V08": {
+   "id": "V08",
+   "title": "Token bucket 限流器",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 60,
+   "concepts": [
+    "rate-limiter",
+    "rate-limiting"
+   ],
+   "do": "运行 `python3 exercises/check.py V08`，实现 `TokenBucket` 的 `allow` 和 `retry_after`。时间只能从注入的 `clock` 读。\n\n动手前写下：每个 key 需要保存哪几个值，令牌在什么时刻补充。\n",
+   "independent": "闭卷完成设计和实现。",
+   "ai_ok": "第一次提交之后可以请 AI 评审或讨论别的限流算法。",
+   "accept": [
+    "check.py 打印 PASS",
+    "每个 key 的内存是常数",
+    "没有后台线程，也没有 sleep",
+    "能说出 token bucket 和滑动窗口日志在突发行为上的区别"
+   ],
+   "answer": "对照这些点：\n\n- 只存剩余令牌和上次更新时间，读取时惰性补充，补后截到容量上限。\n- 令牌是小数；被拒绝时不扣。\n- 时钟回退时，经过时间按 0 算，且记录的更新时间不往回走，否则同一段时间会被算两次。\n- `retry_after` = 缺口除以速率，下限 0。\n- `cost > capacity` 永远无法满足，应直接报错而不是让调用者一直等。\n- 突发：token bucket 允许一次用掉容量，之后按速率；滑动窗口日志保证任意窗口内不超过上限，内存随上限增长。\n- 没覆盖的：多线程下“读、算、写”要加锁；长期不用的 key 要清理。\n",
+   "code": true
+  },
+  "V09": {
+   "id": "V09",
+   "title": "手写 O(1) 的 LRU Cache",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 60,
+   "concepts": [
+    "lru-cache"
+   ],
+   "do": "运行 `python3 exercises/check.py V09`，实现 `LRUCache` 的 `get`、`put`、`__len__`。`get` 和 `put` 都要 O(1)，不能用 `OrderedDict`、`lru_cache`，也不能依赖 `dict` 的插入顺序，使用顺序要自己维护。\n\n写完后用一句话写出：你的几个数据结构之间始终保持什么一致关系。\n",
+   "independent": "闭卷从空实现到通过，数据结构选择也由自己决定。",
+   "ai_ok": "第一次提交之后可以请 AI 评审指针操作或解释失败测试。",
+   "accept": [
+    "check.py 打印 PASS",
+    "能在纸上走一遍 put、put、get、put（容量 2）并画出结构变化",
+    "能解释为什么 get 是写操作",
+    "一致关系表述准确"
+   ],
+   "answer": "对照这些点：\n\n- 哈希表（key 到节点）加双向链表；哨兵节点省掉头尾特判。\n- 节点里要存 key，淘汰时才能删哈希表项。\n- 更新已有 key 不触发淘汰，但要移到最近端。\n- 淘汰时链表和哈希表必须同时删。\n- 不变量：哈希表大小 = 链表节点数 ≤ 容量。\n- 并发时 `get` 也改链表，需要和 `put` 同一把锁。\n\n常见错误：摘节点时只改一个方向的指针；用 `list.remove` 维护顺序（O(n)）。\n",
+   "code": true
+  },
+  "V10": {
+   "id": "V10",
+   "title": "重复扣款：修一个会重试的支付客户端",
+   "level": "diagnosis",
+   "kind": "debug",
+   "minutes": 60,
+   "concepts": [
+    "retries-backoff",
+    "idempotency"
+   ],
+   "do": "客服反馈有顾客被扣了多次。运行 `python3 exercises/check.py V10` 拿到 `PaymentClient`。\n\n1. 改代码之前，写下每种可能导致重复扣款的事件顺序（按“客户端做了什么、网关做了什么”列时间线）。\n2. 自己写一个最小复现。\n3. 按 docstring 的约定修好。\n4. 写两句：这个修复依赖网关提供什么保证？网关不提供时怎么办？\n",
+   "independent": "时间线、复现和修复独立完成。",
+   "ai_ok": "第一次提交之后可以让 AI 评审；之前只能查 Python 文档。",
+   "accept": [
+    "check.py 打印 PASS",
+    "时间线里有“已扣款但回应丢失”这一种",
+    "复现脚本改前扣两次，改后扣一次",
+    "第 4 问指出依赖网关按键去重，并给出替代办法"
+   ],
+   "answer": "问题清单：\n\n- 每次尝试生成新的随机键，网关无法去重。键要从订单稳定派生（或首次生成后持久化），这样进程重启后仍是同一个。\n- 捕获了所有异常，拒卡也被重试。\n- 固定间隔重试，次数写死且无视 `max_attempts`。\n- 失败后返回 `None`，调用者无法区分“没扣”和“不知道”。\n\n对照点：退避指数增长并有上限和抖动；最后一次之后不再等待；耗尽时抛出“状态未知”并带上键，供之后查询对账。\n\n网关不支持幂等键时：重试前按订单号查询；查不了就不要自动重试，记为未知交人工处理。即使支持，也要问清键的保留期限。\n",
+   "code": true
+  },
+  "V11": {
+   "id": "V11",
+   "title": "括号匹配与和为 K 的子数组",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 50,
+   "concepts": [
+    "stack-and-queue",
+    "prefix-sum"
+   ],
+   "do": "运行 `python3 exercises/check.py V11`，实现 `is_valid_brackets` 和 `count_subarrays_with_sum`。\n\n每题限时 25 分钟。第二题先写出直接做法的复杂度，再想怎样去掉重复计算。\n",
+   "independent": "限时闭卷完成，不搜题解。",
+   "ai_ok": "计时结束并记录之后可以看讲解；看过讲解后写出的版本记为 AI 辅助，隔几天再做。",
+   "accept": [
+    "check.py 打印 PASS",
+    "能说出括号题三种失败情况分别由哪行处理",
+    "能解释为什么数组里有负数时不能用滑动窗口",
+    "两题复杂度说对"
+   ],
+   "answer": "括号：栈里放尚未匹配的左括号。失败三种：右括号来时栈空、栈顶类型不符、结束时栈非空。O(n)。\n\n子数组：以当前位置结尾且和为 k 的子数组个数，等于之前出现过的前缀和 `total - k` 的次数。用字典计数，初始放入 `{0: 1}` 代表空前缀；先查后存。O(n) 时间和空间。\n\n有负数时窗口和不随扩张单调变化，无法决定何时移动左端。\n",
+   "code": true
+  },
+  "V12": {
+   "id": "V12",
+   "title": "多实例 API 的限流方案取舍",
+   "level": "judgment",
+   "kind": "tradeoff",
+   "minutes": 60,
+   "concepts": [
+    "rate-limiting",
+    "rate-limiter"
+   ],
+   "do": "场景（虚构）：\n\n- 6 个无状态 API 实例在负载均衡后面，峰值 3000 请求每秒\n- 每个付费客户每分钟 100 次，允许短时突发 20 次；约 2 万个客户\n- 有一个 Redis，从实例访问往返约 1 ms\n- 限流本身给每个请求增加的延迟 p99 不超过 5 ms\n- 产品经理说：偶尔多放几个可以接受，但 Redis 故障时不能让整个 API 停掉\n- 另有一个“发送短信验证码”接口，每个手机号每小时最多 5 次，多发要花钱\n\n写一页决定文档：\n\n1. 至少比较三种方案，每种写清做法、误差方向和大小、延迟、故障时行为。\n2. 为普通接口和短信接口各选一个，说明放弃了什么。\n3. 写出哪个约束变化会让你改选。\n4. 给出上线后要看的两个指标。\n",
+   "independent": "先独立写完整份文档，数字估算自己算。",
+   "ai_ok": "写完之后让 AI 当反方评审；根据评审做的修改单独标出。",
+   "accept": [
+    "三个方案都有可比较的误差和故障行为描述",
+    "估算了共享存储要承受的请求量和内存量级",
+    "两类接口的故障策略不同或解释了为什么相同",
+    "写出了改选条件"
+   ],
+   "answer": "可比较的方案：每实例本地限流（额度除以 6；负载不均时误杀，实例数变化时不准）；Redis 上原子的 token bucket（脚本保证读改写一步完成；每请求一次往返，3000 QPS 量级对单个 Redis 通常可承受，需说明依据）；本地批量领取额度再周期同步（延迟低，超发量约为实例数乘批量）。\n\n好的答案会：\n\n- 指出“先 GET 再 SET”有竞态。\n- 按 2 万个键、每键很小估内存。\n- 普通接口：Redis 超时设得很短，故障时放行或降级为本地限流；短信接口：故障时拒绝或用很保守的本地额度，因为多发有直接成本。\n- 说清窗口语义：100 每分钟加突发 20 对应什么容量和速率。\n- 指标：被拒比例（按客户）、限流调用延迟和降级次数。\n\n弱的答案：只写“用 Redis”，没有故障行为和误差。\n"
+  },
+  "V13": {
+   "id": "V13",
+   "title": "一个请求从头到尾，有哪些超时",
+   "level": "understanding",
+   "kind": "recall",
+   "minutes": 40,
+   "concepts": [
+    "timeouts-connection-pool",
+    "http"
+   ],
+   "do": "闭卷。场景：浏览器调用 `GET https://api.example.com/orders/42`，经过负载均衡到应用服务，应用从连接池取连接查数据库。\n\n1. 按顺序写出这个请求经过的每一步（从域名开始到响应渲染前）。\n2. 在每一步标出可能有的超时：名字、由谁设置。\n3. 对每个超时写出：触发时调用方看到什么、下游可能还在做什么、日志或指标里能看到什么。\n4. 现象题：接口 p50 正常，p99 突然到 30 秒，数据库 CPU 很低。列出三个假设，各写一个能证实或排除它的观察。\n",
+   "independent": "全部闭卷写完后，再查资料用另一种颜色补充和订正。",
+   "ai_ok": "订正阶段可以问 AI；订正内容不计入本次回忆结果。",
+   "accept": [
+    "路径包含 DNS、TCP、TLS、HTTP、负载均衡、应用、连接池、数据库",
+    "至少写出五种不同的超时并说明各自触发现象",
+    "区分了读超时和整体 deadline",
+    "三个假设都可被具体观察检验"
+   ],
+   "answer": "常见超时：DNS 解析、TCP 连接、TLS 握手、客户端读超时、整体 deadline、负载均衡的后端响应和空闲超时（超时常返回 504）、应用请求处理超时、连接池获取超时、数据库语句超时和锁等待超时、keep-alive 空闲超时。\n\n要点：很多 HTTP 库的读超时指两次收到数据的间隔，不限制总时长；上游放弃后下游可能继续执行；deadline 应向下传剩余时间；超时后写操作结果未知。\n\np99 假设例：连接池耗尽（看池等待时间和借出数）；锁等待（数据库的锁视图和慢查询）；某个下游或某一实例异常（按实例和按依赖分解延迟）；复用了已被中间设备丢弃的连接（错误集中在空闲之后）。数据库 CPU 低说明时间多半花在等待上。\n"
+  },
+  "V14": {
+   "id": "V14",
+   "title": "用追加日志做一个能扛崩溃的 KV",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 120,
+   "concepts": [
+    "write-ahead-log",
+    "crash-recovery",
+    "kv-store"
+   ],
+   "do": "运行 `python3 exercises/check.py V14`，实现 `DurableKV`：`put`、`get`、`delete`、`close`，重开目录后状态恢复。行为和崩溃约定见 docstring。\n\n写代码前写下你的记录格式，并回答：恢复时凭什么判断一条记录是完整的？\n\n通过后另写两句：你的实现能保证什么，不能保证什么。\n",
+   "independent": "记录格式和恢复逻辑自己设计并实现。",
+   "ai_ok": "可以查 Python 文件 I/O 的官方文档；格式和恢复逻辑在第一次提交前不能问 AI。",
+   "accept": [
+    "check.py 打印 PASS",
+    "能说明记录边界和完整性判断方法",
+    "能解释 flush 和 fsync 的区别",
+    "列出至少一条当前实现不保证的事"
+   ],
+   "answer": "对照这些点：\n\n- 每条记录要能自证完整：长度前缀或行结束符，加校验和更稳。只靠“能解析”会把缺结尾的半条当真，也查不出内容损坏。\n- 键值里可能有换行，格式要转义或用长度。\n- 恢复时遇到第一条坏记录就停，并把文件截到最后一条好记录末尾，否则后续追加会接在垃圾后面。\n- 写顺序：写日志、flush、fsync，然后才改内存并返回。\n- 删除是一条记录，不是去文件里抹掉旧内容。\n- 不保证或未处理：文件无限增长（需要压缩）、新建文件时目录项的持久化、多进程同时打开、文件中段损坏时后面记录会丢、设备谎报刷盘。\n",
+   "code": true
+  },
+  "V15": {
+   "id": "V15",
+   "title": "复现并修复超卖",
+   "level": "diagnosis",
+   "kind": "debug",
+   "minutes": 90,
+   "concepts": [
+    "synchronization",
+    "isolation-levels"
+   ],
+   "do": "仓库报告大促后库存为负。运行 `python3 exercises/check.py V15` 拿到 `Inventory`。\n\n1. 改代码前，写出一条两个线程的执行时间线，说明库存怎样算错。\n2. 自己写一个**每次都能**复现的脚本（不靠多跑几次碰运气）。\n3. 修复。`fraud_check` 是慢的外部调用，写下你对它放在锁里还是锁外的决定和代价。\n4. 写两句：如果库存在数据库里、服务有多个实例，你的修复还有效吗？该用什么？\n",
+   "independent": "时间线、确定性复现和修复独立完成。",
+   "ai_ok": "三项都提交后可以让 AI 评审并发问题。",
+   "accept": [
+    "check.py 打印 PASS",
+    "复现脚本连续运行 20 次结果一致",
+    "时间线指出检查和修改之间被插入的位置",
+    "多实例回答给出数据库层的具体做法"
+   ],
+   "answer": "根因：`reserve` 和 `release` 在检查与修改之间插着慢的外部调用，期间检查结果已经过期，读、算、写也没有保护。同一订单并发重试会重复扣；并发释放会重复归还。\n\n确定性复现：在检查与修改之间用注入的钩子加 `Barrier`，强制两个线程都到达。\n\n修法：检查和修改放在同一把锁内。两种取舍：整个方法加锁（简单，但慢调用把所有订单串行化）；锁外调用、回到锁内**重新检查**（吞吐好，但可能对最终失败的订单白做了检查，也可能对同一订单检查两次）。只在锁外调用而不复查是没修好。\n\n多实例：进程内锁无效。用条件更新 `UPDATE ... SET stock = stock - ? WHERE id = ? AND stock >= ?` 并检查影响行数，订单号加唯一约束，插入订单和扣库存放在同一事务；或事务里 `SELECT ... FOR UPDATE`。\n",
+   "code": true
+  },
+  "V16": {
+   "id": "V16",
+   "title": "写一个 Agent 循环",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 90,
+   "concepts": [
+    "agent-loop",
+    "tool-calling"
+   ],
+   "do": "运行 `python3 exercises/check.py V16`，实现 `run_agent`。模型是注入的假函数，不需要任何 API key。消息格式和各种错误的处理见 docstring。\n\n写完回答：这个循环里，哪些决定是模型做的，哪些是代码做的？\n",
+   "independent": "闭卷实现，不看概念页示例和任何框架代码。",
+   "ai_ok": "第一次提交之后可以请 AI 评审，或讨论真实 API 的字段差异。",
+   "accept": [
+    "check.py 打印 PASS",
+    "参数错误时工具一次都没有执行",
+    "能说出步数上限之外还需要哪两种停止条件",
+    "权限判断全部在代码里"
+   ],
+   "answer": "对照这些点：\n\n- 分发顺序：工具是否存在、参数名、参数类型、权限或审批、执行。\n- `bool` 是 `int` 的子类，用 `isinstance` 会放过 `True`。\n- 审批只认 `is True`；默认拒绝。\n- 错误作为工具结果回给模型，内容要能指导下一步；不让异常冲出循环。\n- 模型只决定“想调什么”，是否执行由代码决定。\n- 其他停止条件：token 或费用预算、超时、重复调用检测、外部取消。\n- 缺口：审批后、执行前数据可能变化；工具超时的结果是未知，不是失败。\n",
+   "code": true
+  },
+  "V17": {
+   "id": "V17",
+   "title": "手写带因果掩码的 attention",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 60,
+   "concepts": [
+    "implement-attention"
+   ],
+   "do": "先闭卷写出公式，标出每个矩阵的形状。然后运行 `python3 exercises/check.py V17`，用纯 Python 实现 `softmax` 和 `causal_attention`。\n\n通过后写两句：如果漏掉掩码，训练时会观察到什么，为什么？\n",
+   "independent": "公式和代码都闭卷完成。",
+   "ai_ok": "第一次提交之后可以让 AI 解释数值稳定性或 PyTorch 写法。",
+   "accept": [
+    "check.py 打印 PASS",
+    "事先写的公式和形状正确",
+    "能解释为什么要除以 sqrt(d_k)",
+    "能解释掩码为什么要在 softmax 之前"
+   ],
+   "answer": "`softmax(Q Kᵀ / √d_k + mask) V`，Q、K 为 T×d_k，V 为 T×d_v，权重 T×T，输出 T×d_v。\n\n对照点：softmax 先减最大值避免溢出；缩放因子是 key 的维度；未来位置要么分数设为负无穷、要么根本不参与 softmax，先 softmax 再清零会让行和小于 1。\n\n缩放原因：点积的方差随维度增长，不缩放时 softmax 趋于尖峰，梯度很小。漏掩码：模型能看到要预测的内容，训练损失异常低，自回归生成时却很差。\n",
+   "code": true
+  },
+  "V18": {
+   "id": "V18",
+   "title": "非幂等外部调用的恢复设计",
+   "level": "judgment",
+   "kind": "design",
+   "minutes": 90,
+   "concepts": [
+    "durable-execution",
+    "saga-outbox",
+    "idempotency"
+   ],
+   "do": "场景（虚构）：Agent 执行任务“给离职员工结算”，其中一步调用薪资供应商的 `POST /payouts`。这个接口**不支持幂等键**；可以按员工和日期范围查询打款记录，但新记录最多延迟 5 分钟才能查到。重复打款很难追回。进程可能在任意时刻重启，也可能有第二个 worker 接手。\n\n设计这一步的执行与恢复，写一到两页：\n\n1. 状态及转换图。\n2. 每次持久化写什么、在外部调用的前还是后。\n3. 重启或超时后的判定流程，包括查询什么、等多久。\n4. 什么情况下停下来找人，给人看什么信息。\n5. 两个 worker 同时处理时怎么办。\n6. 列出仍然可能重复打款的剩余窗口。\n",
+   "independent": "设计图和判定流程独立完成。",
+   "ai_ok": "写完后让 AI 扮演评审逐个注入崩溃点；因此做的修改单独标注。",
+   "accept": [
+    "意图记录在外部调用之前落盘",
+    "有明确的结果未知状态，且处理考虑了 5 分钟延迟",
+    "有进入人工处理的具体条件和所需信息",
+    "诚实列出剩余风险"
+   ],
+   "answer": "强的答案：\n\n- 状态至少有：待执行、待审批、调用中、结果未知、已确认、需人工。\n- 调用前写意图：员工、金额、业务引用号、尝试时间和执行者。若接口有备注字段，带上引用号便于查询匹配。\n- 超时后不重发。等待超过可见性延迟再查；查到匹配则记成功；查不到也要考虑请求仍在对方排队，对钱的操作倾向交给人，而不是自动重发。\n- 认领用条件更新加租约和递增 token。说明 token 拦不住对外部接口的迟到调用，只能拦住写自己的库。\n- 同一员工同一结算期加唯一约束。\n- 给人看：意图、时间线、查询结果、可执行的两个动作。\n- 剩余窗口：旧 worker 停顿后恢复仍发出请求；查询延迟超过承诺；人工误判。\n\n弱的答案：声称 exactly-once；用 saga 补偿当作可撤销打款。\n"
+  },
+  "V19": {
+   "id": "V19",
+   "title": "带租约和 fencing 的任务存储",
+   "level": "implementation",
+   "kind": "code",
+   "minutes": 90,
+   "concepts": [
+    "leader-lease-fencing",
+    "message-queues",
+    "durable-execution"
+   ],
+   "do": "运行 `python3 exercises/check.py V19`，实现 `JobStore`：`add`、`claim`、`heartbeat`、`complete`、`fail`、`status`、`result`。时间只从注入的 `clock` 读。\n\n写代码前画状态图，并写出：拒绝一次写入需要比较哪些东西。\n",
+   "independent": "状态图和实现独立完成。",
+   "ai_ok": "第一次提交之后可以请 AI 评审或讨论数据库版本的写法。",
+   "accept": [
+    "check.py 打印 PASS",
+    "能画出旧 worker 迟到写被拒的时序图",
+    "能解释租约解决什么、fencing token 解决什么",
+    "能说出换成 SQL 时哪条语句保证同一任务不被两人领取"
+   ],
+   "answer": "对照这些点：\n\n- 过期在读取时惰性处理，每个入口都要先处理过期再判断。\n- 写入要同时满足：任务在 running、token 是当前的、未过期。\n- token 全局递增；attempt 是每个任务的领取次数。\n- 租约让崩溃者的任务能被接手；token 让“以为自己还持有”的旧 worker 写不进来。\n- 至少一次投递：同一任务可能被执行两次，外部副作用仍要靠幂等。\n- SQL：领取用条件更新（`UPDATE ... WHERE id=? AND (state='pending' OR 租约已过期且未超次数)`，查影响行数），或在同一事务里 `SELECT ... FOR UPDATE SKIP LOCKED` 后更新；完成时条件要写全：`WHERE id=? AND token=? AND state='running' AND expires_at > now()`。时间用数据库的时钟。\n",
+   "code": true
+  },
+  "V20": {
+   "id": "V20",
+   "title": "恢复逻辑重复执行了副作用",
+   "level": "diagnosis",
+   "kind": "debug",
+   "minutes": 90,
+   "concepts": [
+    "agent-observability",
+    "agent-testing-replay"
+   ],
+   "do": "顾客反馈：服务重启后，有的操作做了两次。运行 `python3 exercises/check.py V20` 拿到 `recover` 函数；docstring 是它应有的行为。\n\n1. 改代码前，构造一份让它重复执行的事件日志，写成最小复现。\n2. 逐条记录发现的问题：现象、事件顺序、根因、证据。\n3. 修复到测试通过。\n4. 写两句：如果线上只有 trace 没有这份事件日志，你能查清吗？缺什么？\n",
+   "independent": "复现日志、根因分析和修复独立完成。",
+   "ai_ok": "记录写完之后可以让 AI 找你遗漏的崩溃点。",
+   "accept": [
+    "check.py 打印 PASS",
+    "至少一个最小复现是手写的事件列表，改前重复、改后不重复",
+    "每个问题说明了哪个崩溃点会触发",
+    "能解释为什么意图要先于调用写入"
+   ],
+   "answer": "问题：\n\n1. 只看该步骤的最后一条事件判断是否完成，追踪类事件排在后面就会重做。应查是否**存在**成功事件。\n2. 每次生成带随机后缀的新键，下游无法去重。应沿用日志里的键，否则用稳定的 `run_id:step_id`。\n3. 调用之后才写 `tool_started`，崩在中间就没有任何痕迹。\n4. 没有处理结果未知：既不查询，也不按工具是否幂等区分，一律重发。\n\n好的记录会对每个崩溃点（写意图前、调用后、写结果前）分别走一遍。\n\n只有 trace 时：trace 可能采样或丢失，通常不记幂等键和下游回执，不能当任务状态或审计记录用。\n",
+   "code": true
+  },
+  "V21": {
+   "id": "V21",
+   "title": "在 MLflow 里追一个 span 的生命周期",
+   "level": "understanding",
+   "kind": "read",
+   "minutes": 180,
+   "concepts": [
+    "reading-codebases",
+    "agent-observability"
+   ],
+   "do": "目标：说清“一个 trace span 怎样被创建，又怎样被送出去”。\n\n1. 克隆 [MLflow](https://github.com/mlflow/mlflow)，记下 commit 号。安装后跑一个最小例子：用 tracing API 包一个函数，确认能看到这条 trace。\n2. 从你调用的那个公开 API 出发，追到创建 span 和导出 span 的位置。用断点、`sys.setprofile` 或异常栈拿运行时证据。\n3. 交付：不超过 10 个节点的调用链，每个节点写文件路径和函数名；注明哪些是运行时确认过的、哪些只是读出来的。\n4. 做一个预测并验证（例如改一个配置后行为怎样变化）。\n5. 写两个设计问题：这个实现为什么这样选、什么情况下会有代价。\n",
+   "independent": "入口查找、调用链和运行验证自己完成；每个文件路径都亲自打开过。",
+   "ai_ok": "可以让 AI 解释某一段看不懂的代码；它给出的调用关系必须自己核对，未核对的不能写进链里。",
+   "accept": [
+    "记录了 commit 号和可重复运行的例子",
+    "调用链每个节点有文件和函数名，且能当场打开指给别人看",
+    "至少三个节点有运行时证据",
+    "预测与实际结果都写下来了",
+    "两个设计问题具体到某段代码"
+   ],
+   "answer": "对照用（在发布包 `mlflow-tracing` 3.19.0 里核对过文件和函数存在；调用顺序以你的运行证据为准，新版本可能不同）：\n\n- `mlflow/tracing/fluent.py`：`start_span`\n- `mlflow/tracing/provider.py`：`start_span_in_context`\n- `mlflow/tracing/processor/base_mlflow.py`：`on_start`、`on_end`\n- `mlflow/tracing/export/mlflow_v3.py`：`export`\n- `mlflow/tracing/export/async_export_queue.py`：异步导出队列\n\n强的产出会说明：和 OpenTelemetry 的分工（哪些是它的接口，哪些是 MLflow 实现的）；span 结束和数据落到后端是两个时刻；异步导出在进程退出时可能怎样。用自己本地的 exporter 与配置为准。常见问题：抄目录结构当调用链。\n"
+  },
+  "V22": {
+   "id": "V22",
+   "title": "可恢复、可审计执行服务：M1 设计文档",
+   "level": "judgment",
+   "kind": "design",
+   "minutes": 180,
+   "concepts": [
+    "design-docs",
+    "system-design-method"
+   ],
+   "do": "读 [项目路线](../../docs/04-project-roadmap.md) 的主项目部分，为里程碑 M1（单 worker）写一份约两页的设计文档：\n\n- 问题与背景、目标、非目标\n- 数据模型、状态转换、对外接口\n- 至少三个关键决定，每个有认真的备选方案、放弃理由和改选条件\n- 故障场景：进程在每个步骤前、中、后退出时系统处于什么状态\n- 验收方法：每个目标对应一个测试或指标\n- 未决问题\n\n写完找一个人或一次 AI 反方评审，记录意见和你的处理。\n",
+   "independent": "初稿完全自己写；评审只能在初稿定稿之后。",
+   "ai_ok": "初稿之后可让 AI 提反对意见和找遗漏；不能让它写段落。每条采纳的修改标明来源。",
+   "accept": [
+    "每个目标可被测试或指标检验",
+    "至少两条有实际取舍的非目标",
+    "三个决定都有备选和改选条件",
+    "能说出进程在外部调用后、记录结果前退出会怎样",
+    "能脱稿回答 10 分钟追问"
+   ],
+   "answer": "自查：\n\n- M1 只做单 worker：不要提前引入 lease 和多 worker，但要说明数据模型为 M2 留了什么。\n- 要交代“为什么不直接用 Temporal”“为什么用 PostgreSQL 表而不是消息队列”，理由要和规模、学习目标相关。\n- 状态里有结果未知；朴素重试的重复次数作为基线如何测量。\n- 意图和结果分开写，事务边界清楚，外部调用不放在事务里。\n- 审计记录和 trace 分开。\n- 验收数字写明分母、环境、重复次数，不预先承诺结果。\n\n常见问题：备选是稻草人；目标写“高可靠”；故障部分只写“会重试”。\n"
+  },
+  "V23": {
+   "id": "V23",
+   "title": "45 分钟英文模拟面试",
+   "level": "implementation",
+   "kind": "explain",
+   "minutes": 75,
+   "concepts": [
+    "coding-interview",
+    "explaining-in-english"
+   ],
+   "do": "选两道没做过的 medium 题（由别人指定，或从题单里随机抽，事先不看题面）。计时 45 分钟，全程说英文并录音或录屏，按真实流程：澄清、方案、编码、手动测试、复杂度。不使用补全、搜索和 AI。\n\n结束后记录：\n\n- 完成几题，每题测试是否一次通过\n- 每个阶段用时\n- 卡在哪里，卡了多久，怎么出来的\n- 沉默超过 1 分钟的次数\n- 下一次只改哪两件事\n",
+   "independent": "限时内无任何外部帮助；看过题面或题解的题不能用。",
+   "ai_ok": "结束并记录之后，可以让 AI 评审代码和英文表达，或在下一次模拟里扮演面试官（不给提示的前提下）。",
+   "accept": [
+    "有完整录音和阶段用时记录",
+    "至少一题 45 分钟内写出通过自测和平台测试的解",
+    "动手前口头说明了思路和复杂度",
+    "写完后自己用例子走查过",
+    "卡点记录具体到一个知识点或一个步骤"
+   ],
+   "answer": "按四项自评：沟通（先澄清、确认方案再写、持续说明理由）；解题（从直接做法出发、复杂度正确）；代码（命名清楚、少改动就能通过）；测试（主动给边界、自己发现 bug）。\n\n常见问题：读完题直接写；长时间沉默；测试只说“看起来对”；复盘只写“要多刷题”。好的复盘能指向下一步练什么，例如某个模式、边界处理或某句英文说法。\n"
+  }
+ },
+ "priorities": {
+  "p0": [
+   "python-data-model",
+   "python-collections",
+   "python-functions-basics",
+   "python-oop-basics",
+   "class-design-warmup",
+   "class-design-queue",
+   "rate-limiter",
+   "lru-cache",
+   "kv-store",
+   "python-errors-context",
+   "python-testing",
+   "python-debugging",
+   "ai-assisted-engineering",
+   "complexity-analysis",
+   "array-and-linked-list",
+   "hash-table",
+   "stack-and-queue",
+   "two-pointers-sliding-window",
+   "binary-search",
+   "binary-tree-traversal",
+   "heap",
+   "graph-traversal",
+   "coding-interview",
+   "explaining-in-english"
+  ],
+  "p1": [
+   "partial-failure",
+   "retries-backoff",
+   "idempotency",
+   "durable-execution",
+   "write-ahead-log",
+   "crash-recovery",
+   "message-queues",
+   "leader-lease-fencing",
+   "saga-outbox",
+   "synchronization",
+   "processes-and-threads",
+   "python-asyncio",
+   "python-concurrency-gil",
+   "transaction-acid",
+   "isolation-levels",
+   "locks",
+   "mvcc",
+   "b-plus-tree",
+   "composite-and-covering-index",
+   "query-optimizer",
+   "http",
+   "timeouts-connection-pool",
+   "rate-limiting",
+   "code-design",
+   "api-design",
+   "testing-strategy",
+   "ci-cd",
+   "git-code-review",
+   "observability",
+   "incident-debugging",
+   "design-docs",
+   "system-design-method",
+   "authn-authz",
+   "reading-codebases",
+   "tool-calling",
+   "agent-loop",
+   "agent-harness",
+   "structured-output",
+   "agent-testing-replay",
+   "agent-evaluation",
+   "agent-observability",
+   "agent-permissions-sandbox",
+   "prompt-injection",
+   "llm-evaluation",
+   "rag",
+   "tokens-tokenization",
+   "context-window-kv-cache",
+   "recursion-backtracking",
+   "dynamic-programming",
+   "prefix-sum",
+   "intervals",
+   "project-deep-dive",
+   "behavioral-interview"
+  ]
+ },
+ "plan": {
+  "start": "2026-12-28",
+  "rules": [
+   "一次只做“今天”里列的东西。到期的复测优先于新任务。",
+   "独立通过要求：没看参考、没用 AI 写、代码任务贴测试通过行，其他任务先写答案再看评分要点。",
+   "一周过不去就停在这一周，不追日期。同一任务两次没过，回到它的知识点页，做完页内练习再来。",
+   "一周内所有必做都很轻松过了，直接进下一周，可选任务按兴趣挑。",
+   "LeetCode 75 照常做，作为 V05、V11、V23 之外的量；每题记是否独立写出。"
+  ],
+  "weeks": [
+   {
+    "id": 1,
+    "title": "写得出来，并知道现在在哪",
+    "goal": "合上资料能写出带状态的小类和两类基础题，能自己定位 bug。这一周同时就是基线测试。",
+    "focus": "Python 基础与类、哈希与滑动窗口、测试与调试",
+    "required": [
+     "V01",
+     "V02",
+     "V03",
+     "V04",
+     "V05"
+    ],
+    "optional": [
+     "V06",
+     "V07"
+    ],
+    "gate": "五个必做各有一次独立通过。做不到很正常，记录卡在哪一步就是本周的产出。"
+   },
+   {
+    "id": 2,
+    "title": "类设计和“超时以后怎么办”",
+    "goal": "能写限流器和 LRU，能解释并修好重试导致的重复扣款。",
+    "focus": "类设计、链表与栈、超时、重试、幂等",
+    "required": [
+     "V08",
+     "V09",
+     "V10",
+     "V11"
+    ],
+    "optional": [
+     "V12",
+     "V13",
+     "V06"
+    ],
+    "gate": "四个必做独立通过，且第一周到期的复测没有欠账。"
+   },
+   {
+    "id": 3,
+    "title": "崩溃以后数据还在，Agent 循环能停下",
+    "goal": "自己写出带恢复的 KV 存储和一个有预算、有审批的 Agent loop。",
+    "focus": "预写日志与恢复、并发、Agent loop、attention",
+    "required": [
+     "V14",
+     "V15",
+     "V16"
+    ],
+    "optional": [
+     "V17",
+     "V18"
+    ],
+    "gate": "三个必做独立通过；能不看资料说出 V14 的日志半条记录为什么要丢弃。"
+   },
+   {
+    "id": 4,
+    "title": "接成可靠执行系统",
+    "goal": "租约加 fencing 的任务存储、从事件日志定位重复副作用，并做一次限时模拟面试。主项目 M1 的设计文档开个头。",
+    "focus": "租约与 fencing、回放与排障、开源代码阅读、模拟面试",
+    "required": [
+     "V19",
+     "V20",
+     "V23"
+    ],
+    "optional": [
+     "V21",
+     "V22"
+    ],
+    "gate": "三个必做独立通过。之后按 docs/06 的月度计划进入主项目 M1。"
+   }
+  ]
  },
  "product_problems": [
   {
@@ -16484,6 +17469,7 @@
    "practice": "rolling counter、KV store、LRU",
    "concepts": [
     "agent-testing-replay",
+    "ai-assisted-engineering",
     "api-design",
     "bpe-tokenizer",
     "class-design-queue",
@@ -16568,6 +17554,7 @@
    "practice": "先预测会坏在哪里，再运行",
    "concepts": [
     "agent-testing-replay",
+    "ai-assisted-engineering",
     "bpe-tokenizer",
     "ci-cd",
     "git-code-review",
@@ -17709,7 +18696,7 @@
      "RES-GEN-14"
     ],
     "project": "M3",
-    "opensource": "在 issue 里给出复现步骤或最小修复思路",
+    "opensource": "在 issue 里给出复现步骤和定位结论（MLflow 的 bug 由维护团队修）",
     "gate": [
      "故障报告含分母与环境",
      "检查 Medium 通过率；不稳定就把项目减半"
@@ -17727,7 +18714,7 @@
      "RES-GEN-16"
     ],
     "project": "M4",
-    "opensource": "提交 1 个 PR（能否合并不由自己决定）",
+    "opensource": "认领到 ready 且 enhancement 的 MLflow feature issue 再提 PR，否则换一个接受 bug 修复的项目（能否合并不由自己决定）",
     "gate": [
      "故意配错权限时测试会失败",
      "期望值独立于被测系统"

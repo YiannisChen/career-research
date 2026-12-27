@@ -15,6 +15,7 @@ refs: []
 sources:
   - https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
   - https://arxiv.org/abs/2306.05685
+  - https://sre.google/workbook/canarying-releases/
 checked: 2026-12-27
 ---
 
@@ -118,6 +119,32 @@ flowchart TB
 ### 多步系统要分段评
 
 [RAG](rag.md) 要分开量检索召回和答案质量。[Agent](agent-evaluation.md) 还要看过程：调了什么工具、有没有越权、花了多少步。
+
+### 线上评测与版本灰度
+
+离线样例集代表不了全部真实流量，改动过了离线门槛后还要分步放量。把模型版本、提示版本、检索配置当成一个**发布单元**：一起版本化、一起回滚，每条请求的记录里都带版本号。
+
+1. **Shadow（影子）**：新版本处理真实输入的副本，结果只记录、不给用户。有副作用的工具必须换成假的。
+2. **Canary（灰度）**：一小部分用户用新版本，其余作对照组，[同一时段比较](https://sre.google/workbook/canarying-releases/)。上线前后对比会混进周末、活动等时间因素。
+3. **放量或回滚**：事先写好阈值，例如错误率、解析失败率、转人工率、延迟、每任务费用。
+
+分组要稳定：同一用户来回切版本，体验和数据都会乱。
+
+```python
+import hashlib
+
+def variant(user_id, experiment, percent):
+    h = hashlib.sha256(f"{experiment}:{user_id}".encode()).digest()
+    return "new" if int.from_bytes(h[:4], "big") % 100 < percent else "old"
+
+users = [f"u{i}" for i in range(10_000)]
+at5 = {u for u in users if variant(u, "prompt-v8", 5) == "new"}
+at20 = {u for u in users if variant(u, "prompt-v8", 20) == "new"}
+assert at5 <= at20                       # 放量时原来在新版的人不会被换回去
+assert 0.04 < len(at5) / len(users) < 0.06
+```
+
+线上没有标准答案，可用信号有用户纠正、重试、放弃率，以及抽样让人或 judge 复查。它们是代理指标，可能和质量脱节。小比例灰度样本少，罕见的严重错误很可能一次都不出现，所以安全类用例仍要靠离线集挡住。
 
 ## 取舍
 

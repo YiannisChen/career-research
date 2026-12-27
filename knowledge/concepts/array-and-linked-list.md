@@ -57,7 +57,7 @@ print("每次加 1：", total_copies(1000, lambda c: c + 1))
 print("每次翻倍：", total_copies(1000, lambda c: c * 2))
 ```
 
-输出依次是 `499500` 和 `1023`。每次只加 1，插 n 个元素共复制 O(n²) 次。按比例扩大，总复制量是 1+2+4+…，不超过约 2n，摊到每次 `append` 是 O(1)。这就是**均摊**（见[复杂度分析](complexity-analysis.md)）。代价是有一部分空间暂时闲着。
+输出依次是 `499500` 和 `1023`。每次只加 1，插 n 个元素共复制 O(n²) 次。按比例扩大就不同：翻倍时总复制量是 1+2+4+…，不超过约 2n；换成别的固定比例，总量仍是 O(n)，只是常数不同。摊到每次 `append` 是 O(1)。这就是**均摊**（见[复杂度分析](complexity-analysis.md)）。代价是有一部分空间暂时闲着。
 
 Python 的 `list` 是动态数组。它按比例多申请，但比例比翻倍温和（[源码注释](https://github.com/python/cpython/blob/main/Objects/listobject.c)）。它存的是对象引用，对象本身在别处（见[对象、名字与可变性](python-data-model.md)）。
 

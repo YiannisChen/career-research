@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import LearningTabs from '../../../components/LearningTabs.astro';
 import LibraryCard from '../../../components/LibraryCard.astro';
-import { concept, conceptHref, order, paths, positions, taught } from '../../../lib/concepts';
+import { concept, conceptHref, order, paths, positions, priority, taught } from '../../../lib/concepts';
 import { db } from '../../../lib/data';
 import { library } from '../../../lib/library';
 import type { LearningPath, PathModule } from '../../../lib/types';
@@ -52,8 +52,8 @@ const number = (m: PathModule) => path.modules.indexOf(m) + 1;
                   <a class="kmap-title" href={`#${m.id}`}><span class="muted">{number(m)}</span> {m.title}</a>
                   {n.modules.length > 0 && <p class="kmap-needs">建立在 {n.modules.map((o) => `${number(o)} ${o.title}`).join('、')} 之上</p>}
                   <ul class="kmap-chips">
-                    {m.concepts.map((s) => <li><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
-                    {m.deep.map((s) => <li class="deep"><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
+                    {m.concepts.map((s) => <li class={priority(s).toLowerCase()}><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
+                    {m.deep.map((s) => <li class={`deep ${priority(s).toLowerCase()}`}><a href={to(s)}>{concept(s).zh}<span class="mark" data-mark-of={s}></span></a></li>)}
                   </ul>
                 </div>
               );
@@ -62,7 +62,8 @@ const number = (m: PathModule) => path.modules.indexOf(m) + 1;
         </li>
       ))}
     </ol>
-    <p class="small muted">虚线框是选读。</p>
+    <p class="small muted">深色底是 P0（必须能独立做到），边框高亮是 P1，其余了解即可；虚线框是选读。</p>
+    <p><label class="small"><input type="checkbox" data-core-only /> 只看 P0 和 P1</label></p>
   </section>
 
   {path.modules.map((m, i) => {
@@ -76,7 +77,8 @@ const number = (m: PathModule) => path.modules.indexOf(m) + 1;
           <ol class="checks">{m.skip_check.map((q) => <li><p>{q.q}</p><details><summary>看答案</summary><p>{q.a}</p></details></li>)}</ol>
         </details>
         <ul class="rows concept-list">{taught(m).map((s) => (
-          <li>
+          <li class={priority(s).toLowerCase()}>
+            <span class={`prio ${priority(s).toLowerCase()}`}>{priority(s)}</span>
             <a href={to(s)}>{concept(s).zh}</a>
             <span class="muted small">{m.deep.includes(s) ? '选读' : concept(s).kind === 'term' ? '术语' : concept(s).depth}</span>
             <span class="mark" data-mark-of={s}></span>

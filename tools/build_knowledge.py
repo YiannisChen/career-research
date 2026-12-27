@@ -182,8 +182,11 @@ def collect():
     product_slugs = {p["slug"] for p in products.values()} | slugs
     check_learning(concepts, paths, product_problems, caps, resources, product_slugs)
     journeys = index_by(load("journeys"))
+    tasks = index_by(load("tasks"))
+    priorities = load("priorities")
+    plan = load("plan")
 
-    return dict(concepts=concepts, paths=paths, journeys=journeys, product_problems=product_problems, companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
+    return dict(concepts=concepts, paths=paths, journeys=journeys, tasks=tasks, priorities=priorities, plan=plan, product_problems=product_problems, companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
                 skills=skills, problems=problems, roles=roles, projects=projects, roadmap=roadmap,
                 progress=progress, signals=roles_file["signals"], segments=segments, teams=teams, comparisons=comparisons,
                 jobs={j: jobs[j] for j in sorted({*(r["job_id"] for r in roles.values()), *roles_file["alternates"],
@@ -412,6 +415,18 @@ def main():
         for step in j["steps"]:
             check(f"{where} concepts", step["concepts"], k["concepts"])
             errors.extend(f"{where}: step missing {f}" for f in ("title", "problem", "build", "verify") if not step.get(f))
+    for t in k["tasks"].values():
+        where = f"task {t['id']}"
+        check(f"{where} concepts", t["concepts"], k["concepts"])
+        errors.extend(f"{where}: missing {f}" for f in ("title", "level", "kind", "minutes", "do", "independent", "ai_ok", "accept", "answer") if not t.get(f))
+        if t.get("level") not in {"recognition", "understanding", "implementation", "diagnosis", "judgment"}:
+            errors.append(f"{where}: level {t.get('level')}")
+        if bool(t.get("code")) != (ROOT / "exercises" / t["id"] / "test_task.py").exists():
+            errors.append(f"{where}: code flag and exercises/{t['id']} disagree")
+    check("priorities", k["priorities"]["p0"] + k["priorities"]["p1"], k["concepts"])
+    errors.extend(f"priorities: {c} in both p0 and p1" for c in sorted(set(k["priorities"]["p0"]) & set(k["priorities"]["p1"])))
+    for w in k["plan"]["weeks"]:
+        check(f"plan week {w['id']}", w["required"] + w["optional"], k["tasks"])
     print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("concepts", "paths", "companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects", "segments", "teams", "comparisons")))
     return bool(errors)
 
