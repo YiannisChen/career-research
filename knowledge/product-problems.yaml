@@ -1,0 +1,22 @@
+# Product -> engineering question -> concepts. Shown near the top of a product page; concept pages link back.
+# basis: public = the vendor or its docs describe this; inference = our reading.
+# product: slug of a deep product page or a brief product in segments.yaml.
+# concepts: [] with later: the module is not written yet.
+- product: amazon-aurora-dsql
+  plain: 一个像 PostgreSQL 那样用 SQL 访问的数据库，但不用自己管服务器，可以在多个地区同时写。代价是两个请求撞在一起时，它让其中一个失败，由应用重试。
+  path: database
+  problems:
+    - {q: 海量行里怎么找到一行？DSQL 为什么建议随机主键？, concepts: [b-plus-tree, clustered-index], basis: public}
+    - {q: 一组写入怎样整体成功或失败？, concepts: [transaction-acid], basis: public}
+    - {q: 两个事务同时改数据会出什么错？, concepts: [isolation-levels, write-skew], basis: public}
+    - {q: 不加锁等待，怎样保证冲突的写只有一个成功？, concepts: [mvcc, optimistic-concurrency-control], basis: public}
+    - {q: "COMMIT 超时，能直接重试吗？", concepts: [], later: 重试与幂等, basis: inference}
+    - {q: 某个地区故障，已提交的数据为什么不丢？, concepts: [], later: 复制与一致性, basis: public}
+- product: amazon-aurora
+  plain: AWS 托管的关系数据库，用法和 MySQL 或 PostgreSQL 一样，备份、扩存储和故障切换由 AWS 处理。
+  path: database
+  problems:
+    - {q: 一次查询实际读了哪些数据页？, concepts: [page-and-disk-io, buffer-pool], basis: inference}
+    - {q: 索引为什么能让查询变快？, concepts: [b-plus-tree, clustered-index], basis: inference}
+    - {q: 兼容 MySQL 或 PostgreSQL 时，事务和隔离有什么要注意？, concepts: [isolation-levels, locks, mvcc], basis: inference}
+    - {q: 为什么 Aurora 只把日志发给存储？, concepts: [], later: Aurora 的写路径, basis: public}

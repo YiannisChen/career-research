@@ -1,4 +1,880 @@
 {
+ "concepts": {
+  "b-plus-tree": {
+   "slug": "b-plus-tree",
+   "title": "B+ Tree",
+   "zh": "B+ 树",
+   "kind": "lesson",
+   "short": "一种矮而宽的有序索引结构，按键查找和范围查询只需读很少的数据页",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能解释为什么用它、索引什么时候帮得上；不需要手写实现",
+   "prerequisites": [
+    "page-and-disk-io"
+   ],
+   "related": [
+    "clustered-index",
+    "buffer-pool"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [
+    "RES-GEN-12"
+   ],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/b-plus-tree.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "clustered-index"
+   ],
+   "modules": [
+    "database/index"
+   ],
+   "products": [
+    "amazon-aurora",
+    "amazon-aurora-dsql"
+   ]
+  },
+  "balanced-bst": {
+   "slug": "balanced-bst",
+   "title": "Balanced Binary Search Tree",
+   "zh": "平衡二叉搜索树",
+   "kind": "term",
+   "short": "左小右大的二叉树，通过旋转等手段保持高度约为 log₂n，避免退化成链表",
+   "importance": "background",
+   "difficulty": 2,
+   "depth": "L1",
+   "depth_why": "只需理解为什么要平衡，以及它的高度仍然是 log₂n",
+   "prerequisites": [],
+   "related": [
+    "red-black-tree",
+    "b-plus-tree"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/balanced-bst.md",
+   "headings": [],
+   "unlocks": [
+    "red-black-tree"
+   ],
+   "modules": [
+    "database/index"
+   ],
+   "products": []
+  },
+  "buffer-pool": {
+   "slug": "buffer-pool",
+   "title": "Buffer Pool",
+   "zh": "缓冲池",
+   "kind": "lesson",
+   "short": "数据库在内存里缓存数据页的区域，读写都先经过它",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能解释第二次查询为什么快、改过的页什么时候落盘、大扫描为什么可能挤掉热数据",
+   "prerequisites": [
+    "page-and-disk-io"
+   ],
+   "related": [
+    "undo-log"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-10"
+   ],
+   "refs": [],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/buffer-pool.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "database/storage"
+   ],
+   "products": [
+    "amazon-aurora"
+   ]
+  },
+  "clustered-index": {
+   "slug": "clustered-index",
+   "title": "Clustered and Secondary Index",
+   "zh": "聚簇索引与二级索引",
+   "kind": "lesson",
+   "short": "聚簇索引的叶子就是整行；二级索引的叶子只有索引列和主键，需要其他列时要再查一次",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能为一张表设计索引，并用 EXPLAIN 判断查询有没有回表",
+   "prerequisites": [
+    "b-plus-tree",
+    "table-storage"
+   ],
+   "related": [
+    "buffer-pool"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-10"
+   ],
+   "refs": [],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/explain-output.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/clustered-index.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "database/index"
+   ],
+   "products": [
+    "amazon-aurora",
+    "amazon-aurora-dsql"
+   ]
+  },
+  "isolation-levels": {
+   "slug": "isolation-levels",
+   "title": "Isolation Levels",
+   "zh": "隔离级别",
+   "kind": "lesson",
+   "short": "规定一个事务能看到多少并发事务的影响，级别越强异常越少、等待或重试越多",
+   "importance": "core",
+   "difficulty": 3,
+   "depth": "L3",
+   "depth_why": "能复现更新丢失，说出自己数据库的默认级别，并选出修法",
+   "prerequisites": [
+    "transaction-acid"
+   ],
+   "related": [
+    "write-skew",
+    "mvcc",
+    "locks"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "refs": [
+    "RES-GEN-05"
+   ],
+   "sources": [
+    "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/isolation-levels.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "snapshot-isolation",
+    "write-skew"
+   ],
+   "modules": [
+    "database/transaction"
+   ],
+   "products": [
+    "amazon-aurora",
+    "amazon-aurora-dsql"
+   ]
+  },
+  "locks": {
+   "slug": "locks",
+   "title": "Locks, Two-Phase Locking, Deadlock",
+   "zh": "锁、两阶段锁与死锁",
+   "kind": "lesson",
+   "short": "先拿锁再读写，冲突的人等待；持锁到提交保证顺序一致，代价是等待和死锁",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L2",
+   "depth_why": "能解释两个请求为什么互相卡住，并用固定加锁顺序避免",
+   "prerequisites": [
+    "transaction-acid"
+   ],
+   "related": [
+    "isolation-levels",
+    "optimistic-concurrency-control",
+    "mvcc"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html",
+    "https://www.postgresql.org/docs/current/explicit-locking.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/locks.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "mvcc"
+   ],
+   "modules": [
+    "database/concurrency"
+   ],
+   "products": [
+    "amazon-aurora"
+   ]
+  },
+  "mvcc": {
+   "slug": "mvcc",
+   "title": "Multi-Version Concurrency Control",
+   "zh": "多版本并发控制（MVCC）",
+   "kind": "lesson",
+   "short": "更新时保留旧版本，读事务看它那个时刻的版本，因此普通读和写不互相阻塞",
+   "importance": "core",
+   "difficulty": 3,
+   "depth": "L2",
+   "depth_why": "能画出版本链，解释快照读看到什么、旧版本什么时候能清理",
+   "prerequisites": [
+    "transaction-acid",
+    "locks",
+    "undo-log"
+   ],
+   "related": [
+    "snapshot-isolation",
+    "buffer-pool"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html",
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/mvcc.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "optimistic-concurrency-control"
+   ],
+   "modules": [
+    "database/concurrency"
+   ],
+   "products": [
+    "amazon-aurora",
+    "amazon-aurora-dsql"
+   ]
+  },
+  "optimistic-concurrency-control": {
+   "slug": "optimistic-concurrency-control",
+   "title": "Optimistic Concurrency Control",
+   "zh": "乐观并发控制（OCC）",
+   "kind": "lesson",
+   "short": "执行时不加锁，提交时检查有没有冲突，冲突就中止重试",
+   "importance": "core",
+   "difficulty": 3,
+   "depth": "L3",
+   "depth_why": "能写出版本号条件更新和有界重试，判断热点下 OCC 是否合适",
+   "prerequisites": [
+    "mvcc",
+    "snapshot-isolation"
+   ],
+   "related": [
+    "locks",
+    "write-skew"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/optimistic-concurrency-control.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "database/concurrency"
+   ],
+   "products": [
+    "amazon-aurora-dsql"
+   ]
+  },
+  "page-and-disk-io": {
+   "slug": "page-and-disk-io",
+   "title": "Page and Disk I/O",
+   "zh": "页与磁盘读写",
+   "kind": "lesson",
+   "short": "数据库按固定大小的页读写磁盘，查询快不快主要看要读几页",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L2",
+   "depth_why": "能用“读了几页、写了几页”解释一个查询或写入为什么快或慢",
+   "prerequisites": [],
+   "related": [
+    "buffer-pool",
+    "table-storage"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [
+    "RES-GEN-12"
+   ],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/page-and-disk-io.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "b-plus-tree",
+    "buffer-pool",
+    "table-storage"
+   ],
+   "modules": [
+    "database/storage"
+   ],
+   "products": [
+    "amazon-aurora"
+   ]
+  },
+  "red-black-tree": {
+   "slug": "red-black-tree",
+   "title": "Red-Black Tree",
+   "zh": "红黑树",
+   "kind": "term",
+   "short": "一种用节点颜色和旋转维持近似平衡的二叉搜索树，常用于内存里的有序结构",
+   "importance": "background",
+   "difficulty": 3,
+   "depth": "L1",
+   "depth_why": "知道用途即可；现在不需要能手写插入修复",
+   "prerequisites": [
+    "balanced-bst"
+   ],
+   "related": [
+    "b-plus-tree"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/red-black-tree.md",
+   "headings": [],
+   "unlocks": [],
+   "modules": [
+    "database/index"
+   ],
+   "products": []
+  },
+  "snapshot-isolation": {
+   "slug": "snapshot-isolation",
+   "title": "Snapshot Isolation",
+   "zh": "快照隔离",
+   "kind": "term",
+   "short": "每个事务读到开始时刻（或首次读取时）的一致快照，提交时只检查是否和别人改了同一行",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能说出它挡得住什么、挡不住 write skew",
+   "prerequisites": [
+    "isolation-levels"
+   ],
+   "related": [
+    "mvcc",
+    "write-skew"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/snapshot-isolation.md",
+   "headings": [],
+   "unlocks": [
+    "optimistic-concurrency-control",
+    "write-skew"
+   ],
+   "modules": [
+    "database/transaction"
+   ],
+   "products": []
+  },
+  "table-storage": {
+   "slug": "table-storage",
+   "title": "Heap Table vs Index-Organized Table",
+   "zh": "堆表与索引组织表",
+   "kind": "term",
+   "short": "表的行可以无序堆放（堆表，PostgreSQL），也可以按主键顺序存在索引里（索引组织表，InnoDB 和 Aurora DSQL）",
+   "importance": "useful",
+   "difficulty": 1,
+   "depth": "L1",
+   "depth_why": "知道两种放法以及它影响回表方式",
+   "prerequisites": [
+    "page-and-disk-io"
+   ],
+   "related": [
+    "clustered-index"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.postgresql.org/docs/current/storage-page-layout.html",
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-primary-keys.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/table-storage.md",
+   "headings": [],
+   "unlocks": [
+    "clustered-index"
+   ],
+   "modules": [
+    "database/storage"
+   ],
+   "products": []
+  },
+  "transaction-acid": {
+   "slug": "transaction-acid",
+   "title": "Transaction and ACID",
+   "zh": "事务与 ACID",
+   "kind": "lesson",
+   "short": "把一组读写当作一个整体，要么全部生效，要么全部不生效，并且生效后不丢",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L2",
+   "depth_why": "能指出一段业务代码哪些操作必须放在同一个事务里，以及事务保证不了什么",
+   "prerequisites": [],
+   "related": [
+    "isolation-levels",
+    "undo-log"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+    "https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/transaction-acid.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "isolation-levels",
+    "locks",
+    "mvcc",
+    "undo-log"
+   ],
+   "modules": [
+    "database/transaction"
+   ],
+   "products": [
+    "amazon-aurora-dsql"
+   ]
+  },
+  "undo-log": {
+   "slug": "undo-log",
+   "title": "Undo Log",
+   "zh": "回滚日志",
+   "kind": "term",
+   "short": "记录一行被改之前的样子，用来回滚事务，也用来给别的事务提供旧版本",
+   "importance": "useful",
+   "difficulty": 2,
+   "depth": "L1",
+   "depth_why": "知道它服务于回滚和多版本读",
+   "prerequisites": [
+    "transaction-acid"
+   ],
+   "related": [
+    "mvcc"
+   ],
+   "capabilities": [
+    "CAP-11"
+   ],
+   "refs": [],
+   "sources": [
+    "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/undo-log.md",
+   "headings": [],
+   "unlocks": [
+    "mvcc"
+   ],
+   "modules": [
+    "database/transaction"
+   ],
+   "products": []
+  },
+  "write-skew": {
+   "slug": "write-skew",
+   "title": "Write Skew",
+   "zh": "写偏斜",
+   "kind": "lesson",
+   "short": "两个事务读同样的数据、各改不同的行，单看都合法，合起来违反了规则",
+   "importance": "core",
+   "difficulty": 3,
+   "depth": "L3",
+   "depth_why": "能认出业务里的 write skew，并用锁、守卫行或 serializable 修掉",
+   "prerequisites": [
+    "isolation-levels",
+    "snapshot-isolation"
+   ],
+   "related": [
+    "optimistic-concurrency-control",
+    "locks"
+   ],
+   "capabilities": [
+    "CAP-11",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html"
+   ],
+   "checked": "2026-12-27",
+   "page": "knowledge/concepts/write-skew.md",
+   "headings": [
+    "是什么",
+    "为什么需要",
+    "最简单的办法",
+    "它哪里不够",
+    "怎么工作",
+    "取舍",
+    "工业应用",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "database/transaction"
+   ],
+   "products": [
+    "amazon-aurora-dsql"
+   ]
+  }
+ },
+ "paths": {
+  "database": {
+   "id": "database",
+   "title": "Database Systems",
+   "goal": "从会写 SQL 出发，理解存储、索引、事务和并发控制，并能接上 Aurora DSQL 的设计",
+   "products": [
+    "amazon-aurora-dsql",
+    "amazon-aurora"
+   ],
+   "modules": [
+    {
+     "id": "storage",
+     "title": "数据在磁盘上是什么样",
+     "question": "只要一行数据，数据库到底读了什么？",
+     "concepts": [
+      "page-and-disk-io",
+      "table-storage",
+      "buffer-pool"
+     ],
+     "skip_check": [
+      {
+       "q": "数据库读磁盘的最小单位是什么？只查一列能少读吗？",
+       "a": "页。默认按行存储时整行在页里，通常不能。"
+      },
+      {
+       "q": "改一行数据会立刻写回数据页吗？",
+       "a": "不会。先改缓冲池里的页，之后写回，靠日志保证不丢。"
+      },
+      {
+       "q": "一次全表扫描为什么可能拖慢别的查询？",
+       "a": "它读入大量只用一次的页，可能挤出热页。"
+      }
+     ]
+    },
+    {
+     "id": "index",
+     "title": "怎么快速找到一行",
+     "question": "两千万行里找一行，怎样只读几页？",
+     "concepts": [
+      "balanced-bst",
+      "red-black-tree",
+      "b-plus-tree",
+      "clustered-index"
+     ],
+     "skip_check": [
+      {
+       "q": "磁盘索引为什么不用二叉树？",
+       "a": "每层可能读一页，二叉树太高。"
+      },
+      {
+       "q": "二级索引查整行要走几棵树？",
+       "a": "两棵。先拿主键，再查聚簇索引（InnoDB）。"
+      },
+      {
+       "q": "什么是覆盖索引？",
+       "a": "查询需要的列都在索引里，不用回表。"
+      }
+     ]
+    },
+    {
+     "id": "transaction",
+     "title": "一组操作怎样要么全做要么全不做",
+     "question": "两个请求同时扣款，为什么可能只扣了一次？",
+     "concepts": [
+      "transaction-acid",
+      "undo-log",
+      "isolation-levels",
+      "snapshot-isolation",
+      "write-skew"
+     ],
+     "skip_check": [
+      {
+       "q": "PostgreSQL 和 MySQL 的默认隔离级别是什么？",
+       "a": "分别是 READ COMMITTED 和 REPEATABLE READ。"
+      },
+      {
+       "q": "怎样避免“读出余额、计算、写回”丢更新？",
+       "a": "条件更新、FOR UPDATE 或版本号。"
+      },
+      {
+       "q": "举一个 write skew。",
+       "a": "两名值班医生各自看到还有 2 人，同时退出，结果 0 人。"
+      }
+     ]
+    },
+    {
+     "id": "concurrency",
+     "title": "很多人同时改，怎么不出错",
+     "question": "不让读者等写者，又不让写者互相覆盖，怎么做？",
+     "concepts": [
+      "locks",
+      "mvcc",
+      "optimistic-concurrency-control"
+     ],
+     "skip_check": [
+      {
+       "q": "死锁怎么产生，常见避免办法？",
+       "a": "两个事务交叉等对方的锁；按固定顺序加锁。"
+      },
+      {
+       "q": "MVCC 下读事务看到哪个版本？",
+       "a": "它快照里已经提交的最新版本。"
+      },
+      {
+       "q": "OCC 在什么负载下表现差？",
+       "a": "热点写。大量事务提交时中止重做。"
+      }
+     ]
+    }
+   ],
+   "later": [
+    "断电后数据为什么还在（日志与恢复）",
+    "超时了能不能再试一次（重试与幂等）",
+    "一台机器不够或坏了怎么办（复制与分片）",
+    "多台机器怎样达成一致",
+    "Aurora 为什么只把日志发给存储",
+    "Aurora DSQL 综合"
+   ]
+  }
+ },
+ "product_problems": [
+  {
+   "product": "amazon-aurora-dsql",
+   "plain": "一个像 PostgreSQL 那样用 SQL 访问的数据库，但不用自己管服务器，可以在多个地区同时写。代价是两个请求撞在一起时，它让其中一个失败，由应用重试。",
+   "path": "database",
+   "problems": [
+    {
+     "q": "海量行里怎么找到一行？DSQL 为什么建议随机主键？",
+     "concepts": [
+      "b-plus-tree",
+      "clustered-index"
+     ],
+     "basis": "public"
+    },
+    {
+     "q": "一组写入怎样整体成功或失败？",
+     "concepts": [
+      "transaction-acid"
+     ],
+     "basis": "public"
+    },
+    {
+     "q": "两个事务同时改数据会出什么错？",
+     "concepts": [
+      "isolation-levels",
+      "write-skew"
+     ],
+     "basis": "public"
+    },
+    {
+     "q": "不加锁等待，怎样保证冲突的写只有一个成功？",
+     "concepts": [
+      "mvcc",
+      "optimistic-concurrency-control"
+     ],
+     "basis": "public"
+    },
+    {
+     "q": "COMMIT 超时，能直接重试吗？",
+     "concepts": [],
+     "later": "重试与幂等",
+     "basis": "inference"
+    },
+    {
+     "q": "某个地区故障，已提交的数据为什么不丢？",
+     "concepts": [],
+     "later": "复制与一致性",
+     "basis": "public"
+    }
+   ]
+  },
+  {
+   "product": "amazon-aurora",
+   "plain": "AWS 托管的关系数据库，用法和 MySQL 或 PostgreSQL 一样，备份、扩存储和故障切换由 AWS 处理。",
+   "path": "database",
+   "problems": [
+    {
+     "q": "一次查询实际读了哪些数据页？",
+     "concepts": [
+      "page-and-disk-io",
+      "buffer-pool"
+     ],
+     "basis": "inference"
+    },
+    {
+     "q": "索引为什么能让查询变快？",
+     "concepts": [
+      "b-plus-tree",
+      "clustered-index"
+     ],
+     "basis": "inference"
+    },
+    {
+     "q": "兼容 MySQL 或 PostgreSQL 时，事务和隔离有什么要注意？",
+     "concepts": [
+      "isolation-levels",
+      "locks",
+      "mvcc"
+     ],
+     "basis": "inference"
+    },
+    {
+     "q": "为什么 Aurora 只把日志发给存储？",
+     "concepts": [],
+     "later": "Aurora 的写路径",
+     "basis": "public"
+    }
+   ]
+  }
+ ],
  "companies": {
   "CO-001": {
    "id": "CO-001",
@@ -4890,6 +5766,10 @@
    "why": "面试先过这一关，3 个主投岗里 2 个写明数据结构与算法",
    "evidence": "连续 20 道陌生 Medium，至少 14 道在 30 分钟内完成",
    "practice": "不用 AI，先写可行解，隔天重写",
+   "concepts": [
+    "balanced-bst",
+    "red-black-tree"
+   ],
    "skills": [
     "SKL-01"
    ],
@@ -4919,6 +5799,7 @@
    "why": "编码面常见形式是写小类再逐步加需求（来自早期面经）",
    "evidence": "45 分钟写出小类、补测试并改一次需求",
    "practice": "rolling counter、KV store、LRU",
+   "concepts": [],
    "skills": [
     "SKL-01",
     "SKL-05"
@@ -4944,6 +5825,7 @@
    "why": "所有岗位的面试都用到；JD 表格不体现，但卡住任何一轮",
    "evidence": "至少 6 次英文 mock 记录",
    "practice": "每题口述假设、复杂度和测试",
+   "concepts": [],
    "skills": [],
    "problems": [],
    "products": [],
@@ -4967,6 +5849,7 @@
    "why": "3 个主投岗都涉及测试或核验 AI 输出",
    "evidence": "失败记录：AI 错在哪，怎样发现",
    "practice": "先预测会坏在哪里，再运行",
+   "concepts": [],
    "skills": [
     "SKL-03"
    ],
@@ -5003,6 +5886,13 @@
    "why": "主项目的核心；T4 标尺岗位直接考，支付、工作流、调度都用得上",
    "evidence": "故障注入报告，重复副作用次数为可核对的数字",
    "practice": "主项目 M1–M3",
+   "concepts": [
+    "isolation-levels",
+    "locks",
+    "optimistic-concurrency-control",
+    "transaction-acid",
+    "write-skew"
+   ],
    "skills": [
     "SKL-01",
     "SKL-02",
@@ -5055,6 +5945,7 @@
    "why": "2029 全职与实习项目深挖都要讲清放弃了什么",
    "evidence": "两页设计文档，写明放弃的方案和原因",
    "practice": "每个里程碑一份",
+   "concepts": [],
    "skills": [],
    "problems": [],
    "products": [],
@@ -5080,6 +5971,7 @@
    "why": "差异点而不是门槛；Catalyst 已有基础",
    "evidence": "有基线、有失败分类、期望值独立于被测系统的回归测试",
    "practice": "主项目 M4",
+   "concepts": [],
    "skills": [
     "SKL-09",
     "SKL-10"
@@ -5119,6 +6011,7 @@
    "why": "JD 很少单列，但企业 Agent 要改真实记录",
    "evidence": "越权测试集，包含故意配错权限时应当失败的用例",
    "practice": "ServiceNow 概念 Lab、PostgreSQL 行级安全、主项目 M4",
+   "concepts": [],
    "skills": [],
    "problems": [
     "PROB-02"
@@ -5154,6 +6047,7 @@
    "why": "6 份代表 JD 全部出现监控、排障或 on-call",
    "evidence": "用一条 trace 和指标定位一次注入的故障",
    "practice": "主项目接入 OpenTelemetry；MLflow Lab",
+   "concepts": [],
    "skills": [
     "SKL-03",
     "SKL-04",
@@ -5203,6 +6097,10 @@
    "why": "多为加分项，入职后深化",
    "evidence": "一次压测与优化前后对比，写明环境和重复次数",
    "practice": "主项目 M5",
+   "concepts": [
+    "buffer-pool",
+    "clustered-index"
+   ],
    "skills": [
     "SKL-06"
    ],
@@ -5242,6 +6140,21 @@
    "why": "T1、T3、T4、T5 列为基本要求",
    "evidence": "解释两种隔离级别下的一次异常，并用测试复现",
    "practice": "PostgreSQL 事务隔离、主项目 M1",
+   "concepts": [
+    "b-plus-tree",
+    "buffer-pool",
+    "clustered-index",
+    "isolation-levels",
+    "locks",
+    "mvcc",
+    "optimistic-concurrency-control",
+    "page-and-disk-io",
+    "snapshot-isolation",
+    "table-storage",
+    "transaction-acid",
+    "undo-log",
+    "write-skew"
+   ],
    "skills": [
     "SKL-02",
     "SKL-08"
@@ -5286,6 +6199,7 @@
    "why": "长期积累；上半年只学主项目用到的部分",
    "evidence": "不看资料解释超时、部分失败、锁与 fencing",
    "practice": "OSTEP 并发章节、MIT 6.5840 选读",
+   "concepts": [],
    "skills": [
     "SKL-07"
    ],
@@ -5327,6 +6241,7 @@
    "why": "只在投 AI 产品方向时提权重；不再给 Catalyst 增加检索功能",
    "evidence": "撤权后检索结果不再泄漏的测试",
    "practice": "Notion AI 概念 Lab；主项目扩展",
+   "concepts": [],
    "skills": [],
    "problems": [
     "PROB-02"

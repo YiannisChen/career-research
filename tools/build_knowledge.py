@@ -176,12 +176,99 @@ def collect():
         if e.get("status") not in {"in-progress", "passed"} or (e.get("status") == "passed" and not e.get("evidence")):
             errors.append(f"progress {e.get('ref')}: bad status, or passed without evidence")
 
-    return dict(companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
+    concepts = load_concepts(ROOT / "knowledge" / "concepts")
+    paths = index_by(load("paths"))
+    product_problems = load("product-problems")
+    product_slugs = {p["slug"] for p in products.values()} | slugs
+    check_learning(concepts, paths, product_problems, caps, resources, product_slugs)
+
+    return dict(concepts=concepts, paths=paths, product_problems=product_problems, companies=companies, products=products, labs=labs, resources=resources, capabilities=caps,
                 skills=skills, problems=problems, roles=roles, projects=projects, roadmap=roadmap,
                 progress=progress, signals=roles_file["signals"], segments=segments, teams=teams, comparisons=comparisons,
                 jobs={j: jobs[j] for j in sorted({*(r["job_id"] for r in roles.values()), *roles_file["alternates"],
                                                   *(j for p in products.values() for j in p["related_jobs"]),
                                                   *(j for t in teams for j in t["jobs"])}) if j in jobs})
+
+
+LESSON_SECTIONS = ["是什么", "为什么需要", "最简单的办法", "它哪里不够", "怎么工作", "取舍", "工业应用", "理解检查"]
+CONCEPT_FIELDS = {"slug", "title", "zh", "kind", "short", "importance", "difficulty", "depth", "depth_why",
+                  "prerequisites", "related", "capabilities", "refs", "sources", "checked"}
+
+
+def headings(text):
+    """Level-2 headings outside fenced code."""
+    return re.findall(r"^## +(.+?)\s*$", re.sub(r"^```.*?^```", "", text, flags=re.S | re.M), re.M)
+
+
+def load_concepts(folder):
+    out = {}
+    for page in sorted(folder.glob("*.md")):
+        if page.name == "README.md":
+            continue
+        meta = front_matter(page)
+        missing = CONCEPT_FIELDS - set(meta)
+        if missing:
+            errors.append(f"concept {page.name}: missing {sorted(missing)}")
+            continue
+        out[meta["slug"]] = {**meta, "page": f"knowledge/concepts/{page.name}", "headings": headings(page.read_text(encoding="utf-8"))}
+        if meta["slug"] != page.stem:
+            errors.append(f"concept {page.name}: slug differs from the file name")
+    return out
+
+
+def check_learning(concepts, paths, problems, caps, resources, product_slugs):
+    """Field values, references, prerequisite cycles and reading order."""
+    for slug, c in concepts.items():
+        where = f"concept {slug}"
+        if c["kind"] not in {"lesson", "term"} or c["importance"] not in {"core", "useful", "background"} \
+                or c["difficulty"] not in {1, 2, 3} or c["depth"] not in {"L1", "L2", "L3", "L4"}:
+            errors.append(f"{where}: bad kind, importance, difficulty or depth")
+        check(where, c["prerequisites"] + c["related"], concepts)
+        check(where, c["capabilities"], caps)
+        check(where, c["refs"], resources)
+        if len(c["prerequisites"]) > 3:
+            errors.append(f"{where}: more than 3 prerequisites")
+        if c["kind"] == "lesson":
+            absent = [h for h in LESSON_SECTIONS if h not in c["headings"]]
+            if absent:
+                errors.append(f"{where}: missing sections {absent}")
+
+    state = {}
+
+    def visit(slug, trail):
+        if state.get(slug) == "done" or slug not in concepts:
+            return
+        if slug in trail:
+            errors.append(f"prerequisite cycle: {' -> '.join(trail[trail.index(slug):] + [slug])}")
+            return
+        for p in concepts[slug]["prerequisites"]:
+            visit(p, trail + [slug])
+        state[slug] = "done"
+
+    for slug in concepts:
+        visit(slug, [])
+
+    for path in paths.values():
+        order = [c for m in path["modules"] for c in m["concepts"]]
+        check(f"path {path['id']}", order, concepts)
+        check(f"path {path['id']} products", path["products"], product_slugs)
+        errors.extend(f"path {path['id']}: {c} listed twice" for c in sorted({c for c in order if order.count(c) > 1}))
+        for i, slug in enumerate(order):
+            for p in concepts.get(slug, {}).get("prerequisites", []):
+                if p not in order[:i]:
+                    errors.append(f"path {path['id']}: {slug} needs {p} earlier in the path")
+        for m in path["modules"]:
+            if len(m["skip_check"]) < 1 or any(not (q.get("q") and q.get("a")) for q in m["skip_check"]):
+                errors.append(f"path {path['id']}/{m['id']}: skip_check needs questions and answers")
+
+    for item in problems:
+        where = f"product-problems {item['product']}"
+        check(where, [item["product"]], product_slugs)
+        check(where, [item["path"]], paths)
+        for q in item["problems"]:
+            check(where, q["concepts"], concepts)
+            if q["basis"] not in {"public", "inference"} or not (q["concepts"] or q.get("later")):
+                errors.append(f"{where}: '{q['q']}' needs a basis and either concepts or later")
 
 
 def backlinks(k):
@@ -191,7 +278,12 @@ def backlinks(k):
         c["roles"] = [t for t, r in k["roles"].items() if r["company_id"] == cid]
         c["segments"] = [s["id"] for s in sorted(k["segments"].values(), key=lambda s: s["order"]) if s["company_id"] == cid]
         c["resources"] = [r for r, v in k["resources"].items() if v.get("company_id") == cid]
+    for slug, c in k["concepts"].items():
+        c["unlocks"] = [s for s, v in k["concepts"].items() if slug in v["prerequisites"]]
+        c["modules"] = [f"{p['id']}/{m['id']}" for p in k["paths"].values() for m in p["modules"] if slug in m["concepts"]]
+        c["products"] = sorted({i["product"] for i in k["product_problems"] for q in i["problems"] if slug in q["concepts"]})
     for cid, c in k["capabilities"].items():
+        c["concepts"] = [s for s, v in k["concepts"].items() if cid in v["capabilities"]]
         c["skills"] = [s for s, v in k["skills"].items() if cid in v["capabilities"]]
         c["problems"] = [p for p, v in k["problems"].items() if cid in v["capabilities"]]
         c["products"] = [p for p, v in k["products"].items() if set(c["tags"]) & set(v["capabilities"])]
@@ -289,7 +381,7 @@ def main():
     errors.extend(f"table not used by any page: {n}" for n in set(generated) - used)
     if stale and not write:
         errors.extend(f"out of date: {p.relative_to(ROOT)} (run tools/build_knowledge.py --write)" for p in stale)
-    print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects", "segments", "teams", "comparisons")))
+    print("\n".join(errors) or "ok: " + ", ".join(f"{len(k[n])} {n}" for n in ("concepts", "paths", "companies", "products", "labs", "resources", "capabilities", "skills", "problems", "roles", "projects", "segments", "teams", "comparisons")))
     return bool(errors)
 
 

@@ -2,6 +2,12 @@
 
 前提：本人已确认 [产品规划](PLAN.md)。先读根目录 [AGENTS.md](../../AGENTS.md)。
 
+## 确认后的调整（优先于下文）
+
+- 复制学习提示词和掌握自评放进 M1。
+- 产品页在技术内容前给大白话解释和知识点入口，形成 Product → Path → Concept → Product。
+- 做完提供本地预览，本人学过之后再决定扩展和部署。
+
 ## 范围与规则
 
 - 本次只做 **M1**：数据层、检查、三种页面改动、数据库路径模块 1–4。做完开 PR，停下等本人读。
@@ -48,7 +54,7 @@
 
 ## Step 3：内容（模块 1–4）
 
-- 每篇按标准写，以 [B+ Tree 样稿](examples/b-plus-tree.md)为准，迁入 `knowledge/concepts/`。
+- 每篇按标准写，以 [B+ Tree 样稿](../../knowledge/concepts/b-plus-tree.md)为准，迁入 `knowledge/concepts/`。
 - 全文概念：page-and-disk-io、buffer-pool、b-plus-tree、clustered-index、transaction-acid、isolation-levels、write-skew、mvcc、optimistic-concurrency-control。
 - 术语卡：table-storage、balanced-bst、red-black-tree、two-phase-locking、undo-log、snapshot-isolation。
 - 一手来源优先：MySQL 8.4 Reference、PostgreSQL 文档、CMU 15-445、AWS 文档。每个产品实现的说法带链接。

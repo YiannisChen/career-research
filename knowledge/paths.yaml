@@ -1,0 +1,46 @@
+# Learning paths: an order to read concepts in. No dates and no forced order; anything known can be skipped.
+# Concept text lives in concepts/; a module never repeats it.
+- id: database
+  title: Database Systems
+  goal: 从会写 SQL 出发，理解存储、索引、事务和并发控制，并能接上 Aurora DSQL 的设计
+  products: [amazon-aurora-dsql, amazon-aurora]
+  modules:
+    - id: storage
+      title: 数据在磁盘上是什么样
+      question: 只要一行数据，数据库到底读了什么？
+      concepts: [page-and-disk-io, table-storage, buffer-pool]
+      skip_check:
+        - {q: 数据库读磁盘的最小单位是什么？只查一列能少读吗？, a: 页。默认按行存储时整行在页里，通常不能。}
+        - {q: 改一行数据会立刻写回数据页吗？, a: 不会。先改缓冲池里的页，之后写回，靠日志保证不丢。}
+        - {q: 一次全表扫描为什么可能拖慢别的查询？, a: 它读入大量只用一次的页，可能挤出热页。}
+    - id: index
+      title: 怎么快速找到一行
+      question: 两千万行里找一行，怎样只读几页？
+      concepts: [balanced-bst, red-black-tree, b-plus-tree, clustered-index]
+      skip_check:
+        - {q: 磁盘索引为什么不用二叉树？, a: 每层可能读一页，二叉树太高。}
+        - {q: 二级索引查整行要走几棵树？, a: 两棵。先拿主键，再查聚簇索引（InnoDB）。}
+        - {q: 什么是覆盖索引？, a: 查询需要的列都在索引里，不用回表。}
+    - id: transaction
+      title: 一组操作怎样要么全做要么全不做
+      question: 两个请求同时扣款，为什么可能只扣了一次？
+      concepts: [transaction-acid, undo-log, isolation-levels, snapshot-isolation, write-skew]
+      skip_check:
+        - {q: PostgreSQL 和 MySQL 的默认隔离级别是什么？, a: 分别是 READ COMMITTED 和 REPEATABLE READ。}
+        - {q: 怎样避免“读出余额、计算、写回”丢更新？, a: 条件更新、FOR UPDATE 或版本号。}
+        - {q: 举一个 write skew。, a: 两名值班医生各自看到还有 2 人，同时退出，结果 0 人。}
+    - id: concurrency
+      title: 很多人同时改，怎么不出错
+      question: 不让读者等写者，又不让写者互相覆盖，怎么做？
+      concepts: [locks, mvcc, optimistic-concurrency-control]
+      skip_check:
+        - {q: 死锁怎么产生，常见避免办法？, a: 两个事务交叉等对方的锁；按固定顺序加锁。}
+        - {q: MVCC 下读事务看到哪个版本？, a: 它快照里已经提交的最新版本。}
+        - {q: OCC 在什么负载下表现差？, a: 热点写。大量事务提交时中止重做。}
+  later:   # not written yet; shown so the reader knows where the path goes
+    - 断电后数据为什么还在（日志与恢复）
+    - 超时了能不能再试一次（重试与幂等）
+    - 一台机器不够或坏了怎么办（复制与分片）
+    - 多台机器怎样达成一致
+    - Aurora 为什么只把日志发给存储
+    - Aurora DSQL 综合

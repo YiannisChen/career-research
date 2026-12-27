@@ -33,6 +33,8 @@ sh tools/verify.sh --e2e    # 再跑浏览器测试，改了页面或脚本时�
 | 新增公司 | `knowledge/companies.yaml` 加一行，写 `research/companies/<slug>.md` | 报告照现有公司的四节结构写：要有“怎么赚钱”“谁用，谁付费”“壁垒”“竞争”，测试会查。`industry` 用现有值；`aliases` 是报告里会提到的别名 |
 | 公司官网、文档、博客、财务图 | `companies.yaml` 的 `site` `docs` `blog`；`knowledge/financials.yaml` | 财务数字与报告第 1 节一致，两处一起改 |
 | 公司图标 | `website/app/public/assets/logos/` 和其中的 `sources.json` | 不放也行，显示首字母 |
+| 学习概念 | `knowledge/concepts/<slug>.md`，写作标准见 [knowledge/concepts/README.md](knowledge/concepts/README.md) | 解释只写这一处，别处链接过去 |
+| 学习路径与产品前置问题 | `knowledge/paths.yaml`、`knowledge/product-problems.yaml` | 前置概念要排在前面，否则构建失败 |
 | 新增深度产品 | 复制 `products/_template/`，约定见 [products/](products/README.md) | ID 不与现有重复；`aliases` 写简称。不需要写进 `roadmap.yaml` |
 | 业务线和简要产品 | `knowledge/segments.yaml`、`teams.yaml` | 有团队表的公司（如 Amazon），新岗位要归入某个团队 |
 | 新增岗位 | `python3 tools/add_job.py level=intern company=... title=... url=...` | 下架就把 CSV 里的 `status` 改为 `Closed`。`role` 沿用现有取值。不要为增量更新重跑快照脚本 |

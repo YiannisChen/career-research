@@ -1,6 +1,6 @@
 # 从研究知识库到学习系统：产品规划
 
-状态：**待 Review，尚未开发。** 评估日期 2026-12-26，基于 `main`（`a3d1829`）和已部署网站。配套文件：[Implementation Plan](IMPLEMENTATION-PLAN.md)、[示例概念页](examples/b-plus-tree.md)。
+状态：**规划已确认（2026-12-26），第一阶段开发中。** 确认时的调整：复制学习提示词和掌握自评提前到第一阶段（导出导入仍在 M3）；产品页先给一段大白话解释和学习入口。 评估日期 2026-12-26，基于 `main`（`a3d1829`）和已部署网站。配套文件：[Implementation Plan](IMPLEMENTATION-PLAN.md)、[示例概念页](../../knowledge/concepts/b-plus-tree.md)。
 
 ## 0. 结论
 
@@ -204,7 +204,7 @@ checked: 2026-12-26
 
 **和主要大学课程的关系**：顺序大体对照 [CMU 15-445](https://15445.courses.cs.cmu.edu/fall2025/schedule.html)（存储、缓存、索引、并发控制、日志恢复、分布式）。删去了查询优化和 join 算法，它们对读懂 DSQL 不是前置。
 
-**示例**：[B+ Tree 概念页](examples/b-plus-tree.md)是按标准写的完整样稿。
+**示例**：[B+ Tree 概念页](../../knowledge/concepts/b-plus-tree.md)是按标准写的完整样稿。
 
 **产品页区块示例**（Aurora DSQL）：
 

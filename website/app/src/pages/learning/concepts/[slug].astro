@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TermLink from '../../../components/learning/TermLink.astro';
+import { concept, conceptHref, conceptPage, concepts, DEPTH, IMPORTANCE, learningPrompt } from '../../../lib/concepts';
+import { db } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return concepts().map((c) => ({ params: { slug: c.slug } }));
+}
+const x = conceptPage(Astro.params.slug!);
+const { c, at } = x;
+const { index } = db();
+const productName = (slug: string) => Object.values(index.products).find((p) => p.slug === slug)?.name
+  ?? Object.values(index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
+const toc = c.kind === 'lesson' ? [...x.parts.filter((p) => !p.fold).map((p) => ({ id: p.id, label: p.title })), { id: 'check', label: '理解检查' }, ...x.parts.filter((p) => p.fold).map((p) => ({ id: p.id, label: p.fold! }))] : [];
+const next = at?.next ? concept(at.next) : undefined;
+---
+<Base title={c.zh} section="learning" description={c.short} toc={toc}
+  crumbs={[{ label: 'Learning', href: '/learning' }, ...(at ? [{ label: at.path.title, href: `/learning/paths/${at.path.id}` }, { label: at.module.title, href: `/learning/paths/${at.path.id}#${at.module.id}` }] : []), { label: c.zh }]}>
+  <article class="concept">
+    <h1>{c.zh}</h1>
+    <p class="muted small">{c.title} · {IMPORTANCE[c.importance]} · 难度 {c.difficulty}/3 · 建议学到 {c.depth}（{DEPTH[c.depth]}）</p>
+    <p class="summary">{c.short}</p>
+    <p class="small">{c.depth_why}。</p>
+    {c.prerequisites.length > 0 && <p class="needs"><span class="muted">先要懂：</span>{c.prerequisites.map((s) => <span class="need"><TermLink slug={s} mark /></span>)}</p>}
+    <div class="study-bar">
+      <label class="small">我现在：
+        <select data-mastery={c.slug}>
+          <option value="">没看过</option><option value="read">看过</option><option value="explain">能讲</option><option value="built">做过</option>
+        </select>
+      </label>
+      <button type="button" data-copy-prompt>复制学习提示词</button>
+      <span class="small muted" data-copied hidden>已复制，粘贴给 Claude 或 ChatGPT</span>
+    </div>
+    <details class="prompt-preview"><summary>看看提示词内容</summary>
+      <textarea readonly rows="12" data-prompt data-template={learningPrompt(c, x.questions.map((q) => q.text))}
+        data-prereqs={JSON.stringify(c.prerequisites.map((s) => [s, concept(s).zh]))}>{learningPrompt(c, x.questions.map((q) => q.text)).replace('{{marks}}\n\n', '')}</textarea>
+    </details>
+
+    <div class="prose" set:html={x.intro} />
+    {x.parts.filter((p) => !p.fold).map((p) => <section id={p.id}>{c.kind === 'lesson' && <h2>{p.title}</h2>}<div class="prose" set:html={p.html} /></section>)}
+
+    {x.questions.length > 0 && (
+      <section id="check">
+        <h2>理解检查</h2>
+        <p class="muted small">先自己答，再点开对照。</p>
+        <ol class="checks">{x.questions.map((q) => <li><p set:html={q.q} /><details><summary>看答案</summary><p set:html={q.a} /></details></li>)}</ol>
+      </section>
+    )}
+
+    {x.parts.filter((p) => p.fold).map((p) => <details id={p.id}><summary>{p.fold}</summary><div class="prose" set:html={p.html} /></details>)}
+
+    {next
+      ? <a class="card next-step" href={conceptHref(next.slug)}><span class="muted small">下一步</span><strong>{next.zh} →</strong></a>
+      : at && <a class="card next-step" href={`/learning/paths/${at.path.id}`}><span class="muted small">已到当前内容末尾</span><strong>回到 {at.path.title} 路径 →</strong></a>}
+    {at?.prev && <p class="small"><a href={conceptHref(at.prev)}>← 上一个：{concept(at.prev).zh}</a></p>}
+
+    <h2>用在哪里</h2>
+    {c.products.length > 0 && <p><span class="muted">相关产品：</span>{c.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{productName(s)}</a></Fragment>)}</p>}
+    <p><span class="muted">能力：</span>{c.capabilities.map((id, i) => <Fragment>{i > 0 && '、'}<a href={`/learning/capabilities/${id}`}>{index.capabilities[id].name}</a></Fragment>)}</p>
+    {x.roles.length > 0 && <p><span class="muted">要这些能力的代表岗位：</span>{x.roles.map((r, i) => <Fragment>{i > 0 && '、'}<a href={`/jobs/${r.job_id}`}>{r.label}</a></Fragment>)}</p>}
+    {(c.related.length > 0 || c.unlocks.length > 0) && <p><span class="muted">接着可以看：</span>{[...new Set([...c.unlocks, ...c.related])].map((s) => <span class="need"><TermLink slug={s} /></span>)}</p>}
+    <details class="source-notes">
+      <summary>来源与延伸阅读</summary>
+      <ul>
+        {c.refs.map((id) => index.resources[id] && <li><a class="ext" href={index.resources[id].url} target="_blank" rel="noopener noreferrer">{index.resources[id].title}</a></li>)}
+        {c.sources.map((url) => <li><a class="ext" href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https:\/\//, '')}</a></li>)}
+      </ul>
+      <p>核对日期：{String(c.checked).slice(0, 10)}</p>
+    </details>
+  </article>
+</Base>

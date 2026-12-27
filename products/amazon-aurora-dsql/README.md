@@ -41,7 +41,7 @@ checked: 2026-12-24
 
 # Amazon Aurora DSQL
 
-> Aurora DSQL 是 AWS 的 serverless 分布式 SQL 数据库，读和执行不做协调，只在 `COMMIT` 时检查写冲突。这换来跨 AZ、跨 Region 扩展，代价是应用要处理 `40001` 重试、幂等和 write skew，事务大小和 PostgreSQL 功能也受限。值得学的正是这套取舍，而且代价部分在本地就能练。
+> Aurora DSQL 是 AWS 的 serverless 分布式 SQL 数据库，读和执行不做协调，只在 `COMMIT` 时检查写冲突。这换来跨 AZ、跨 Region 扩展，代价是应用要处理 `40001` 重试、幂等和 [write skew](../../knowledge/concepts/write-skew.md)，事务大小和 PostgreSQL 功能也受限。值得学的正是这套取舍，而且代价部分在本地就能练。
 
 想动手就做 [Lab](lab.md)，约 3 小时。
 
@@ -80,7 +80,7 @@ AWS 的 serverless 分布式 OLTP 关系数据库，兼容 PostgreSQL 16 协议�
 | Serverless | 没有实例可选；计算、读、写、存储分别扩缩 |
 | 高可用 | 单 Region 设计目标 99.99%，多 Region 99.999%（AWS 的数字） |
 | 多 Region active-active | 两个 Region 加一个 witness，或三个可读写 Region |
-| 事务 | ACID，强一致的 snapshot isolation（等同 PostgreSQL `REPEATABLE READ`） |
+| 事务 | [ACID](../../knowledge/concepts/transaction-acid.md)，强一致的 [snapshot isolation](../../knowledge/concepts/snapshot-isolation.md)（等同 PostgreSQL `REPEATABLE READ`） |
 | 周边 | IAM 认证、CDC、PITR、审计日志、各语言 connector |
 
 ## 2. 用户、问题与商业价值
@@ -111,7 +111,7 @@ AWS 举的场景是核心账本、全球支出管理、数字货币基础设施�
 ## 3. 实际使用流程
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["1 建集群<br/>单或多 Region"] --> B["2 IAM token<br/>用 PostgreSQL 驱动连接"] --> C["3 建表<br/>随机主键、CREATE INDEX ASYNC"] --> D["4 短事务<br/>带幂等键"] --> E{"COMMIT"}
   E -->|成功| F["5 看 DPU 与 EXPLAIN"]
   E -->|"40001（OC000 / OC001）"| G["退避后重放整个事务"] --> D
@@ -122,7 +122,7 @@ flowchart LR
 ## 4. 架构与组件
 
 ```mermaid
-flowchart LR
+flowchart TB
   C["客户端<br/>PostgreSQL 协议"] --> Q["Query Processor<br/>Firecracker microVM 里的 PostgreSQL 引擎<br/>无持久状态，缓冲写集合"]
   T["EC2 精确时钟"] -.->|"τ_start"| Q
   Q -->|"读：按 τ_start 读 MVCC 版本"| S["Storage<br/>按 key range 分片，多副本"]
@@ -135,7 +135,7 @@ flowchart LR
 
 来源：[组件说明](https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-4-dsql-components)、[写路径](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes.html)、[读路径](https://brooker.co.za/blog/2024/12/04/inside-dsql.html)、[论文](https://arxiv.org/abs/2607.13276)（2026-07，DSQL 团队撰写，是否经过同行评审没有确认）。
 
-- **读**：事务开始时从精确时钟取 `τ_start`，直接读最近副本上该时刻的版本，不加锁，也不经过 Adjudicator。Storage 要等到确认 `τ_start` 之前的提交都到齐才返回。过滤、投影、聚合可以下推到 Storage。
+- **读**：事务开始时从精确时钟取 `τ_start`，直接读最近副本上该时刻的[版本](../../knowledge/concepts/mvcc.md)，不[加锁](../../knowledge/concepts/locks.md)，也不经过 Adjudicator。Storage 要等到确认 `τ_start` 之前的提交都到齐才返回。过滤、投影、聚合可以下推到 Storage。
 - **写**：`COMMIT` 前写入只在 Query Processor 里。提交时 Adjudicator 检查同一 key 是否在 `τ_start` 之后被别人提交过。通过后写进 Journal 就算提交成功，Storage 之后应用。
 - **跨 Adjudicator**：类似 2PC 的投票，但最后只写一条 Journal；涉及的 Adjudicator 越多，提交越慢（论文）。
 - **时钟**：论文指出时钟误差超出界限时，只能保证 snapshot isolation，失去 linearizability。
@@ -148,7 +148,7 @@ flowchart LR
 
 | 取舍 | 得到 | 付出 |
 |---|---|---|
-| OCC，提交时裁决 | 无锁等待、无死锁；慢客户端不挡别人 | 热点 key 上大量中止，应用必须重试；中止的工作[照样计费](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/billing-metering.html) |
+| [OCC](../../knowledge/concepts/optimistic-concurrency-control.md)，提交时裁决 | 无锁等待、无死锁；慢客户端不挡别人 | 热点 key 上大量中止，应用必须重试；中止的工作[照样计费](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/billing-metering.html) |
 | Snapshot isolation，不做 serializable | 读不参与裁决 | write skew 要自己防（`FOR UPDATE` 或守卫行） |
 | 计算与存储分离 | 各层独立扩展，Query Processor 可随时丢弃 | 每次读走网络；靠下推和索引减少往返 |
 | Journal 即提交点 | Storage 不做 2PC、不必落盘 | 提交后到可读之间要靠时钟和进度协调 |

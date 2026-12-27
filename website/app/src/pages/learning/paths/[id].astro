@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TermLink from '../../../components/learning/TermLink.astro';
+import { concept, conceptHref, paths } from '../../../lib/concepts';
+import { db } from '../../../lib/data';
+import type { LearningPath } from '../../../lib/types';
+
+export function getStaticPaths() {
+  return paths().map((path) => ({ params: { id: path.id }, props: { path } }));
+}
+const { path } = Astro.props as { path: LearningPath };
+const { index } = db();
+const nameOf = (slug: string) => Object.values(index.products).find((p) => p.slug === slug)?.name
+  ?? Object.values(index.segments).flatMap((s) => s.categories.flatMap((k) => k.products)).find((p) => p.slug === slug)!.name;
+---
+<Base title={path.title} section="learning" crumbs={[{ label: 'Learning', href: '/learning' }, { label: path.title }]} toc={path.modules.map((m) => ({ id: m.id, label: m.title }))}>
+  <h1>{path.title}</h1>
+  <p class="summary">{path.goal}。</p>
+  <p class="small muted">没有日期和打卡。会的模块直接跳过，任何一页都可以先读。</p>
+  <p class="small">读完能接上：{path.products.map((s, i) => <Fragment>{i > 0 && '、'}<a href={`/products/${s}`}>{nameOf(s)}</a></Fragment>)}</p>
+  {path.modules.map((m, i) => (
+    <section id={m.id} class="module">
+      <h2>{i + 1}. {m.title}</h2>
+      <p>{m.question}</p>
+      <details class="skip"><summary>能答出这 {m.skip_check.length} 题就跳过</summary>
+        <ol class="checks">{m.skip_check.map((q) => <li><p>{q.q}</p><details><summary>看答案</summary><p>{q.a}</p></details></li>)}</ol>
+      </details>
+      <ul class="rows concept-list">{m.concepts.map((s) => (
+        <li>
+          <a href={conceptHref(s)}>{concept(s).zh}</a>
+          <span class="muted small">{concept(s).kind === 'term' ? '术语' : concept(s).depth}</span>
+          <span class="mark" data-mark-of={s}></span>
+          <p class="muted small">{concept(s).short}</p>
+        </li>
+      ))}</ul>
+    </section>
+  ))}
+  {path.later && <Fragment><h2>后续模块（还没写）</h2><ul class="muted">{path.later.map((t) => <li>{t}</li>)}</ul></Fragment>}
+</Base>

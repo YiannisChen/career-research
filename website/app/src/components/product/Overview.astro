@@ -1,5 +1,6 @@
 ---
 import Shell from './Shell.astro';
+import Needs from '../learning/Needs.astro';
 import { productContext } from '../../lib/product';
 import { media } from '../../lib/markdown';
 import type { Product } from '../../lib/types';
@@ -26,6 +27,8 @@ const toc = [{ id: 'what', label: '是什么' }, { id: 'value', label: '解决�
 const needs = (l: (typeof x.links)[number]) => (l.account === 'aws' ? '需要 AWS 账号' : l.kind === 'playground' ? '免账号' : /按量计费/.test(l.note ?? '') ? '按量计费' : '');
 ---
 <Shell product={p} module="" toc={toc}>
+  <Needs product={p.slug} />
+
   <div class="actions lead-actions">
     {main.map((l, i) => <a class:list={['button', 'ext', { primary: i === 0 }]} href={l.url} target="_blank" rel="noopener noreferrer">{l.label}{needs(l) && <small>{needs(l)}</small>}</a>)}
     {x.lab && <a class="button" href={`/products/${p.slug}/lab`}>本地 Lab<small>{x.lab.hours} 小时{x.lab.cost === 'free' ? ' · 免费' : ''}</small></a>}

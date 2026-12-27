@@ -14,7 +14,7 @@
 | [development-plan.md](development-plan.md) | 分阶段计划与 Acceptance Criteria |
 | [IMPLEMENTATION-PROMPT.md](IMPLEMENTATION-PROMPT.md) | 交给独立 Claude Code 开发 session 的提示词 |
 
-学习系统的下一步规划（待 Review）在 [learning-system/PLAN.md](learning-system/PLAN.md)。
+学习路径与概念页的规划在 [learning-system/PLAN.md](learning-system/PLAN.md)。
 
 研究结论仍以 [docs/](../docs/00-mentor-summary.md) 为准，网站只读取它们，不另写一份。
 

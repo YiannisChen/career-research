@@ -2,6 +2,7 @@
 import LearningTabs from './LearningTabs.astro';
 import LibraryCard from './LibraryCard.astro';
 import { labs, library } from '../lib/library';
+import { paths } from '../lib/concepts';
 const { categories, entries } = library();
 const nameOf = (id: string) => categories.find((c) => c.id === id)!.name;
 const core = categories.filter((c) => !c.aux);
@@ -14,6 +15,19 @@ const planLabs = Object.fromEntries(labs().map((l) => [`lab-${l.product.slug}`, 
   <div class="filters"><input type="search" data-search placeholder="搜索全部资料" aria-label="搜索全部资料" /></div>
 
   <div data-browse>
+    <section id="paths">
+      <h2>学习路径</h2>
+      <ul class="cards">
+        {paths().map((p) => (
+          <li class="card">
+            <h3><a class="stretched" href={`/learning/paths/${p.id}`}>{p.title}</a></h3>
+            <p class="muted small">{p.goal}。</p>
+            <p class="small">已写好 {p.modules.length} 个模块</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section id="continue">
       <h2>继续学习</h2>
       <ul class="lib-grid" data-active data-labs={JSON.stringify(planLabs)}></ul>

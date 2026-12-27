@@ -15,7 +15,7 @@ export interface Resource {
   teaches?: string; why?: string; access?: string; minutes?: number | null; verification?: string; experience?: string;
   checked?: string; product_id?: string; company_id?: string; segment?: string | null;
 }
-export interface Capability { id: string; name: string; priority: string; why: string; practice: string; evidence: string; products: string[]; resources: string[]; problems: string[]; skills: string[] }
+export interface Capability { concepts: string[]; id: string; name: string; priority: string; why: string; practice: string; evidence: string; products: string[]; resources: string[]; problems: string[]; skills: string[] }
 export interface CategoryProduct { slug: string; id?: string; name: string; one_liner: string; official_url?: string; competitors?: string[] }
 export interface Category { slug: string; name: string; engineering: string; problems: string[]; capabilities: string[]; products: CategoryProduct[] }
 export interface Segment {
@@ -26,7 +26,22 @@ export interface Segment {
 export interface Team { company_id: string; name: string; segment: string | null; category: string | null; basis: 'named' | 'team' | 'pool' | 'unknown'; jobs: string[] }
 export interface Comparison { id: string; slug: string; title: string; source_page: string; items: { name: string; product?: string }[]; rows: { dimension: string; cells: string[] }[] }
 export interface RoadmapMonth { month: string; label: string; coding?: string; systems?: string; agentic?: string; refs?: string[]; project?: string | null; opensource?: string | null; gate?: string[] }
+export interface Concept {
+  slug: string; title: string; zh: string; kind: 'lesson' | 'term'; short: string; importance: 'core' | 'useful' | 'background';
+  difficulty: 1 | 2 | 3; depth: 'L1' | 'L2' | 'L3' | 'L4'; depth_why: string; prerequisites: string[]; related: string[];
+  capabilities: string[]; refs: string[]; sources: string[]; checked: string; page: string;
+  unlocks: string[]; modules: string[]; products: string[];
+}
+export interface PathModule { id: string; title: string; question: string; concepts: string[]; skip_check: { q: string; a: string }[] }
+export interface LearningPath { id: string; title: string; goal: string; products: string[]; modules: PathModule[]; later?: string[] }
+export interface ProductProblems {
+  product: string; plain: string; path: string;
+  problems: { q: string; concepts: string[]; basis: 'public' | 'inference'; later?: string }[];
+}
 export interface Index {
+  concepts: Record<string, Concept>;
+  paths: Record<string, LearningPath>;
+  product_problems: ProductProblems[];
   companies: Record<string, Company>;
   products: Record<string, Product>;
   labs: Record<string, Lab>;
