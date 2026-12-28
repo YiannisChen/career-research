@@ -124,7 +124,7 @@ assert [s.ping(t) for t in (1, 100, 3001, 3002)] == [1, 2, 3, 3]
 
 结果对，但列表只增不减，调用越多越慢。
 
-**第二版**：时间只增不减，所以过期的一定在最前面，而且以后永远不会再进窗口，可以直接丢。“后进、先出最老的”就是队列，用 [`deque`](python-cheatsheet.md)。
+**第二版**：时间只增不减，所以过期的一定在最前面，而且以后永远不会再进窗口，可以直接丢。新请求从尾部进入、最老的从头部移除，就是先进先出（FIFO）的队列，用 [`deque`](python-cheatsheet.md)。
 
 ```python
 from collections import deque
@@ -146,6 +146,10 @@ print(list(r.times))
 ```
 
 输出 `[10000]`。
+
+这里的 `self.times = deque()` 与 Counter 的 `self.value = start` 一样，都是初始化实例属性；只是前者保存一个可变容器，而不是整数。每次 ping 操作的是同一个 deque，因此能看到过去请求。
+
+调用方不必把 LeetCode 的两组输入当普通数组处理：题目测试器依次创建一个 RecentCounter 实例、执行多次 ping 并收集返回值；构造操作对应输出 null。
 
 - 用 `while` 不用 `if`：一次可能过期好几个。
 - 条件是 `<` 不是 `<=`：恰好 `t - 3000` 还在窗口里。

@@ -135,6 +135,117 @@ a = [1, 3, 3, 5]
 assert bisect_left(a, 3) == 1 and bisect_right(a, 3) == 3
 ```
 
+### 不只是装数字：容器组合速查
+
+先决定**每个元素是什么**，再决定容器。一个 deque 的元素可以是整数、元组、字典、节点或自定义对象；append 不会展开或复制它。
+
+| 我想做什么 | 写法 |
+|---|---|
+| 入队一个坐标，出队拆成两个变量 | `q.append((r, c))`；`r, c = q.popleft()` |
+| 记录递归/解析的旧状态 | `stack.append((prefix, count))`；`prefix, count = stack.pop()` |
+| 一个用户对应一个请求队列 | `requests = defaultdict(deque)`；`requests[user].append(t)` |
+| 一个节点对应多个邻居 | `graph = defaultdict(list)`；`graph[u].append(v)` |
+| 记录访问过的坐标 | `seen.add((r, c))` |
+| 以 ID 查完整对象 | `by_id = {task.id: task for task in tasks}` |
+| 入队整个对象 | `q.append(task)`；`task = q.popleft()` |
+| 空队列直接返回 | `if not q:` |
+| 非空才看队头 | `if q and q[0] < cutoff:` |
+| 不断处理直到空 | `while q:` |
+| 自定义对象是否存在 | `if node is not None:` |
+| 保存当前路径快照 | `out.append(path.copy())`（仅浅拷贝） |
+| 堆中优先级相同也能存对象 | `heapq.heappush(h, (priority, next(seq), task))`，seq = itertools.count() |
+
+```python
+from collections import deque, defaultdict
+q = deque()
+q.append((2, 3))
+r, c = q.popleft()
+assert (r, c) == (2, 3)
+
+q.append([1, 2])          # 一个元素，元素本身是列表
+q.extend([3, 4])          # 两个新元素
+assert list(q) == [[1, 2], 3, 4]
+
+requests = defaultdict(deque)
+requests["alice"].append(100)
+requests["bob"].append(200)
+assert list(requests["alice"]) == [100]
+```
+
+当队列为空时 `bool(q)` 为 False，`not q` 为 True。这也适用于 list、dict、set。普通自定义对象默认是真，即使它的 val 为 0；如果类实现了 __bool__ 或 __len__，可以改变这个规则。
+
+```python
+from collections import deque
+q = deque()
+assert not q
+q.append(0)
+assert q and len(q) == 1  # 非空为真，不代表队头为真
+assert q[0] == 0
+assert q and q[0] == 0
+```
+
+### 类设计速查：对象内部保存什么
+
+| 意图 | 写法 |
+|---|---|
+| 每个实例有独立的队列 | `self.q = deque()`（写在 __init__ 内） |
+| 初始化可配置的参数 | `self.window = window` |
+| 保存另一个对象 | `self.counter = RecentCounter()` |
+| 调用自己的方法 | `self.remove_expired(t)` |
+| 避免可变默认参数 | `def __init__(self, items=None):`；`self.items = [] if items is None else list(items)` |
+| 只移动链表游标 | `curr = curr.next` |
+| 真正改变链表结构 | `curr.next = other` |
+
+设计时先问：哪些状态要跨调用保存、每种状态用什么容器、一次方法调用会修改哪些东西？见 [类与实例状态](python-oop-basics.md)、[RecentCounter](class-design-warmup.md)。
+
+### BFS、链表与堆的常见组合
+
+```python
+from collections import deque
+graph = {"A": ["B", "C"], "B": ["C"], "C": []}
+q = deque([("A", 0)])
+seen = {"A"}
+order = []
+while q:
+    node, depth = q.popleft()
+    order.append((node, depth))
+    for nxt in graph[node]:
+        if nxt not in seen:
+            seen.add(nxt)       # 入队时标记，避免重复入队
+            q.append((nxt, depth + 1))
+assert order == [("A", 0), ("B", 1), ("C", 1)]
+```
+
+链表反转的关键是先存下一个节点，再修改当前节点的 next。对象引用原理见[变量与对象模型](python-data-model.md)。
+
+```python
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+head = ListNode(1, ListNode(2))
+prev, curr = None, head
+while curr:
+    nxt = curr.next
+    curr.next = prev
+    prev, curr = curr, nxt
+assert prev.val == 2 and prev.next.val == 1
+assert prev.next.next is None
+```
+
+堆的元组按字段依次比较；优先级相等时用唯一序号打破平局，而不是比较 Task 对象。
+
+```python
+import heapq
+from itertools import count
+h, seq = [], count()
+heapq.heappush(h, (1, next(seq), {"id": "a"}))
+heapq.heappush(h, (1, next(seq), {"id": "b"}))
+_, _, task = heapq.heappop(h)
+assert task["id"] == "a"
+```
+
 ## 报错对照
 
 | 报错 | 多半是 |
@@ -157,6 +268,9 @@ assert bisect_left(a, 3) == 1 and bisect_right(a, 3) == 3
    答：`sort()` 原地排序并返回 `None`。要新列表用 `sorted(nums)`。
 4. （换场景）要在日志里找出请求最多的 3 个 IP，用什么？
    答：`Counter(ip for ip in ...).most_common(3)`。
+
+5. `q = deque([0])`，`if q:` 会执行吗？`q.append([1, 2])` 后长度是多少？
+   答：会，非空容器为真；长度为 2，append 只加入一个对象。
 
 ## 练习
 

@@ -99,6 +99,31 @@ print(list(recent))             # [3, 4, 5]
 
 `popleft()` 是 O(1)，代价是按下标访问中间元素不再是 O(1)。`maxlen` 适合“只保留最近 N 条”。见[栈与队列](stack-and-queue.md)。
 
+### 元素可以是任意对象
+
+队列本身只负责顺序，不要求每个元素是整数。常见的做法是存一组相关的值，取出时用 tuple unpacking；或者直接存对象，取出后访问属性。
+
+```python
+from collections import deque, defaultdict
+q = deque()
+q.append(("request-A", 100))
+rid, t = q.popleft()
+assert (rid, t) == ("request-A", 100)
+
+record = {"id": "request-B", "status": "pending"}
+q.append(record)
+q[0]["status"] = "done"
+assert record["status"] == "done"  # 同一个对象，不是副本
+
+by_user = defaultdict(deque)
+by_user["alice"].append(10)
+by_user["bob"].append(20)
+assert by_user["alice"] is not by_user["bob"]
+assert bool(by_user["alice"]) and not deque()
+```
+
+`append([1, 2])` 是加入一个列表对象，`extend([1, 2])` 则加入两个整数。两者都不复制嵌套元素。容器元素可以是可变对象，但 dict 的键和 set 的元素必须可哈希。对象引用和浅拷贝见[变量与对象模型](python-data-model.md)。
+
 ### heapq：只要最小的那个
 
 不需要全部排好序，只要随时拿到最小值。`heappush`、`heappop` 是 O(log n)，看最小值 `h[0]` 是 O(1)。
