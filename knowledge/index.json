@@ -5984,7 +5984,7 @@
     "https://docs.python.org/3/library/heapq.html",
     "https://docs.python.org/3/library/bisect.html"
    ],
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "page": "knowledge/concepts/python-cheatsheet.md",
    "headings": [
     "怎么用这一页",
@@ -5997,7 +5997,8 @@
     "练习"
    ],
    "unlocks": [
-    "python-functions-basics"
+    "python-functions-basics",
+    "python-idioms"
    ],
    "modules": [
     "python/syntax"
@@ -6029,7 +6030,7 @@
    "sources": [
     "https://github.com/openai/openai-python"
    ],
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "page": "knowledge/concepts/python-classes.md",
    "headings": [
     "是什么",
@@ -6096,6 +6097,54 @@
    "unlocks": [],
    "modules": [
     "python/model"
+   ],
+   "products": []
+  },
+  "python-composition": {
+   "slug": "python-composition",
+   "title": "Composing Data Structures",
+   "zh": "组合数据结构：多个容器协同工作",
+   "kind": "guide",
+   "short": "容器里装元组、对象和容器，几个结构各管一种查询，并在每次修改时保持一致",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "给一组操作和复杂度要求，能选出结构组合、写出不变量并实现",
+   "prerequisites": [
+    "python-oop-basics"
+   ],
+   "related": [
+    "python-collections",
+    "class-design-queue",
+    "lru-cache"
+   ],
+   "capabilities": [
+    "CAP-01",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/collections.html",
+    "https://docs.python.org/3/library/heapq.html"
+   ],
+   "checked": "2026-12-28",
+   "page": "knowledge/concepts/python-composition.md",
+   "headings": [
+    "先决定元素是什么",
+    "嵌套容器",
+    "两个结构：集合加队列",
+    "字典加列表：O(1) 随机取和删除",
+    "堆加字典：可以改优先级",
+    "自定义对象放进集合、字典和堆",
+    "设计顺序",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [
+    "python-dsa-patterns"
+   ],
+   "modules": [
+    "python/class-design"
    ],
    "products": []
   },
@@ -6171,7 +6220,7 @@
     "https://docs.python.org/3/library/copy.html",
     "https://docs.python.org/3/howto/free-threading-python.html"
    ],
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "page": "knowledge/concepts/python-data-model.md",
    "headings": [
     "是什么",
@@ -6240,6 +6289,102 @@
    ],
    "products": []
   },
+  "python-dsa-patterns": {
+   "slug": "python-dsa-patterns",
+   "title": "DSA Patterns in Python",
+   "zh": "刷题里的 Python 实现模式",
+   "kind": "guide",
+   "short": "链表、树、图搜索、堆、Trie、并查集和缓存在 Python 里的标准写法与容易写错的地方",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L4",
+   "depth_why": "能从空文件写出每个模板，说出为什么这样写以及递归深度和复杂度的限制",
+   "prerequisites": [
+    "python-composition"
+   ],
+   "related": [
+    "graph-traversal",
+    "binary-tree-traversal",
+    "trie",
+    "union-find",
+    "heap"
+   ],
+   "capabilities": [
+    "CAP-01"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/collections.html",
+    "https://docs.python.org/3/library/heapq.html",
+    "https://docs.python.org/3/library/functools.html"
+   ],
+   "checked": "2026-12-28",
+   "page": "knowledge/concepts/python-dsa-patterns.md",
+   "headings": [
+    "链表：dummy 节点与多重赋值",
+    "树：递归返回值与显式栈",
+    "图与网格：BFS 和 DFS",
+    "堆：Top K、多路合并、Dijkstra",
+    "Trie：用嵌套字典",
+    "并查集与拓扑排序",
+    "记忆化与 LRU",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "python/model"
+   ],
+   "products": []
+  },
+  "python-engineering-patterns": {
+   "slug": "python-engineering-patterns",
+   "title": "Engineering Patterns",
+   "zh": "工程代码里的常见组合",
+   "kind": "guide",
+   "short": "依赖注入、状态机、异常分层、上下文管理器、生成器流水线、装饰器和 AsyncIO 在服务代码里怎样配合",
+   "importance": "core",
+   "difficulty": 2,
+   "depth": "L3",
+   "depth_why": "能读懂项目里的这些写法，并在一个小服务组件里用对、测得到",
+   "prerequisites": [
+    "python-errors-context"
+   ],
+   "related": [
+    "python-typing",
+    "python-asyncio",
+    "code-design",
+    "python-testing"
+   ],
+   "capabilities": [
+    "CAP-02",
+    "CAP-05"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/contextlib.html",
+    "https://docs.python.org/3/library/functools.html#functools.wraps",
+    "https://docs.python.org/3/library/asyncio-task.html"
+   ],
+   "checked": "2026-12-28",
+   "page": "knowledge/concepts/python-engineering-patterns.md",
+   "headings": [
+    "依赖注入：让外部世界可以替换",
+    "状态机：把合法转移写出来",
+    "异常分层：调用方要知道能不能重试",
+    "上下文管理器：成对的动作不靠记性",
+    "生成器流水线：数据不必一次装进内存",
+    "装饰器：横切逻辑只写一次",
+    "AsyncIO：并发调用要有上限和超时",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "python/abstraction"
+   ],
+   "products": []
+  },
   "python-errors-context": {
    "slug": "python-errors-context",
    "title": "Exceptions and Context Managers",
@@ -6281,6 +6426,7 @@
     "练习"
    ],
    "unlocks": [
+    "python-engineering-patterns",
     "python-testing"
    ],
    "modules": [
@@ -6381,6 +6527,52 @@
    ],
    "products": []
   },
+  "python-idioms": {
+   "slug": "python-idioms",
+   "title": "Python Idioms",
+   "zh": "常用写法：读得懂，也写得出",
+   "kind": "guide",
+   "short": "解包、真值判断、短路、推导式、排序 key 和字典默认值这些每天都会见到的写法",
+   "importance": "core",
+   "difficulty": 1,
+   "depth": "L4",
+   "depth_why": "不查资料能写出这些写法，并说出每个在什么输入下会出错",
+   "prerequisites": [
+    "python-cheatsheet"
+   ],
+   "related": [
+    "python-composition",
+    "python-data-model"
+   ],
+   "capabilities": [
+    "CAP-01",
+    "CAP-02"
+   ],
+   "refs": [],
+   "sources": [
+    "https://docs.python.org/3/library/functions.html",
+    "https://docs.python.org/3/library/stdtypes.html#truth-value-testing"
+   ],
+   "checked": "2026-12-28",
+   "page": "knowledge/concepts/python-idioms.md",
+   "headings": [
+    "解包：一次取出几个值",
+    "真值判断与短路",
+    "推导式与生成器表达式",
+    "enumerate、zip、相邻元素",
+    "排序、取最值",
+    "字典的默认值",
+    "哨兵值与切片",
+    "字符与 itertools",
+    "理解检查",
+    "练习"
+   ],
+   "unlocks": [],
+   "modules": [
+    "python/syntax"
+   ],
+   "products": []
+  },
   "python-iterators-generators": {
    "slug": "python-iterators-generators",
    "title": "Iterators and Generators",
@@ -6468,7 +6660,8 @@
     "练习"
    ],
    "unlocks": [
-    "class-design-warmup"
+    "class-design-warmup",
+    "python-composition"
    ],
    "modules": [
     "python/class-design"
@@ -10813,6 +11006,7 @@
      "question": "不查资料，能不能把一个小需求写成几个有参数、有返回值的函数？",
      "concepts": [
       "python-cheatsheet",
+      "python-idioms",
       "python-functions-basics"
      ],
      "deep": [],
@@ -10838,6 +11032,7 @@
      "question": "给你几个方法名和行为，内部该记住什么、怎样证明边界是对的？",
      "concepts": [
       "python-oop-basics",
+      "python-composition",
       "class-design-warmup",
       "class-design-queue",
       "rate-limiter",
@@ -10867,7 +11062,8 @@
      "question": "赋值、传参、复制之后，哪些名字指着同一个对象，每种容器的操作要花多少代价？",
      "concepts": [
       "python-data-model",
-      "python-collections"
+      "python-collections",
+      "python-dsa-patterns"
      ],
      "deep": [],
      "skip_check": [
@@ -10893,7 +11089,8 @@
      "concepts": [
       "python-functions-closures",
       "python-classes",
-      "python-errors-context"
+      "python-errors-context",
+      "python-engineering-patterns"
      ],
      "deep": [
       "python-iterators-generators",
@@ -11989,6 +12186,9 @@
  },
  "priorities": {
   "p0": [
+   "python-idioms",
+   "python-composition",
+   "python-dsa-patterns",
    "python-data-model",
    "python-collections",
    "python-functions-basics",
@@ -12016,6 +12216,7 @@
    "idempotency"
   ],
   "p1": [
+   "python-engineering-patterns",
    "class-design-warmup",
    "partial-failure",
    "retries-backoff",
@@ -17427,8 +17628,11 @@
     "prefix-sum",
     "python-cheatsheet",
     "python-collections",
+    "python-composition",
     "python-data-model",
+    "python-dsa-patterns",
     "python-functions-basics",
+    "python-idioms",
     "recursion-backtracking",
     "red-black-tree",
     "shortest-path",
@@ -17481,10 +17685,13 @@
     "kv-store",
     "lru-cache",
     "python-classes",
+    "python-composition",
     "python-data-model",
+    "python-engineering-patterns",
     "python-errors-context",
     "python-functions-basics",
     "python-functions-closures",
+    "python-idioms",
     "python-iterators-generators",
     "python-oop-basics",
     "python-testing",
@@ -17631,6 +17838,7 @@
     "partial-failure",
     "python-asyncio",
     "python-concurrency-gil",
+    "python-engineering-patterns",
     "python-errors-context",
     "rate-limiter",
     "rate-limiting",

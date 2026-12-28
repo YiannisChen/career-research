@@ -14,7 +14,7 @@ capabilities: [CAP-02]
 refs: []
 sources:
   - https://github.com/openai/openai-python
-checked: 2026-12-27
+checked: 2026-12-28
 ---
 
 ## 是什么
@@ -144,6 +144,58 @@ print(Batch().jobs is Batch().jobs)   # False
 ### 继承还是组合
 
 继承表示“是一种”，子类得到父类全部接口。组合是“有一个”，把需要的对象存成属性。要给队列换一种存储、换一种拒绝策略，通常传一个对象进来（组合）比派生子类清楚，也更容易在测试里换成假的。继承常见于自定义异常和实现框架要求的接口。
+
+### 对象组合与生命周期
+
+有状态的组件通常由几个对象组成：外层对象持有内层对象，并且只通过方法改它们。要想清楚三件事：谁创建、不变量是什么、结束后还能不能用。
+
+```python
+from collections import deque
+
+class History:
+    def __init__(self, size):
+        self._items = deque(maxlen=size)
+
+    def add(self, item):
+        self._items.append(item)
+
+    def snapshot(self):
+        return list(self._items)      # 返回副本，外部改不到内部状态
+
+class Session:
+    def __init__(self, history=None):
+        self.history = History(3) if history is None else history
+        self.closed = False
+
+    def send(self, text):
+        if self.closed:
+            raise RuntimeError("session closed")
+        self.history.add(text)        # 委托给内层对象
+
+    def close(self):
+        self.closed = True            # 重复调用无害
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
+with Session() as s:
+    for word in "abcd":
+        s.send(word)
+    s.history.snapshot().clear()      # 改的是副本
+    assert s.history.snapshot() == ["b", "c", "d"]
+assert s.closed
+try:
+    s.send("e")
+    raise AssertionError("should fail")
+except RuntimeError:
+    pass
+```
+
+常见错误：`self.history = history or History(3)`（如果 `History` 定义了 `__len__`，空对象是假值，会被悄悄换掉）；getter 直接返回内部列表；`close` 之后还能继续写。
 
 ## 取舍
 

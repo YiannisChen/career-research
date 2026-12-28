@@ -14,6 +14,7 @@ modules:
   question: 不查资料，能不能把一个小需求写成几个有参数、有返回值的函数？
   concepts:
   - python-cheatsheet
+  - python-idioms
   - python-functions-basics
   deep: []
   skip_check:
@@ -29,6 +30,7 @@ modules:
   question: 给你几个方法名和行为，内部该记住什么、怎样证明边界是对的？
   concepts:
   - python-oop-basics
+  - python-composition
   - class-design-warmup
   - class-design-queue
   - rate-limiter
@@ -49,6 +51,7 @@ modules:
   concepts:
   - python-data-model
   - python-collections
+  - python-dsa-patterns
   deep: []
   skip_check:
   - q: '`a = [1]; b = a; b += [2]`，`a` 是什么？换成元组呢？'
@@ -65,6 +68,7 @@ modules:
   - python-functions-closures
   - python-classes
   - python-errors-context
+  - python-engineering-patterns
   deep:
   - python-iterators-generators
   - python-typing
