@@ -17,7 +17,7 @@ sources:
   - https://docs.python.org/3/library/collections.html
   - https://docs.python.org/3/library/heapq.html
   - https://docs.python.org/3/library/bisect.html
-checked: 2026-12-27
+checked: 2026-12-28
 ---
 
 ## 怎么用这一页
@@ -134,6 +134,8 @@ assert heapq.heappop(h) == 1
 a = [1, 3, 3, 5]
 assert bisect_left(a, 3) == 1 and bisect_right(a, 3) == 3
 ```
+
+这一节是速查。展开讲解和常见错误见[常用写法](python-idioms.md)、[组合数据结构](python-composition.md)、[刷题里的实现模式](python-dsa-patterns.md)和[工程里的组合](python-engineering-patterns.md)。
 
 ### 不只是装数字：容器组合速查
 

@@ -16,7 +16,7 @@ sources:
   - https://docs.python.org/3/reference/datamodel.html
   - https://docs.python.org/3/library/copy.html
   - https://docs.python.org/3/howto/free-threading-python.html
-checked: 2026-12-27
+checked: 2026-12-28
 ---
 
 ## 是什么
@@ -156,6 +156,40 @@ print(add_good(1), add_good(2))  # [1] [2]
 ### 什么时候对象会消失
 
 `del name` 删掉的是名字，不是对象。CPython 在没有任何引用时回收对象，循环引用另由垃圾回收器处理（见[栈、堆与垃圾回收](stack-heap-gc.md)）。反过来，只要某个长寿命的容器（全局字典、缓存、回调列表）还引用着它，它就一直占内存，这是 Python 服务里常见的“内存泄漏”形态。
+
+### 改对象，还是换名字
+
+判断一行代码的影响，只问它是在**修改对象**（所有引用它的地方都看得到），还是让**某个名字指向别的对象**（只影响这个名字）。
+
+| 修改对象 | 换名字 |
+|---|---|
+| `xs.append(1)`、`xs.sort()`、`xs += [1]`（列表） | `xs = xs + [1]`、`xs = sorted(xs)` |
+| `d[k] = v`、`node.next = other` | `d = {}`、`node = node.next` |
+| `xs[:] = []`（清空原列表） | `xs = []` |
+
+```python
+def clear_wrong(xs):
+    xs = []                      # 只换了局部名字
+def clear(xs):
+    xs[:] = []                   # 改了调用方的列表
+
+data = [1, 2]
+clear_wrong(data); assert data == [1, 2]
+clear(data); assert data == []
+
+config = {"tags": ["a"]}
+shallow = dict(config)
+shallow["tags"].append("b")      # 里层是同一个列表
+assert config["tags"] == ["a", "b"]
+
+total = 0
+def add(n):
+    global total                 # 不声明的话，total += n 报 UnboundLocalError
+    total += n
+add(2); assert total == 2
+```
+
+函数里只要给某个名字赋值（包括 `+=`），它默认就是局部的；读外层变量不需要声明，重新绑定才需要 `nonlocal`（外层函数）或 `global`（模块）。`self.total += n` 不受此限：它是在修改 `self` 这个对象。工程代码里用实例属性或返回值代替 `global`。
 
 ## 取舍
 

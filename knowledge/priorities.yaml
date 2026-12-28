@@ -1,13 +1,13 @@
 # How much a concept matters for the current goal (2028 summer internship, SWE specialising in AI systems).
 # Follows the capability priorities in docs/03. Anything not listed is P2 (reference: know the idea, go deeper when needed).
 p0:  # must be able to do alone: timed coding, writing and testing classes, debugging and checking AI code, explaining aloud
-  [python-data-model, python-collections, python-functions-basics, python-oop-basics, class-design-queue,
+  [python-idioms, python-composition, python-dsa-patterns, python-data-model, python-collections, python-functions-basics, python-oop-basics, class-design-queue,
    rate-limiter, lru-cache, kv-store, python-errors-context, python-testing, python-debugging, ai-assisted-engineering,
    complexity-analysis, array-and-linked-list, hash-table, stack-and-queue, two-pointers-sliding-window, binary-search,
    binary-tree-traversal, heap, graph-traversal, coding-interview, explaining-in-english,
    agent-loop, idempotency]  # small enough to write from scratch, and the main project depends on both
 p1:  # supports the target roles and the main project: reliable backend, data, agent execution, evaluation, permissions, observability
-  [class-design-warmup, partial-failure, retries-backoff, durable-execution, write-ahead-log, crash-recovery, message-queues,
+  [python-engineering-patterns, class-design-warmup, partial-failure, retries-backoff, durable-execution, write-ahead-log, crash-recovery, message-queues,
    leader-lease-fencing, saga-outbox, synchronization, processes-and-threads, python-asyncio, python-concurrency-gil,
    transaction-acid, isolation-levels, locks, mvcc, b-plus-tree, composite-and-covering-index, query-optimizer,
    http, timeouts-connection-pool, rate-limiting, code-design, api-design, testing-strategy, ci-cd, git-code-review,
