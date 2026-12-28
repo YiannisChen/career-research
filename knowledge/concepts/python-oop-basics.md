@@ -136,6 +136,46 @@ print(t.total)
 
 判断标准：**下一次调用还需要这个值吗？** 需要就放 `self` 上，否则用局部变量。
 
+### 从保存一个值到保存整个数据结构
+
+大学里写 Student 往往只存 name、score，但组件通常需要维护整个数据结构。属性右侧可以是任意对象，`self.q = deque()` 与 `self.balance = 0` 的赋值规则完全相同。
+
+```python
+from collections import deque
+
+class Task:
+    def __init__(self, task_id):
+        self.id = task_id
+        self.status = "pending"
+
+class TaskManager:
+    def __init__(self):
+        self.pending = deque()
+        self.completed = set()
+
+    def add(self, task):
+        self.pending.append(task)
+
+    def complete(self):
+        if not self.pending:
+            return None
+        task = self.pending.popleft()
+        task.status = "completed"
+        self.completed.add(task.id)
+        return task
+
+m = TaskManager()
+task = Task("a")
+m.add(task)
+assert m.pending[0] is task      # 队列存的是同一对象的引用
+assert m.complete() is task
+assert task.status == "completed" and m.completed == {"a"}
+assert m.complete() is None
+assert not TaskManager().pending
+```
+
+`if not self.pending` 是在判断队列是否为空，不是在检查 pending 的某个属性。对于 deque，它等价于 `if len(self.pending) == 0`。这里 pending 保存 Task 对象，completed 保存 ID；真实任务组件还需要处理重复 ID、并发、失败和持久化，这只是单线程内存例子。
+
 ### 第五步：类属性的坑
 
 写在类体里、不在方法里的变量由所有实例共用：
@@ -191,6 +231,9 @@ assert b.items == [1]
    答：`UnboundLocalError`。应写 `self.count += 1`。
 4. （换场景）设计停车场：容量 10，车进出。`__init__` 放什么，不变量是什么？
    答：`capacity` 和正在场内的车牌集合；不变量是集合大小不超过容量。用集合还能拒绝同一辆车重复进场。
+
+5. `self.q = deque()` 和 `self.val = 0` 有什么不同？把 Task 放入队列后，pop 出来的是副本吗？
+   答：属性绑定的对象类型不同；赋值机制相同。append 和 popleft 不会复制 Task，取出的是原对象。
 
 ## 练习
 
